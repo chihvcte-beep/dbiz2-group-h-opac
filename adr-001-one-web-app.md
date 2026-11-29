@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-11-26 |
 
 ## Context
@@ -13,7 +13,7 @@ The Library Core System serves two user groups: Readers and On-site Staff. They 
 
 Use one web app in the Presentation layer to provide both Reader screens and Staff screens. The web app communicates with the Backend API, while the system's business functions remain separate logical responsibilities behind that API.
 
-**Decision source:** `docs/architecture/system-architecture.md`, §3 Physical design and §4 Decisions (the row “One web app serving Reader and On-site Staff screens; separate backend functions”). The Decision Index does not assign this architecture-design decision a separate D-ID; no D-ID is claimed for it.
+**Decision source:** [decision-index.md, D55](../../project/decision-index.md#group-decisions-22112026). The architecture detail is recorded in [system-architecture.md](../system-architecture.md), §3 Physical design and §4 Decisions (the row “One web app serving Reader and On-site Staff screens; separate backend functions”).
 
 ## Consequences
 

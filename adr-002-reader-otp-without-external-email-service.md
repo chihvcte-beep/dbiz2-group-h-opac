@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-11-26 |
 
 ## Context
@@ -13,10 +13,10 @@ Reader sign-in uses a one-time password (OTP) sent to the reader's registered em
 
 Do not include a separate external email service as a system participant. Keep the Context Diagram and AD-UC-11 unchanged: the Library Core System sends the OTP to the Reader's email inbox.
 
-**Decision source:** `docs/project/decision-index.md`, Inputs check 2 / AD-UC-11 Q2 (2026-11-04). The corresponding architecture mapping is in `docs/architecture/system-architecture.md`, §§3 and 6.
+**Decision sources:** [decision-index.md, D55](../../project/decision-index.md#group-decisions-22112026) records acceptance of the architecture ADRs. The underlying boundary decision is [AD-UC-11 Q2](../../project/decision-index.md#ad-uc-11): no outside email service and no separate lane. The corresponding architecture mapping is in [system-architecture.md](../system-architecture.md), §§3 and 6; the OTP flow is covered by [FR-04-04](../../function-list/fr-list.md#fr-04-04).
 
 The technical email-delivery mechanism is not decided by this ADR. It remains an implementation choice to be resolved later; no email provider, SMTP server or delivery technology is selected here.
 
 ## Consequences
 
-The system boundary and diagrams do not depend on a separately modelled external email-service component. The reader sign-in flow must handle code-send failure as required by FR-04-16. The implementation team must resolve the delivery mechanism separately without changing the recorded system-boundary decision.
+The system boundary and diagrams do not depend on a separately modelled external email-service component. The reader sign-in flow must handle code-send failure as required by [FR-04-16](../../function-list/fr-list.md#fr-04-16). The implementation team must resolve the delivery mechanism separately without changing the recorded system-boundary decision.

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-11-26 |
 
 ## Context
@@ -13,7 +13,7 @@ A book title can have more than one physical copy, and those copies may be locat
 
 Generate one unique QR code linked to each book title. All physical copies of the same title share that code; staff reprint the existing code when another label is needed. A reprinted label contains the QR code and title but no shelf location, because copies may be stored on different shelves.
 
-**Decision source:** `docs/project/decision-index.md`, D40 (23/11/2026), which refines D4 and D13; FR-02-07 and FR-02-25. The architecture mapping is in `docs/architecture/system-architecture.md`, §§1, 3.1 and 6.
+**Decision sources:** [decision-index.md, D40](../../project/decision-index.md#group-decisions-22112026), which refines [D4 and D13](../../project/decision-index.md#group-decisions-22112026); [FR-02-07](../../function-list/fr-list.md#fr-02-07) and [FR-02-25](../../function-list/fr-list.md#fr-02-25). The architecture mapping is in [system-architecture.md](../system-architecture.md), §§1, 3.1 and 6.
 
 ## Consequences
 
