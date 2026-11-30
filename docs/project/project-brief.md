@@ -1,7 +1,5 @@
 # Project brief: Group H Library Core System - OPAC
-
-Every later document refers back to the names fixed here. 
-
+Every later document refers back to the names fixed here.
 | Field | Value |
 |---|---|
 | Product | Group H Library Core System, an add-on to the National Library of Vietnam's existing OPAC catalogue system ([opac.nlv.gov.vn](https://opac.nlv.gov.vn)) |
@@ -11,38 +9,45 @@ Every later document refers back to the names fixed here.
 | Course | DBIZ2 Digital Business Project II, followed by DBIZ3 (build) |
 
 ## Problem
-
-Readers arriving at the National Library of Vietnam face significant difficulties physically locating books within sprawling multi-floor reading rooms and dense shelf rows because the existing OPAC system only provides generic call numbers and room names without precise shelf coordinates or interactive floor maps. Furthermore, readers have no way to read or share peer book reviews or ratings on the current catalogue, leaving them without qualitative peer guidance when selecting physical or digital titles. Readers also lack smart personalized recommendations and intuitive natural-language book discovery; they must rely on rigid keyword searches and cannot easily track their reading history or maintain an organized saved-books list for physical library visits.
-
-On-site library staff endure slow, manual workflows when identifying unlabelled books, lack an automated mechanism to generate and batch-print standardized QR code labels for physical book stacks, and have no dedicated tool to moderate policy-violating or abusive reader reviews.
+The problems addressed by this project belong entirely to **Readers** using the National Library of Vietnam and its online public catalogue (OPAC). While the existing OPAC allows readers to search bibliographic records, it leaves critical gaps across the physical and digital reader journey:
+- **Book Location & Spatial Navigation (Vị trí sách & Bản đồ thư viện):**
+  - Finding a catalogue record does not complete the physical visit: the current OPAC only provides generic call numbers and room names without exact shelf coordinates (floor, room, and shelf row).
+  - In a massive national library with multiple reading rooms across floors, readers waste substantial time wandering between stacks or asking librarians for directions. Without an interactive digital floor map, room and shelf codes provide little spatial reference.
+- **Peer Book Reviews (Đánh giá & chia sẻ trải nghiệm sách):**
+  - Catalogue descriptions alone do not provide other readers' authentic reading experiences. Readers have no way to read or contribute peer text reviews on the catalogue, leaving them without qualitative peer guidance before deciding to borrow or read a book.
+  - Readers also lack a dedicated, safe channel to manage their own contributions (posting anonymously, editing, or deleting reviews) and to report inappropriate content (offensive language, advertising, or personal data).
+- **Physical Book QR Interaction (Tương tác nhanh qua mã QR trên sách):**
+  - Readers browsing or holding a physical book in the reading rooms cannot quickly access its digital record, community reviews, or bookmark it on their mobile devices without having to manually re-type long titles, authors, or ISBNs into search fields.
+- **Discovery, Reading History & Recommendation (Khám phá sách, Lịch sử đọc & Gợi ý cá nhân hóa):**
+  - *Format Filtering:* Readers cannot quickly narrow down searches by access format (online digital books, physical shelf books, or both) to suit their immediate reading context.
+  - *Reading History & Saved List:* Readers cannot track their personal reading journey (marking reading status as Reading/Finished, logging progress percentage) across online and borrowed books. Furthermore, readers planning a visit have no way to maintain a persistent saved-books list with exact shelf locations.
+  - *Conversational AI & Personalised Recommendations:* Readers who have a general learning goal or topic in mind without knowing specific book titles must rely on rigid keyword queries. The current system offers no conversational AI search to understand open-ended requests, nor personalized recommendations tailored to a reader's preferences and borrowing history.
+*(Note: On-site Staff do not have separate business problems driving this system. Staff operations—specifically batch-printing scannable QR label sheets and moderating reported reviews—are minimal supporting add-ons implemented solely to enable and sustain the reader-facing features above).*
 
 ## Goal of the project
-
-Readers pinpoint the exact shelf coordinates of physical books and navigate via interactive digital floor maps before or during their visit. Readers browse and post community book reviews, scan physical QR codes directly on book covers/spines, maintain personal reading histories and saved reading lists, and obtain conversational book discovery via an AI chatbot alongside preference-based recommendations.
-
-On-site Staff access a minimal operational interface to batch-print 24-up A4 QR code label sheets for newly synced physical books and moderate reported reader reviews according to clear library guidelines.
-
-The system integrates as a lightweight add-on, performing automated one-way daily synchronization from the Library Internal System (catalogue, shelf placements, library card reader accounts, and loan records) without modifying internal master databases.
-
+The project delivers a lightweight add-on to the existing OPAC that directly resolves these reader issues:
+- **Locate and Navigate:** Readers find the exact shelf coordinates of physical books and inspect interactive floor maps before or during their visit.
+- **Review and Share:** Readers read and write community text reviews (with optional anonymous posting) and report policy-violating content.
+- **Scan and Connect:** Readers scan physical QR codes directly on book labels to instantly open the book's information and review thread.
+- **Discover and Personalise:** Readers filter books by access format (online / physical / both), maintain a personal reading history with manual progress tracking, save physical books with shelf locations to an organized list, and discover books via an AI chatbot and tailored recommendations.
+- **Enable Operations:** On-site Staff access a minimal operational interface to batch-print 24-up A4 QR code label sheets (enabling reader QR scanning) and review reported text reviews (keeping reader discussions safe and constructive).
+- **Non-disruptive Integration:** The system integrates as a lightweight add-on, performing automated one-way daily synchronization from the Library Internal System (catalogue, shelf placements, library card reader accounts, and loan records) without modifying internal master databases.
 Measures and stakeholder requirements agreed with the client are documented in [the CVCA](../context/cvca.md) and [scope.md](../function-list/scope.md), with effort and financial estimates detailed in [cost.md](../function-list/cost.md).
 
 ## Team and roles
-
 | Member | Role | Owns |
 |---|---|---|
-| Chi | Integrator and Project Manager | F-00 Platform and Access; repository integrity, merges, task assignments, decision log, cross-document integration |
-| Triệu | Feature Owner | F-03 Discovery, Reading History and Recommendation (UC-07, UC-08, UC-09; screens S-F03-02, S-F03-06, S-F03-07) |
-| Linh | System Architecture and Lead Reviewer | System architecture ([system-architecture.md](../architecture/system-architecture.md)), system requirements (SyR), cross-specification consistency review |
-| Hà | Feature Owner | F-00 Platform & Access and F-04 Operations (UC-10, UC-11, UC-13 staff part; screens S-F00-01 to S-F00-03, S-F04-01; CVCA stakeholder requirements) |
-| Hoa | Feature Owner | F-02 Book Reviews and QR Codes (UC-04, UC-05, UC-06, UC-13, UC-14; screens S-F02-01 to S-F02-04; Architecture Decision Records / ADRs) |
+| Chi | Integrator and Project Manager | F-04 Platform, Access & Operations; repository integrity, merges, task assignments, decision log, cross-document integration |
+| Triệu | Feature Owner | F-03 Discovery, Reading History & Recommendation (UC-07, UC-08, UC-09; screens S-F03-02, S-F03-06, S-F03-07) |
+| Linh | System Architecture | System architecture ([system-architecture.md](../architecture/system-architecture.md)), system requirements (SyR) |
+| Hà | Feature Owner | F-04 Platform, Access & Operations (UC-10, UC-11, UC-13 staff part; screens S-F00-01 to S-F00-03, S-F04-01; CVCA stakeholder requirements) |
+| Hoa | Feature Owner | F-02 Reviews & QR (UC-04, UC-05, UC-06, UC-13, UC-14; screens S-F02-01 to S-F02-04; Architecture Decision Records / ADRs) |
 | Nhi | Feature Owner | F-01 Book Location & Library Map, plus F-03 format filter & saved list (UC-01, UC-02, UC-03, UC-12; screens S-F01-01, S-F01-02, S-F03-01, S-F03-03; Business Rules in [scope.md](../function-list/scope.md)) |
 
 ## Milestones in DBIZ2
-
 | When | Milestone | What the client sees |
 |---|---|---|
 | After Lesson 4 | Senior Meeting 1: project scope confirmation | CVCA, Context Diagram, Use Case Diagram, Sequence Diagrams, System Architecture |
 | After Lesson 6 | Midterm | Function List, cost and effort budgeting (W0 Scope, W1–W5 FR List, Cost and Cash Flow) |
 | After Lesson 8 | Senior Meeting 2: Final Package Review | Activity diagrams, usage flow, screen list, screen transitions, UI conventions, Wireframes and Screen Specs |
-
 The whole documentation package is handed over to DBIZ3, where the team builds the product with AI coding agents.
