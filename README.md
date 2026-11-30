@@ -101,9 +101,18 @@ Folders follow the teacher's example
 | `M-<screen>-<nn>` | Modal of one screen | `M-F02-03-01` |
 | `MSG-nn` | Standard message in [ui-conventions.md](docs/external-design/ui-conventions.md) | `MSG-04` |
 | `D<n>`, `UI Q<n>`, `L8-<nn>` | Decision in [decision-index.md](docs/project/decision-index.md) | `D12` |
+| `P-n` | Stakeholder problem or opportunity in [cvca.md](docs/context/cvca.md#3-problems-and-opportunities) | `P-1` |
+| `StR-nn` | Stakeholder requirement in [cvca.md](docs/context/cvca.md#4-stakeholder-requirements) | `StR-01` |
+| `SyR-nn` | System requirement in [system-architecture.md](docs/architecture/system-architecture.md#1-system-requirements) | `SyR-01` |
+| `BR-nn` | Business rule in [scope.md](docs/function-list/scope.md) | `BR-12` |
+| `ADR-nnn` | Architecture decision record in [adr/](docs/architecture/adr/) | `ADR-001` |
 
 IDs keep their upper-case form inside documents. File names are the same ID in lower case, joined by hyphens:
 `AD-UC-10` is in `ad-uc-10.md`, `S-F01-02` in `screen-spec-s-f01-02.md`.
+
+## Traceability
+
+Follow **StR** ([cvca.md §4](docs/context/cvca.md#4-stakeholder-requirements)) → **SyR** ([system-architecture.md §1](docs/architecture/system-architecture.md#1-system-requirements)) → **UC** ([use-case.md](docs/use-case/use-case.md)) → **F** ([scope.md Table 2](docs/function-list/scope.md#table-2-feature-list)) → **FR** ([fr-list.md](docs/function-list/fr-list.md)). Stakeholder names and feature IDs are in the architecture's **From** and **Feature** columns. StR-22, StR-23, SyR-13 and SyR-14 are retired under [D58](docs/project/decision-index.md#group-decisions-22112026); delivery FR-04-13 and FR-04-14 remain in F-04 without stakeholder requirements.
 
 <a id="workbook-labels"></a>
 
