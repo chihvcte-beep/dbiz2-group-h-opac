@@ -11,7 +11,7 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Ha
 | 3 | Send code | Primary button | Gửi mã | FR-04-01 |
 | 4 | Cancel | Secondary button | Huỷ | L8-01 |
 | 5 | Card format error | Inline error | Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé. | FR-04-01 |
-| 6 | Rejection / load error | Banner | Generic rejection or MSG-04 | FR-04-01, FR-04-20 |
+| 6 | Rejection / load error | Banner | MSG-17 for every card rejection (D82) or MSG-04 | FR-04-01, FR-04-22, FR-04-20 |
 | 7 | Card lookup | Skeleton | MSG-05 | FR-04-01 |
 | 8 | Try again | Secondary button | Thử lại | FR-04-20 |
 
@@ -22,7 +22,7 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Ha
 | Default | [s-f00-01.png](../img/s-f00-01/s-f00-01.png), [s-f00-01-numbered.png](../img/s-f00-01/s-f00-01-numbered.png) | Card input, send and cancel. | FR-04-01 |
 | Empty | Not applicable: this is a form. | — | — |
 | Loading | [s-f00-01-loading.png](../img/s-f00-01/s-f00-01-loading.png), [s-f00-01-loading-numbered.png](../img/s-f00-01/s-f00-01-loading-numbered.png) | Lookup in progress, submit disabled. | FR-04-01 |
-| Error | [s-f00-01-error.png](../img/s-f00-01/s-f00-01-error.png), [s-f00-01-error-numbered.png](../img/s-f00-01/s-f00-01-error-numbered.png) | Không thể đăng nhập. Bạn kiểm tra thông tin rồi thử lại. The same text is used for any card rejection. | FR-04-01 |
+| Error | [s-f00-01-error.png](../img/s-f00-01/s-f00-01-error.png), [s-f00-01-error-numbered.png](../img/s-f00-01/s-f00-01-error-numbered.png) | MSG-17: «Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.» The same text is used for every card rejection: not found, expired, locked or no declared email (D79, D82). | FR-04-01, FR-04-22 |
 | Error — format | [s-f00-01-error-2.png](../img/s-f00-01/s-f00-01-error-2.png), [s-f00-01-error-2-numbered.png](../img/s-f00-01/s-f00-01-error-2-numbered.png) | Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé. | FR-04-01 |
 | Error — network | [s-f00-01-error-3.png](../img/s-f00-01/s-f00-01-error-3.png), [s-f00-01-error-3-numbered.png](../img/s-f00-01/s-f00-01-error-3-numbered.png) | MSG-04, card number retained. | FR-04-20 |
 | Success | S-F00-02 | Card found. Open code screen, or its send-error state if delivery failed. | FR-04-01, FR-04-16 |

@@ -12,7 +12,7 @@
 | FRs covered | FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22, FR-04-08 |
 | Activity diagram | [AD-UC-04](../activity/ad-uc-04.md) |
 | Redrawn from | `User Review Interaction Flow-2026-10-12-032334.png` · `Book Review API Interaction-2026-10-12-032039.png` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.2 · Draft |
 
 ## 1. Diagram
 
@@ -60,9 +60,9 @@ sequenceDiagram
       W-->>R: Show confirmation and updated review list (FR-02-12)
     end
   else Requested action: edit
-    B->>RDB: Read the review's owner (FR-02-03)
-    RDB-->>B: Return the owner (FR-02-03)
-    alt Not the reader's own review
+    B->>RDB: Read the review's owner and state (FR-02-03)
+    RDB-->>B: Return the owner and state (FR-02-03)
+    alt Not the reader's own review, or the review was removed
       B-->>W: Reject the action (FR-02-11)
       W-->>R: Show an error message (FR-02-11)
     else Reader's own review
@@ -73,6 +73,9 @@ sequenceDiagram
       else Text passes the check
         B->>RDB: Replace the text, keeping the same book (FR-02-03)
         RDB-->>B: Confirm (FR-02-03)
+        opt The review has open reports
+          B->>RDB: Keep the reports open and mark the review as edited after it was reported (FR-02-03)
+        end
         B->>B: Set the reviewer shown: full name or «Bạn đọc ẩn danh» (FR-02-22)
         B-->>W: Return confirmation and updated review list (FR-02-12)
         W-->>R: Show confirmation and updated review list (FR-02-12)
@@ -92,7 +95,7 @@ sequenceDiagram
       B-->>W: Reject the action (FR-02-11)
       W-->>R: Show an error message (FR-02-11)
     else Reader's own review
-      B->>RDB: Remove the review from public display (FR-02-04)
+      B->>RDB: Remove the review from public display and close its open reports (FR-02-04)
       RDB-->>B: Confirm (FR-02-04)
       B-->>W: Return confirmation and updated review list (FR-02-12)
       W-->>R: Show confirmation and updated review list (FR-02-12)
@@ -107,3 +110,4 @@ sequenceDiagram
 - Added the session check, the rejections (FR-02-11), the confirmation (FR-02-12) and the anonymous option (FR-02-22).
 - v2.1 (23/11/2026): the reader chooses the action before the session check, so it continues by itself after sign-in (D1, AD-UC-04 v1.3).
 - v2.1 (23/11/2026): the system then follows the requested action (`alt`, AD-UC-04 `d8`) and sets the name shown on the review (FR-02-22).
+- v2.2 (03/12/2026): editing a reported review keeps its reports open and marks it as edited; a removed review cannot be edited; deleting closes the open reports (D73, D77; AD-UC-04 v1.4).

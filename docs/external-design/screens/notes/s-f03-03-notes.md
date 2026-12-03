@@ -16,6 +16,10 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Nhi
 | 8 | Load error | Banner | MSG-04: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” Keep data already shown. | FR-04-20 |
 | 9 | Retry action | Secondary button | “Thử lại”. Retry retrieving the saved-books list. | FR-04-20 |
 | 10 | Removal success feedback | Toast | Short success feedback after removal: “Đã bỏ sách khỏi danh sách.” The list is refreshed underneath. | FR-03-08 |
+| 11 | Screen subtitle | Hint text | “Danh sách sách bản giấy bạn đã lưu” under the title. | — |
+| 12 | Sign-in required message | Empty state | MSG-01 body “Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.” with a lock icon (D68). | FR-04-08 |
+| 13 | Sign-in button | Primary button | “Đăng nhập”; opens M-F00-01 again (D68). | FR-04-08 |
+| 14 | Book no longer in the catalogue | Banner (info) | MSG-18 exactly: “Sách này không còn trong danh mục của thư viện.” Only on that book’s row, in place of the format label and shelf location; “Bỏ khỏi danh sách” is its only action (D78). | FR-03-26 |
 
 ## States drawn
 
@@ -27,6 +31,7 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Nhi
 | Error | [s-f03-03-error.png](../img/s-f03-03/s-f03-03-error.png) | Shared MSG-04 banner and “Thử lại” action. Retain any data already shown. | FR-04-20 |
 | Success | [s-f03-03-success.png](../img/s-f03-03/s-f03-03-success.png) | The selected book has been removed, the list is refreshed, and a short success Toast appears. | FR-03-08 |
 | Location unavailable | [s-f03-03-error-2.png](../img/s-f03-03/s-f03-03-error-2.png) | The affected row shows the exact MSG-06 wording; other saved books remain visible. | FR-01-07; MSG-06 |
+| No longer in the catalogue | [s-f03-03-warning.png](../img/s-f03-03/s-f03-03-warning.png) | “Quản trị học” left the catalogue: title and author, MSG-18, “Bỏ khỏi danh sách” only; the other row is unchanged. | FR-03-26; MSG-18; D78 |
 
 ## Actions and where they go
 

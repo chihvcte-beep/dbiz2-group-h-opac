@@ -7,14 +7,14 @@
 | Feature | F-04 Platform, Access & Operations |
 | Primary actor | Reader |
 | Lanes | Reader · Library Core System · Library Internal System |
-| Inputs (L3-L5) | Context Diagram (Reader flows "Library card info", "OTP code", "Email OTP"; Library Internal System flow "Reader accounts") · Use Case Diagram (UC-11, included by UC-04, UC-07, UC-08, UC-09, UC-12, UC-14) · Sequence: [SD-UC-11](../use-case/sd-uc-11.md) · W0 Table 3 (online accounts and Google sign-in cut), Table 4 (Reader accounts, EIF) · W1 rows FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19 |
+| Inputs (L3-L5) | Context Diagram (Reader flows "Library card info", "OTP code", "Email OTP"; Library Internal System flow "Reader accounts") · Use Case Diagram (UC-11, included by UC-04, UC-07, UC-08, UC-09, UC-12, UC-14) · Sequence: [SD-UC-11](../use-case/sd-uc-11.md) · W0 Table 3 (online accounts and Google sign-in cut), Table 4 (Reader accounts, EIF) · W1 rows FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22 |
 | Trigger | The reader submits their library card number, directly or from the "Sign in (UC-11)" step of another use case |
-| Preconditions | The reader holds a library card whose record in the Library Internal System has an email address. |
+| Preconditions | The reader holds a library card. Whether the card can be used (not expired, not locked, email declared) is checked in the flow (FR-04-22, D79). |
 | Success end state | A signed-in session has started for the reader, and an audit entry with actor, action and time is written. |
-| Failure end state | No session: the reader chooses «Huỷ» on S-F00-01 or S-F00-02; or the card number is not found and the reader does not try another; or the OTP is expired or already used; or 5 incorrect attempts were made; or the OTP email could not be sent; and the reader does not ask for a new OTP. |
-| FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19 |
-| Business rules applied | An OTP expires after 5 minutes and works only once (FR-04-04). A new OTP cancels the previous one (FR-04-04). After an incorrect code the reader sees how many attempts are left (FR-04-19). After 5 incorrect attempts the OTP is cancelled (FR-04-17). Every sign-in writes an audit entry (FR-04-01, FR-04-12). Reader accounts are read, never written (W0 Table 4). |
-| Version / status | v1.5 · Draft |
+| Failure end state | No session: the reader chooses «Huỷ» on S-F00-01 or S-F00-02; or the card number is not found, or the card is expired, locked or has no declared email, and the reader does not try another; or the OTP is expired or already used; or 5 incorrect attempts were made; or the OTP email could not be sent; and the reader does not ask for a new OTP. |
+| FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22 |
+| Business rules applied | An OTP expires after 5 minutes and works only once (FR-04-04). A new OTP cancels the previous one (FR-04-04). After an incorrect code the reader sees how many attempts are left (FR-04-19). After 5 incorrect attempts the OTP is cancelled (FR-04-17). Every card rejection shows the same message MSG-17, which never says whether the card exists (FR-04-22, D79, D82). Every sign-in writes an audit entry (FR-04-01, FR-04-12). Reader accounts are read, never written (W0 Table 4). |
+| Version / status | v1.6 · Draft |
 | Author | Owner A (F-04) |
 
 ## 1. Diagram
@@ -51,7 +51,10 @@ swimlane-beta TB
   subgraph SYS["Library Core System"]
     s1("Request the reader account for the card number (FR-04-01)")
     d1{"Is the card number found?"}
-    s2("Reject the sign-in and display an error message (FR-04-01)")
+    s2("Reject the sign-in and display MSG-17 (FR-04-01)")
+    d8{"Can the card be used?<br/>(not expired or locked, email declared)"}
+    s14("Reject the sign-in without an OTP<br/>and display MSG-17 (FR-04-22)")
+    m5{" "}
     m1{" "}
     s3("Generate an OTP that expires after 5 minutes<br/>and can be used only once (FR-04-04)")
     s4("Email the OTP to the email declared on the card (FR-04-04)")
@@ -76,10 +79,14 @@ swimlane-beta TB
   end
 
   start --> m0 --> r1 --> s1 --> i1 --> d1
-  d1 -->|"[No]"| s2 --> d7
+  d1 -->|"[No]"| s2 --> m5
+  d1 -->|"[Yes]"| d8
+  d8 -->|"[No]"| s14 --> m5
+  d8 -->|"[Yes]"| m1
+  m5 --> d7
   d7 -->|"[Yes]"| m0
   d7 -->|"[No: Huỷ]"| stop1
-  d1 -->|"[Yes]"| m1 --> s3 --> s4 --> d2
+  m1 --> s3 --> s4 --> d2
   d2 -->|"[No]"| s5 --> m3
   d2 -->|"[Yes]"| m2 --> d6
   d6 -->|"[Enter the code]"| r2 --> s6 --> d3
@@ -108,6 +115,9 @@ Reading notes:
 - v1.5 (D69): after a card number that is not found, `d7` lets the reader type another number (back
   through the merge `m0`) or leave with «Huỷ». «Huỷ» on S-F00-02 is `d6 [Huỷ]`. Both end without a
   session; the calling use case then takes its [Huỷ] exit (D64).
+- v1.6 (D79, D82): a card that is found but expired, locked or without a declared email is rejected at
+  `d8` before any OTP is made (`s14`, FR-04-22). Both rejections show MSG-17, so the reader cannot tell
+  whether the card exists (AD-UC-11 Q4); the merge `m5` leads both to `d7`.
 - "Register" stays in the use case name, but no registration step is left: online accounts
   (FR-04-02, FR-04-03) are Won't, and library card accounts already exist in the Library Internal
   System (AD-UC-11 Q1).
@@ -120,7 +130,9 @@ Reading notes:
 | s1 | Action | Request the reader account for the card number | FR-04-01 |
 | i1 | Action (Library Internal System) | Return the reader account for the card number | FR-04-01 |
 | d1 | Decision | Is the card number found? | FR-04-01 |
-| s2 | Action | Reject the sign-in and display an error message | FR-04-01 |
+| s2 | Action | Reject the sign-in and display MSG-17 | FR-04-01 |
+| d8 | Decision | Can the card be used (not expired or locked, email declared)? | FR-04-22 |
+| s14 | Action | Reject the sign-in without an OTP and display MSG-17 | FR-04-22 |
 | d7 | Decision (Reader) | Try another card number? | FR-04-01 |
 | s3 | Action | Generate an OTP that expires after 5 minutes and can be used only once | FR-04-04 |
 | s4 | Action | Email the OTP to the email declared on the card | FR-04-04 |
@@ -145,7 +157,9 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d1 [No] | card number 9999999 is not in the Library Internal System | the reader submits it | the sign-in is rejected with an error message; no OTP is sent |
+| d1 [No] | card number 9999999 is not in the Library Internal System | the reader submits it | the sign-in is rejected with MSG-17; no OTP is sent |
+| d1 [Yes] → d8 [No] | card 0054321 exists but expired on 30/06/2026 (or is locked, or has no email) | the reader submits 0054321 | the sign-in is rejected with the same MSG-17 as an unknown card; no OTP is made or sent |
+| d8 [Yes] | card 0012345 is valid and has an email | the reader submits 0012345 | an OTP is generated and emailed |
 | d1 [No] → d7 [Yes] | 9999999 was rejected | the reader corrects it to 0012345 and submits | the card is looked up again and an OTP is sent |
 | d7 [No: Huỷ] | 9999999 was rejected | the reader chooses «Huỷ» on S-F00-01 | the activity ends without a session; the reader is back on the starting screen (D64) |
 | d6 [Huỷ] | an OTP was sent | the reader chooses «Huỷ» on S-F00-02 | the activity ends without a session; the OTP stays unused and expires |
@@ -173,7 +187,7 @@ Filled in during Lesson 8, from the Screen List.
 | Reader action | Screen ID |
 |---|---|
 | Submit the library card number (r1), Try another card number? (d7) | S-F00-01 (field kept for a new number; «Huỷ» leaves) |
-| See that the card number is not found (s2) | S-F00-01 (error state) |
+| See that the card is rejected: not found (s2), or expired, locked or without an email (s14) | S-F00-01 (error state, MSG-17) |
 | Enter the code or request a new OTP? (d6), Submit the OTP received by email (r2), Request a new OTP? (d5), Request a new OTP (r3) | S-F00-02 |
 | See that the code could not be sent (s5), is incorrect with the attempts left (s9, s13), or that the sign-in is rejected (s10, s11) | S-F00-02 (error state) |
 | Signed in (s7) | Back to the screen where sign-in started (for example S-F02-01, S-F03-02) |
@@ -191,11 +205,12 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-11).
 | No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
 | Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
 | Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-11 appears in the diagram | Pass (5 of 5 non-Won't W1 rows whose source trace names UC-11, with FR-04-19 since v1.3; FR-04-02, FR-04-03, FR-04-05, FR-04-06 are Won't online-account rows) | AI assistant | 2026-11-04 |
+| Every FR of UC-11 appears in the diagram | Pass (6 of 6 non-Won't rows whose source trace names UC-11, with FR-04-19 since v1.3 and FR-04-22 since v1.6; FR-04-02, FR-04-03, FR-04-05, FR-04-06 are Won't online-account rows) | AI assistant | 2026-11-04 |
 | Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.3: `s13` (FR-04-19) added between `s9` and `m2` | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.4: `d6` and merge `m4` added; the new decision has guards on both flows | Pass (checked by script) | AI assistant | 2026-11-23 |
 | v1.5: merge `m0`, decision `d7` and final `stop4` added (D69); every new decision has guards on all flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
+| v1.6: decision `d8`, action `s14` and merge `m5` added (D79, D82); `d8` has guards on both flows; `d7` has one incoming flow (from `m5`) | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

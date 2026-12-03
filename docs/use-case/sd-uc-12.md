@@ -9,10 +9,10 @@
 | Participants | Reader · Web App · Backend · Reader database · Book database |
 | Trigger | The reader asks for a saved-books action: save a physical book, or open the saved books list |
 | Preconditions | The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
-| FRs covered | FR-01-07, FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-04-08 |
+| FRs covered | FR-01-07, FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-03-26, FR-04-08 |
 | Activity diagram | [AD-UC-12](../activity/ad-uc-12.md) |
 | Redrawn from | `Reader API Saved List-2026-10-12-033031.png` |
-| Version / status | v2.2 · Draft |
+| Version / status | v2.3 · Draft |
 
 ## 1. Diagram
 
@@ -64,11 +64,14 @@ sequenceDiagram
       W-->>R: Display that no books have been saved yet (FR-03-25)
     else List has books
       B->>BDB: Read the shelf location of each saved book (FR-03-07)
-      BDB-->>B: Return shelf locations (FR-03-07)
+      BDB-->>B: Return shelf locations, and which books are no longer in the catalogue (FR-03-07)
       B-->>W: Return saved books with shelf locations (FR-03-07)
       W-->>R: Display saved books with shelf locations (FR-03-07)
       opt A shelf location is missing or inconsistent
         W-->>R: Show location unavailable and direct the reader to staff (FR-01-07)
+      end
+      opt A saved book is no longer in the catalogue
+        W-->>R: Show MSG-18 on that book, with only «Bỏ khỏi danh sách» (FR-03-26)
       end
       rect rgba(120, 160, 220, 0.12)
         Note over R,B: Reader's choice: remove a saved book (AD-UC-12 d6)
@@ -89,3 +92,4 @@ sequenceDiagram
 - Removing a book is a reader's choice, so it is a marked section instead of `opt` (Inputs check 5).
 - v2.1 (23/11/2026): the reader chooses the action before the session check, so it continues by itself after sign-in (D1, AD-UC-12 v1.2).
 - v2.2 (23/11/2026): the first step "Request a saved-books action" is removed, as in AD-UC-12 v1.3 (L8-21).
+- v2.3 (03/12/2026): a saved book that is no longer in the catalogue shows MSG-18 and can only be removed (FR-03-26, D78, AD-UC-12 v1.5).

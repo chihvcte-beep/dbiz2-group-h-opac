@@ -49,7 +49,7 @@ Object state lists collected from all diagrams (copy into the data model in DBIZ
 
 | Object | States |
 |---|---|
-| Review | Published, Removed |
+| Review | Published, Edited after report (marked «Đã sửa» for staff, D77), Removed (hidden from everyone, its author included, D77) |
 | Review report | Open, Dismissed, Upheld, Closed (the author deleted the review, D73) |
 | OTP | Active, Used, Expired, Invalidated |
 | Reader session | Signed-in, Ended (when the reader closes the browser; no sign-out, no time-out, D66) |
@@ -57,6 +57,7 @@ Object state lists collected from all diagrams (copy into the data model in DBIZ
 | Reading history entry | Reading, Finished (automatic entries start as Reading, 0 percent) |
 | Online book read log entry | Recorded |
 | Saved book entry | Saved |
+| Book (catalogue) | In the catalogue, No longer in the catalogue (marked by the sync; history, reviews and saved entries kept, D78) |
 | QR code | Generated, Label printed |
 | Chatbot message | Saved |
 

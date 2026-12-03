@@ -4,7 +4,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 
 | Field | Value |
 |---|---|
-| Version | v1.2 · 03/12/2026 (decisions D60–D81) |
+| Version | v1.2 · 03/12/2026 (decisions D60–D82) |
 | Exported from | Sheets W1_FunctionList and W4_Prioritization of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen, read-only). Documents that cite "W1" mean the FR sections of this file; "W4" means the Priority field and [Priority changes](#priority-changes-w4). |
 | Counts | 83 FRs (L2) · 140 work items (L3) · Must 34, Should 18, Could 24, Won't 7 |
 | How to change | Edit the FR here, in the same commit add the decision row to [decision-index.md](../project/decision-index.md) that explains it, and tell the cost owner to update the matching rows of [cost.md](cost.md). Never reuse a removed FR ID. |
@@ -1148,7 +1148,7 @@ Readers sign in (library card with email OTP), On-site Staff sign in with their 
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a reader submits a library card number, the system SHALL look up the card in the Library Internal System reader accounts and, if the card is found, SHALL send an OTP to the email declared on that card. WHEN the reader submits an OTP that is correct, not expired and not used before, the system SHALL start a signed-in session for that reader and SHALL write an audit entry with the actor, the action and the time. IF the card number is not found, or the OTP is expired or already used, THEN the system SHALL reject the sign-in and display an error message. The reader session SHALL end when the reader closes the browser; there is no reader sign-out and no time-out (D66). |
+| Criterion | WHEN a reader submits a library card number, the system SHALL look up the card in the Library Internal System reader accounts and, if the card is found, SHALL send an OTP to the email declared on that card. WHEN the reader submits an OTP that is correct, not expired and not used before, the system SHALL start a signed-in session for that reader and SHALL write an audit entry with the actor, the action and the time. IF the card number is not found, THEN the system SHALL reject the sign-in and display MSG-17, the one message for every card rejection (D82). IF the OTP is expired or already used, THEN the system SHALL reject the sign-in and display an error message. The reader session SHALL end when the reader closes the browser; there is no reader sign-out and no time-out (D66). |
 | Source trace | UC:UC-11; DFD L0: Reader accounts (EIF) |
 | Depends on | FR-04-04; FR-04-22 |
 | Priority | Must |
@@ -1499,7 +1499,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF a reader submits a library card number that is found in the Library Internal System, but the card is expired or locked or has no declared email, THEN the system SHALL not send an OTP, SHALL reject the sign-in and SHALL display MSG-17, which directs the reader to the information desk without saying which of these reasons applies (D79). |
+| Criterion | IF a reader submits a library card number that is found in the Library Internal System, but the card is expired or locked or has no declared email, THEN the system SHALL not send an OTP, SHALL reject the sign-in and SHALL display MSG-17, the same message as for a card that is not found, which directs the reader to the information desk without saying whether the card exists or which reason applies (D79, D82). |
 | Source trace | UC:UC-11; DFD L0: Reader accounts (EIF); Group decision 03/12/2026 (D79) |
 | Depends on | FR-04-01 |
 | Priority | Must |
@@ -1507,7 +1507,7 @@ Work items (L3):
 
 Work items (L3):
 
-- `FR-04-22-FE` · FE · Error state on the card entry screen with MSG-17
+- `FR-04-22-FE` · FE · Card rejection on the card entry screen shows MSG-17 (same message as card not found)
 - `FR-04-22-BE` · BE · Check card validity and declared email before an OTP is sent; reject with one error
 
 

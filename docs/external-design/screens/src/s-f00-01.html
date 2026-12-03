@@ -8,7 +8,7 @@
   Author / date: Ha (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi)
 
   No Back button: «Huỷ» returns to the starting screen and the pending action is kept (D1).
-  States: #default #loading #error #error-2 (card format) #error-3 (network, MSG-04).
+  States: #default #loading #error (MSG-17: every card rejection, D79/D82) #error-2 (card format) #error-3 (network, MSG-04).
   Numbers: #1-#8 = notes/s-f00-01-notes.md.
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
   Colours, sizes and fonts come only from ui-tokens.css.
@@ -84,7 +84,7 @@
       <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">1</span></span></header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">6</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không thể đăng nhập. Bạn kiểm tra thông tin rồi thử lại.</span></div></div>
+          <div class="banner error has-num" role="alert"><span class="num">6</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.</span></div></div>
           <div class="field has-num"><span class="num">2</span>
             <label class="field-label" for="error-card">Số thẻ thư viện</label>
             <input class="text-input" id="error-card" type="text" inputmode="numeric" maxlength="7" value="9999999">

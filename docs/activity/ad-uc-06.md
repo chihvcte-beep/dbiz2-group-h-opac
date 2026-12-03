@@ -13,8 +13,8 @@
 | Success end state | The information and review page of the book is open, the scan count of the QR code is one higher, and the reader has either acted on a review (UC-04) or not. |
 | Failure end state | The QR code is linked to no book: the reader sees that the book cannot be found, no scan count changes (FR-02-16), and the link «Về OPAC» leads to the OPAC main menu (D37). |
 | FRs covered | FR-02-05, FR-02-06, FR-02-16, FR-02-22; FR-02-02 (next page of reviews, rule of UC-05); FR-02-01, FR-02-03, FR-02-04 through the calls to UC-04 |
-| Business rules applied | Only physical books carry QR codes (W0 Table 3, FR-02-07). A QR code linked to no book never raises a scan count (FR-02-16). Reviews are shown 10 per page, as in UC-05; «Xem thêm đánh giá» is offered while more published reviews remain (FR-02-02; D6). |
-| Version / status | v1.3 · Draft |
+| Business rules applied | Only physical books carry QR codes (W0 Table 3, FR-02-07). A QR code linked to no book never raises a scan count (FR-02-16); a book that is no longer in the synced catalogue counts as no book (D78). Reviews are shown 10 per page, as in UC-05; «Xem thêm đánh giá» is offered while more published reviews remain (FR-02-02; D6). |
+| Version / status | v1.4 · Draft |
 | Author | Owner C (F-02) |
 
 ## 1. Diagram
@@ -114,6 +114,7 @@ Reading notes:
 | Branch | Given | When | Then |
 |---|---|---|---|
 | d1 [No] | QR code QR-000777 is linked to no book | the reader scans it | the page says the book cannot be found and offers «Về OPAC»; no scan count changes |
+| d1 [No] (withdrawn) | the label of "Quản trị học" is still on an old copy, but the book is no longer in the catalogue | the reader scans it | the same "book cannot be found" page; no scan count changes (D78) |
 | d1 [Yes] | QR code QR-000123 is linked to "Principles of Economics" and has scan count 41 | the reader scans it | the book's information and review page opens and the scan count becomes 42 |
 | s6 | a review on the book was posted anonymously | the reader opens the page | that review is shown under «Bạn đọc ẩn danh»; other reviews show the full name |
 | d2 [Write a review] | the page of "Principles of Economics" is open | the reader chooses Write review | the flow continues in UC-04 at Write |
@@ -159,4 +160,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-06).
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.3: `s6` (FR-02-22) through merge `mS`; invalid-QR way out noted | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
+| v1.4 (D78): business rule and test for a book no longer in the catalogue; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

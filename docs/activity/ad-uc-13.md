@@ -13,8 +13,8 @@
 | Success end state | Every reported review the staff handled is either removed from public display (with an audit entry) or kept public with its report dismissed; staff stop when they choose. |
 | Failure end state | No reported reviews are waiting (FR-02-19), or staff cannot sign in (wrong account or no staff role) and stop trying. |
 | FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21 |
-| Business rules applied | Removal needs a confirmation (FR-02-10). Every review removal and every successful staff sign-in writes an audit entry (FR-04-12; D30). A dismissed review stays public and leaves the reported list (FR-02-20). Staff judge whether a review breaks the rules (`d3`) against exactly the three criteria shown to readers in the hint under the review field on S-F02-01 and S-F02-02 (MSG-14): no offensive language, no advertising, no personal information (D20); the system does not judge content. The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The staff session does not end by time: it ends only when staff choose Sign out (FR-04-21, D7). |
-| Version / status | v1.5 · Draft |
+| Business rules applied | Removal needs a confirmation (FR-02-10). Every review removal and every successful staff sign-in writes an audit entry (FR-04-12; D30). A dismissed review stays public and leaves the reported list (FR-02-20). The list shows the current text of each review and «Đã sửa» when its author edited it after it was reported; staff judge the current text (FR-02-14, D77). Staff judge whether a review breaks the rules (`d3`) against exactly the three criteria shown to readers in the hint under the review field on S-F02-01 and S-F02-02 (MSG-14): no offensive language, no advertising, no personal information (D20); the system does not judge content. The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The staff session does not end by time: it ends only when staff choose Sign out (FR-04-21, D7). |
+| Version / status | v1.6 · Draft |
 | Author | Owner C (F-02) |
 
 ## 1. Diagram
@@ -66,7 +66,7 @@ swimlane-beta TB
     s2("Retrieve the reported reviews (FR-02-14)")
     d2{"Are there reported reviews?"}
     s3("Display that no reported reviews are waiting (FR-02-19)")
-    s4("Display the reported-reviews list (FR-02-14)")
+    s4("Display the reported-reviews list with the current<br/>text and «Đã sửa» on edited reviews (FR-02-14)")
     s5("Remove the review from public display (FR-02-10)")
     s6("Write an audit entry for the review removal (FR-04-12)")
     s7("Keep the review public and remove it<br/>from the reported-reviews list (FR-02-20)")
@@ -103,6 +103,8 @@ Reading notes:
 - The list shows one item per reported review with its number of open reports; removing or dismissing
   closes all open reports of that review. A review its author deleted (FR-02-04) leaves the list, and
   its open reports close (D73).
+- v1.6 (D77): an author may edit a reported review (AD-UC-04 `s10`); its reports stay open, `s4`
+  shows the current text with «Đã sửa», and `d3` judges that current text.
 - `d4 [No]` (removal not confirmed) changes nothing; the review stays in the reported list.
 - `m1` is the merge the staff come back through to handle the next reported review; the list is
   loaded again each time, so a review handled by a colleague in the meantime is gone.
@@ -136,7 +138,7 @@ Reading notes:
 | s2 | Action | Retrieve the reported reviews | FR-02-14 |
 | d2 | Decision | Are there reported reviews? | FR-02-19 |
 | s3 | Action | Display that no reported reviews are waiting | FR-02-19 |
-| s4 | Action | Display the reported-reviews list | FR-02-14 |
+| s4 | Action | Display the reported-reviews list with the current text and «Đã sửa» on edited reviews | FR-02-14 |
 | a3 | Action (Staff) | Select a reported review | FR-02-10 |
 | d3 | Decision (Staff) | Does the review violate the rules? | FR-02-10, FR-02-20 |
 | a4 | Action (Staff) | Choose Remove on the review | FR-02-10 |
@@ -159,6 +161,7 @@ Reading notes:
 | d6 [No] → d1 [No] | internal account "lib.reader" exists but has no staff role | they sign in with it and then give up | the sign-in is rejected with an error message; no audit entry is written; the staff page does not open |
 | d0 [Yes] → d2 [No] | no review has an open report | signed-in staff open the reported reviews | a message says no reported reviews are waiting |
 | d2 [Yes] | reviews #91 and #95 have open reports | signed-in staff open the reported reviews | #91 and #95 are listed |
+| d2 [Yes] (edited) | the author of #95 edited it after it was reported | staff open the reported reviews | #95 shows its new text and «Đã sửa» after the date; its report is still open (D77) |
 | d3 [Yes] → d4 [Yes] | review #91 contains insults | staff choose Remove and confirm | #91 is no longer shown publicly, leaves the list, and an audit entry "staff.lan, review removal, time" is written |
 | d4 [No] | review #91 is selected | staff choose Remove and then cancel | #91 stays public and stays in the list |
 | d3 [No] | review #95 follows the rules | staff dismiss the report | #95 stays public and leaves the reported list |
@@ -212,4 +215,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-13).
 | Review criteria (D20): business rule for `d3` updated; diagram and node trace unchanged | Pass (checked by reading) | AI assistant | 2026-11-22 |
 | v1.5 (D30): `s12` added between `s10` and `mA`, the new action cites one FR | Pass (checked by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.5 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
+| v1.6 (D77): `s4` reworded, test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

@@ -13,8 +13,8 @@
 | Success end state | The review is saved, replaced or removed from public display, and the reader sees a confirmation and the updated review list of the book (FR-02-12). |
 | Failure end state | Nothing is saved: the text failed the check or the review is not the reader's own (error message, FR-02-11); or the reader cancelled the deletion; or the reader chose not to sign in. |
 | FRs covered | FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22, FR-04-08; FR-04-01 through the call to UC-11 |
-| Business rules applied | Review text is not empty, at most 2,000 characters, plain text (FR-02-01, FR-02-03). A reader edits or deletes only their own review (FR-02-03, FR-02-04, FR-02-11). Deletion needs a confirmation (FR-02-04). For each review the reader chooses to post under the full name on the library card or as «Bạn đọc ẩn danh» (FR-02-22). Review actions need a signed-in reader (FR-04-08). A review action asked for before sign-in is kept: after sign-in it continues by itself; if the reader cancels sign-in it is still waiting, with the text kept on screen (D1). |
-| Version / status | v1.3 · Draft |
+| Business rules applied | Review text is not empty, at most 2,000 characters, plain text (FR-02-01, FR-02-03). A reader edits or deletes only their own review, and a review removed from public display can no longer be edited (FR-02-03, FR-02-04, FR-02-11, D77). Editing a reported review keeps its open reports open and marks it as edited after it was reported (FR-02-03, D77); deleting it closes its open reports (FR-02-04, D73). Deletion needs a confirmation (FR-02-04). For each review the reader chooses to post under the full name on the library card or as «Bạn đọc ẩn danh» (FR-02-22). Review actions need a signed-in reader (FR-04-08). A review action asked for before sign-in is kept: after sign-in it continues by itself; if the reader cancels sign-in it is still waiting, with the text kept on screen (D1). |
+| Version / status | v1.4 · Draft |
 | Author | Owner C (F-02) |
 
 ## 1. Diagram
@@ -60,12 +60,15 @@ swimlane-beta TB
     s2("Check the text: not empty, at most<br/>2,000 characters, plain text (FR-02-01)")
     d3{"Does the text pass the check?"}
     s3("Save the review against that book and that reader (FR-02-01)")
-    d4{"Is it the reader's own review?"}
+    d4{"Is it the reader's own,<br/>still published review?"}
     s4("Check the edited text with the same rules (FR-02-03)")
     d5{"Does the text pass the check?"}
     s5("Replace the review text, keeping<br/>the link to the same book (FR-02-03)")
+    d9{"Does the review have open reports?"}
+    s10("Keep its open reports open and mark the review<br/>as edited after it was reported (FR-02-03)")
+    m4{" "}
     d7{"Is it the reader's own review?"}
-    s6("Remove the review from public display (FR-02-04)")
+    s6("Remove the review from public display<br/>and close its open reports (FR-02-04)")
     me{" "}
     s7("Reject the action and show an error message (FR-02-11)")
     m3{" "}
@@ -93,7 +96,10 @@ swimlane-beta TB
   d8 -->|"[Edit]"| d4
   d4 -->|"[No]"| me
   d4 -->|"[Yes]"| s4 --> d5
-  d5 -->|"[Yes]"| s5 --> m3
+  d5 -->|"[Yes]"| s5 --> d9
+  d9 -->|"[Yes]"| s10 --> m4
+  d9 -->|"[No]"| m4
+  m4 --> m3
   d5 -->|"[No]"| me
   d8 -->|"[Delete]"| d6
   d6 -->|"[No]"| r5 --> stop2
@@ -122,7 +128,11 @@ Reading notes:
   saved and the replaced review before `s9` sets the name shown on the review.
 - `me` gathers every rejection so one action (`s7`) shows the error; `m2` gathers every success so
   one action (`s8`) shows the confirmation.
-- "Delete" removes the review from public display (state `Removed`); it is not erased from storage.
+- "Delete" removes the review from public display (state `Removed`); it is not erased from storage. Its open
+  reports close (D73).
+- v1.4 (D77): `d9` / `s10` keep the open reports of an edited review and mark it «Đã sửa» for staff
+  (S-F02-04); staff then judge the current text (AD-UC-13). `d4` also rejects an edit of a review that was
+  removed: it is hidden from its author too (FR-02-13), so the edit can only arrive from an old page.
 
 ## 2. Node trace
 
@@ -144,15 +154,17 @@ Reading notes:
 | s3 | Action | Save the review against that book and that reader | FR-02-01 |
 | r7 | Action (Reader) | Choose to show own name or post anonymously | FR-02-22 |
 | r3 | Action (Reader) | Submit an edited text of own review | FR-02-03 |
-| d4 | Decision | Is it the reader's own review? | FR-02-03, FR-02-11 |
+| d4 | Decision | Is it the reader's own, still published review? | FR-02-03, FR-02-11 |
 | s4 | Action | Check the edited text with the same rules | FR-02-03 |
 | d5 | Decision | Does the text pass the check? | FR-02-03, FR-02-11 |
 | s5 | Action | Replace the review text, keeping the link to the same book | FR-02-03 |
+| d9 | Decision | Does the review have open reports? | FR-02-03 |
+| s10 | Action | Keep its open reports open and mark the review as edited after it was reported | FR-02-03 |
 | r4 | Action (Reader) | Choose own review to delete | FR-02-04 |
 | d6 | Decision (Reader) | Confirm the deletion? | FR-02-04 |
 | r5 | Action (Reader) | Cancel the deletion | FR-02-04 |
 | d7 | Decision | Is it the reader's own review? | FR-02-04, FR-02-11 |
-| s6 | Action | Remove the review from public display | FR-02-04 |
+| s6 | Action | Remove the review from public display and close its open reports | FR-02-04 |
 | s9 | Action | Show the reviewer as the full name or «Bạn đọc ẩn danh» | FR-02-22 |
 | s7 | Action | Reject the action and show an error message | FR-02-11 |
 | s8 | Action | Show a confirmation and the updated review list of the book | FR-02-12 |
@@ -172,16 +184,20 @@ Reading notes:
 | d3 [No] | a signed-in reader | they submit a review of 2,001 characters | nothing is saved and an error message says the text is too long |
 | d8 [Edit] → d4 [Yes] → d5 [Yes] | the reader owns review #88 on the book | they submit a new 500-character text | review #88 shows the new text, still on the same book; a confirmation is shown |
 | d4 [No] | review #91 belongs to another reader | the reader sends an edit for #91 | nothing changes and an error message is shown |
+| d4 [No] (removed) | the reader's review #88 was removed by staff while their old page stayed open | they send an edit for #88 | nothing changes and an error message is shown; #88 stays hidden (D77) |
+| d5 [Yes] → d9 [Yes] | the reader owns review #95, which has 1 open report | they submit a new text | #95 shows the new text; the report stays open and staff see #95 with «Đã sửa» (D77) |
+| d5 [Yes] → d9 [No] | the reader owns review #88, which has no report | they submit a new text | #88 shows the new text; nothing is marked |
 | d5 [No] | the reader owns review #88 | they submit an empty text | review #88 keeps its old text and an error message is shown |
 | d8 [Delete] → d6 [No] | the reader owns review #88 | they choose Delete and then Cancel | review #88 stays public; the activity ends |
-| d6 [Yes] → d7 [Yes] | the reader owns review #88 | they choose Delete and confirm | review #88 is no longer shown publicly; a confirmation and the updated list are shown |
+| d6 [Yes] → d7 [Yes] | the reader owns review #88 | they choose Delete and confirm | review #88 is no longer shown publicly and any open report on it closes (D73); a confirmation and the updated list are shown |
 | d7 [No] | review #91 belongs to another reader | the reader sends a confirmed delete for #91 | review #91 stays public and an error message is shown |
 
 ## 4. Object states used
 
 | Object | States in this diagram |
 |---|---|
-| Review | Published (written by `s3`, `s5`), Removed (written by `s6`) |
+| Review | Published (written by `s3`, `s5`), Edited after report (marked by `s10`), Removed (written by `s6`) |
+| Review report | Open (kept by `s10`), Closed (by `s6`, D73) |
 
 ## 5. Screens touched
 
@@ -217,4 +233,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-04).
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.3: action chosen before the session check so it continues after sign-in (D1), `d8`, FR-02-22 (`r6`, `r7`, `s9`) | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
+| v1.4: decision `d9`, action `s10`, merge `m4` added (D77); `s6` and `d4` reworded (D73, D77); `d9` has guards on both flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

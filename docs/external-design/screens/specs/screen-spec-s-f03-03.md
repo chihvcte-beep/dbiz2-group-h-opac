@@ -46,11 +46,12 @@ A missing or inconsistent shelf location is a state of the affected book row, no
 | Error | [s-f03-03-error.png](../img/s-f03-03/s-f03-03-error.png) | — |
 | Success — removed | [s-f03-03-success.png](../img/s-f03-03/s-f03-03-success.png) | — |
 | Location unavailable | [s-f03-03-error-2.png](../img/s-f03-03/s-f03-03-error-2.png) | — |
+| No longer in the catalogue | [s-f03-03-warning.png](../img/s-f03-03/s-f03-03-warning.png) | [s-f03-03-warning-numbered.png](../img/s-f03-03/s-f03-03-warning-numbered.png) |
 
 Overview sheet of all states (reference only, not the main image): [s-f03-03-states.png](../img/s-f03-03/s-f03-03-states.png).
 
 Use UI Conventions v0.8 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
-**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f03-03-empty-numbered](../img/s-f03-03/s-f03-03-empty-numbered.png) · [s-f03-03-empty](../img/s-f03-03/s-f03-03-empty.png) · [s-f03-03-error-2-numbered](../img/s-f03-03/s-f03-03-error-2-numbered.png) · [s-f03-03-error-2](../img/s-f03-03/s-f03-03-error-2.png) · [s-f03-03-error-numbered](../img/s-f03-03/s-f03-03-error-numbered.png) · [s-f03-03-error](../img/s-f03-03/s-f03-03-error.png) · [s-f03-03-loading](../img/s-f03-03/s-f03-03-loading.png) · [s-f03-03-numbered](../img/s-f03-03/s-f03-03-numbered.png) · [s-f03-03-sign-in-required-numbered](../img/s-f03-03/s-f03-03-sign-in-required-numbered.png) · [s-f03-03-sign-in-required](../img/s-f03-03/s-f03-03-sign-in-required.png) · [s-f03-03-states](../img/s-f03-03/s-f03-03-states.png) · [s-f03-03-success-numbered](../img/s-f03-03/s-f03-03-success-numbered.png) · [s-f03-03-success](../img/s-f03-03/s-f03-03-success.png) · [s-f03-03](../img/s-f03-03/s-f03-03.png)
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f03-03-empty-numbered](../img/s-f03-03/s-f03-03-empty-numbered.png) · [s-f03-03-empty](../img/s-f03-03/s-f03-03-empty.png) · [s-f03-03-error-2-numbered](../img/s-f03-03/s-f03-03-error-2-numbered.png) · [s-f03-03-error-2](../img/s-f03-03/s-f03-03-error-2.png) · [s-f03-03-error-numbered](../img/s-f03-03/s-f03-03-error-numbered.png) · [s-f03-03-error](../img/s-f03-03/s-f03-03-error.png) · [s-f03-03-loading](../img/s-f03-03/s-f03-03-loading.png) · [s-f03-03-numbered](../img/s-f03-03/s-f03-03-numbered.png) · [s-f03-03-sign-in-required-numbered](../img/s-f03-03/s-f03-03-sign-in-required-numbered.png) · [s-f03-03-sign-in-required](../img/s-f03-03/s-f03-03-sign-in-required.png) · [s-f03-03-states](../img/s-f03-03/s-f03-03-states.png) · [s-f03-03-success-numbered](../img/s-f03-03/s-f03-03-success-numbered.png) · [s-f03-03-success](../img/s-f03-03/s-f03-03-success.png) · [s-f03-03-warning-numbered](../img/s-f03-03/s-f03-03-warning-numbered.png) · [s-f03-03-warning](../img/s-f03-03/s-f03-03-warning.png) · [s-f03-03](../img/s-f03-03/s-f03-03.png)
 
 ## 3. Element inventory
 
@@ -71,6 +72,7 @@ Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner be
 | 11 | Screen subtitle | Hint text | `Danh sách sách bản giấy bạn đã lưu` under the title | Yes | none |
 | 12 | Sign-in required message | Empty state | `MSG-01` body: `Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.` with lock icon | Conditional | Show only in the Sign-in required state (D68). |
 | 13 | Sign-in button | Primary button | `Đăng nhập`; opens `M-F00-01` again | Conditional | Show only in the Sign-in required state (D68). |
+| 14 | Book no longer in the catalogue | Banner (info) | Exact `MSG-18`: `Sách này không còn trong danh mục của thư viện.` | Conditional | Show only on the row of a saved book that the daily sync no longer finds in the catalogue, in place of `#3` and `#4`; the row keeps title and author, and `#6` is its only action (`FR-03-26`, D78). |
 
 ## 4. States
 
@@ -83,6 +85,7 @@ Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner be
 | Success — removed | The selected book has been removed, the list is refreshed and a short success Toast appears. If no books remain, show Empty. | Reader selects `Bỏ khỏi danh sách` and the removal succeeds (`FR-03-08`). |
 | Sign-in required | Header `#1` and `#11`; body shows `#12` and the Primary button `#13` `Đăng nhập`. No saved book is shown. | The Reader chose `Để sau` in `M-F00-01` (D68). |
 | Location unavailable | Only the affected book row shows exact `MSG-06`. All other saved books remain visible and usable. | The affected book's shelf location is missing or inconsistent (`FR-01-07`). This is a row-level state, not a screen-level Error. |
+| No longer in the catalogue | The affected row keeps the title and author, shows `#14` (`MSG-18`) instead of the format label and shelf location, and offers only `Bỏ khỏi danh sách`. Other saved books are unchanged. | The book is missing from the latest successful catalogue sync (`FR-04-09`, `FR-03-26`, D78). Row-level state. |
 
 ## 5. Interactions and navigation
 
@@ -97,6 +100,7 @@ Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner be
 | 7 | Retry | Reader selects `Thử lại` after `MSG-04`. | Retry retrieving the saved-books list. | Stays on `S-F03-03` |
 | 8 | Save a physical book | Reader saves a physical book from the existing OPAC book display / `S-F01-01` flow. | This is outside `S-F03-03`; after saving, the entry becomes available in this list. | Existing OPAC book display / `S-F01-01` (outside this screen) |
 | 9 | Sign in | Reader selects `Đăng nhập` in the Sign-in required state. | Open the sign-in prompt again. | `M-F00-01` (variant `MSG-01`) |
+| 10 | Book no longer in the catalogue | System finds that a saved book is marked "no longer in the catalogue". | Show `MSG-18` in that book's row and keep only `Bỏ khỏi danh sách`; other saved books stay as they are. | Stays on `S-F03-03` |
 
 `M-F00-01` and `S-F00-01` are shared sign-in components; their content is specified in the shared screen documentation. No confirmation modal is defined for Remove.
 
@@ -115,6 +119,7 @@ Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner be
 | SR-009 | A network/load failure uses shared `MSG-04` and `Thử lại`; data already shown is kept. | `FR-04-20`; Screen List notes; UI Conventions v0.8 |
 | SR-010 | Saving a physical book is performed from the existing OPAC book display / `S-F01-01`, not from this list screen. | `FR-03-06`; `AD-UC-12`; Screen List |
 | SR-011 | Do not add a Remove confirmation modal. | `AD-UC-12`; Screen List |
+| SR-012 | A saved book that is no longer in the catalogue stays in the list until the Reader removes it: title and author, exact `MSG-18`, no format label, no shelf location, `Bỏ khỏi danh sách` only. | `FR-03-26`; D78 |
 
 ## 7. Linked requirements
 
@@ -125,6 +130,7 @@ Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner be
 | `FR-03-08` | Allows the Reader to remove a saved book and displays the refreshed list. |
 | `FR-03-25` | Displays the empty-list message when no books have been saved. |
 | `FR-01-07` | Displays `MSG-06` for an affected saved-book row when shelf location is missing or inconsistent. |
+| `FR-03-26` | Displays `MSG-18` and only the remove action on the row of a saved book that is no longer in the catalogue (D78). |
 | `FR-04-08` | Enforces the Reader-session requirement before the saved-books request is allowed. |
 | `FR-04-20` | Displays the `MSG-04` network-error Banner with `Thử lại` and keeps data already shown when the saved-books list cannot be loaded. |
 
@@ -149,7 +155,7 @@ None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f0
 ## Completion checklist
 
 - [x] All ten numbered elements in Nhi's v0.8 notes are accounted for.
-- [x] Default, Empty, Loading, Error, Success, Sign-in required and Location unavailable states are described.
+- [x] Default, Empty, Loading, Error, Success, Sign-in required, Location unavailable and No longer in the catalogue states are described.
 - [x] Location unavailable is explicitly treated as a row-level state, not a screen-level error.
 - [x] Remove is documented without a confirmation modal.
 - [x] Sign-in uses the shared modal and sign-in screen.

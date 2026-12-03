@@ -12,7 +12,7 @@
 | FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21 |
 | Activity diagram | [AD-UC-13](../activity/ad-uc-13.md) |
 | Redrawn from | `User Review Reporting Flow-2026-10-12-035252.pdf` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.2 · Draft |
 
 ## 1. Diagram
 
@@ -55,13 +55,13 @@ sequenceDiagram
   S->>W: Open the reported reviews (FR-02-14)
   W->>B: Get reported reviews (FR-02-14)
   B->>RDB: Read reported reviews (FR-02-14)
-  RDB-->>B: Return reported reviews (FR-02-14)
+  RDB-->>B: Return reported reviews with current text, report count and edited mark (FR-02-14)
   alt No reported reviews
     B-->>W: Return an empty list (FR-02-19)
     W-->>S: Display that no reported reviews are waiting (FR-02-19)
   else Reported reviews exist
     B-->>W: Return reported reviews (FR-02-14)
-    W-->>S: Display the reported-reviews list (FR-02-14)
+    W-->>S: Display the reported-reviews list, «Đã sửa» on edited reviews (FR-02-14)
     loop Each reported review, until none is left or staff stop (AD-UC-13 d5)
       S->>W: Select a reported review (FR-02-10)
       rect rgba(120, 160, 220, 0.12)
@@ -103,3 +103,4 @@ sequenceDiagram
 - Opening the reported list now cites FR-02-14 instead of FR-02-10 (Inputs check 7, AD-UC-13 Q4).
 - Added staff sign-in with its audit entry (FR-04-07, FR-04-12, D30), the empty list (FR-02-19), dismissing a report (FR-02-20) and sign-out (FR-04-21).
 - v2.1 (23/11/2026): staff handle one reported review after another (`loop`, AD-UC-13 d5).
+- v2.2 (03/12/2026): the list shows the current text and «Đã sửa» for a review edited after it was reported (D77, AD-UC-13 v1.6).

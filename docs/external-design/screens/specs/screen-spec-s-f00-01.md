@@ -56,7 +56,7 @@ Styles follow [UI conventions v0.8](../../ui-conventions.md#6-design-tokens). Ea
 | 3 | Send code | Primary button | Gửi mã | Yes | none |
 | 4 | Cancel | Secondary button | Huỷ | Yes | none |
 | 5 | Card format error | Inline error | Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé. | No | none |
-| 6 | Rejection / load error | Banner | Không thể đăng nhập. Bạn kiểm tra thông tin rồi thử lại. / MSG-04 | No | none |
+| 6 | Rejection / load error | Banner | MSG-17 «Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.» for every card rejection (D82) / MSG-04 | No | none |
 | 7 | Card lookup | Skeleton | MSG-05 | No | none |
 | 8 | Try again | Secondary button | Thử lại | Yes | none |
 | 9 | Brand header | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, above the Screen header, centred; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
@@ -87,7 +87,7 @@ Title and actions are shared by all variants. Sign in opens S-F00-01. Not now cl
 | Default | Card input, send and cancel. | The reader chooses Sign in from the shared modal or the existing OPAC main menu (D34). |
 | Empty | Not applicable: this is a form with no list. | Not applicable: this screen has an input form, not a data list. |
 | Loading | Lookup in progress, submit disabled. | The reader submits a well-formed card number; the lookup request is pending (FR-04-01). |
-| Error | Không thể đăng nhập. Bạn kiểm tra thông tin rồi thử lại. The same text is used for any card rejection. | The card lookup is rejected (FR-04-01). |
+| Error | MSG-17: «Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.» The same text is used for every card rejection. | The card is not found, or it is expired or locked, or it has no declared email (FR-04-01, FR-04-22; D79, D82). No OTP is sent. |
 | Error — format | Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé. | The entered value is not exactly seven digits (ui-conventions §2). |
 | Error — network | MSG-04, card number retained. | The lookup request fails because of a network or server error (FR-04-20). |
 | Success | Card found. Open code screen, or its send-error state if delivery failed. | The library card lookup succeeds (AD-UC-11 d1 [Yes]); failed email delivery is handled on S-F00-02 (FR-04-16). |
@@ -108,7 +108,7 @@ Title and actions are shared by all variants. Sign in opens S-F00-01. Not now cl
 | # | Element | User action | System response | Goes to screen |
 | --- | --- | --- | --- | --- |
 | 1 | S-F00-01 › Library card number | Enter or correct seven digits. | Keep the number as text, including its leading zero. | stays |
-| 2 | S-F00-01 › Send code | Submit with Send code, element 3 (AD-UC-11 r1). Card 0012345 illustrates the valid-lookup path to S-F00-02. Rejections stay here. | Validate seven digits, request card lookup. On match request OTP and open S-F00-02. On rejection use the same generic message and stay. Failed email delivery is shown on S-F00-02. | S-F00-02 / stays |
+| 2 | S-F00-01 › Send code | Submit with Send code, element 3 (AD-UC-11 r1). Card 0012345 illustrates the valid-lookup path to S-F00-02. Rejections stay here. | Validate seven digits, request card lookup. On match request OTP and open S-F00-02. On rejection (card not found, expired, locked or without an email) send no OTP, show MSG-17 and stay (FR-04-22, D82). Failed email delivery is shown on S-F00-02. | S-F00-02 / stays |
 | 3 | S-F00-01 › Cancel | Return to the origin (L8-01). | Return to the origin screen with the pending action kept waiting: nothing entered or shown on the origin is lost (e.g. a typed review). The action is not carried out without a session; when the reader repeats it, M-F00-01 asks again (D1). | S-F01-01 / S-F02-01 / S-F02-02 / S-F03-02 / S-F03-03 / S-F03-06 / S-F03-07 / Existing OPAC entry page (exit) |
 | 4 | S-F00-01 › Try again | Retry after a network failure. | Retry the failed request while retaining displayed data and entered values (FR-04-20). | stays |
 | 5 | M-F00-01 › Sign in | Open reader sign-in. After OTP acceptance return to the origin and continue the requested action (L8-01). | Save the origin Screen ID and the pending action, close the shared prompt and open the library-card form. No code is verified by this modal. When S-F00-02 accepts the code, the reader returns to the origin and the pending action continues automatically (D1). | S-F00-01 |
@@ -119,7 +119,7 @@ Title and actions are shared by all variants. Sign in opens S-F00-01. Not now cl
 | Rule ID | Rule | Source |
 | --- | --- | --- |
 | SR-001 | A card number is a seven-digit string. Keep a leading zero. | ui-conventions §2; FR-04-01 |
-| SR-002 | Use one generic rejection for every unsuccessful card lookup. Never reveal card existence in the rejection text. | AD-UC-11 question 4; FR-04-01 |
+| SR-002 | Use one generic rejection, MSG-17, for every unsuccessful card lookup: card not found, expired, locked or without a declared email. Never reveal card existence or the reason in the rejection text. | AD-UC-11 question 4; FR-04-01, FR-04-22; D79, D82 |
 | SR-003 | A valid card lookup advances to S-F00-02. Success has no separate page. | AD-UC-11 d1; [screen-transition.md](../../screen-transition.md) |
 | SR-004 | Keep the sign-in origin and the pending action through OTP and Cancel. After the OTP is accepted, return to the origin and continue the pending action automatically. On Cancel, return to the origin with the pending action still waiting and nothing on screen lost; it runs only after a valid sign-in, so repeating it re-opens M-F00-01. | L8-01; FR-04-08; D1 |
 | SR-005 | M-F00-01 uses MSG-01, MSG-02 or MSG-03 verbatim. Not now ends the request at the origin. | ui-conventions §4; FR-04-08, FR-03-18, FR-03-21 |
@@ -130,6 +130,7 @@ Title and actions are shared by all variants. Sign in opens S-F00-01. Not now cl
 | FR ID | What this screen does for it |
 | --- | --- |
 | FR-04-01 | Card lookup and OTP handoff. |
+| FR-04-22 | Rejects a card that is expired, locked or without a declared email with MSG-17, the same message as a card that is not found (D79, D82). |
 | FR-04-08 | Shared protected-action sign-in prompt. |
 | FR-03-18 | MSG-02 chatbot sign-in wording. |
 | FR-03-21 | MSG-03 recommendations sign-in wording. |

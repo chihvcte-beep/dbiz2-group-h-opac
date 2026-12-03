@@ -8,11 +8,11 @@
 | Primary actor | Reader |
 | Participants | Reader · Web App · Backend · Library Internal System |
 | Trigger | The reader submits their library card number, directly or from the "Sign in (UC-11)" step of another use case |
-| Preconditions | The reader holds a library card whose record in the Library Internal System has an email address. |
-| FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19 |
+| Preconditions | The reader holds a library card. Whether the card can be used is checked in the flow (FR-04-22, D79). |
+| FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22 |
 | Activity diagram | [AD-UC-11](../activity/ad-uc-11.md) |
 | Redrawn from | `Library Sign-In OTP Pipeline-2026-10-12-035036.pdf` |
-| Version / status | v2.2 · Draft |
+| Version / status | v2.3 · Draft |
 
 ## 1. Diagram
 
@@ -33,12 +33,15 @@ sequenceDiagram
   participant LIS as Library Internal System<br/>(reader accounts)
   R->>W: Enter the library card number (FR-04-01)
   W->>B: Request an OTP for the library card (FR-04-01)
-  B->>LIS: Look up the card number and email (FR-04-01)
-  LIS-->>B: Return the card holder and email, or not found (FR-04-01)
+  B->>LIS: Look up the card number, its validity and email (FR-04-01)
+  LIS-->>B: Return the card holder, validity and email, or not found (FR-04-01)
   alt Card not found
     B-->>W: Reject the sign-in (FR-04-01)
-    W-->>R: Show an error message (FR-04-01)
-  else Card found
+    W-->>R: Show MSG-17 (FR-04-01)
+  else Card expired, locked or without an email
+    B-->>W: Reject the sign-in without an OTP (FR-04-22)
+    W-->>R: Show MSG-17, the same message as card not found (FR-04-22)
+  else Card found and usable
     B->>B: Generate a 6-digit OTP, 5 minutes, single use (FR-04-04)
     alt OTP email could not be sent
       B-->>W: Return that the code could not be sent (FR-04-16)
@@ -84,3 +87,4 @@ sequenceDiagram
 - The full email is shown (D2). The pending action continues after sign-in (D1).
 - v2.1 (23/11/2026): the incorrect-code message and the attempts left are two steps, as `s9` and `s13` in AD-UC-11 v1.3.
 - v2.2 (23/11/2026): a new OTP can be requested at any time on the code screen (AD-UC-11 v1.4).
+- v2.3 (03/12/2026): a card that is expired, locked or has no declared email is rejected before an OTP is made; every card rejection shows MSG-17 (FR-04-22; D79, D82; AD-UC-11 v1.6).

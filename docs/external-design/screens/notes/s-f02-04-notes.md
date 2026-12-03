@@ -16,11 +16,12 @@ Actor: On-site Staff · Frame: 1280px · UI conventions: v0.8 · Author: Hoa
 | 9 | Success confirmation | Toast | “Đã gỡ đánh giá.” / “Đã bỏ qua báo cáo.” with refreshed queue | FR-02-10, FR-02-20 |
 | 10 | Retry action | Secondary button | “Thử lại” inside MSG-04 Banner | FR-04-20 |
 | 11 | Sign out | Secondary button | «Đăng xuất» at the right of the screen header, every state and behind M-F02-04-01; staff stay signed in until they sign out (D7) | FR-04-21 |
+| 12 | Edited mark | Text (muted) | «Đã sửa» after the posted date when the author edited the review after it was reported; the card and detail show the current text and the reports stay open (D77). Shown on #95 | FR-02-03, FR-02-14 |
 
 ## States drawn
 | State | Image | What the user sees | FR |
 |---|---|---|---|
-| Default | [s-f02-04.png](../img/s-f02-04/s-f02-04.png) | Header with «Đăng xuất» at the right; open reports #91 and #95 in queue; #91 selected; Remove and Dismiss actions; numbered variant in [s-f02-04-numbered.png](../img/s-f02-04/s-f02-04-numbered.png) (#1–#5, #11; re-exported 22/11/2026) | FR-02-14, FR-02-10, FR-02-20 |
+| Default | [s-f02-04.png](../img/s-f02-04/s-f02-04.png) | Header with «Đăng xuất» at the right; open reports #91 and #95 in queue; #91 selected; #95 marked «Đã sửa» (D77); Remove and Dismiss actions; numbered variant in [s-f02-04-numbered.png](../img/s-f02-04/s-f02-04-numbered.png) (#1–#5, #11, #12; re-exported 03/12/2026) | FR-02-14, FR-02-10, FR-02-20 |
 | Empty | [s-f02-04-empty.png](../img/s-f02-04/s-f02-04-empty.png) | Header with «Đăng xuất»; no reported reviews are waiting | FR-02-19 |
 | Loading | [s-f02-04-loading.png](../img/s-f02-04/s-f02-04-loading.png) | Header with «Đăng xuất»; skeleton queue and detail | MSG-05 |
 | Error | [s-f02-04-error.png](../img/s-f02-04/s-f02-04-error.png) | Single header with «Đăng xuất»; MSG-04 Banner with retry action; no Empty or Toast | FR-04-20 |

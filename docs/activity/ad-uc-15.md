@@ -13,8 +13,8 @@
 | Success end state | The catalogue, shelf codes, floors and rooms and the loan records of library card accounts are all returned and then imported together, without writing back; room codes that do not match the floor plan are written to the sync log; an audit entry is written. Only then do QR generation (AD-UC-10 `t1`) and reading-history entries from new loans (AD-UC-07 `t1`) start (D70). |
 | Failure end state | The internal system does not answer or returns an error on the first run and on 3 retries: nothing of this run is imported, the last successful data is kept, every error is in the audit log, and QR generation and history from loans do not start (D70). |
 | FRs covered | FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05 |
-| Business rules applied | The platform only reads from the Library Internal System and never writes back (W0 Table 4; FR-04-09, FR-04-10). A run imports only when every request has succeeded; a failed run keeps the last successful data and is retried from the start up to 3 times (FR-04-11, D70). Every sync run writes an audit entry (FR-04-12). Library staff tell the team when a room is added, renamed or removed (D47); FR-01-05 writes the codes that no longer match to the sync log, which library staff check by hand (D70). |
-| Version / status | v1.1 · Draft |
+| Business rules applied | The platform only reads from the Library Internal System and never writes back (W0 Table 4; FR-04-09, FR-04-10). A run imports only when every request has succeeded; a failed run keeps the last successful data and is retried from the start up to 3 times (FR-04-11, D70). A book of the previous catalogue that is missing from a successful import is marked "no longer in the catalogue"; its reading-history entries, reviews and saved-list entries are kept (FR-04-09, D78). Every sync run writes an audit entry (FR-04-12). Library staff tell the team when a room is added, renamed or removed (D47); FR-01-05 writes the codes that no longer match to the sync log, which library staff check by hand (D70). |
+| Version / status | v1.2 · Draft |
 | Author | Owner A (F-04) |
 
 ## 1. Diagram
@@ -40,6 +40,7 @@ swimlane-beta TB
     s1("Request the catalogue, shelf codes, floors and rooms (FR-04-09)")
     d1{"Was the data returned without error?"}
     s2("Import the catalogue, shelf codes, floors and rooms<br/>without writing back (FR-04-09)")
+    s8("Mark books missing from the import as no longer in the catalogue,<br/>keeping their history, reviews and saved entries (FR-04-09)")
     s3("Request the loan records of library card accounts (FR-04-10)")
     d2{"Were the loan records returned without error?"}
     s4("Import the loan records without writing back (FR-04-10)")
@@ -59,7 +60,7 @@ swimlane-beta TB
   t1 -->|"Daily sync time reached (02:00)"| m0 --> s1 --> i1 --> d1
   d1 -->|"[Yes]"| s3 --> i2 --> d2
   d1 -->|"[No]"| mE
-  d2 -->|"[Yes]"| s2 --> s4 --> s5 --> s6 --> stop1
+  d2 -->|"[Yes]"| s2 --> s8 --> s4 --> s5 --> s6 --> stop1
   d2 -->|"[No]"| mE
   mE --> s7 --> d3
   d3 -->|"[Yes]"| m0
@@ -76,6 +77,9 @@ Reading notes:
 - The two timed steps drawn in other diagrams start only after a fully successful run (`stop1`): QR codes
   for new physical books (AD-UC-10 `t1`, FR-02-07) and reading-history entries from new loans
   (AD-UC-07 `t1`, FR-03-03). After `stop2` they do not start.
+- v1.2 (D78): `s8` runs only inside a fully successful import, so a failed run never marks a book as
+  withdrawn. A marked book drops out of the QR label list (FR-02-23), its QR code opens the "book cannot be
+  found" page (FR-02-16) and saved lists show MSG-18 (FR-03-26, AD-UC-12 `s10`).
 - Room codes that do not match (`s5`) go to the sync log; there is no screen for them. Library staff check
   the log by hand (D47(c), D70).
 - This diagram closes Inputs check 3 and L8-20 (D48). UC-15 is drawn in [use-case.md](../use-case/use-case.md).
@@ -89,6 +93,7 @@ Reading notes:
 | i1 | Action (Library Internal System) | Return the catalogue, shelf codes, floors and rooms | FR-04-09 |
 | d1 | Decision | Was the data returned without error? | FR-04-11 |
 | s2 | Action | Import the catalogue, shelf codes, floors and rooms without writing back | FR-04-09 |
+| s8 | Action | Mark books missing from the import as no longer in the catalogue, keeping their history, reviews and saved entries | FR-04-09 |
 | s3 | Action | Request the loan records of library card accounts | FR-04-10 |
 | i2 | Action (Library Internal System) | Return the loan records | FR-04-10 |
 | d2 | Decision | Were the loan records returned without error? | FR-04-11 |
@@ -103,6 +108,7 @@ Reading notes:
 | Branch | Given | When | Then |
 |---|---|---|---|
 | d1 [Yes] → d2 [Yes] | the internal system has 25 new physical books and 40 new loans | the 02:00 sync runs | both are imported, nothing is written back, an audit entry "sync run, time" is written, and the QR codes for the 25 books are generated |
+| s8 | "Quản trị học" was in yesterday's catalogue but is missing from tonight's successful import | the sync finishes | the book is marked "no longer in the catalogue"; its 2 reviews, the history entries and the saved-list entries that refer to it are kept (D78) |
 | s5 | room R-305 exists in the synced layout but not on the floor plan | the sync finishes | R-305 is written to the sync log as a room code with no room on the floor plan |
 | d1 [No] → d3 [Yes] | the internal system does not answer at 02:00 | the sync runs | the last successful data is kept, the error is logged and the run is retried |
 | d2 [No] → d3 [No] | the loan records fail on the first run and on 3 retries | the last retry fails | nothing of this run is imported (not even the catalogue that was returned), the last successful data is kept, every error is in the audit log, the run stops and no QR code is generated |
@@ -111,7 +117,7 @@ Reading notes:
 
 | Object | States in this diagram |
 |---|---|
-| Book catalogue, Book placement & library layout | Synced (read only; written by `s2` into the platform copy) |
+| Book catalogue, Book placement & library layout | Synced (read only; written by `s2` into the platform copy); a book is In the catalogue or No longer in the catalogue (written by `s8`) |
 | Reader loan records | Synced (read only; written by `s4` into the platform copy) |
 | Audit entry | written by `s6` (sync run) and `s7` (sync error) |
 
@@ -135,4 +141,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-15).
 | Lane names match the Context Diagram | Pass | AI assistant | 2026-11-23 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.1: import moved after both requests succeed; `s5` writes to the sync log (D70) | Pass (checked by reading) | AI assistant | 2026-12-03 |
+| v1.2: action `s8` added between `s2` and `s4` (D78); it cites one FR | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
