@@ -96,7 +96,7 @@ Numbered reference image: [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04
 | 6 | `M-F02-04-01` › `#2` `Gỡ đánh giá` | click | Sets `Book review › status` to `Removed` (hidden from public display, `FR-02-10`), sets `Review report › status` to `Upheld`, writes an audit log entry (`FR-04-12`), closes modal, reloads `#2` queue (`AD-UC-13` s5, s6, m1), and shows `#9` Toast “Đã gỡ đánh giá.”. | stays |
 | 7 | `M-F02-04-01` › `#3` `Huỷ` | click | Closes `M-F02-04-01` without changing the review or report; review stays `Published` and remains in `#2` queue (`AD-UC-13` d4 [No]). | stays |
 | 8 | `#11` Sign out (`Đăng xuất`) | click | Ends the staff session and opens the staff sign-in screen; works in every state of `S-F02-04` (`FR-04-21`, D7). | `S-F00-03` |
-| 9 | Any action, staff session no longer valid | click | Changes nothing and opens the staff sign-in screen (`FR-04-08`, D36). | `S-F00-03` |
+| 9 | Any action, staff session no longer valid or staff role withdrawn | click | Changes nothing, ends the staff session and opens the staff sign-in screen (`FR-04-08`, `FR-04-23`, D36, D84). | `S-F00-03` |
 
 ## 6. Screen-level rules
 
@@ -108,7 +108,7 @@ Numbered reference image: [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04
 | SR-004 | **Dismissal preserves public review:** Dismissing a report (`#5` “Bỏ qua báo cáo”) requires no confirmation modal, sets the report status to `Dismissed`, removes the report from `#2` open queue, and leaves the review `Published` publicly (`FR-02-20`). | `FR-02-20`, `AD-UC-13` a5/s7 |
 | SR-005 | **Distinct action feedback:** Removing a review displays Toast “Đã gỡ đánh giá.” (`Success`), whereas dismissing a report displays Toast “Đã bỏ qua báo cáo.” (`Success-2`), reloading the open queue after each action (`AD-UC-13` m1). | `FR-02-10`, `FR-02-20`, `AD-UC-13` m1 |
 | SR-006 | **Queue reload for concurrent moderation:** After each remove or dismiss action, the open report queue reloads from the server so reports already handled by another staff member are no longer listed (`AD-UC-13` m1). Removing or dismissing acts on the review card, so all its open reports close together. When the author deletes the review (`FR-02-04`), its open reports close and the card leaves the queue (D73). | `AD-UC-13` reading notes (`m1`); D73 |
-| SR-007 | **Staff session until sign-out:** The staff session does not expire by time; staff stay signed in until they click «Đăng xuất» (`#11`), which ends the session and opens `S-F00-03`. | `FR-04-21`, D7 |
+| SR-007 | **Staff session until sign-out:** The staff session does not expire by time; staff stay signed in until they click «Đăng xuất» (`#11`), which ends the session and opens `S-F00-03`. Opening this screen, «Gỡ đánh giá» (confirmed in `M-F02-04-01`) and «Bỏ qua báo cáo» each check the staff account and role again in the Library Internal System; a withdrawn role changes nothing, ends the session and opens `S-F00-03`, and no answer from the internal system shows `MSG-04` and keeps the session. | `FR-04-21`, `FR-04-23`, D7, D84 |
 | SR-008 | **Edited after report:** If the author edits a reported review, its open reports stay open; `#2` and `#3` show the current text and «Đã sửa» (`#12`), and staff judge the current text. A removed review cannot be edited by its author and is hidden from everyone (`FR-02-13`). | `FR-02-03`, `FR-02-13`, `FR-02-14`; D77 |
 
 ## 7. Linked requirements
@@ -122,6 +122,7 @@ Numbered reference image: [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04
 | `FR-04-12` | Triggers backend audit entry logging when staff confirm review removal in `M-F02-04-01` (`AD-UC-13` s6). |
 | `FR-04-20` | Displays `MSG-04` error Banner (`#7`) with “Thử lại” (`#10`) when loading or updating reported reviews fails due to a network/server error. |
 | `FR-04-21` | Provides «Đăng xuất» (`#11`) in the screen header; signing out ends the staff session and opens `S-F00-03`. The staff session stays valid until sign-out (no time-out) (D7). |
+| `FR-04-23` | Checks the staff role again on opening and on each removal or dismissal; a withdrawn role ends the session and opens `S-F00-03` (D84). |
 
 ## 8. Responsive and accessibility notes
 

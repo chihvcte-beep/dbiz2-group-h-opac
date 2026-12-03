@@ -64,7 +64,7 @@ Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner be
 | 3 | Access-format label | Format label | `Bản giấy` with an icon. | Yes, for each row | UC-12 saves physical books only. Do not rely on colour alone. |
 | 4 | Shelf location | Shelf location line | Synced location in the format `Tầng n · Phòng code · Kệ code`, with a location-pin icon. | Conditional | Show the location for each saved book when available; keep the full shelf code on one line where possible. |
 | 5 | Unavailable shelf location | Banner | Exact `MSG-06`: `Chưa có vị trí kệ của sách này. Bạn hỏi quầy thông tin ở tầng trệt nhé.` | Conditional | Show only for the affected book. Other saved books remain visible. |
-| 6 | Remove saved book | Secondary button | `Bỏ khỏi danh sách` | Conditional | Removes the selected book and refreshes the list. No confirmation modal is specified. This is a Could-scope action (`FR-03-08`). |
+| 6 | Remove saved book | Secondary button | `Bỏ khỏi danh sách` | Conditional | Removes the selected book and refreshes the list. No confirmation modal is specified. This is a Should-scope action (`FR-03-08`, raised from Could by D85). |
 | 7 | Empty-list message | Empty state | `Bạn chưa lưu sách nào. Bấm Lưu vào danh sách ở trang vị trí kệ sách.` | Conditional | Show when the Reader has no saved books (`FR-03-25`). |
 | 8 | Load error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Show when the saved-books list cannot be loaded. Retain data already shown. |
 | 9 | Retry action | Secondary button | `Thử lại` | Conditional | Retry retrieving the saved-books list after a load error. |

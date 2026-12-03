@@ -12,7 +12,7 @@
 | FRs covered | FR-01-05, FR-04-09, FR-04-10, FR-04-11, FR-04-12 |
 | Activity diagram | [AD-UC-15](../activity/ad-uc-15.md) |
 | Redrawn from | New on 23/11/2026 (no original diagram; D48) |
-| Version / status | v1.1 · Draft |
+| Version / status | v1.2 · Draft |
 
 ## 1. Diagram
 
@@ -41,7 +41,7 @@ sequenceDiagram
         LIS-->>B: Return the loan records, or an error (FR-04-10)
         alt Loan records returned
           B->>BDB: Import the catalogue, shelf codes, floors and rooms (FR-04-09)
-          B->>BDB: Mark books missing from the import as no longer in the catalogue, keeping their history, reviews and saved entries (FR-04-09)
+          B->>BDB: Update the catalogue status (missing books out, returning books back in), keeping history, reviews, saved entries and QR codes (FR-04-09)
           B->>RDB: Import the loan records (FR-04-10)
           B->>B: Report room codes that do not match the floor plan (FR-01-05)
           B->>B: Write audit entry for the sync run (FR-04-12)
@@ -61,3 +61,4 @@ sequenceDiagram
 - New diagram for UC-15, which gives the daily sync its own use case (Inputs check 3, L8-20, D48).
 - Nothing is written back to the Library Internal System (W0 Table 4).
 - v1.1 (03/12/2026): both requests run first and the import starts only when both have answered without error, as in AD-UC-15 v1.1 (D70); books missing from the import are marked "no longer in the catalogue" (D78, AD-UC-15 v1.2 `s8`).
+- v1.2 (03/12/2026): a withdrawn book that is back in the import is in the catalogue again with its old QR code (D83, AD-UC-15 v1.3).

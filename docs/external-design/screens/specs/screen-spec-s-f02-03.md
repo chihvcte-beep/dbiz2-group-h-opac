@@ -150,7 +150,7 @@ Variants: [reprint](../img/m-f02-03-01/m-f02-03-01-reprint.png) (D40) · [more t
 | SR-008 | In in M-F02-03-01 opens the browser print dialog. «Đã in xong» and «Đóng» both return to the selection screen. «In» is the only Primary button in M-F02-03-01; «Đã in xong» and «Đóng» are Secondary buttons. | FR-02-08; AD-UC-10 a4, a5, a8, a9; D17 |
 | SR-009 | Keep existing selections and displayed book data when a request fails; offer retry. | FR-04-20 |
 | SR-010 | Ticks are kept when staff change pages; «Đã chọn <n> sách» next to «In nhãn» shows the total ticked on all pages, and In nhãn uses all of them. | D3b |
-| SR-011 | The staff session stays valid until the staff member chooses «Đăng xuất» (no time-out). «Đăng xuất» ends the session and opens S-F00-03. | FR-04-21; D7 |
+| SR-011 | The staff session stays valid until the staff member chooses «Đăng xuất» (no time-out). «Đăng xuất» ends the session and opens S-F00-03. The role checks of SR-001 and of every print, reprint and «Đã in xong» ask the Library Internal System again: a withdrawn role produces no sheet and records nothing, ends the session and opens S-F00-03; no answer from the internal system shows MSG-04 and keeps the session. | FR-04-21; FR-04-23; D7; D84 |
 | SR-012 | A book is recorded as label-printed only when staff choose «Đã in xong» in M-F02-03-01; the record covers each book on that sheet. «Đóng» — including after a failed print — records nothing: the books stay in the list with their ticks kept. | FR-02-08; AD-UC-10 d9, a8, s13; D12, D18 |
 | SR-013 | One QR code per book title, shared by all its copies. A reprint uses the existing code, generates no new code, prints no shelf location and does not change the book's label status. Its «Đã in xong» writes the audit entry. | FR-02-07, FR-02-25, FR-04-12; D40 |
 | SR-014 | A sheet holds 24 labels per A4 page. More than 24 eligible books continue on further A4 pages; «Đã in xong» records every book on all pages. | FR-02-08; D41 |
@@ -166,6 +166,7 @@ Variants: [reprint](../img/m-f02-03-01/m-f02-03-01-reprint.png) (D40) · [more t
 | FR-02-18 | Omit and list books without QR codes. |
 | FR-04-08 | Staff role/session check. |
 | FR-04-21 | «Đăng xuất» ends the staff session and opens S-F00-03; the session stays valid until then (new FR, D7). |
+| FR-04-23 | Staff role checked again before every print, reprint and «Đã in xong»; a withdrawn role ends the session (new FR, D84). |
 | FR-04-12 | Print audit entry, written when staff choose «Đã in xong» (D32). |
 | FR-04-20 | Retain data and retry. |
 

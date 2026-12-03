@@ -122,7 +122,7 @@ Rendered centred over `S-F02-01` dimmed by `colour/overlay`.
 | 11 | `#15` Retry action (`Thử lại`) | tap | Retries the failed load or save request and clears the `MSG-04` Banner on success (`FR-04-20`). | stays |
 | 12 | `M-F02-01-01` › `#2` `Xoá đánh giá` | tap | Verifies ownership (`AD-UC-04` d7), sets review state to `Removed` (hidden from public display, `FR-02-04`), closes modal, shows `#13` Toast “Đã xoá đánh giá.”, and refreshes review list (`FR-02-12`). | stays |
 | 13 | `M-F02-01-01` › `#3` `Huỷ` | tap | Closes `M-F02-01-01` without changing the review (`AD-UC-04` r5). | stays |
-| 14 | `M-F02-01-02` › `#2` `Báo cáo đánh giá` | tap | Checks if reader already reported this review (`AD-UC-14` d2). If yes, closes modal and shows `#11` Banner “Bạn đã báo cáo đánh giá này.” (`FR-02-21`). If no, saves an `Open` report (`FR-02-09`), closes modal, and shows `#13` Toast “Đã gửi báo cáo.” (`AD-UC-14` s3, s4). | stays |
+| 14 | `M-F02-01-02` › `#2` `Báo cáo đánh giá` | tap | Checks if reader already reported this review since its last edit (`AD-UC-14` d2, D86). If yes, closes modal and shows `#11` Banner “Bạn đã báo cáo đánh giá này.” (`FR-02-21`). If no, saves an `Open` report (`FR-02-09`), closes modal, and shows `#13` Toast “Đã gửi báo cáo.” (`AD-UC-14` s3, s4). | stays |
 | 15 | `M-F02-01-02` › `#3` `Huỷ` | tap | Closes `M-F02-01-02` without saving a report (`FR-02-09`). | stays |
 
 ## 6. Screen-level rules
@@ -136,7 +136,7 @@ Rendered centred over `S-F02-01` dimmed by `colour/overlay`.
 | SR-005 | **Multiple reviews per reader allowed:** A signed-in reader may submit more than one review for the same book; submitting a new review does not overwrite prior reviews unless the reader explicitly uses “Sửa”. | `FR-02-01`, `AD-UC-04` Q1 |
 | SR-006 | **Visibility of removed and reported reviews:** Reviews in state `Removed` (deleted by author or removed by staff) are never displayed (`FR-02-13`). Reviews in state `Published` that have an `Open` report remain publicly visible until staff remove them (`FR-02-10`). | `FR-02-13`, `FR-02-10`, `AD-UC-05` s3, `AD-UC-14` |
 | SR-007 | **Reviewer identity and anonymity:** Each review displays either the reader’s full name exactly as registered on their library card account, or “Bạn đọc ẩn danh” if the reader checked “Đăng ẩn danh” when submitting/editing. Internal review IDs are never shown on the UI. | `FR-02-22`, [ui-conventions.md](../../ui-conventions.md) §2 |
-| SR-008 | **Text validation and ownership enforcement:** Review text must be non-empty plain text of 1 to 2,000 characters (`FR-02-01`, `FR-02-03`). Readers can edit or delete only their own reviews (`FR-02-11`), and can submit at most one report per review (`FR-02-21`). | `FR-02-01`, `FR-02-03`, `FR-02-04`, `FR-02-11`, `FR-02-21` |
+| SR-008 | **Text validation and ownership enforcement:** Review text must be non-empty plain text of 1 to 2,000 characters (`FR-02-01`, `FR-02-03`). Readers can edit or delete only their own reviews (`FR-02-11`), and can submit at most one report per review until its author edits it, after which they may report it once more (`FR-02-21`, D86). | `FR-02-01`, `FR-02-03`, `FR-02-04`, `FR-02-11`, `FR-02-21` |
 | SR-009 | **Report modal simplicity:** Modal `M-F02-01-02` contains no reason text box or category selector, and uses explicit action labels (“Báo cáo đánh giá” / “Huỷ”) rather than “Có” / “Không”. | `FR-02-09`, `L8-10`, `AD-UC-14` Q1, [ui-conventions.md](../../ui-conventions.md) §1 |
 | SR-010 | **Could scope boundary:** Edit own review (`FR-02-03`), Delete own review (`FR-02-04`), and Report review (`FR-02-09`, `FR-02-21`, `FR-02-24`) are Could features inside this Must screen; if cut from release scope, their controls and modals are omitted without removing `S-F02-01`. | [screen-list.md](../../screen-list.md) notes, `AD-UC-04` Q4 |
 
@@ -153,7 +153,7 @@ Rendered centred over `S-F02-01` dimmed by `colour/overlay`.
 | `FR-02-12` | Displays confirmation Toast (`#13`) and refreshes the review list (`#7–#8`) after creating, editing, or deleting a review. |
 | `FR-02-13` | Excludes reviews in state `Removed` from the displayed list (`#7–#8`) and total pagination count. |
 | `FR-02-15` | Replaces the review list with Empty state message `#10` when the book is not found or has no published reviews. |
-| `FR-02-21` | Prevents duplicate reports by the same reader on the same review and displays “Bạn đã báo cáo đánh giá này.” in `#11` Banner. |
+| `FR-02-21` | Prevents duplicate reports by the same reader on the same review, unless the review was edited after that reader's last report (D86), and displays “Bạn đã báo cáo đánh giá này.” in `#11` Banner. |
 | `FR-02-24` | Rejects a report on the reader's own review after sign-in and shows “Bạn không thể báo cáo đánh giá của chính mình.” in `#11` Banner. |
 | `FR-02-22` | Provides the “Đăng ẩn danh” checkbox (`#4`) and displays either the registered card full name or “Bạn đọc ẩn danh” on each review item (`#7–#8`). |
 | `FR-04-08` | Checks reader session on write, edit, delete, and report actions, opening `M-F00-01` (`MSG-01`) when signed out. |

@@ -64,8 +64,8 @@
 | 6 | Cold-start notice banner | Banner | Static text: “Bạn chưa có lịch sử đọc hoặc sở thích. Dưới đây là các sách được bạn đọc quan tâm nhiều nhất qua mã QR.” | Yes | none |
 | 7 | Set preferences CTA | Text link | Static text: “Thiết lập sở thích đọc ngay”; styled as text link inside cold-start banner leading to `S-F03-02` | Yes | none |
 | 8 | Popular books section title | Headings | Static text: “Sách phổ biến” | Yes | none |
-| 9 | Popular book row | Book row | Most popular catalogue books ranked by QR scan count (FR-03-19, D61); whole row is tappable | Yes | none |
-| 10 | Supplemented trending books | Book row | Trending catalogue books in the same subject category from the last 30 days, integrated into list when personalized matches < 3; each row carries `#13` Trend tag | Yes | none |
+| 9 | Popular book row | Book row | Most popular books still in the catalogue, ranked by QR scan count (FR-03-19, D61, D87); whole row is tappable | Yes | none |
+| 10 | Supplemented trending books | Book row | Trending books still in the catalogue (D87), in the same subject category from the last 30 days, integrated into list when personalized matches < 3; each row carries `#13` Trend tag | Yes | none |
 | 11 | Loading placeholder | Skeleton | Skeleton rows for 5 book rows preserving layout during recommendation computation | Yes | none |
 | 12 | Page-level load error | Banner | Static text: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” (`MSG-04`) with secondary button “Thử lại” | Yes | none |
 | 13 | Trending mark | Trend tag | Static text «Xu hướng» with trending icon, below the format label, only on books added from trending titles (`FR-03-20`); text always shown (D10a) | Yes | none |
@@ -109,8 +109,8 @@
 |---|---|---|
 | SR-F03-07-001 | Viewing personalized recommendations strictly requires reader authentication (`FR-03-21`). Unauthenticated entry triggers modal `M-F00-01` with message `MSG-03` (“Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.”). Successful login via `S-F00-01` → `S-F00-02` returns directly to `S-F03-07`. «Để sau» or «Huỷ» leaves the reader on `S-F03-07` in the Sign-in required state (D64, D68). | `FR-03-21`, `FR-04-08`, `AD-UC-09 d1, c1`, [ui-conventions.md](../../ui-conventions.md) §4 |
 | SR-F03-07-002 | The recommendation list displays a maximum of 10 books. | `AD-UC-09 Q3` |
-| SR-F03-07-003 | If personalized matches are fewer than 3 (including 0, D61), the system automatically supplements the list with trending books in the same subject category borrowed within the last 30 days until at least 3 books are displayed (up to 10 total). | `FR-03-20`, `AD-UC-09 Q2` |
-| SR-F03-07-004 | In cold-start condition (reader has no reading history, no preferences and no chatbot conversation), the system presents popular books ranked by QR scan count, accompanied by a cold-start banner linking to `S-F03-02`. | `FR-03-19`, D61 |
+| SR-F03-07-003 | If personalized matches are fewer than 3 (including 0, D61), the system automatically supplements the list with trending books in the same subject category borrowed within the last 30 days until at least 3 books are displayed (up to 10 total). Every book in the list, personalised, popular or trending, is still in the catalogue; withdrawn books are never recommended. | `FR-03-20`, `AD-UC-09 Q2`, D87 |
+| SR-F03-07-004 | In cold-start condition (reader has no reading history, no preferences and no chatbot conversation), the system presents popular books still in the catalogue, ranked by QR scan count, accompanied by a cold-start banner linking to `S-F03-02`. | `FR-03-19`, D61 |
 | SR-F03-07-005 | Every book row is tappable in its entirety and opens the existing OPAC Book Detail. There is no in-scope online reader or download mechanism on this screen. | `W0 Table 3`, [screen-transition.md](../../screen-transition.md) |
 | SR-F03-07-007 | All book rows must display an access format label with an SVG icon and text ("Bản giấy" / "Trực tuyến"). | [ui-conventions.md](../../ui-conventions.md) §5 |
 | SR-F03-07-008 | Books added to a short list from trending titles carry the Trend tag «Xu hướng» (`#13`, icon + text, info colours) below the format label; personalised matches and cold-start popular books carry no tag. No star ratings or other badges. | `FR-03-20`, D10a |

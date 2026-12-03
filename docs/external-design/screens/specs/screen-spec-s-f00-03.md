@@ -89,7 +89,7 @@ The wireframe uses `staff.lan` and a non-empty sample password as synthetic prev
 | SR-005 | A network/load failure uses the shared `MSG-04` wording and `Thử lại` action; retain the account name. | FR-04-20; [ui-conventions.md](../../ui-conventions.md) §4; S-F00-03 wireframe notes |
 | SR-006 | While credentials and role are being checked, show the shared `MSG-05` skeleton without loading text. | FR-04-07; [ui-conventions.md](../../ui-conventions.md) §4 |
 | SR-007 | Do not add Forgot password, Remember me, registration, or other unrequested controls. | FR-04-07; W0 Table 3 (online accounts cut) |
-| SR-008 | After sign-in the staff session does not time out: staff stay signed in until they choose `Đăng xuất` on a staff screen, which ends the session and opens this screen. | FR-04-21; D7 |
+| SR-008 | After sign-in the staff session does not time out: staff stay signed in until they choose `Đăng xuất` on a staff screen, which ends the session and opens this screen. This screen also opens when a later role check finds that the staff role has been withdrawn; the session has then ended. | FR-04-21; FR-04-23; D7; D84 |
 | SR-009 | A successful staff sign-in writes an audit entry with actor, action and time, right after the staff session starts. This has no user interface. A rejected sign-in writes no audit entry. | FR-04-12; AD-UC-10 `s15`; AD-UC-13 `s12`; D30 |
 
 ## 7. Linked requirements

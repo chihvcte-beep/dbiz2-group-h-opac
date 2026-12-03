@@ -4,9 +4,9 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 
 | Field | Value |
 |---|---|
-| Version | v1.2 · 03/12/2026 (decisions D60–D82) |
+| Version | v1.2 · 03/12/2026 (decisions D60–D87) |
 | Exported from | Sheets W1_FunctionList and W4_Prioritization of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen, read-only). Documents that cite "W1" mean the FR sections of this file; "W4" means the Priority field and [Priority changes](#priority-changes-w4). |
-| Counts | 83 FRs (L2) · 140 work items (L3) · Must 34, Should 18, Could 24, Won't 7 |
+| Counts | 84 FRs (L2) · 142 work items (L3) · Must 35, Should 19, Could 23, Won't 7 |
 | How to change | Edit the FR here, in the same commit add the decision row to [decision-index.md](../project/decision-index.md) that explains it, and tell the cost owner to update the matching rows of [cost.md](cost.md). Never reuse a removed FR ID. |
 
 ## How to read an FR
@@ -64,7 +64,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-03-05](#fr-03-05) | Set reading preferences | F-03 | UC-07 | Could |
 | [FR-03-06](#fr-03-06) | Save a physical book to a personal list | F-03 | UC-12 | Should |
 | [FR-03-07](#fr-03-07) | View saved books with shelf locations | F-03 | UC-12 | Should |
-| [FR-03-08](#fr-03-08) | Remove a saved book | F-03 | UC-12 | Could |
+| [FR-03-08](#fr-03-08) | Remove a saved book | F-03 | UC-12 | Should |
 | [FR-03-09](#fr-03-09) | Search books by chatting with the AI chatbot | F-03 | UC-08 | Could |
 | [FR-03-10](#fr-03-10) | Save chatbot conversations per reader | F-03 | UC-08 | Could |
 | [FR-03-11](#fr-03-11) | Recommend books automatically | F-03 | UC-09 | Could |
@@ -105,6 +105,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-04-20](#fr-04-20) | Handle a network or loading error | F-04 | – | Must |
 | [FR-04-21](#fr-04-21) | Sign out of the staff page | F-04 | UC-10, UC-13 | Should |
 | [FR-04-22](#fr-04-22) | Reject sign-in with a card that cannot be used | F-04 | UC-11 | Must |
+| [FR-04-23](#fr-04-23) | End the staff session when the staff role is withdrawn | F-04 | UC-10, UC-13 | Must |
 
 ## F-01 Book Location & Library Map
 
@@ -387,7 +388,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a new physical book appears in the synced catalogue, the system SHALL generate one unique QR code linked to that book title; all physical copies of the title share this code. |
+| Criterion | WHEN a physical book title that has never had a QR code appears in the synced catalogue, the system SHALL generate one unique QR code linked to that book title; all physical copies of the title share this code. A book that comes back to the catalogue after it was withdrawn (FR-04-09) keeps its existing QR code and SHALL not get a new one (D83). |
 | Source trace | UC:UC-10; DFD L0: Book QR codes (ILF); W0 Table 3 (no QR code for online-only books) |
 | Depends on | FR-04-09 |
 | Priority | Must |
@@ -619,7 +620,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF a Reader reports a review that they have already reported, THEN the system SHALL not save a second report and SHALL display that the review has already been reported. |
+| Criterion | IF a Reader reports a review that they have already reported and its author has not edited it since that report, THEN the system SHALL not save a second report and SHALL display that the review has already been reported. IF the author has edited the review since the reader's last report (FR-02-03), THEN the system SHALL accept the new report (FR-02-09) (D86). |
 | Source trace | UC:UC-14; PCCV (activity diagram edge case) |
 | Depends on | FR-02-09 |
 | Priority | Could |
@@ -628,7 +629,7 @@ Work items (L3):
 Work items (L3):
 
 - `FR-02-21-FE` · FE · Message: review already reported
-- `FR-02-21-BE` · BE · Reject a second report of the same review by the same reader
+- `FR-02-21-BE` · BE · Reject a second report of the same review by the same reader, unless the review was edited after that reader's last report
 
 <a id="fr-02-22"></a>
 
@@ -829,7 +830,7 @@ Work items (L3):
 | Criterion | WHEN a signed-in reader selects Remove on a saved book, the system SHALL delete the book from that reader's saved books list and refresh and display the updated list. |
 | Source trace | UC:UC-12 (extension: remove from list, team decision); DFD L0: Saved books list (ILF) |
 | Depends on | FR-03-07 |
-| Priority | Could |
+| Priority | Should (was Could, see [Priority changes](#priority-changes-w4)) |
 | Hidden work | No |
 
 Work items (L3):
@@ -877,7 +878,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a signed-in reader opens the recommendations section, the system SHALL aggregate the reader's reading history, declared preferences and chatbot conversations, compute recommendation scores, and display a list of personalized book recommendations. |
+| Criterion | WHEN a signed-in reader opens the recommendations section, the system SHALL aggregate the reader's reading history, declared preferences and chatbot conversations, compute recommendation scores, and display a list of personalized book recommendations taken only from books that are still in the catalogue (D87). |
 | Source trace | UC:UC-09 |
 | Depends on | FR-03-01; FR-03-05; FR-03-10 |
 | Priority | Could |
@@ -1011,7 +1012,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF a signed-in reader has no recorded reading history, preferences, or chatbot interactions, THEN the system SHALL display a fallback list of popular books based on QR scan counts and prompt the reader to configure reading preferences. |
+| Criterion | IF a signed-in reader has no recorded reading history, preferences, or chatbot interactions, THEN the system SHALL display a fallback list of popular books still in the catalogue, based on QR scan counts, and prompt the reader to configure reading preferences (D87). |
 | Source trace | UC:UC-09; PCCV (activity diagram edge case) |
 | Depends on | FR-03-11; FR-02-06 |
 | Priority | Could |
@@ -1028,7 +1029,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF the recommendation calculation yields fewer than three matching titles, THEN the system SHALL supplement the list with trending books from the same subject categories. |
+| Criterion | IF the recommendation calculation yields fewer than three matching titles, THEN the system SHALL supplement the list with trending books from the same subject categories that are still in the catalogue (D87). |
 | Source trace | UC:UC-09; PCCV (activity diagram edge case) |
 | Depends on | FR-03-11 |
 | Priority | Could |
@@ -1269,7 +1270,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a request to a protected reader action or to the staff page has no valid session for the required role, the system SHALL deny the request. |
+| Criterion | WHEN a request to a protected reader action or to the staff page has no valid session for the required role, the system SHALL deny the request. For a staff session the staff role is checked again on every request (FR-04-23, D84). |
 | Source trace | W0 Table 1 (Login required: UC-04, UC-07, UC-08, UC-09, UC-12, UC-14; Staff login: UC-10, UC-13) |
 | Depends on | FR-04-01; FR-04-07 |
 | Priority | Must |
@@ -1285,7 +1286,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN the daily sync time (02:00, D72) is reached, the system SHALL import the catalogue, the shelf codes, and the floors and rooms from the internal library system without writing back to it. IF a book of the previous catalogue is missing from a successful import, THEN the system SHALL mark it as no longer in the catalogue and SHALL keep the reading-history entries, reviews and saved-list entries that refer to it (D78). |
+| Criterion | WHEN the daily sync time (02:00, D72) is reached, the system SHALL import the catalogue, the shelf codes, and the floors and rooms from the internal library system without writing back to it. IF a book of the previous catalogue is missing from a successful import, THEN the system SHALL mark it as no longer in the catalogue and SHALL keep the reading-history entries, reviews and saved-list entries that refer to it (D78). IF a book marked as no longer in the catalogue appears again in a successful import, THEN the system SHALL mark it as in the catalogue again and SHALL keep its QR code and its label-printed status (D83). |
 | Source trace | UC:UC-15; DFD L0: Book catalogue (EIF), Book placement & library layout (EIF) |
 | Depends on | – |
 | Priority | Must |
@@ -1510,6 +1511,23 @@ Work items (L3):
 - `FR-04-22-FE` · FE · Card rejection on the card entry screen shows MSG-17 (same message as card not found)
 - `FR-04-22-BE` · BE · Check card validity and declared email before an OTP is sent; reject with one error
 
+<a id="fr-04-23"></a>
+
+### FR-04-23 End the staff session when the staff role is withdrawn
+
+| Field | Value |
+|---|---|
+| Criterion | WHEN signed-in On-site Staff open the staff page or start a staff action (print or reprint labels, confirm «Đã in xong», remove a review or dismiss a report), the system SHALL check the account and the staff role again in the Library Internal System. IF the account no longer exists or no longer has the staff role, THEN the system SHALL not perform the action, SHALL end the staff session and SHALL open the staff sign-in. IF the Library Internal System does not answer, THEN the system SHALL not perform the action, SHALL display MSG-04 and SHALL keep the session. The staff session still has no time-out (D7, D84). |
+| Source trace | UC:UC-10; UC:UC-13; DFD L0: Staff accounts (EIF); Group decision 03/12/2026 (D84) |
+| Depends on | FR-04-07; FR-04-08 |
+| Priority | Must |
+| Hidden work | Yes |
+
+Work items (L3):
+
+- `FR-04-23-BE` · BE · Check the staff role on every staff page request and staff action; end the session when the role is gone
+- `FR-04-23-INT` · INT · Live look-up of the staff account and role in the internal library accounts
+
 
 ## Priority rules (W4)
 
@@ -1536,6 +1554,7 @@ Every priority change names the rule it followed. Cut scope by lowering priority
 | [FR-04-06](#fr-04-06) | Reject linking when both profiles hold data | Could | R4 Won't | Indifferent | Won't | Only checked the link in FR-04-05, which is removed. |
 | [FR-04-14](#fr-04-14) | Run automated tests on every change | Should | R1 Must | Must-be | Must | Raised because FR-04-13 (Must) deploys only when the automated tests pass: without these tests the Must deployment cannot work. Effort unchanged; decided by Chi 23/11/2026 (D50). |
 | [FR-04-15](#fr-04-15) | Monitor errors and availability | Should | R4 Won't | Indifferent | Won't | Deferred to fit team capacity: error tracking, health check and alerts are done by hand in release 1. Revisit if the client asks for uptime reporting. |
+| [FR-03-08](#fr-03-08) | Remove a saved book | Could | R2 Should | One-dimensional | Should | Raised on 03/12/2026 (D85): without it a saved list can only grow, and the only action FR-03-26 (Should) offers for a withdrawn book is its removal. A workaround exists (the reader can ignore old entries), so it is not Must. |
 
 ## Open questions (W5 §4)
 

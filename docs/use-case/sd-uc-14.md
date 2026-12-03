@@ -12,7 +12,7 @@
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08 |
 | Activity diagram | [AD-UC-14](../activity/ad-uc-14.md) |
 | Redrawn from | `User Review Reporting Flow-2026-10-12-035252.pdf` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.2 · Draft |
 
 ## 1. Diagram
 
@@ -50,12 +50,12 @@ sequenceDiagram
     Note over R,B: «Huỷ» stops here and nothing is saved
     R->>W: Submit the report for the selected review (FR-02-09)
     W->>B: Report the review (FR-02-09)
-    B->>RDB: Check whether this reader already reported it (FR-02-21)
+    B->>RDB: Check whether this reader reported it since its last edit (FR-02-21)
     RDB-->>B: Return the result (FR-02-21)
-    alt Already reported by this reader
+    alt Already reported by this reader, and not edited since
       B-->>W: Return already reported (FR-02-21)
       W-->>R: Display that the review has already been reported (FR-02-21)
-    else Not reported yet
+    else Not reported yet, or edited since the last report (D86)
       B->>RDB: Save the report against the review (FR-02-09)
       RDB-->>B: Confirm (FR-02-09)
       B-->>W: Confirm (FR-02-09)
@@ -69,3 +69,4 @@ sequenceDiagram
 - Split from the combined UC-14 + UC-13 image (Inputs check 4). Staff handling is now in SD-UC-13.
 - Added the session check, the confirmation step and the duplicate report rule (FR-02-21).
 - v2.1 (23/11/2026): a reader cannot report their own review, also when the report was requested before sign-in (FR-02-24, D39, AD-UC-14 v1.4).
+- v2.2 (03/12/2026): a reader may report a review again after its author has edited it (FR-02-21, D86, AD-UC-14 v1.5).

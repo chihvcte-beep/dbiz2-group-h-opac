@@ -13,8 +13,8 @@
 | Success end state | A report is saved against the selected review and the reader sees a confirmation. The review waits for staff in UC-13. |
 | Failure end state | The reader wrote this review (FR-02-24), has already reported it (FR-02-21), or chose not to sign in. No report is saved. |
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08; FR-04-01 through the call to UC-11 |
-| Business rules applied | A reader cannot report their own review, also when the report was requested before sign-in (FR-02-24; D39). One report per reader per review (FR-02-21). Reporting needs a signed-in reader (FR-04-08). A reported review stays public until staff remove it (FR-02-10, UC-13). |
-| Version / status | v1.4 · Draft |
+| Business rules applied | A reader cannot report their own review, also when the report was requested before sign-in (FR-02-24; D39). One report per reader per review, until the author edits it: after an edit the same reader may report it once more (FR-02-21; D86). Reporting needs a signed-in reader (FR-04-08). A reported review stays public until staff remove it (FR-02-10, UC-13). |
+| Version / status | v1.5 · Draft |
 | Author | Owner C (F-02) |
 
 ## 1. Diagram
@@ -50,7 +50,7 @@ swimlane-beta TB
     s1("Deny the request (FR-04-08)")
     d3{"Did the reader write this review?"}
     s5("Display that a reader cannot report<br/>their own review (FR-02-24)")
-    d2{"Has the reader already reported this review?"}
+    d2{"Has the reader reported this review<br/>since it was last edited?"}
     s2("Display that the review has already been reported (FR-02-21)")
     s3("Save the report against the selected review (FR-02-09)")
     s4("Display a confirmation (FR-02-09)")
@@ -77,6 +77,8 @@ Reading notes:
 - `c1` has two exits (D64): after sign-in (**[Signed in]**) the flow re-enters through the merge `m0` and the
   session is checked again; **[Huỷ]** ends the flow at `stopC` and nothing is reported.
 - `d3` runs after the session check because a signed-out reader sees Report on every review: the system knows who wrote the review only after sign-in (D39).
+- `d2` compares the reader's last report on this review with the last edit of the review: a report made
+  before the author edited it (D77) does not block a new one (D86).
 - What happens to the report afterwards (remove or dismiss) is drawn in AD-UC-13.
 
 ## 2. Node trace
@@ -93,7 +95,7 @@ Reading notes:
 | d3 | Decision | Did the reader write this review? | FR-02-24 |
 | s5 | Action | Display that a reader cannot report their own review | FR-02-24 |
 | r2 | Action (Reader) | Submit the report for the selected review | FR-02-09 |
-| d2 | Decision | Has the reader already reported this review? | FR-02-21 |
+| d2 | Decision | Has the reader reported this review since it was last edited? | FR-02-21 |
 | s2 | Action | Display that the review has already been reported | FR-02-21 |
 | s3 | Action | Save the report against the selected review | FR-02-09 |
 | s4 | Action | Display a confirmation | FR-02-09 |
@@ -108,6 +110,7 @@ Reading notes:
 | d0 [No] → d1 [Yes] → d3 [Yes] | the signed-out reader with card 0012345 wrote review #88 | they select Report on #88 and sign in | no report is saved; a message says a reader cannot report their own review |
 | d3 [No] → d2 [Yes] | reader 0012345 reported review #91 yesterday | they submit a report on #91 again | no second report is saved; a message says the review has already been reported |
 | d2 [No] | reader 0012345 has not reported review #91 | they submit a report on #91 | one report is saved against #91 and a confirmation is shown |
+| d2 [No] (edited since) | reader 0012345 reported review #95 yesterday, and its author edited it this morning | they submit a report on #95 | a second report is saved against #95, it joins the open reports of #95 and a confirmation is shown (D86) |
 
 ## 4. Object states used
 
@@ -147,4 +150,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-14).
 | Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.4 (D39): `d3`, `s5` and `stop4` added, each new action cites one FR | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
+| v1.5 (D86): `d2` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

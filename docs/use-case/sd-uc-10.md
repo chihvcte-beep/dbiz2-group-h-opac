@@ -9,10 +9,10 @@
 | Participants | On-site Staff · Web App · Backend · Book database · Library Internal System |
 | Trigger | (a) On-site Staff open the staff page to print QR labels. (b) Time event: the daily catalogue sync has finished. |
 | Preconditions | Staff have an internal library account (FR-04-07). The catalogue is synced daily (FR-04-09). |
-| FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21 |
+| FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Activity diagram | [AD-UC-10](../activity/ad-uc-10.md) |
 | Redrawn from | `QR Code Label Printing-2026-10-12-033525.png` |
-| Version / status | v2.3 · Draft |
+| Version / status | v2.4 · Draft |
 
 ## 1. Diagram
 
@@ -34,7 +34,10 @@ sequenceDiagram
   participant LIS as Library Internal System<br/>(staff accounts)
   S->>W: Open the staff page (FR-04-08)
   W->>B: Check the staff session and role (FR-04-08)
-  opt No valid staff session or role
+  B->>LIS: Check the staff account and role again (FR-04-23)
+  LIS-->>B: Return the account and role (FR-04-23)
+  opt No valid staff session, or the staff role is gone
+    B->>B: End the staff session if there is one (FR-04-23)
     B-->>W: Deny the request (FR-04-08)
     W-->>S: Show the staff sign-in (FR-04-08)
     loop Until sign-in succeeds or staff stop trying
@@ -53,6 +56,7 @@ sequenceDiagram
     end
   end
   W-->>S: Show the staff page (FR-04-08)
+  Note over S,LIS: The same role check runs again before every staff action, and a withdrawn role ends the session (FR-04-23, D84)
   S->>W: Open QR label printing (FR-02-23)
   W->>B: Get physical books awaiting a QR label (FR-02-23)
   B->>BDB: Read books never labelled, 20 per page, by floor, room, shelf (FR-02-23)
@@ -161,6 +165,7 @@ sequenceDiagram
     loop Each new physical book without a QR code
       B->>BDB: Save one unique QR code linked to the book title (FR-02-07)
     end
+    Note over B,BDB: A book back in the catalogue keeps its code and gets no new one (D83)
   end
 ```
 
@@ -172,3 +177,4 @@ sequenceDiagram
 - v2.1 (23/11/2026): the audit entry of a label print is now written after «Đã in xong», not when the sheet is produced (D32).
 - v2.2 (23/11/2026): one QR code per title, reprint from the «Đã in nhãn» filter with no shelf location (FR-02-25, D40), and 24 labels per A4 page with further pages when needed (D41).
 - v2.3 (23/11/2026): the sheet is shown in the preview and printed with the browser print dialog, not as a PDF file.
+- v2.4 (03/12/2026): the staff role is checked again in the internal system on every opening and before every staff action, and a withdrawn role ends the session (FR-04-23, D84); a book back in the catalogue keeps its QR code (D83).

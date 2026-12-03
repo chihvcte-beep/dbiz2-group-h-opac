@@ -12,9 +12,9 @@
 | Preconditions | Staff have an internal library account (FR-04-07). Readers have reported reviews through UC-14. |
 | Success end state | Every reported review the staff handled is either removed from public display (with an audit entry) or kept public with its report dismissed; staff stop when they choose. |
 | Failure end state | No reported reviews are waiting (FR-02-19), or staff cannot sign in (wrong account or no staff role) and stop trying. |
-| FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21 |
-| Business rules applied | Removal needs a confirmation (FR-02-10). Every review removal and every successful staff sign-in writes an audit entry (FR-04-12; D30). A dismissed review stays public and leaves the reported list (FR-02-20). The list shows the current text of each review and «Đã sửa» when its author edited it after it was reported; staff judge the current text (FR-02-14, D77). Staff judge whether a review breaks the rules (`d3`) against exactly the three criteria shown to readers in the hint under the review field on S-F02-01 and S-F02-02 (MSG-14): no offensive language, no advertising, no personal information (D20); the system does not judge content. The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The staff session does not end by time: it ends only when staff choose Sign out (FR-04-21, D7). |
-| Version / status | v1.6 · Draft |
+| FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
+| Business rules applied | Removal needs a confirmation (FR-02-10). Every review removal and every successful staff sign-in writes an audit entry (FR-04-12; D30). A dismissed review stays public and leaves the reported list (FR-02-20). The list shows the current text of each review and «Đã sửa» when its author edited it after it was reported; staff judge the current text (FR-02-14, D77). Staff judge whether a review breaks the rules (`d3`) against exactly the three criteria shown to readers in the hint under the review field on S-F02-01 and S-F02-02 (MSG-14): no offensive language, no advertising, no personal information (D20); the system does not judge content. The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21, D7), or when a role check finds that the staff role has been withdrawn (FR-04-23, D84). |
+| Version / status | v1.7 · Draft |
 | Author | Owner C (F-02) |
 
 ## 1. Diagram
@@ -54,9 +54,9 @@ swimlane-beta TB
     stop3@{ shape: fr-circ }
   end
   subgraph SYS["Library Core System"]
-    s0("Check the staff session and role (FR-04-08)")
+    s0("Check the staff session, and the staff role again<br/>in the internal library accounts (FR-04-23)")
     d0{"Valid staff session and role?"}
-    s1("Deny the request and show the staff sign-in (FR-04-08)")
+    s1("End the staff session if there is one, deny the<br/>request and show the staff sign-in (FR-04-08)")
     s8("Verify the account and the staff role<br/>against the internal library accounts (FR-04-07)")
     d6{"Valid account with the staff role?"}
     s9("Reject the sign-in and show an error message (FR-04-18)")
@@ -115,6 +115,8 @@ Reading notes:
   sign in with their own action, not with UC-11 (the reader sign-in).
 - A successful staff sign-in writes an audit entry (`s12`, FR-04-12, D30), as the reader sign-in
   does in AD-UC-11 `s8`. A rejected sign-in writes none.
+- `s0` asks the internal library accounts again before every staff action (remove, dismiss); it is
+  drawn once, at the start. When the staff role has been withdrawn, `s1` ends the session (FR-04-23, D84).
 - The staff session does not end by time (D7). Sign out (`d7`, `a6`, `s11`) is drawn once, when
   staff stop handling reviews; «Đăng xuất» is on every staff screen, so staff can sign out at any
   time (FR-04-21).
@@ -124,9 +126,9 @@ Reading notes:
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | a0 | Action (Staff) | Open the staff page | FR-04-08 |
-| s0 | Action | Check the staff session and role | FR-04-08 |
-| d0 | Decision | Valid staff session and role? | FR-04-08 |
-| s1 | Action | Deny the request and show the staff sign-in | FR-04-08 |
+| s0 | Action | Check the staff session, and the staff role again in the internal library accounts; repeated before every staff action (D84) | FR-04-23 |
+| d0 | Decision | Valid staff session and role? | FR-04-08, FR-04-23 |
+| s1 | Action | End the staff session if there is one, deny the request and show the staff sign-in | FR-04-08 |
 | a2 | Action (Staff) | Sign in with the internal library account | FR-04-07 |
 | s8 | Action | Verify the account and the staff role against the internal library accounts | FR-04-07 |
 | d6 | Decision | Valid account with the staff role? | FR-04-07, FR-04-18 |
@@ -168,6 +170,7 @@ Reading notes:
 | d5 [Yes] | #91 has been handled | staff choose to handle another review | the list reloads with #95 only |
 | d5 [No] → d7 [No] | a review has been handled | staff stop and leave the page open | the activity ends; the staff session stays valid with no time-out |
 | d5 [No] → d7 [Yes] | a review has been handled | staff stop and choose «Đăng xuất» | the staff session ends and the staff sign-in opens |
+| d0 [No] (role withdrawn) | "staff.lan" is signed in, and the library has since removed the staff role from that account | they confirm the removal of #91 | #91 stays public, no audit entry is written, the staff session ends and the staff sign-in opens (D84) |
 
 ## 4. Object states used
 
@@ -176,7 +179,7 @@ Reading notes:
 | Review | Published (kept by `s7`), Removed (written by `s5`) |
 | Review report | Open (read by `s2`), Dismissed (written by `s7`), Upheld (when `s5` removes the review) (AD-UC-13 Q5) |
 | Audit entry | written by `s6` (review removal) and `s12` (staff sign-in) |
-| Staff session | Signed-in (written by `s10`), Ended (written by `s11`) |
+| Staff session | Signed-in (written by `s10`), Ended (written by `s11`, or by `s1` when the staff role is gone, D84) |
 
 ## 5. Screens touched
 
@@ -216,4 +219,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-13).
 | v1.5 (D30): `s12` added between `s10` and `mA`, the new action cites one FR | Pass (checked by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.5 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.6 (D77): `s4` reworded, test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
+| v1.7 (D84): `s0`, `s1` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

@@ -17,4 +17,4 @@ Generate one unique QR code linked to each book title. All physical copies of th
 
 ## Consequences
 
-QR identity is maintained at book-title level rather than physical-copy level. The label-generation and reprint flows must reuse the title's existing QR code. Reprint confirmation records the required audit event but does not change the book's label-printed status, as specified by D40 and the related requirements.
+QR identity is maintained at book-title level rather than physical-copy level. The label-generation and reprint flows must reuse the title's existing QR code. Reprint confirmation records the required audit event but does not change the book's label-printed status, as specified by D40 and the related requirements. A code is never replaced: a book that comes back to the catalogue after it was withdrawn keeps its code and its label-printed status ([decision-index.md, D83](../../project/decision-index.md#group-decisions-03122026)).

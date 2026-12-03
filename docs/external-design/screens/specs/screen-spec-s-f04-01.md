@@ -84,6 +84,7 @@ Numbering follows [s-f04-01-notes.md](../notes/s-f04-01-notes.md) exactly. Eleme
 | SR-005 | Loading uses `MSG-05` Skeleton; a network failure uses `MSG-04` Banner and `Thử lại`. | FR-04-08, FR-04-20; UI Conventions §4 |
 | SR-006 | `Đăng xuất` in the header ends the staff session and opens `S-F00-03`. The staff session does not time out; it stays valid until the staff member signs out. Do not add other unapproved staff actions. | FR-04-21; D7 |
 | SR-007 | Keep component names, labels, colours, and layout consistent with UI Conventions v0.8. | UI Conventions §§1, 3–6 |
+| SR-008 | Each time this page opens and before each staff task opens, the staff account and role are checked again in the Library Internal System. If the role has been withdrawn, the staff session ends and `S-F00-03` opens; if the internal system does not answer, the `MSG-04` Error state shows and the session is kept. | FR-04-23; D84 |
 
 ## 7. Linked requirements
 
@@ -95,6 +96,7 @@ Numbering follows [s-f04-01-notes.md](../notes/s-f04-01-notes.md) exactly. Eleme
 | `FR-02-14` | Provides the conditional entry to reported-review handling (`S-F02-04`, Could scope). |
 | `FR-04-20` | Handles network/load errors with shared `MSG-04` and retry. |
 | `FR-04-21` | Provides `Đăng xuất`, which ends the staff session and opens `S-F00-03`; the session stays valid until then (new FR, D7). |
+| `FR-04-23` | Checks the staff role again on every opening; a withdrawn role ends the session and opens `S-F00-03` (new FR, D84). |
 
 ## 8. Responsive and accessibility notes
 

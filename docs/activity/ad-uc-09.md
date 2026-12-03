@@ -13,8 +13,8 @@
 | Success end state | The reader sees a list of recommended books: personalised, topped up with trending books when short, or popular books when there is no reader data. |
 | Failure end state | The reader is not signed in and chooses not to sign in: no recommendations are shown. |
 | FRs covered | FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08; FR-04-01, FR-01-01 and FR-03-05 through the calls to UC-11, UC-01 and UC-07 |
-| Business rules applied | Personalised recommendations need a library card account (FR-03-21). With no reading history, preferences or chatbot conversations, popular books by QR scan count are shown and the reader is asked to set preferences (FR-03-19). Fewer than three matching titles are topped up with trending books of the same subjects (FR-03-20). |
-| Version / status | v1.3 · Draft |
+| Business rules applied | Personalised recommendations need a library card account (FR-03-21). With no reading history, preferences or chatbot conversations, popular books by QR scan count are shown and the reader is asked to set preferences (FR-03-19). Fewer than three matching titles are topped up with trending books of the same subjects (FR-03-20). Every list holds only books that are still in the catalogue (FR-03-11, FR-03-19, FR-03-20; D87). |
+| Version / status | v1.4 · Draft |
 | Author | Owner D (F-03) |
 
 ## 1. Diagram
@@ -57,9 +57,9 @@ swimlane-beta TB
     s1("Display a sign-in prompt: personalised recommendations<br/>require a library card account (FR-03-21)")
     s2("Retrieve the reader's Reading history & preferences<br/>and chatbot conversations (FR-03-11)")
     d2{"Any reading history, preferences<br/>or chatbot conversations?"}
-    s3("Select popular books by QR scan count and<br/>prompt the reader to set reading preferences (FR-03-19)")
+    s3("Select popular books still in the catalogue by QR scan count<br/>and prompt the reader to set reading preferences (FR-03-19)")
     d3{"At least three matching titles?"}
-    s4("Add trending books from the same subject categories (FR-03-20)")
+    s4("Add trending books still in the catalogue<br/>from the same subject categories (FR-03-20)")
     m1{" "}
     s5("Display the recommended book list (FR-03-11)")
     a1("AI Service: compute recommendation scores (FR-03-11)")
@@ -97,6 +97,8 @@ Reading notes:
   UC-09.
 - v1.3 adds `r3`: a recommended online book opens on the existing OPAC Book Detail, where the reader
   opens or downloads it. The platform does not see that step (D42).
+- v1.4 (D87): `a1`, `s3` and `s4` take only books still in the catalogue; a withdrawn book (D78) is never
+  recommended, even when it still has many QR scans or loans.
 
 ## 2. Node trace
 
@@ -111,10 +113,10 @@ Reading notes:
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-07, the action is not done and is not asked again (D64) | FR-04-01 |
 | s2 | Action | Retrieve the reader's Reading history & preferences and chatbot conversations | FR-03-11 |
 | d2 | Decision | Any reading history, preferences or chatbot conversations? | FR-03-19 |
-| s3 | Action | Select popular books by QR scan count and prompt the reader to set reading preferences | FR-03-19 |
+| s3 | Action | Select popular books still in the catalogue by QR scan count and prompt the reader to set reading preferences | FR-03-19 |
 | a1 | Action (AI Service, in the system) | Compute recommendation scores | FR-03-11 |
 | d3 | Decision | At least three matching titles? | FR-03-20 |
-| s4 | Action | Add trending books from the same subject categories | FR-03-20 |
+| s4 | Action | Add trending books still in the catalogue from the same subject categories | FR-03-20 |
 | s5 | Action | Display the recommended book list | FR-03-11 |
 | r2 | Action (Reader) | View the recommended books | FR-03-11 |
 | d4 | Decision (Reader) | What does the reader do next? | FR-03-11, FR-01-01, FR-03-19 |
@@ -177,4 +179,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-09).
 | Lane names match the Context Diagram | Pass (AI Service step moved into the system lane) | AI assistant | 2026-11-04 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.3: `r3` and `stop4` added for an online book; the new action cites one FR | Pass (checked by script) | AI assistant | 2026-11-23 |
+| v1.4 (D87): `s3`, `s4` reworded, note added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

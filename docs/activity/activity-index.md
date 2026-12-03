@@ -53,11 +53,11 @@ Object state lists collected from all diagrams (copy into the data model in DBIZ
 | Review report | Open, Dismissed, Upheld, Closed (the author deleted the review, D73) |
 | OTP | Active, Used, Expired, Invalidated |
 | Reader session | Signed-in, Ended (when the reader closes the browser; no sign-out, no time-out, D66) |
-| Staff session | Signed-in, Ended (only by «Đăng xuất»; no time-out) |
+| Staff session | Signed-in, Ended (by «Đăng xuất», or when a role check finds the staff role withdrawn, D84; no time-out) |
 | Reading history entry | Reading, Finished (automatic entries start as Reading, 0 percent) |
 | Online book read log entry | Recorded |
 | Saved book entry | Saved |
-| Book (catalogue) | In the catalogue, No longer in the catalogue (marked by the sync; history, reviews and saved entries kept, D78) |
+| Book (catalogue) | In the catalogue, No longer in the catalogue (marked by the sync; history, reviews and saved entries kept, D78); back In the catalogue when a later sync has it again, with its QR code and label status kept (D83) |
 | QR code | Generated, Label printed |
 | Chatbot message | Saved |
 

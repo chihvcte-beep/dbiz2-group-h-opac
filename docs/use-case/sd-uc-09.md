@@ -12,7 +12,7 @@
 | FRs covered | FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08 |
 | Activity diagram | [AD-UC-09](../activity/ad-uc-09.md) |
 | Redrawn from | `Reader Interaction Flow-2026-10-12-031246.png` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.2 · Draft |
 
 ## 1. Diagram
 
@@ -44,18 +44,18 @@ sequenceDiagram
   B->>RDB: Retrieve history, preferences and chatbot conversations (FR-03-11)
   RDB-->>B: Return the reader data (FR-03-11)
   alt No reader data
-    B->>BDB: Read popular books by QR scan count (FR-03-19)
+    B->>BDB: Read popular books still in the catalogue by QR scan count (FR-03-19)
     BDB-->>B: Return popular books (FR-03-19)
     B-->>W: Return popular books and a preferences prompt (FR-03-19)
     W-->>R: Prompt the reader to set reading preferences (FR-03-19)
   else Reader data exists
     B->>AI: Send the reader context (FR-03-11)
-    AI->>BDB: Find catalogue books matching the context (FR-03-11)
+    AI->>BDB: Find books still in the catalogue matching the context (FR-03-11)
     BDB-->>AI: Return candidate books and metadata (FR-03-11)
     AI->>AI: Compute recommendation scores (FR-03-11)
     AI-->>B: Return ranked recommendations (FR-03-11)
     opt Fewer than three matching titles
-      B->>RDB: Find the most borrowed books of the same subjects in the last 30 days (FR-03-20)
+      B->>RDB: Find the most borrowed books of the same subjects in the last 30 days, still in the catalogue (FR-03-20)
       RDB-->>B: Return trending books (FR-03-20)
     end
     B-->>W: Return the recommended books (FR-03-11)
@@ -69,3 +69,4 @@ sequenceDiagram
 - Split from the combined UC-07 + UC-09 image (Inputs check 4).
 - Added the sign-in prompt (FR-03-21), popular books when there is no reader data (FR-03-19) and the top-up (FR-03-20).
 - v2.1 (23/11/2026): a recommended online book opens on the OPAC (AD-UC-09 v1.3).
+- v2.2 (03/12/2026): every list holds only books still in the catalogue (D87, AD-UC-09 v1.4).

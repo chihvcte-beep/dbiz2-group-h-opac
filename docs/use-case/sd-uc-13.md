@@ -9,10 +9,10 @@
 | Participants | On-site Staff · Web App · Backend · Reader database · Library Internal System |
 | Trigger | On-site Staff open the staff page to handle the reported reviews |
 | Preconditions | Staff have an internal library account (FR-04-07). Readers have reported reviews through UC-14. |
-| FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21 |
+| FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Activity diagram | [AD-UC-13](../activity/ad-uc-13.md) |
 | Redrawn from | `User Review Reporting Flow-2026-10-12-035252.pdf` |
-| Version / status | v2.2 · Draft |
+| Version / status | v2.3 · Draft |
 
 ## 1. Diagram
 
@@ -34,7 +34,10 @@ sequenceDiagram
   participant LIS as Library Internal System<br/>(staff accounts)
   S->>W: Open the staff page (FR-04-08)
   W->>B: Check the staff session and role (FR-04-08)
-  opt No valid staff session or role
+  B->>LIS: Check the staff account and role again (FR-04-23)
+  LIS-->>B: Return the account and role (FR-04-23)
+  opt No valid staff session, or the staff role is gone
+    B->>B: End the staff session if there is one (FR-04-23)
     B-->>W: Deny the request (FR-04-08)
     W-->>S: Show the staff sign-in (FR-04-08)
     loop Until sign-in succeeds or staff stop trying
@@ -52,6 +55,7 @@ sequenceDiagram
       end
     end
   end
+  Note over S,LIS: The same role check runs again before every staff action, and a withdrawn role ends the session (FR-04-23, D84)
   S->>W: Open the reported reviews (FR-02-14)
   W->>B: Get reported reviews (FR-02-14)
   B->>RDB: Read reported reviews (FR-02-14)
@@ -104,3 +108,4 @@ sequenceDiagram
 - Added staff sign-in with its audit entry (FR-04-07, FR-04-12, D30), the empty list (FR-02-19), dismissing a report (FR-02-20) and sign-out (FR-04-21).
 - v2.1 (23/11/2026): staff handle one reported review after another (`loop`, AD-UC-13 d5).
 - v2.2 (03/12/2026): the list shows the current text and «Đã sửa» for a review edited after it was reported (D77, AD-UC-13 v1.6).
+- v2.3 (03/12/2026): the staff role is checked again in the internal system on every opening and before every staff action, and a withdrawn role ends the session (FR-04-23, D84, AD-UC-13 v1.7).

@@ -4,7 +4,7 @@ The Library Core System is a web-based add-on to the National Library of Vietnam
 
 | Field | Value |
 |---|---|
-| Version | v1.5 · 03/12/2026 |
+| Version | v1.6 · 03/12/2026 |
 | Status | Draft — aligned with D55–D59 and D60–D76; the CVCA and the six ADR files are synchronised |
 | Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case.md) |
 | Detailed requirements | [Function List](../function-list/fr-list.md); [Scope and data functions](../function-list/scope.md) |
@@ -196,7 +196,7 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 | Reader database — reading | History, status, progress, preferences and conversations | ILF | Reader actions, online-book events, AI conversations and synced loan records |
 | Reader database — loans | Synced loan records | EIF | Read-only daily 02:00 loan sync (FR-04-10) |
 | Reader database — anonymous reads | Book and time only, no reader identity | ILF | Online-book openings (FR-03-13) |
-| Library Internal System — accounts | Library-card holder and staff account/role information | External read-only source; no local account master | On-demand sign-in checks (FR-04-01, FR-04-07) |
+| Library Internal System — accounts | Library-card holder and staff account/role information | External read-only source; no local account master | On-demand sign-in checks (FR-04-01, FR-04-07); staff role checked again on every staff page opening and staff action (FR-04-23, D84) |
 | Authentication state | Temporary OTP validity, attempt count and authenticated session/role state; logical requirement only; a reader session ends when the browser closes (D66), a staff session on sign-out (D7); storage mechanism not decided (§8) | Transient operational state; not a new W0 data group | Authentication and access control (FR-04-08, FR-04-17, FR-04-21) |
 | Audit log | Actor, action and time | ILF | Backend and scheduled operations (FR-04-12) |
 
@@ -210,10 +210,10 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 
 | Topic | Architectural rule | Source |
 |---|---|---|
-| Access control | Protect reader-only actions and all staff pages by checking the appropriate session and role | FR-04-08 |
+| Access control | Protect reader-only actions and all staff pages by checking the appropriate session and role; the staff role is read again from the internal accounts on every staff request | FR-04-08, FR-04-23 |
 | Reader sign-in | Library-card number + one-time 6-digit emailed code; valid for 5 minutes, one use, revoked after five wrong attempts | FR-04-01, FR-04-04, FR-04-17 |
 | Reader return flow | After successful sign-in return to the initiating screen and continue its pending action | [Decision index](../project/decision-index.md) D1 |
-| Staff sessions | No inactivity timeout; «Đăng xuất» terminates the session | [Decision index](../project/decision-index.md) D7; FR-04-21 |
+| Staff sessions | No inactivity timeout; «Đăng xuất» terminates the session; a withdrawn staff role ends it at the next role check | [Decision index](../project/decision-index.md) D7, D84; FR-04-21, FR-04-23 |
 | Privacy | Anonymous online-read events contain book and time, not identity; retention/privacy notice remains open | FR-03-13; [decision-index.md](../project/decision-index.md#pending-tasks) |
 | Reader and Staff UI | Reader screens designed and supported at 360px; Staff at 1280px; smaller widths unsupported | D44, D45; [UI conventions](../external-design/ui-conventions.md) |
 | Network errors | Retain already displayed information, show MSG-04 and allow «Thử lại» | FR-04-20 |
@@ -223,7 +223,7 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 
 ### 7.1 Risks and open design questions
 
-- **Staff session (D7):** no inactivity timeout is an agreed rule, not a new recommendation. An unattended authenticated workstation may permit unauthorised actions. Session storage, revocation implementation and any additional safeguards require team approval; this document does not introduce a timeout.
+- **Staff session (D7):** no inactivity timeout is an agreed rule, not a new recommendation. An unattended authenticated workstation may permit unauthorised actions. Session storage, revocation implementation and any additional safeguards require team approval; this document does not introduce a timeout. The role check on every staff request (D84) limits the risk of a staff member whose role has been withdrawn.
 - **Daily sync (D48):** data can be stale between imports or after a failed import. The agreed last-good-data fallback preserves usability but does not guarantee current shelf locations. Acceptable staleness and whether to show freshness information require confirmation; no real-time sync or new screen requirement is introduced.
 - **Authentication state:** OTP and session state are logically required by the existing rules. Their storage, protection and lifecycle implementation remain DBIZ3 choices; no new account master or costed data function is asserted.
 
@@ -243,3 +243,4 @@ The [28/11 architecture assignment](../project/task-assignment-28-11.md) require
 | v1.3 | 26/11/2026 | Refined SyR coverage, separated delivery from runtime, aligned function allocation and clarified authentication state and risks | Architecture review; no change to agreed scope or FR priorities |
 | v1.4 | 28/11/2026 | Added stakeholder/Feature mapping (D57), retired developer SyRs and delivery allocation (D58), marked external functions (D56), clarified links-only OPAC (D59), linked six ADRs including the one-web-app decision (D55) | Fulfil the [28/11 task assignment](../project/task-assignment-28-11.md) |
 | v1.5 | 03/12/2026 | Status and §4 updated after the ADR files and the CVCA were synchronised; "TBD" storage now points to §8; session ends written for readers (D66) and staff (D7); accounts are checked live at sign-in (D60) | Full check against the teacher's repository, 03/12/2026 |
+| v1.6 | 03/12/2026 | Staff role checked again on every staff request; a withdrawn role ends the staff session (D84, FR-04-23) | Logic check of 03/12/2026 |
