@@ -14,7 +14,7 @@
 | Failure end state | Staff cannot sign in (wrong account or no staff role) and stop trying; or no book is waiting for a label (the list is empty); or no book is selected (staff are asked to select one); or none of the selected books has a QR code and staff do not select other books (no sheet is produced). |
 | FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Business rules applied | Only physical books get QR codes (W0 Table 3, FR-02-07). A label sheet needs at least one selected book that has a QR code (FR-02-17, FR-02-18). Every label print confirmed with «Đã in xong» and every successful staff sign-in writes an audit entry (FR-04-12; D32, D30). The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The list shows only physical books from the synced catalogue that have never had a QR label printed, 20 per page, ordered by floor, room and shelf; ticks are kept across pages (FR-02-23; D3). One QR code per book title, shared by all its copies: the first print gives one label per title, and labels for other copies are reprinted from the «Đã in nhãn» filter with the same code and no shelf location (FR-02-07, FR-02-25; D40). The sheet is A4 portrait decal, 3 × 8 = 24 labels of 70×37 mm per page; more than 24 selected books continue on further A4 pages ([ui-conventions.md](../external-design/ui-conventions.md) section 3; D4, D41). The books on the sheet are recorded as label-printed only when staff confirm that the sheet was printed («Đã in xong»); closing the preview («Đóng») or a failed print records nothing and the books stay in the list (FR-02-08; D12). The label and the order of the list use the book's primary shelf location returned by the sync — the same location shown on S-F01-01 — also for a title whose copies sit on several shelves (FR-02-23; D13). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21; D7), or when a role check finds that the staff role has been withdrawn (FR-04-23; D84). A book that comes back to the catalogue after it was withdrawn keeps its QR code, so no new code is generated for it (FR-02-07; D83). |
-| Version / status | v1.8 · Draft |
+| Version / status | v1.9 · Draft |
 | Author | Owner C (F-02) |
 
 ## 1. Diagram
@@ -73,6 +73,8 @@ swimlane-beta TB
     s0("Check the staff session, and the staff role again<br/>in the internal library accounts (FR-04-23)")
     d0{"Valid staff session and role?"}
     s1("End the staff session if there is one, deny the<br/>request and show the staff sign-in (FR-04-08)")
+    s22("Keep the staff session, do not do the action<br/>and show that the page could not load (FR-04-23)")
+    stop6@{ shape: fr-circ }
     s8("Verify the account and the staff role<br/>against the internal library accounts (FR-04-07)")
     d6{"Valid account with the staff role?"}
     s9("Reject the sign-in and show an error message (FR-04-18)")
@@ -111,6 +113,7 @@ swimlane-beta TB
   end
 
   start --> a0 --> s0 --> d0
+  d0 -->|"[Internal system does not answer]"| s22 --> stop6
   d0 -->|"[No]"| s1 --> m0 --> a3 --> s8 --> d6
   d6 -->|"[No]"| s9 --> d1
   d1 -->|"[Yes]"| m0
@@ -171,7 +174,9 @@ Reading notes:
   staff session does not end by time (FR-04-21, D7); it ends when staff choose Sign out, or at `s1`
   when `s0` finds that the staff role has been withdrawn (FR-04-23, D84). `s0` asks the internal
   library accounts again before every staff action (print, reprint, «Đã in xong»); it is drawn once, at
-  the start, to keep the diagram readable.
+  the start, to keep the diagram readable. If the internal library accounts do not answer, `s22` keeps the
+  staff session, does not do the action and shows MSG-04 with «Thử lại» (FR-04-23, D84); staff try again from
+  the same screen.
 - A successful staff sign-in writes an audit entry (`s15`, FR-04-12, D30), as the reader sign-in
   does in AD-UC-11 `s8`. A rejected sign-in writes none.
 - `s11` lists the physical books that have never had a QR label printed (new books since the last
@@ -180,6 +185,8 @@ Reading notes:
   with `d7` / `a6` / `s12`; ticks are kept across pages and the screen shows how many books are
   selected (D3b). `mB` gathers the list, another page, the request to select a book (`s2` keeps the
   list and the ticks) and the return from «Đóng» (`a9`). Books left out by `s3` stay in the list.
+  `a1` and `a12` include ticking a whole page at once with «Chọn cả trang»; each row shows the book's
+  primary shelf location (D101).
   Sign out (`d8`, `a7`, `s14`) is drawn once, after printing; «Đăng xuất» is on every staff screen,
   so staff can sign out at any time (D7).
 - Producing the sheet (`s4`) records nothing (D12). After printing, staff decide `d9` "Did the
@@ -210,6 +217,7 @@ Reading notes:
 | a0 | Action (Staff) | Open the staff page | FR-04-08 |
 | s0 | Action | Check the staff session, and the staff role again in the internal library accounts; repeated before every staff action (D84) | FR-04-23 |
 | d0 | Decision | Valid staff session and role? | FR-04-08, FR-04-23 |
+| s22 | Action | Keep the staff session, do not do the action and show that the page could not load (MSG-04) | FR-04-23 |
 | s1 | Action | End the staff session if there is one, deny the request and show the staff sign-in | FR-04-08 |
 | a3 | Action (Staff) | Sign in with the internal library account | FR-04-07 |
 | s8 | Action | Verify the account and the staff role against the internal library accounts | FR-04-07 |
@@ -274,6 +282,7 @@ Reading notes:
 | d6 [No] → d1 [No] | internal account "lib.reader" exists but has no staff role | they sign in with it and then give up | the sign-in is rejected with an error message; no audit entry is written; the staff page does not open |
 | d0 [Yes] | the staff member already has a valid staff session | they open the staff page | the page opens without asking to sign in |
 | d0 [No] (role withdrawn) | "staff.lan" is signed in, and the library has since removed the staff role from that account | they choose «In nhãn» | no sheet is produced, nothing is recorded, the staff session ends and the staff sign-in opens (D84) |
+| d0 [Internal system does not answer] | "staff.lan" is signed in and the internal library accounts do not answer | they choose «In nhãn» | no sheet is produced, the staff session is kept and MSG-04 shows with «Thử lại» (D84) |
 | d0 [Yes] → d2 [No] | a signed-in staff member has selected no book | they choose Print labels | no sheet is produced and they are asked to select at least one physical book |
 | s11 | the 02:00 sync added 25 physical books and none has had a label printed | signed-in staff open QR label printing | the 25 books are listed, 20 on page 1 and 5 on page 2, ordered by floor, room and shelf |
 | s11 (primary shelf location) | "Digital Marketing Basics" has copies on Tầng 2 · Phòng R-204 · Kệ S-12 and on Tầng 3 · Phòng R-301 · Kệ S-02; the sync returns Tầng 2 · Phòng R-204 · Kệ S-12 as its primary shelf location | signed-in staff open QR label printing and print its label | the book is sorted among the floor 2 books, and its label shows «Tầng 2 · Phòng R-204 · Kệ S-12», the same location as on S-F01-01 |
@@ -355,4 +364,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-10).
 | Renders after v1.6 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.7 (D40, D41): filter `d13`, reprint path `a11`–`a16`, `s17`–`s21`, merges `mD` and `m5`, 24 labels per A4 page | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | v1.8 (D83, D84): `s0`, `s1` reworded, notes and tests added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
+| v1.9 (D84, D101): `d0` third guard [Internal system does not answer] → `s22` → `stop6`; note on «Chọn cả trang» for `a1` / `a12` | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

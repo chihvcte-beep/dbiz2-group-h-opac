@@ -12,9 +12,9 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session and prompts sign-in with a library card (FR-03-18). |
 | Success end state | Each message got a reply: book result cards, or a no-results message with other search terms. The reader message and the chatbot reply are saved in that reader's conversation history (FR-03-10). |
 | Failure end state | The AI Service did not answer in time or returned an error: the reader is told AI search is temporarily unavailable and advised to use the format filter (FR-03-17). Or the reader chose not to sign in. |
-| FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08; FR-04-01, FR-01-01 and FR-03-12 through the calls to UC-11, UC-01 and UC-03 |
+| FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20; FR-04-01, FR-01-01 and FR-03-12 through the calls to UC-11, UC-01 and UC-03 |
 | Business rules applied | The chatbot is only for signed-in library card readers (FR-03-18). Every reader message and chatbot reply is saved per reader (FR-03-10). If the AI fails, the reader is pointed to the format filter (FR-03-17). A message sent before sign-in is kept and goes on by itself after sign-in (D1). |
-| Version / status | v1.4 · Draft |
+| Version / status | v1.5 · Draft |
 | Author | Owner D (F-03) |
 
 ## 1. Diagram
@@ -53,6 +53,8 @@ swimlane-beta TB
   end
   subgraph SYS["Library Core System"]
     mS{" "}
+    dN{"Did the message reach the system?"}
+    s8("Keep the typed question and show that it could not<br/>be sent, with «Thử lại» (FR-04-20)")
     s0("Check the reader's session (FR-04-08)")
     d0{"Valid signed-in session?"}
     s1("Deny the request and prompt the reader<br/>to sign in with a library card (FR-03-18)")
@@ -68,7 +70,9 @@ swimlane-beta TB
     a1("AI Service: find matching catalogue books<br/>and compose the reply (FR-03-09)")
   end
 
-  start --> m0 --> r1 --> mS --> s0 --> d0
+  start --> m0 --> r1 --> mS --> dN
+  dN -->|"[No: network or server failure]"| s8 --> m2
+  dN -->|"[Yes]"| s0 --> d0
   d0 -->|"[No]"| s1 --> d1
   d1 -->|"[Yes]"| c1
   c1 -->|"[Signed in]"| mS
@@ -103,12 +107,18 @@ Reading notes:
   They back the usage-flow arrows UC-08 to UC-01 and UC-08 to UC-03.
 - v1.4 adds `r2`: a card of an online book opens the book on the existing OPAC Book Detail, where the
   reader opens or downloads it. The platform does not see that step (D42).
+- v1.5 adds `dN` / `s8` (D74, D92): when the message cannot reach the system (network or server failure), the
+  screen keeps the typed question and shows MSG-20 with «Thử lại» (FR-04-20); nothing is saved. This is not the
+  AI-unavailable message `s4`, which is only for a failure of the AI Service itself (FR-03-17). The reader then
+  chooses again in `d4` («Thử lại» is "[Send another message]" with the same text).
 
 ## 2. Node trace
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | r1 | Action (Reader) | Send an inquiry message to the chatbot | FR-03-09 |
+| dN | Decision | Did the message reach the system? | FR-04-20 |
+| s8 | Action | Keep the typed question and show that it could not be sent, with «Thử lại» (MSG-20) | FR-04-20 |
 | s0 | Action | Check the reader's session | FR-04-08 |
 | d0 | Decision | Valid signed-in session? | FR-03-18, FR-04-08 |
 | s1 | Action | Deny the request and prompt the reader to sign in with a library card | FR-03-18 |
@@ -134,6 +144,7 @@ Reading notes:
 | Branch | Given | When | Then |
 |---|---|---|---|
 | c1 [Huỷ] → stopC | the reader is not signed in | they send a chatbot message, choose «Đăng nhập», then «Huỷ» on S-F00-01 | they are back on S-F03-06 with the typed message kept; the modal does not show again by itself (D64) |
+| dN [No: network or server failure] | the reader's phone has lost its connection | the signed-in reader sends "books about supply chains" | nothing is saved; the question stays in the field and MSG-20 shows with «Thử lại» (D74, D92) |
 | d0 [No] → d1 [No] | the reader is not signed in | they send "books about supply chains" and decline to sign in | the message is not sent; a prompt to sign in with a library card is shown |
 | d0 [No] → d1 [Yes] | the reader is not signed in | they send the message and sign in with card 0012345 | the session is checked again and the message goes on by itself, without sending it again |
 | d0 [Yes] → d2 [No] | the AI Service does not answer within 10 seconds | the signed-in reader sends "books about supply chains" | the message is saved; a notice says AI search is temporarily unavailable and suggests the format filter |
@@ -186,4 +197,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-08).
 | v1.3: sign-in returns through merge `mS` after `r1`, so the message continues (D1) | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.4: `r2` and `stop5` added for an online book; the new action cites one FR | Pass (checked by script) | AI assistant | 2026-11-23 |
+| v1.5 (D74, D92): decision `dN` and action `s8` added; `dN` has guards on both flows; `s8` joins `m2` | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

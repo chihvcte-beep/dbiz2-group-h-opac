@@ -12,7 +12,7 @@
 | FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Activity diagram | [AD-UC-13](../activity/ad-uc-13.md) |
 | Redrawn from | `User Review Reporting Flow-2026-10-12-035252.pdf` |
-| Version / status | v2.3 · Draft |
+| Version / status | v2.4 · Draft |
 
 ## 1. Diagram
 
@@ -35,7 +35,13 @@ sequenceDiagram
   S->>W: Open the staff page (FR-04-08)
   W->>B: Check the staff session and role (FR-04-08)
   B->>LIS: Check the staff account and role again (FR-04-23)
-  LIS-->>B: Return the account and role (FR-04-23)
+  alt The internal system answers
+    LIS-->>B: Return the account and role (FR-04-23)
+  else The internal system does not answer
+    B-->>W: Keep the staff session and do not do the action (FR-04-23)
+    W-->>S: Show MSG-04 with «Thử lại» (FR-04-23)
+    Note over S,B: The flow stops here, staff try again from the same screen (D84)
+  end
   opt No valid staff session, or the staff role is gone
     B->>B: End the staff session if there is one (FR-04-23)
     B-->>W: Deny the request (FR-04-08)
@@ -109,3 +115,4 @@ sequenceDiagram
 - v2.1 (23/11/2026): staff handle one reported review after another (`loop`, AD-UC-13 d5).
 - v2.2 (03/12/2026): the list shows the current text and «Đã sửa» for a review edited after it was reported (D77, AD-UC-13 v1.6).
 - v2.3 (03/12/2026): the staff role is checked again in the internal system on every opening and before every staff action, and a withdrawn role ends the session (FR-04-23, D84, AD-UC-13 v1.7).
+- v2.4 (03/12/2026): when the internal system does not answer the role check, the session is kept, the action is not done and MSG-04 shows (FR-04-23, D84; AD-UC-13 v1.8 `s13`).

@@ -1,6 +1,6 @@
 /* =========================================================================
    Group H Library Core System — design tokens and component styles
-   Source of truth: docs/external-design/ui-conventions.md v0.14, sections 3 and 6.
+   Source of truth: docs/external-design/ui-conventions.md v0.16, sections 3 and 6.
    Rule: a colour, size or font is written ONLY in the :root block below.
    Every component rule uses var(--…). Class names = component names of
    section 3 in kebab-case.

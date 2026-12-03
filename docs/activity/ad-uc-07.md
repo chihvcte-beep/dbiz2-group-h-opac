@@ -14,7 +14,7 @@
 | Failure end state | An update fails the check: it is rejected, the saved data stays unchanged and an error message is shown (FR-03-22). Or the reader chose not to sign in. |
 | FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08; FR-04-01 through the call to UC-11 |
 | Business rules applied | Reading status is Reading or Finished; progress is between 0 and 100 percent (FR-03-04). A failed update keeps the saved data (FR-03-22). Progress is entered by hand in release 1 (W0 Table 3). History entries are added automatically for borrowed books of library card accounts (FR-03-03) and for online books opened by signed-in readers (FR-03-02). The loan records are read, never written (W0 Table 4). |
-| Version / status | v1.3 · Draft |
+| Version / status | v1.4 · Draft |
 | Author | Owner D (F-03) |
 
 ## 1. Diagram
@@ -52,7 +52,9 @@ swimlane-beta TB
     d0{"Valid session?"}
     s1("Deny access (FR-04-08)")
     s2("Retrieve the reader's Reading history & preferences (FR-03-01)")
+    dH{"Does the reader have any history entry?"}
     s3("Display the reading history with reading status (FR-03-01)")
+    s14("Display that there is no reading history yet,<br/>with the reading preferences (FR-03-01)")
     m1{" "}
     s4("Check that the status is Reading or Finished<br/>and the progress is between 0 and 100 percent (FR-03-04)")
     d3{"Does the update pass the check?"}
@@ -81,7 +83,9 @@ swimlane-beta TB
   c1 -->|"[Signed in]"| m0
   c1 -->|"[Huỷ]"| stopC
   d1 -->|"[No]"| stop1
-  d0 -->|"[Yes]"| s2 --> s3 --> m1
+  d0 -->|"[Yes]"| s2 --> dH
+  dH -->|"[Yes]"| s3 --> m1
+  dH -->|"[No]"| s14 --> m1
   m1 --> d2
   d2 -->|"[Update reading status and progress]"| r2 --> s4 --> d3
   d3 -->|"[Yes]"| s5 --> s6 --> m1
@@ -113,6 +117,8 @@ Reading notes:
   before choosing Finish. `me` gathers both kinds of rejected update into one error action (`s10`),
   which returns to `m1`: a rejected update does not end the activity.
 - The loop `d5 [Yes] → s12 → mg` handles one borrow record at a time.
+- v1.4 adds `dH` / `s14`: a reader with no history entry yet sees the Empty state MSG-13 «Chưa có lịch sử đọc
+  nào…» (D24) and can still set reading preferences, so the flow goes on to `m1` and `d2`.
 - v1.1 adds `t1`, `s11`, `d5`, `s12`, `e1` and `s13`, so the diagram now covers all six FRs whose
   W1 source trace names UC-07.
 
@@ -128,7 +134,9 @@ Reading notes:
 | c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-02, the action is not done and is not asked again (D64) | FR-04-01 |
 | s2 | Action | Retrieve the reader's Reading history & preferences | FR-03-01 |
+| dH | Decision | Does the reader have any history entry? | FR-03-01 |
 | s3 | Action | Display the reading history with reading status | FR-03-01 |
+| s14 | Action | Display that there is no reading history yet (MSG-13), with the reading preferences | FR-03-01 |
 | d2 | Decision (Reader) | What does the reader do? | FR-03-04, FR-03-05 |
 | r2 | Action (Reader) | Submit the reading status and progress of a book | FR-03-04 |
 | s4 | Action | Check that the status is Reading or Finished and the progress is between 0 and 100 percent | FR-03-04 |
@@ -155,7 +163,8 @@ Reading notes:
 | c1 [Huỷ] → stopC | the reader is not signed in | they open Lịch sử đọc, choose «Đăng nhập» in the modal, then «Huỷ» on S-F00-01 | they are back on S-F03-02 in the sign-in-required state (D68); the modal does not show again by itself (D64) |
 | d0 [No] → d1 [No] | the reader is not signed in | they open reading history and decline to sign in | access is denied; nothing is shown |
 | d0 [No] → d1 [Yes] | the reader is not signed in | they sign in with card 0012345 | the session is checked again and the reading history is shown |
-| d0 [Yes] | the signed-in reader has 3 history entries | they open reading history | the 3 entries are shown with their reading status |
+| d0 [Yes] → dH [Yes] | the signed-in reader has 3 history entries | they open reading history | the 3 entries are shown with their reading status |
+| dH [No] | the signed-in reader has never borrowed or opened a book | they open reading history | MSG-13 «Chưa có lịch sử đọc nào. Sách bạn mượn hoặc đọc trực tuyến sẽ tự động xuất hiện tại đây.» is shown, and the preferences can still be set |
 | d2 [Update reading status and progress] → d3 [Yes] | "Principles of Economics" is in the history as Reading, 20 percent | the reader submits Reading, 65 percent | the entry shows Reading, 65 percent |
 | d3 [No] | the same entry is Reading, 20 percent | the reader submits progress 120 percent | the update is rejected, the entry stays at 20 percent and an error message is shown |
 | d2 [Update reading preferences] → d4 [Yes] | the reader has no preferences | they choose the subjects Economics and Marketing | the preferences are saved and shown |
@@ -184,6 +193,7 @@ screen.
 | Sign in now? (d1) | S-F03-02 (modal M-F00-01 "Sign in to continue?") |
 | Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-02; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
 | What does the reader do? (d2), Submit the reading status and progress of a book (r2), Submit updated reading preferences (r3) | S-F03-02 |
+| See that there is no reading history yet (s14) | S-F03-02 (Empty state, MSG-13) |
 | See the updated reading history or preferences (s6, s9) | S-F03-02 (success state) |
 | See the error message (s10) | S-F03-02 (error state, saved data kept) |
 
@@ -205,4 +215,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-07).
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.3: entry from «Sở thích» on S-F03-07 added to section 5; diagram unchanged | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
+| v1.4: decision `dH` and action `s14` (empty history, MSG-13, D24); guards on both `dH` flows; `s14` joins `m1` | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

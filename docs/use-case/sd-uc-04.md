@@ -12,7 +12,7 @@
 | FRs covered | FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22, FR-04-08 |
 | Activity diagram | [AD-UC-04](../activity/ad-uc-04.md) |
 | Redrawn from | `User Review Interaction Flow-2026-10-12-032334.png` · `Book Review API Interaction-2026-10-12-032039.png` |
-| Version / status | v2.2 · Draft |
+| Version / status | v2.3 · Draft |
 
 ## 1. Diagram
 
@@ -62,10 +62,13 @@ sequenceDiagram
   else Requested action: edit
     B->>RDB: Read the review's owner and state (FR-02-03)
     RDB-->>B: Return the owner and state (FR-02-03)
-    alt Not the reader's own review, or the review was removed
+    alt Not the reader's own review
       B-->>W: Reject the action (FR-02-11)
       W-->>R: Show an error message (FR-02-11)
-    else Reader's own review
+    else Reader's own review, removed by staff
+      B-->>W: Reject the action: removed by the library (FR-02-11)
+      W-->>R: Show MSG-19 "removed by the library" (FR-02-11)
+    else Reader's own, still published review
       B->>B: Check the edited text with the same rules (FR-02-03)
       alt Text fails the check
         B-->>W: Reject the action (FR-02-11)
@@ -89,12 +92,15 @@ sequenceDiagram
       R->>W: Confirm the deletion (FR-02-04)
     end
     W->>B: Delete own review (FR-02-04)
-    B->>RDB: Read the review's owner (FR-02-04)
-    RDB-->>B: Return the owner (FR-02-04)
+    B->>RDB: Read the review's owner and state (FR-02-04)
+    RDB-->>B: Return the owner and state (FR-02-04)
     alt Not the reader's own review
       B-->>W: Reject the action (FR-02-11)
       W-->>R: Show an error message (FR-02-11)
-    else Reader's own review
+    else Reader's own review, removed by staff
+      B-->>W: Reject the action: removed by the library (FR-02-11)
+      W-->>R: Show MSG-19 "removed by the library" (FR-02-11)
+    else Reader's own, still published review
       B->>RDB: Remove the review from public display and close its open reports (FR-02-04)
       RDB-->>B: Confirm (FR-02-04)
       B-->>W: Return confirmation and updated review list (FR-02-12)
@@ -111,3 +117,4 @@ sequenceDiagram
 - v2.1 (23/11/2026): the reader chooses the action before the session check, so it continues by itself after sign-in (D1, AD-UC-04 v1.3).
 - v2.1 (23/11/2026): the system then follows the requested action (`alt`, AD-UC-04 `d8`) and sets the name shown on the review (FR-02-22).
 - v2.2 (03/12/2026): editing a reported review keeps its reports open and marks it as edited; a removed review cannot be edited; deleting closes the open reports (D73, D77; AD-UC-04 v1.4).
+- v2.3 (03/12/2026): an edit or delete of the reader's own review that staff removed gets its own answer, MSG-19 (D90). The sign-in link for a signed-out author (D88) needs no message here: it is the "Sign in to continue?" prompt and SD-UC-11.

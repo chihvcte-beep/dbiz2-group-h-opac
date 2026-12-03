@@ -12,7 +12,7 @@
 | FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Activity diagram | [AD-UC-10](../activity/ad-uc-10.md) |
 | Redrawn from | `QR Code Label Printing-2026-10-12-033525.png` |
-| Version / status | v2.4 · Draft |
+| Version / status | v2.5 · Draft |
 
 ## 1. Diagram
 
@@ -35,7 +35,13 @@ sequenceDiagram
   S->>W: Open the staff page (FR-04-08)
   W->>B: Check the staff session and role (FR-04-08)
   B->>LIS: Check the staff account and role again (FR-04-23)
-  LIS-->>B: Return the account and role (FR-04-23)
+  alt The internal system answers
+    LIS-->>B: Return the account and role (FR-04-23)
+  else The internal system does not answer
+    B-->>W: Keep the staff session and do not do the action (FR-04-23)
+    W-->>S: Show MSG-04 with «Thử lại» (FR-04-23)
+    Note over S,B: The flow stops here, staff try again from the same screen (D84)
+  end
   opt No valid staff session, or the staff role is gone
     B->>B: End the staff session if there is one (FR-04-23)
     B-->>W: Deny the request (FR-04-08)
@@ -178,3 +184,4 @@ sequenceDiagram
 - v2.2 (23/11/2026): one QR code per title, reprint from the «Đã in nhãn» filter with no shelf location (FR-02-25, D40), and 24 labels per A4 page with further pages when needed (D41).
 - v2.3 (23/11/2026): the sheet is shown in the preview and printed with the browser print dialog, not as a PDF file.
 - v2.4 (03/12/2026): the staff role is checked again in the internal system on every opening and before every staff action, and a withdrawn role ends the session (FR-04-23, D84); a book back in the catalogue keeps its QR code (D83).
+- v2.5 (03/12/2026): when the internal system does not answer the role check, the session is kept, the action is not done and MSG-04 shows (FR-04-23, D84; AD-UC-10 v1.9 `s22`).

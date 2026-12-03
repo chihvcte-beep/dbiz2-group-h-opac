@@ -14,7 +14,7 @@
 | Failure end state | Nothing is saved: the text failed the check or the review is not the reader's own (error message, FR-02-11); or the reader cancelled the deletion; or the reader chose not to sign in. |
 | FRs covered | FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22, FR-04-08; FR-04-01 through the call to UC-11 |
 | Business rules applied | Review text is not empty, at most 2,000 characters, plain text (FR-02-01, FR-02-03). A reader edits or deletes only their own review, and a review removed from public display can no longer be edited (FR-02-03, FR-02-04, FR-02-11, D77). Editing a reported review keeps its open reports open and marks it as edited after it was reported (FR-02-03, D77); deleting it closes its open reports (FR-02-04, D73). Deletion needs a confirmation (FR-02-04). For each review the reader chooses to post under the full name on the library card or as «Bạn đọc ẩn danh» (FR-02-22). Review actions need a signed-in reader (FR-04-08). A review action asked for before sign-in is kept: after sign-in it continues by itself; if the reader cancels sign-in it is still waiting, with the text kept on screen (D1). |
-| Version / status | v1.4 · Draft |
+| Version / status | v1.5 · Draft |
 | Author | Owner C (F-02) |
 
 ## 1. Diagram
@@ -40,7 +40,13 @@ swimlane-beta TB
     d1{"Sign in now?"}
     c1[["Sign in (UC-11) (FR-04-01)"]]
     stopC@{ shape: fr-circ }
+    mD{" "}
     d2{"Which action?"}
+    r8("Ask to sign in to edit or delete own review (FR-04-08)")
+    d10{"Sign in now?"}
+    c2[["Sign in (UC-11) (FR-04-01)"]]
+    stop5@{ shape: fr-circ }
+    stopC2@{ shape: fr-circ }
     r6("Choose to post under own name or anonymously (FR-02-22)")
     r2("Submit a new review text (FR-02-01)")
     r7("Choose to show own name or post anonymously (FR-02-22)")
@@ -75,11 +81,17 @@ swimlane-beta TB
     s9("Show the reviewer as the full name<br/>or «Bạn đọc ẩn danh» (FR-02-22)")
     m2{" "}
     s8("Show a confirmation and the<br/>updated review list of the book (FR-02-12)")
+    s11("Show «Sửa» and «Xoá đánh giá»<br/>on the reader's own review (FR-02-03)")
     stop3@{ shape: fr-circ }
     stop4@{ shape: fr-circ }
   end
 
-  start --> r1 --> d2
+  start --> r1 --> mD --> d2
+  d2 -->|"[Sign in to edit or delete] (signed-out reader)"| r8 --> d10
+  d10 -->|"[No]"| stop5
+  d10 -->|"[Yes]"| c2
+  c2 -->|"[Huỷ]"| stopC2
+  c2 -->|"[Signed in]"| s11 --> mD
   d2 -->|"[Write]"| r6 --> r2 --> m0
   d2 -->|"[Edit] (signed-in author only)"| r7 --> r3 --> m0
   d2 -->|"[Delete] (signed-in author only)"| r4 --> m0
@@ -118,6 +130,10 @@ Reading notes:
   checked again; **[Huỷ]** ends the flow at `stopC`.
 - «Sửa» and «Xoá đánh giá» show only to the signed-in author (D65), so `[Edit]` and `[Delete]` are chosen only
   by a signed-in reader; a signed-out reader reaches `d0 [No]` only through `[Write]`.
+- v1.5 (D88): a signed-out reader who wants to edit or delete an own review chooses the Text link «Đăng nhập để sửa
+  hoặc xoá đánh giá của bạn» (`r8`), which opens M-F00-01 (`d10`). After sign-in (`c2` [Signed in]) the page shows
+  «Sửa» and «Xoá đánh giá» on the reader's own review (`s11`) and the reader chooses again in `d2` through the merge
+  `mD`. No action is pending here, so nothing continues by itself.
 - The pending action is kept (D1). After the code is accepted the reader is back on the screen
   where sign-in started and the action already chosen in `d2` continues by itself: the flow
   re-enters at `m0` and the system decision `d8` takes that action, so the reader does not choose
@@ -146,6 +162,10 @@ Reading notes:
 | c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F02-01 / S-F02-02, the action is not done and is not asked again (D64) | FR-04-01 |
 | d2 | Decision (Reader) | Which action? | FR-02-01, FR-02-03, FR-02-04 |
+| r8 | Action (Reader) | Ask to sign in to edit or delete own review (Text link, D88) | FR-04-08 |
+| d10 | Decision (Reader) | Sign in now? (M-F00-01) | FR-04-08 |
+| c2 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| s11 | Action | Show «Sửa» and «Xoá đánh giá» on the reader's own review | FR-02-03 |
 | d8 | Decision | Which action was requested? | FR-02-01, FR-02-03, FR-02-04 |
 | r6 | Action (Reader) | Choose to post under own name or anonymously | FR-02-22 |
 | r2 | Action (Reader) | Submit a new review text | FR-02-01 |
@@ -178,13 +198,15 @@ Reading notes:
 | d0 [No] → d1 [Yes] | the reader is not signed in | they submit a review and sign in with card 0012345 | the session is checked again and the review is posted without submitting it again |
 | d0 [No] → d1 [Yes] (pending action) | the reader is not signed in and has typed a 350-character review | they choose «Đăng đánh giá» and sign in with card 0012345 | they are back on the same screen and the review is posted without typing it again; a confirmation and the updated list are shown |
 | d1 [Yes] → sign-in cancelled | the reader is not signed in and has typed a review | they choose «Đăng đánh giá», then «Huỷ» on the sign-in screen | they are back on the same screen with the text kept; nothing is saved until they choose «Đăng đánh giá» again, which asks them to sign in again (D64) |
-| d2 [Edit] / [Delete] hidden | the reader is not signed in and wrote review #88 earlier | they open the review list | #88 shows without «Sửa» and «Xoá đánh giá» (D65) |
+| d2 [Edit] / [Delete] hidden | the reader is not signed in and wrote review #88 earlier | they open the review list | #88 shows without «Sửa» and «Xoá đánh giá» (D65); the Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn» shows under the review editor (D88) |
+| d2 [Sign in to edit or delete] → d10 [Yes] → c2 [Signed in] | the reader is not signed in and wrote review #88 earlier | they choose the link and sign in with card 0012345 | they are back on the same book page and #88 shows «Sửa» and «Xoá đánh giá» (D88) |
+| d10 [No] / c2 [Huỷ] | the reader is not signed in | they choose the link, then «Để sau» or «Huỷ» | they stay on the same page; nothing changes |
 | d2 [Write] → d0 [Yes] → d8 [Write] → d3 [Yes] | a signed-in reader | they submit a 350-character plain-text review | the review is saved for that book and reader; a confirmation and the updated list are shown |
 | d3 [Yes] (anonymous) | a signed-in reader | they tick «Đăng ẩn danh» and submit a review | the review is saved and shown under «Bạn đọc ẩn danh» |
 | d3 [No] | a signed-in reader | they submit a review of 2,001 characters | nothing is saved and an error message says the text is too long |
 | d8 [Edit] → d4 [Yes] → d5 [Yes] | the reader owns review #88 on the book | they submit a new 500-character text | review #88 shows the new text, still on the same book; a confirmation is shown |
 | d4 [No] | review #91 belongs to another reader | the reader sends an edit for #91 | nothing changes and an error message is shown |
-| d4 [No] (removed) | the reader's review #88 was removed by staff while their old page stayed open | they send an edit for #88 | nothing changes and an error message is shown; #88 stays hidden (D77) |
+| d4 [No] (removed) | the reader's review #88 was removed by staff while their old page stayed open | they send an edit for #88 | nothing changes and MSG-19 «Đánh giá này đã bị thư viện gỡ nên bạn không sửa hoặc xoá được nữa.» is shown; #88 stays hidden (D77, D90) |
 | d5 [Yes] → d9 [Yes] | the reader owns review #95, which has 1 open report | they submit a new text | #95 shows the new text; the report stays open and staff see #95 with «Đã sửa» (D77) |
 | d5 [Yes] → d9 [No] | the reader owns review #88, which has no report | they submit a new text | #88 shows the new text; nothing is marked |
 | d5 [No] | the reader owns review #88 | they submit an empty text | review #88 keeps its old text and an error message is shown |
@@ -207,6 +229,7 @@ Filled in during Lesson 8, from the Screen List.
 |---|---|
 | Request a review action on a book (r1), Which action? (d2) | S-F02-01 (or S-F02-02 when reached by QR, UC-06) |
 | Sign in now? (d1) | S-F02-01 / S-F02-02 (modal M-F00-01 "Sign in to continue?") |
+| Ask to sign in to edit or delete own review (r8), Sign in now? (d10), Sign in (UC-11) (c2) | S-F02-01 / S-F02-02 (Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn», D88) → M-F00-01 → S-F00-01 → S-F00-02 → back to S-F02-01 / S-F02-02 |
 | Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F02-01 / S-F02-02, where the pending action continues; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`), with the typed text kept (D64) |
 | Choose to post under own name or anonymously (r6, r7) | S-F02-01 / S-F02-02 (Checkbox «Đăng ẩn danh») |
 | Submit a new review text (r2), Submit an edited text of own review (r3), Choose own review to delete (r4) | S-F02-01 / S-F02-02 (review panel) |
@@ -234,4 +257,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-04).
 | v1.3: action chosen before the session check so it continues after sign-in (D1), `d8`, FR-02-22 (`r6`, `r7`, `s9`) | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.4: decision `d9`, action `s10`, merge `m4` added (D77); `s6` and `d4` reworded (D73, D77); `d9` has guards on both flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
+| v1.5: branch `[Sign in to edit or delete]` (`r8`, `d10`, `c2`, `s11`, merge `mD`) added (D88); MSG-19 for a removed review at `d4` / `d7` (D90); guards on all new flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

@@ -14,7 +14,7 @@
 | Failure end state | No reported reviews are waiting (FR-02-19), or staff cannot sign in (wrong account or no staff role) and stop trying. |
 | FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Business rules applied | Removal needs a confirmation (FR-02-10). Every review removal and every successful staff sign-in writes an audit entry (FR-04-12; D30). A dismissed review stays public and leaves the reported list (FR-02-20). The list shows the current text of each review and «Đã sửa» when its author edited it after it was reported; staff judge the current text (FR-02-14, D77). Staff judge whether a review breaks the rules (`d3`) against exactly the three criteria shown to readers in the hint under the review field on S-F02-01 and S-F02-02 (MSG-14): no offensive language, no advertising, no personal information (D20); the system does not judge content. The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21, D7), or when a role check finds that the staff role has been withdrawn (FR-04-23, D84). |
-| Version / status | v1.7 · Draft |
+| Version / status | v1.8 · Draft |
 | Author | Owner C (F-02) |
 
 ## 1. Diagram
@@ -57,6 +57,8 @@ swimlane-beta TB
     s0("Check the staff session, and the staff role again<br/>in the internal library accounts (FR-04-23)")
     d0{"Valid staff session and role?"}
     s1("End the staff session if there is one, deny the<br/>request and show the staff sign-in (FR-04-08)")
+    s13("Keep the staff session, do not do the action<br/>and show that the page could not load (FR-04-23)")
+    stop5@{ shape: fr-circ }
     s8("Verify the account and the staff role<br/>against the internal library accounts (FR-04-07)")
     d6{"Valid account with the staff role?"}
     s9("Reject the sign-in and show an error message (FR-04-18)")
@@ -77,6 +79,7 @@ swimlane-beta TB
   end
 
   start --> a0 --> s0 --> d0
+  d0 -->|"[Internal system does not answer]"| s13 --> stop5
   d0 -->|"[No]"| s1 --> m0 --> a2 --> s8 --> d6
   d6 -->|"[No]"| s9 --> d1
   d1 -->|"[Yes]"| m0
@@ -117,6 +120,8 @@ Reading notes:
   does in AD-UC-11 `s8`. A rejected sign-in writes none.
 - `s0` asks the internal library accounts again before every staff action (remove, dismiss); it is
   drawn once, at the start. When the staff role has been withdrawn, `s1` ends the session (FR-04-23, D84).
+  When the internal library accounts do not answer, `s13` keeps the session, does not do the action and
+  shows MSG-04 with «Thử lại» (FR-04-23, D84).
 - The staff session does not end by time (D7). Sign out (`d7`, `a6`, `s11`) is drawn once, when
   staff stop handling reviews; «Đăng xuất» is on every staff screen, so staff can sign out at any
   time (FR-04-21).
@@ -128,6 +133,7 @@ Reading notes:
 | a0 | Action (Staff) | Open the staff page | FR-04-08 |
 | s0 | Action | Check the staff session, and the staff role again in the internal library accounts; repeated before every staff action (D84) | FR-04-23 |
 | d0 | Decision | Valid staff session and role? | FR-04-08, FR-04-23 |
+| s13 | Action | Keep the staff session, do not do the action and show that the page could not load (MSG-04) | FR-04-23 |
 | s1 | Action | End the staff session if there is one, deny the request and show the staff sign-in | FR-04-08 |
 | a2 | Action (Staff) | Sign in with the internal library account | FR-04-07 |
 | s8 | Action | Verify the account and the staff role against the internal library accounts | FR-04-07 |
@@ -161,6 +167,7 @@ Reading notes:
 | d0 [No] → d6 [Yes] | the staff member is not signed in | they open the staff page and sign in with internal account "staff.lan", which has the staff role | a staff session starts, an audit entry "staff.lan, staff sign-in, time" is written and the staff page opens; they can open the reported reviews |
 | d6 [No] → d1 [Yes] | the staff member is not signed in | they enter a wrong password for "staff.lan", then the right one | the first try is rejected with an error message; the second try opens the staff page |
 | d6 [No] → d1 [No] | internal account "lib.reader" exists but has no staff role | they sign in with it and then give up | the sign-in is rejected with an error message; no audit entry is written; the staff page does not open |
+| d0 [Internal system does not answer] | "staff.lan" is signed in and the internal library accounts do not answer | they confirm the removal of #91 | #91 stays public, the staff session is kept and MSG-04 shows with «Thử lại» (D84) |
 | d0 [Yes] → d2 [No] | no review has an open report | signed-in staff open the reported reviews | a message says no reported reviews are waiting |
 | d2 [Yes] | reviews #91 and #95 have open reports | signed-in staff open the reported reviews | #91 and #95 are listed |
 | d2 [Yes] (edited) | the author of #95 edited it after it was reported | staff open the reported reviews | #95 shows its new text and «Đã sửa» after the date; its report is still open (D77) |
@@ -220,4 +227,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-13).
 | Renders after v1.5 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.6 (D77): `s4` reworded, test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.7 (D84): `s0`, `s1` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
+| v1.8 (D84): `d0` third guard [Internal system does not answer] → `s13` → `stop5` | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

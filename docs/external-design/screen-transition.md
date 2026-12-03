@@ -1,6 +1,6 @@
 # Screen Transition Diagram: Group H Library Core System
 
-Product: Group H Library Core System · Version v1.3 · Date 2026-11-23 (v1.2 2026-11-23, v1.1 2026-11-22, v1.0 2026-11-08) · Screen IDs from [screen-list.md](screen-list.md)
+Product: Group H Library Core System · Version v1.4 · Date 2026-12-03 (v1.3 2026-11-23, v1.2 2026-11-23, v1.1 2026-11-22, v1.0 2026-11-08) · Screen IDs from [screen-list.md](screen-list.md)
 
 One diagram per actor. The Reader sees 11 product screens (fewer than 15), so the Reader has one
 diagram; On-site Staff see 4 screens and have their own diagram.
@@ -48,42 +48,42 @@ flowchart LR
   eBD -->|"chooses Reviews"| S02_01
   S02_01 -->|"next page; writes, edits or deletes own review (confirms delete in dialog)"| S02_01
   S02_01 -->|"chooses Report on a review, confirms in dialog"| S02_01
-  S02_01 -->|"review action or Report without a session, chooses Sign in in dialog"| S00_01
+  S02_01 -->|"writes a review or Report without a session, or chooses Đăng nhập để sửa hoặc xoá đánh giá của bạn; then Sign in in dialog"| S00_01
   S02_01 -->|"back"| eBD
 
   eQR --> S02_02
   S02_02 -->|"loads more reviews; writes, edits or deletes own review (confirms delete in dialog)"| S02_02
-  S02_02 -->|"review action without a session, chooses Sign in in dialog"| S00_01
+  S02_02 -->|"writes a review without a session, or chooses Đăng nhập để sửa hoặc xoá đánh giá của bạn; then Sign in in dialog"| S00_01
   S02_02 -->|"chooses View this book on the OPAC"| eBD
   S02_02 -->|"[QR code linked to no book] chooses Về OPAC"| eMenu
 
   ePA -->|"chooses Reading history"| S03_02
   S03_02 -->|"submits reading status and progress, or preferences"| S03_02
-  S03_02 -->|"opened without a session, chooses Sign in in dialog"| S00_01
+  S03_02 -->|"opened without a session, chooses Sign in in dialog (or Đăng nhập in the Sign-in required state)"| S00_01
   S03_02 -->|"back, when opened from the personal area"| ePA
   S03_02 -->|"back, when opened from recommendations"| S03_07
 
   ePA -->|"chooses Saved books"| S03_03
   S03_03 -->|"removes a saved book"| S03_03
-  S03_03 -->|"opened without a session, chooses Sign in in dialog"| S00_01
+  S03_03 -->|"opened without a session, chooses Sign in in dialog (or Đăng nhập in the Sign-in required state)"| S00_01
   S03_03 -->|"back"| ePA
 
   eMenu -->|"chooses Ask the library chatbot"| S03_06
   S03_06 -->|"sends a message [signed in]"| S03_06
   S03_06 -->|"sends a message without a session, chooses Sign in in dialog"| S00_01
-  S03_06 -->|"[AI search unavailable] chooses Use the format filter"| S03_01
+  S03_06 -->|"[AI search unavailable] chooses Lọc theo hình thức"| S03_01
   S03_06 -->|"opens a book card"| eBD
   S03_06 -->|"back"| eMenu
 
   eMenu -->|"chooses Recommended for you"| S03_07
-  S03_07 -->|"opened without a session, chooses Sign in in dialog"| S00_01
+  S03_07 -->|"opened without a session, chooses Sign in in dialog (or Đăng nhập in the Sign-in required state)"| S00_01
   S03_07 -->|"chooses Sở thích (any time), or Set your preferences [no reading data yet]"| S03_02
   S03_07 -->|"opens a recommended book"| eBD
   S03_07 -->|"back"| eMenu
 
   eMenu -->|"chooses Sign in"| S00_01
-  S00_01 -->|"submits card number [card number not found]"| S00_01
-  S00_01 -->|"submits card number [card number found]"| S00_02
+  S00_01 -->|"submits card number [card rejected: not found, expired, locked or no email]"| S00_01
+  S00_01 -->|"submits card number [card accepted]"| S00_02
   S00_02 -->|"submits a wrong OTP [fewer than 5 attempts]"| S00_02
   S00_02 -->|"requests a new OTP"| S00_02
   S00_02 -->|"back"| S00_01
@@ -98,8 +98,11 @@ flowchart LR
 ```
 
 Main task "find where a physical book is": OPAC Book Detail → S-F01-01 (floor, room and shelf code)
-→ S-F01-02 (room on the map): 2 screens. The longest signed-out task, writing a review, is
-S-F02-01 → S-F00-01 → S-F00-02 → back to S-F02-01: 3 screens.
+→ S-F01-02 (room on the map): 2 screens. Counting product screens only (modals and OPAC pages are not
+screens; a screen visited twice counts once), every signed-in reader task takes at most 2 screens
+(screen review 03/12/2026). A signed-out task adds the two sign-in screens: writing, reporting, editing or
+deleting a review is S-F02-01 → S-F00-01 → S-F00-02 → back to S-F02-01: 3 screens. A signed-out author reaches
+«Sửa» and «Xoá đánh giá» through the link «Đăng nhập để sửa hoặc xoá đánh giá của bạn» on S-F02-01 or S-F02-02 (D88).
 
 Sign-in return rule (L8-01, D1), drawn once per origin screen: the eight "[OTP accepted]" arrows are one rule.
 The reader returns to the screen where sign-in started (from the OPAC main menu: back to the menu), and
@@ -119,8 +122,8 @@ OPAC" (D5). When the QR code is linked to no book there is no book to open, so t
 possible at any time, not only before there is reading data (D10b). Back on S-F03-01 returns to where
 the filter was opened: the OPAC results, or S-F03-06 when AI search was unavailable (D35).
 
-Sign in (AD-UC-11), moves and states: card number found → S-F00-02 (move). Card number not found →
-error state of S-F00-01. Wrong OTP with fewer than 5 attempts → "code incorrect" state of S-F00-02,
+Sign in (AD-UC-11), moves and states: card accepted → S-F00-02 (move). Card rejected (not found,
+expired, locked or without an email) → error state of S-F00-01 with the one message MSG-17 (D82). Wrong OTP with fewer than 5 attempts → "code incorrect" state of S-F00-02,
 the reader enters it again. Code expired or already used, 5th wrong attempt, or OTP email not sent →
 rejection state of S-F00-02 with **Request a new OTP**, which stays on S-F00-02 (new code sent). The
 reader who does not ask for a new OTP leaves by Cancel (return rule above).
@@ -205,7 +208,8 @@ Conventions:
 - [x] Every arrow label is a user action or a system event, never a screen name (58 Reader and 16 staff
       labels checked; the entry arrow from the QR scan carries no label). Re-checked 2026-11-22 after
       the three "chooses Đăng xuất" arrows and the new S-F03-07 → S-F03-02 label, and on 2026-11-23
-      after the two new Reader arrows and the three "[staff session no longer valid]" arrows.
+      after the two new Reader arrows and the three "[staff session no longer valid]" arrows. Re-checked
+      2026-12-03 after the v1.4 label changes (D82, D88, D68, D46); no arrow added or removed.
 - [x] Usage-flow paths: all 20 Reader arrows between use cases in [usage-flow.md](usage-flow.md) (3 of them dashed
       "not signed in") and the 2 staff arrows have a path (table below; flows joined, L8-22).
       UC-03, UC-08 and UC-09 → UC-01 pass through the existing OPAC Book Detail, and UC-07 → UC-09
@@ -235,12 +239,12 @@ Conventions:
 | Reader | UC-06 to UC-04 | Same screen: S-F02-02 "writes, edits or deletes own review"; delete confirms in M-F02-01-01 |
 | Reader | UC-05 to UC-04 | Same screen: S-F02-01 "writes, edits or deletes own review"; delete confirms in M-F02-01-01 |
 | Reader | UC-05 to UC-14 | Same screen: S-F02-01 "chooses Report on a review, confirms in dialog" (M-F02-01-02) |
-| Reader | UC-11 to UC-04 | S-F02-01 or S-F02-02 → S-F00-01 ("review action without a session, chooses Sign in in dialog") → S-F00-02 → the same screen ("[OTP accepted]") |
+| Reader | UC-11 to UC-04 | S-F02-01 or S-F02-02 → S-F00-01 ("writes a review … or chooses Đăng nhập để sửa hoặc xoá đánh giá của bạn; then Sign in in dialog") → S-F00-02 → the same screen ("[OTP accepted]"); edit and delete go through the link (D88) |
 | Reader | UC-11 to UC-14 | S-F02-01 → S-F00-01 ("Report without a session, chooses Sign in in dialog") → S-F00-02 → S-F02-01 ("[OTP accepted]") |
 | Reader | UC-11 to UC-07 | S-F03-02 → S-F00-01 ("opened without a session, chooses Sign in in dialog") → S-F00-02 → S-F03-02 ("[OTP accepted]"), direct return, not through the personal area |
 | Reader | UC-12 to UC-11 | S-F01-01 → S-F00-01 ("Save without a session, chooses Sign in in dialog" M-F00-01), or S-F03-03 → S-F00-01 ("opened without a session, chooses Sign in in dialog") |
-| Reader | UC-05 to UC-11 | S-F02-01 → S-F00-01 ("review action or Report without a session, chooses Sign in in dialog" M-F00-01) |
-| Reader | UC-06 to UC-11 | S-F02-02 → S-F00-01 ("review action without a session, chooses Sign in in dialog" M-F00-01) |
+| Reader | UC-05 to UC-11 | S-F02-01 → S-F00-01 ("writes a review or Report without a session, or chooses Đăng nhập để sửa hoặc xoá đánh giá của bạn; then Sign in in dialog" M-F00-01) |
+| Reader | UC-06 to UC-11 | S-F02-02 → S-F00-01 ("writes a review without a session, or chooses Đăng nhập để sửa hoặc xoá đánh giá của bạn; then Sign in in dialog" M-F00-01) |
 | On-site Staff | UC-10 to UC-13 | S-F02-03 → S-F04-01 ("back") → S-F02-04 ("chooses Reported reviews") |
 | On-site Staff | UC-13 to UC-10 | S-F02-04 → S-F04-01 ("back") → S-F02-03 ("chooses Print QR labels") |
 

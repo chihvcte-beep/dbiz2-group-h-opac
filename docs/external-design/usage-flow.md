@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Product | Group H Library Core System |
-| Version | v1.1 |
-| Date | 2026-11-23 (v1.0 2026-11-08) |
+| Version | v1.2 |
+| Date | 2026-12-03 (v1.1 2026-11-23, v1.0 2026-11-08); v1.2 adds the D88 sign-in link to the UC-11 → UC-04 path, diagrams unchanged |
 | Sources | W0 Table 1 (use case inventory); Use Case Diagram; Context Diagram; [activity-index.md](../activity/activity-index.md) and [ad-uc-01.md](../activity/ad-uc-01.md) to [ad-uc-14.md](../activity/ad-uc-14.md) |
 
 The product is an add-on to the library's existing OPAC. Existing OPAC pages (catalogue and search
@@ -135,7 +135,7 @@ flowchart LR
 |---|---|---|---|
 | 1 | UC-05 View book reviews | [ad-uc-05.md](../activity/ad-uc-05.md) | S-F02-01 |
 | 1 (alt) | UC-06 Access book information and reviews via QR code (physical books; reviews via UC-04) | [ad-uc-06.md](../activity/ad-uc-06.md) | S-F02-02 |
-| (if not signed in) | UC-11 Register and sign in (library card with email OTP) | [ad-uc-11.md](../activity/ad-uc-11.md) | S-F00-01, S-F00-02 (from modal "Sign in to continue?" on S-F02-01 or S-F02-02) |
+| (if not signed in) | UC-11 Register and sign in (library card with email OTP) | [ad-uc-11.md](../activity/ad-uc-11.md) | S-F00-01, S-F00-02 (from modal "Sign in to continue?" on S-F02-01 or S-F02-02; for edit or delete, opened by the link «Đăng nhập để sửa hoặc xoá đánh giá của bạn», D88) |
 | 2 | UC-04 Write, edit and delete own book reviews | [ad-uc-04.md](../activity/ad-uc-04.md) | S-F02-01, S-F02-02 (modal "Delete your review?") |
 | 2 (alt) | UC-14 Report a review that violates rules | [ad-uc-14.md](../activity/ad-uc-14.md) | S-F02-01 (modal "Report this review?") |
 

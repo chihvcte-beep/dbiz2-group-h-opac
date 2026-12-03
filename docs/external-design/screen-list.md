@@ -135,6 +135,8 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-01 | d3 | What does the reader do next? | S-F01-01 |
 | AD-UC-01 | r2 | Request the library map for the book's room | S-F01-01 → S-F01-02 |
 | AD-UC-01 | c1 | Save the book to my list (UC-12) | S-F01-01 ("Save to my list") |
+| AD-UC-01 | d6 | Save the book anyway? | S-F01-01 (shelf location unavailable, D89) |
+| AD-UC-01 | c2 | Save the book to my list (UC-12) | S-F01-01 ("Save to my list", shelf location unavailable, D89) |
 | AD-UC-02 | r1 | Request the digital library map | S-F01-02 (from the OPAC main menu link or S-F01-01) |
 | AD-UC-02 | d4 | What does the reader do next? | S-F01-02 |
 | AD-UC-02 | r2 | Request to view another floor | S-F01-02 |
@@ -149,6 +151,9 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-04 | d1 | Sign in now? | M-F00-01 |
 | AD-UC-04 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F02-01 / S-F02-02 |
 | AD-UC-04 | d2 | Which action? | S-F02-01 / S-F02-02 |
+| AD-UC-04 | r8 | Ask to sign in to edit or delete own review | S-F02-01 / S-F02-02 (Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn», D88) |
+| AD-UC-04 | d10 | Sign in now? | M-F00-01 |
+| AD-UC-04 | c2 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F02-01 / S-F02-02 |
 | AD-UC-04 | r6 | Choose to post under own name or anonymously | S-F02-01 / S-F02-02 (Checkbox «Đăng ẩn danh») |
 | AD-UC-04 | r7 | Choose to show own name or post anonymously | S-F02-01 / S-F02-02 (Checkbox «Đăng ẩn danh») |
 | AD-UC-04 | r2 | Submit a new review text | S-F02-01 / S-F02-02 (review form) |
@@ -244,7 +249,7 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-14 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F02-01 |
 | AD-UC-14 | r2 | Submit the report for the selected review | M-F02-01-02 |
 
-Total: 112 actor-lane nodes in 14 activity diagrams (AD-UC-15 has no person lane), all on a listed screen or modal (recounted by script on 2026-11-23: 92 before that day's changes, the earlier figure 89 was a miscount; 10 added on 2026-11-23: AD-UC-01 c1, AD-UC-03 r4, AD-UC-04 r6, r7, AD-UC-05 c2, c3, c4, AD-UC-10 a10, d11, d12; 8 added for the reprint, D40: AD-UC-10 d13, a11, a12, a13, a14, d16, a15, a16; later on 23/11/2026: AD-UC-08 r2, AD-UC-09 r3 and AD-UC-11 d6 added, AD-UC-12 r1 removed, L8-21).
+Total: 117 actor-lane nodes in 14 activity diagrams (5 added on 2026-12-03: AD-UC-01 d6, c2 (D89); AD-UC-04 r8, d10, c2 (D88)). Before that: 112 (AD-UC-15 has no person lane), all on a listed screen or modal (recounted by script on 2026-11-23: 92 before that day's changes, the earlier figure 89 was a miscount; 10 added on 2026-11-23: AD-UC-01 c1, AD-UC-03 r4, AD-UC-04 r6, r7, AD-UC-05 c2, c3, c4, AD-UC-10 a10, d11, d12; 8 added for the reprint, D40: AD-UC-10 d13, a11, a12, a13, a14, d16, a15, a16; later on 23/11/2026: AD-UC-08 r2, AD-UC-09 r3 and AD-UC-11 d6 added, AD-UC-12 r1 removed, L8-21).
 
 ## Checks before you save
 
@@ -256,7 +261,7 @@ Total: 112 actor-lane nodes in 14 activity diagrams (AD-UC-15 has no person lane
       (for example a time-triggered activity).
       Must UCs UC-01 (S-F01-01, S-F01-02), UC-02 (S-F01-02), UC-04 (S-F02-01, S-F02-02), UC-05 (S-F02-01), UC-06 (S-F02-02), UC-10 (S-F04-01, S-F02-03, S-F00-03) and UC-11 (S-F00-01, S-F00-02) all have screens. The time-triggered QR generation of UC-10 has a no-UI note. UC-15 (Must, FR-04-09) is started by time and has no user interface (AD-UC-15).
 - [x] Every actor action in the activity diagrams maps to a screen in this list.
-      112 of 112 Reader and On-site Staff lane nodes of AD-UC-01 to AD-UC-14 are mapped to a listed screen or modal (section above).
+      117 of 117 Reader and On-site Staff lane nodes of AD-UC-01 to AD-UC-14 are mapped to a listed screen or modal (section above).
 - [x] Every screen serves at least one FR. A screen that serves none is out of scope or a missing FR.
       Every row cites at least one W1 FR of its own use case; the smallest is S-F04-01 (FR-04-07 "start a staff session and open the staff page", FR-04-08).
 

@@ -455,7 +455,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a signed-in reader submits a review text that fails the text check, or tries to edit or delete a review that is not their own, the system SHALL reject the action and show an error message. |
+| Criterion | WHEN a signed-in reader submits a review text that fails the text check, or tries to edit or delete a review that is not their own, the system SHALL reject the action and show an error message. WHEN the author tries to edit or delete an own review that library staff removed, the system SHALL reject the action and show that the review was removed by the library (MSG-19, D90). |
 | Source trace | UC:UC-04; PCCV (activity diagram edge case) |
 | Depends on | FR-02-01 |
 | Priority | Must |
@@ -662,7 +662,7 @@ Work items (L3):
 
 Work items (L3):
 
-- `FR-02-23-FE` · FE · Screen: list of physical books awaiting a QR label, 20 per page, ticks kept across pages, selected-books count
+- `FR-02-23-FE` · FE · Screen: list of physical books awaiting a QR label, 20 per page, shelf location on each row, «Chọn cả trang», ticks kept across pages, selected-books count (D101)
 - `FR-02-23-BE` · BE · API: list physical books with no label printed yet, ordered by floor, room and shelf code of the primary shelf location from the sync, 20 per page
 
 <a id="fr-02-24"></a>
@@ -1466,7 +1466,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF a screen cannot load or save its data because of a network or server error, THEN the system SHALL keep the data already shown, display an error message that the page could not load, and SHALL allow the user to try again. |
+| Criterion | IF a screen cannot load or save its data because of a network or server error, THEN the system SHALL keep the data already shown and the data the user typed, display an error message that the page could not load (MSG-04) or that the action was not sent (MSG-20, D92), and SHALL allow the user to try again. |
 | Source trace | All screens; Lesson 8 ui-conventions v0.6, MSG-04 (accepted by the team 19/11/2026) |
 | Depends on | – |
 | Priority | Must |
@@ -1474,7 +1474,7 @@ Work items (L3):
 
 Work items (L3):
 
-- `FR-04-20-FE` · FE · Banner error (MSG-04) with Try again on every screen, keeping the data already shown
+- `FR-04-20-FE` · FE · Banner error (MSG-04 load, MSG-20 send) with Try again on every screen, keeping the data already shown and typed
 - `FR-04-20-BE` · BE · Standard error response for load and save failures on every API
 
 <a id="fr-04-21"></a>
