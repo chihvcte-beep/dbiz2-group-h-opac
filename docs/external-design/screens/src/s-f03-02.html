@@ -102,7 +102,7 @@
         <div class="history-card has-num">
           <span class="num">4</span>
           <div class="history-card-top">
-            <div class="cover">Cover</div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
             <div class="book-meta">
               <span class="book-title">Principles of Economics</span>
               <span class="book-author">N. Gregory Mankiw</span>
@@ -126,7 +126,7 @@
           <!-- Inline Edit Form -->
           <div class="edit-panel">
             <div class="field has-num">
-              <span class="num">7</span>
+              <span class="num">8</span>
               <label class="field-label" for="edit-status-1">Trạng thái đọc</label>
               <select id="edit-status-1" class="select">
                 <option selected>Đang đọc</option>
@@ -135,7 +135,7 @@
             </div>
 
             <div class="field has-num">
-              <span class="num">8</span>
+              <span class="num">9</span>
               <label class="field-label" for="edit-progress-1">Tiến độ đọc</label>
               <div class="number-input">
                 <input id="edit-progress-1" inputmode="numeric" value="20">
@@ -143,9 +143,9 @@
               </div>
             </div>
 
-            <div style="display:flex; gap:var(--space-2);">
-              <button class="primary-button has-num" type="button" style="flex:1;"><span class="num">9</span>Lưu thay đổi</button>
-              <button class="secondary-button has-num" type="button" style="width:auto;"><span class="num">10</span>Huỷ</button>
+            <div style="display:flex; flex-direction:column; gap:var(--space-2);">
+              <button class="primary-button has-num" type="button" style="width:100%;"><span class="num">10</span>Lưu thay đổi</button>
+              <button class="secondary-button has-num" type="button" style="width:100%;"><span class="num">11</span>Huỷ</button>
             </div>
           </div>
         </div>
@@ -153,7 +153,7 @@
         <!-- Book 2: Digital Marketing Basics -->
         <div class="history-card">
           <div class="history-card-top">
-            <div class="cover">Cover</div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
             <div class="book-meta">
               <span class="book-title">Digital Marketing Basics</span>
               <span class="book-author">Philip Kotler</span>
@@ -167,18 +167,18 @@
                 <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 0%;"></div></div>
                 <div style="display:flex; justify-content:space-between; font-size:var(--font-size-small); color:var(--colour-text-muted); margin-top:2px;">
                   <span>Tiến độ: 0%</span>
-                  <span>Đọc ngày: 01/11/2026</span>
+                  <span>Ngày đọc: 01/11/2026</span>
                 </div>
               </div>
             </div>
           </div>
-          <button class="secondary-button has-num" type="button" style="width:100%;"><span class="num">11</span>Cập nhật tiến độ</button>
+          <button class="secondary-button has-num" type="button" style="width:100%;"><span class="num">7</span>Cập nhật tiến độ</button>
         </div>
 
         <!-- Book 3: Microeconomics Finished -->
         <div class="history-card">
           <div class="history-card-top">
-            <div class="cover">Cover</div>
+            <img class="cover" src="covers/intermediate-microeconomics.jpg" alt="Kinh tế học Vi mô">
             <div class="book-meta">
               <span class="book-title">Kinh tế học Vi mô</span>
               <span class="book-author">Hal R. Varian</span>
@@ -192,7 +192,7 @@
                 <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 100%;"></div></div>
                 <div style="display:flex; justify-content:space-between; font-size:var(--font-size-small); color:var(--colour-text-muted); margin-top:2px;">
                   <span>Tiến độ: 100%</span>
-                  <span>Trả ngày: 15/10/2026</span>
+                  <span>Ngày trả: 15/10/2026</span>
                 </div>
               </div>
             </div>
@@ -254,6 +254,26 @@
     </section>
 
     <!-- ========================================================
+         STATE: SIGN-IN REQUIRED (after «Để sau» in M-F00-01, D68)
+         ======================================================== -->
+    <section data-state="sign-in-required">
+      <header class="screen-header">
+        <button class="back" aria-label="Quay lại">
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="screen-title">Lịch sử đọc và sở thích</h1>
+      </header>
+      <main class="screen-body">
+        <div class="empty-state has-num">
+          <span class="num">20</span>
+          <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <p>Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.</p>
+        </div>
+        <button class="primary-button has-num" type="button" style="width:100%;"><span class="num">21</span>Đăng nhập</button>
+      </main>
+    </section>
+
+    <!-- ========================================================
          STATE: LOADING
          ======================================================== -->
     <section data-state="loading">
@@ -308,7 +328,7 @@
       <main class="screen-body">
         <div class="history-card">
           <div class="history-card-top">
-            <div class="cover">Cover</div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
             <div class="book-meta">
               <span class="book-title">Principles of Economics</span>
               <span class="book-author">N. Gregory Mankiw</span>
@@ -337,22 +357,22 @@
               </select>
             </div>
 
-            <div class="field is-error has-num">
-              <span class="num">16</span>
+            <div class="field is-error">
               <label class="field-label" for="edit-progress-err">Tiến độ đọc</label>
               <div class="number-input">
                 <input id="edit-progress-err" class="is-error" aria-invalid="true" value="120">
                 <span>%</span>
               </div>
-              <div class="inline-error">
+              <div class="inline-error has-num">
+                <span class="num">16</span>
                 <span class="bang">!</span>
                 <span>Tiến độ đọc phải từ 0% đến 100%. Dữ liệu đã lưu trước đó được giữ nguyên.</span>
               </div>
             </div>
 
-            <div style="display:flex; gap:var(--space-2);">
-              <button class="primary-button" type="button" style="flex:1;">Lưu thay đổi</button>
-              <button class="secondary-button" type="button" style="width:auto;">Huỷ</button>
+            <div style="display:flex; flex-direction:column; gap:var(--space-2);">
+              <button class="primary-button" type="button" style="width:100%;">Lưu thay đổi</button>
+              <button class="secondary-button" type="button" style="width:100%;">Huỷ</button>
             </div>
           </div>
         </div>
@@ -404,7 +424,7 @@
         <!-- Book 1 updated to 65% -->
         <div class="history-card">
           <div class="history-card-top">
-            <div class="cover">Cover</div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
             <div class="book-meta">
               <span class="book-title">Principles of Economics</span>
               <span class="book-author">N. Gregory Mankiw</span>

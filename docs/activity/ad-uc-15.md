@@ -7,14 +7,14 @@
 | Feature | F-04 Platform, Access & Operations |
 | Primary actor | None: the use case is started by time (daily sync time). The Library Internal System supplies the data |
 | Lanes | Library Core System · Library Internal System |
-| Inputs (L3-L5) | Context Diagram (Library Internal System flows "Book catalog & availability", "Shelf placement, floors & rooms", "Borrow/return records") · Sequence: [SD-UC-15](../use-case/sd-uc-15.md) · W0 Table 1 (UC-15), Table 4 (Book catalogue, Book placement & library layout, Reader loan records: EIF) · W1 rows FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05 |
-| Trigger | Time event: the daily sync time is reached (02:00) |
+| Inputs (L3-L5) | Context Diagram (Library Internal System flows "book catalogue", "shelf placement, floors and rooms", "borrow/return records") · Sequence: [SD-UC-15](../use-case/sd-uc-15.md) · W0 Table 1 (UC-15), Table 4 (Book catalogue, Book placement & library layout, Reader loan records: EIF) · W1 rows FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05 |
+| Trigger | Time event: the daily sync time is reached (02:00, D72) |
 | Preconditions | The connection to the Library Internal System is set up. The digital floor plan exists and its rooms carry the room codes of the internal system (FR-01-04). |
-| Success end state | The catalogue, shelf codes, floors and rooms and the loan records of library card accounts are imported without writing back; room codes that do not match the floor plan are reported; an audit entry is written. QR generation (AD-UC-10 `t1`) and reading-history entries from new loans (AD-UC-07 `t1`) can start. |
-| Failure end state | The internal system does not answer or returns an error three retries in a row: the last successful data is kept and every error is in the audit log. |
+| Success end state | The catalogue, shelf codes, floors and rooms and the loan records of library card accounts are all returned and then imported together, without writing back; room codes that do not match the floor plan are written to the sync log; an audit entry is written. Only then do QR generation (AD-UC-10 `t1`) and reading-history entries from new loans (AD-UC-07 `t1`) start (D70). |
+| Failure end state | The internal system does not answer or returns an error on the first run and on 3 retries: nothing of this run is imported, the last successful data is kept, every error is in the audit log, and QR generation and history from loans do not start (D70). |
 | FRs covered | FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05 |
-| Business rules applied | The platform only reads from the Library Internal System and never writes back (W0 Table 4; FR-04-09, FR-04-10). A failed run keeps the last successful data and is retried up to 3 times (FR-04-11). Every sync run writes an audit entry (FR-04-12). Library staff tell the team when a room is added, renamed or removed (D47); FR-01-05 reports the codes that no longer match. |
-| Version / status | v1.0 · Draft |
+| Business rules applied | The platform only reads from the Library Internal System and never writes back (W0 Table 4; FR-04-09, FR-04-10). A run imports only when every request has succeeded; a failed run keeps the last successful data and is retried from the start up to 3 times (FR-04-11, D70). Every sync run writes an audit entry (FR-04-12). Library staff tell the team when a room is added, renamed or removed (D47); FR-01-05 writes the codes that no longer match to the sync log, which library staff check by hand (D70). |
+| Version / status | v1.1 · Draft |
 | Author | Owner A (F-04) |
 
 ## 1. Diagram
@@ -43,7 +43,7 @@ swimlane-beta TB
     s3("Request the loan records of library card accounts (FR-04-10)")
     d2{"Were the loan records returned without error?"}
     s4("Import the loan records without writing back (FR-04-10)")
-    s5("Report room codes that do not match<br/>the floor plan (FR-01-05)")
+    s5("Write room codes that do not match<br/>the floor plan to the sync log (FR-01-05)")
     s6("Write an audit entry for the sync run (FR-04-12)")
     mE{" "}
     s7("Keep the last successful data and write<br/>the error to the audit log (FR-04-11)")
@@ -57,9 +57,9 @@ swimlane-beta TB
   end
 
   t1 -->|"Daily sync time reached (02:00)"| m0 --> s1 --> i1 --> d1
-  d1 -->|"[Yes]"| s2 --> s3 --> i2 --> d2
+  d1 -->|"[Yes]"| s3 --> i2 --> d2
   d1 -->|"[No]"| mE
-  d2 -->|"[Yes]"| s4 --> s5 --> s6 --> stop1
+  d2 -->|"[Yes]"| s2 --> s4 --> s5 --> s6 --> stop1
   d2 -->|"[No]"| mE
   mE --> s7 --> d3
   d3 -->|"[Yes]"| m0
@@ -71,10 +71,14 @@ Reading notes:
 - No person starts this use case. The hourglass `t1` is a **time event**; the time expression is
   written on its outgoing arrow. There is no Reader or On-site Staff lane, so no action needs a screen.
 - `m0` is the merge a retried run comes back through; `mE` gathers the two failures before `s7`.
-- The two timed steps drawn in other diagrams start when this run has finished: QR codes for new
-  physical books (AD-UC-10 `t1`, FR-02-07) and reading-history entries from new loans (AD-UC-07 `t1`,
-  FR-03-03).
-- This diagram closes Inputs check 3 and L8-20 (D48). The Use Case Diagram PDF still has to show UC-15.
+- v1.1 (D70): both requests run first and the import (`s2`, `s4`) starts only when both have answered
+  without error, so a failed run never leaves half-imported data. A retry repeats the whole run from `m0`.
+- The two timed steps drawn in other diagrams start only after a fully successful run (`stop1`): QR codes
+  for new physical books (AD-UC-10 `t1`, FR-02-07) and reading-history entries from new loans
+  (AD-UC-07 `t1`, FR-03-03). After `stop2` they do not start.
+- Room codes that do not match (`s5`) go to the sync log; there is no screen for them. Library staff check
+  the log by hand (D47(c), D70).
+- This diagram closes Inputs check 3 and L8-20 (D48). UC-15 is drawn in [use-case.md](../use-case/use-case.md).
 
 ## 2. Node trace
 
@@ -89,7 +93,7 @@ Reading notes:
 | i2 | Action (Library Internal System) | Return the loan records | FR-04-10 |
 | d2 | Decision | Were the loan records returned without error? | FR-04-11 |
 | s4 | Action | Import the loan records without writing back | FR-04-10 |
-| s5 | Action | Report room codes that do not match the floor plan | FR-01-05 |
+| s5 | Action | Write room codes that do not match the floor plan to the sync log | FR-01-05 |
 | s6 | Action | Write an audit entry for the sync run | FR-04-12 |
 | s7 | Action | Keep the last successful data and write the error to the audit log | FR-04-11 |
 | d3 | Decision | Fewer than 3 retries for this run? | FR-04-11 |
@@ -98,10 +102,10 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d1 [Yes] → d2 [Yes] | the internal system has 25 new physical books and 40 new loans | the 02:00 sync runs | both are imported, nothing is written back, and an audit entry "sync run, time" is written |
-| s5 | room R-305 exists in the synced layout but not on the floor plan | the sync finishes | R-305 is reported as a room code with no room on the floor plan |
+| d1 [Yes] → d2 [Yes] | the internal system has 25 new physical books and 40 new loans | the 02:00 sync runs | both are imported, nothing is written back, an audit entry "sync run, time" is written, and the QR codes for the 25 books are generated |
+| s5 | room R-305 exists in the synced layout but not on the floor plan | the sync finishes | R-305 is written to the sync log as a room code with no room on the floor plan |
 | d1 [No] → d3 [Yes] | the internal system does not answer at 02:00 | the sync runs | the last successful data is kept, the error is logged and the run is retried |
-| d2 [No] → d3 [No] | the loan records fail on the first run and on 3 retries | the last retry fails | the last successful loan data is kept, every error is in the audit log and the run stops |
+| d2 [No] → d3 [No] | the loan records fail on the first run and on 3 retries | the last retry fails | nothing of this run is imported (not even the catalogue that was returned), the last successful data is kept, every error is in the audit log, the run stops and no QR code is generated |
 
 ## 4. Object states used
 
@@ -130,4 +134,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-15).
 | Every FR of UC-15 appears in the diagram | Pass (FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05) | AI assistant | 2026-11-23 |
 | Lane names match the Context Diagram | Pass | AI assistant | 2026-11-23 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
+| v1.1: import moved after both requests succeed; `s5` writes to the sync log (D70) | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

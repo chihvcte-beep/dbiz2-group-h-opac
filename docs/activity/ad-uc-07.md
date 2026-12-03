@@ -5,7 +5,7 @@
 | AD ID | AD-UC-07 |
 | Use case | UC-07 Update and view personal reading history and preferences |
 | Feature | F-03 Discovery, Reading History & Recommendation |
-| Primary actor | Reader; two parts start by themselves: a time event (daily loan sync finished) and an accept event (online book opened, from UC-03) |
+| Primary actor | Reader; two parts start by themselves: a time event (daily sync finished successfully, D70) and an accept event (online book opened, from UC-03) |
 | Lanes | Reader · Library Core System |
 | Inputs (L3-L5) | Context Diagram (Reader flows "Reading history & preferences", "Reading history"; Library Internal System flow "Borrow/return records") · Use Case Diagram (UC-07, includes Sign in UC-11) · Sequence: [SD-UC-07](../use-case/sd-uc-07.md) · W0 Table 1 (login required), Table 3 (no automatic progress tracking), Table 4 (Reading history & preferences, ILF; Reader loan records, EIF) · W1 rows FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08 |
 | Trigger | (a) The reader opens their reading history and preferences. (b) Time event: the daily loan records sync has finished (FR-04-10). (c) Accept event: a signed-in reader opened an online book from the filter results (AD-UC-03). |
@@ -39,6 +39,7 @@ swimlane-beta TB
     r1("Open reading history and preferences (FR-03-01)")
     d1{"Sign in now?"}
     c1[["Sign in (UC-11) (FR-04-01)"]]
+    stopC@{ shape: fr-circ }
     d2{"What does the reader do?"}
     r2("Submit the reading status and progress of a book (FR-03-04)")
     r3("Submit updated reading preferences (FR-03-05)")
@@ -76,7 +77,9 @@ swimlane-beta TB
 
   start --> r1 --> m0 --> s0 --> d0
   d0 -->|"[No]"| s1 --> d1
-  d1 -->|"[Yes]"| c1 --> m0
+  d1 -->|"[Yes]"| c1
+  c1 -->|"[Signed in]"| m0
+  c1 -->|"[Huỷ]"| stopC
   d1 -->|"[No]"| stop1
   d0 -->|"[Yes]"| s2 --> s3 --> m1
   m1 --> d2
@@ -89,7 +92,7 @@ swimlane-beta TB
   me --> s10 --> m1
   d2 -->|"[Finish]"| stop2
 
-  t1 -->|"Daily loan records sync finished"| s11 --> mg --> d5
+  t1 -->|"Daily sync finished successfully (D70)"| s11 --> mg --> d5
   d5 -->|"[Yes]"| s12 --> mg
   d5 -->|"[No]"| stop3
 
@@ -122,7 +125,8 @@ Reading notes:
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny access | FR-04-08 |
 | d1 | Decision (Reader) | Sign in now? | FR-04-08 |
-| c1 | Call (Reader) | Sign in (UC-11) | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
+| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-02, the action is not done and is not asked again (D64) | FR-04-01 |
 | s2 | Action | Retrieve the reader's Reading history & preferences | FR-03-01 |
 | s3 | Action | Display the reading history with reading status | FR-03-01 |
 | d2 | Decision (Reader) | What does the reader do? | FR-03-04, FR-03-05 |
@@ -137,7 +141,7 @@ Reading notes:
 | s8 | Action | Save the preferences to the reader's profile | FR-03-05 |
 | s9 | Action | Display the updated preferences | FR-03-05 |
 | s10 | Action | Reject the update, keep the saved data and display an error message | FR-03-22 |
-| t1 | Time event | Daily loan records sync finished | FR-03-03 (sync itself: FR-04-10) |
+| t1 | Time event | Daily sync finished successfully; not after a failed run (D70) | FR-03-03 (sync itself: FR-04-10) |
 | s11 | Action | Find the new borrow records of library card accounts | FR-03-03 |
 | d5 | Decision | Is there a new borrow record left to process? | FR-03-03 |
 | s12 | Action | Add the borrowed book to that reader's reading history | FR-03-03 |
@@ -148,6 +152,7 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
+| c1 [Huỷ] → stopC | the reader is not signed in | they open Lịch sử đọc, choose «Đăng nhập» in the modal, then «Huỷ» on S-F00-01 | they are back on S-F03-02 in the sign-in-required state (D68); the modal does not show again by itself (D64) |
 | d0 [No] → d1 [No] | the reader is not signed in | they open reading history and decline to sign in | access is denied; nothing is shown |
 | d0 [No] → d1 [Yes] | the reader is not signed in | they sign in with card 0012345 | the session is checked again and the reading history is shown |
 | d0 [Yes] | the signed-in reader has 3 history entries | they open reading history | the 3 entries are shown with their reading status |
@@ -177,7 +182,7 @@ screen.
 |---|---|
 | Open reading history and preferences (r1) | S-F03-02 (from a link in the existing OPAC personal area, or at any time from «Sở thích» on S-F03-07, D10b) |
 | Sign in now? (d1) | S-F03-02 (modal M-F00-01 "Sign in to continue?") |
-| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-02 |
+| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-02; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
 | What does the reader do? (d2), Submit the reading status and progress of a book (r2), Submit updated reading preferences (r3) | S-F03-02 |
 | See the updated reading history or preferences (s6, s9) | S-F03-02 (success state) |
 | See the error message (s10) | S-F03-02 (error state, saved data kept) |

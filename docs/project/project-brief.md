@@ -31,7 +31,7 @@ The project delivers a lightweight add-on to the existing OPAC that directly res
 - **Scan and Connect:** Readers scan physical QR codes directly on book labels to instantly open the book's information and review thread.
 - **Discover and Personalise:** Readers filter books by access format (online / physical / both), maintain a personal reading history with manual progress tracking, save physical books with shelf locations to an organized list, and discover books via an AI chatbot and tailored recommendations.
 - **Enable Operations:** On-site Staff access a minimal operational interface to batch-print 24-up A4 QR code label sheets (enabling reader QR scanning) and review reported text reviews (keeping reader discussions safe and constructive).
-- **Non-disruptive Integration:** The system integrates as a lightweight add-on, performing automated one-way daily synchronization from the Library Internal System (catalogue, shelf placements, library card reader accounts, and loan records) without modifying internal master databases.
+- **Non-disruptive Integration:** The system integrates as a lightweight add-on, performing automated one-way daily synchronization from the Library Internal System (catalogue, shelf placements and layout, and loan records); library card and staff accounts are checked live at sign-in, never copied (D60) without modifying internal master databases.
 Measures and stakeholder requirements agreed with the client are documented in [the CVCA](../context/cvca.md) and [scope.md](../function-list/scope.md), with effort and financial estimates detailed in [cost.md](../function-list/cost.md).
 
 ## Team and roles

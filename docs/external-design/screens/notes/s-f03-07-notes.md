@@ -10,7 +10,7 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v0.8 · Au
 | 2 | Screen title | Screen header | “Sách gợi ý cho bạn” | — |
 | 3 | Preferences shortcut | Secondary button | “Sở thích” at the right of the header, in every signed-in state (Default, Cold-start, Topped-up, Loading, Error); opens S-F03-02 any time (D10b) | — |
 | 4 | Section subtitle | Paragraph text | “Gợi ý được cá nhân hoá dựa trên lịch sử đọc và chủ đề bạn quan tâm.” (displayed in Default and Topped-up states) | FR-03-11 |
-| 5 | Recommended book row | Book row | Book catalogue › title, author, neutral grey “Cover” placeholder; format label (“Bản giấy” / “Trực tuyến”) with icon. Tapping entire row opens Book Detail on OPAC | FR-01-01, FR-03-11 |
+| 5 | Recommended book row | Book row | Book catalogue › title, author, book cover image (D67); format label (“Bản giấy” / “Trực tuyến”) with icon. Tapping entire row opens Book Detail on OPAC | FR-01-01, FR-03-11 |
 | 6 | Cold-start notice banner | Banner | “Bạn chưa có lịch sử đọc hoặc sở thích. Dưới đây là các sách được bạn đọc quan tâm nhiều nhất qua mã QR.” | FR-03-19 |
 | 7 | Set preferences CTA | Text link | “Thiết lập sở thích đọc ngay”; styled as text link inside cold-start banner leading to S-F03-02 | FR-03-19 |
 | 8 | Popular books section title | Headings / Section title | “Sách phổ biến” | FR-03-19 |

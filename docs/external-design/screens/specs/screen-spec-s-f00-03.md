@@ -11,7 +11,7 @@
 | Mockup image | [s-f00-03.png](../img/s-f00-03/s-f00-03.png) |
 | Status | Draft |
 | Frame width | 1280px |
-| Wireframe source | [s-f00-03.html](../src/s-f00-03.html) (centred Sign-in card, D29; replaces the S-F00-03 page of [wireframes-f00-f02-f04.drawio](../src/wireframes-f00-f02-f04.drawio)) |
+| Wireframe source | [s-f00-03.html](../src/s-f00-03.html) (centred Sign-in card, D29; replaces the S-F00-03 page of the draw.io wireframe, removed 03/12/2026, D67) |
 | Wireframe author | Ha |
 | Screen spec author | Linh |
 | UI conventions | v0.9 · 22/11/2026 |
@@ -39,6 +39,8 @@
 
 Use [ui-conventions.md](../../ui-conventions.md) v0.8 §§3–6 for components, labels, messages, and design tokens. Staff frame: 1280px, exported at 1x.
 
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f00-03-error-2-numbered](../img/s-f00-03/s-f00-03-error-2-numbered.png) · [s-f00-03-error-2](../img/s-f00-03/s-f00-03-error-2.png) · [s-f00-03-error-numbered](../img/s-f00-03/s-f00-03-error-numbered.png) · [s-f00-03-error](../img/s-f00-03/s-f00-03-error.png) · [s-f00-03-loading-numbered](../img/s-f00-03/s-f00-03-loading-numbered.png) · [s-f00-03-loading](../img/s-f00-03/s-f00-03-loading.png) · [s-f00-03-numbered](../img/s-f00-03/s-f00-03-numbered.png) · [s-f00-03-states](../img/s-f00-03/s-f00-03-states.png) · [s-f00-03](../img/s-f00-03/s-f00-03.png)
+
 ## 3. Element inventory
 
 **Numbering check:** Items 1–5 correspond to the Default wireframe annotations. Items 6–8 are conditional Error/Loading elements in Ha’s notes, not permanent controls on the Default screen. Component names follow v0.8 §3; in particular #4 is a **Text button** inside the Password input, not a second Password input.
@@ -52,7 +54,8 @@ Use [ui-conventions.md](../../ui-conventions.md) v0.8 §§3–6 for components, 
 | 5 | Sign in | Primary button | `Đăng nhập`. | Yes | Submits the internal staff account and password for credential and staff-role verification. |
 | 6 (state only) | Rejection / load error | Banner | Rejected credentials or missing staff role: `Không thể đăng nhập. Bạn kiểm tra thông tin tài khoản rồi thử lại.` Network failure: `MSG-04` — `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | No | Show the generic rejection for both invalid credentials and missing staff role. Show `MSG-04` only for a load/network failure. |
 | 7 (state only) | Checking credentials | Skeleton | `MSG-05` — skeleton only; no text by default. | No | Display while the system checks the internal account and staff role. |
-| 8 (state only) | Try again | Secondary button | `Thử lại`. | No | Retry after a network failure; retain the staff account name. |
+| 8 (state only) | Try again | Secondary button | `Thử lại`. | No | Retry after a network failure; retain the staff account name. |
+| 9 | Brand header | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, at the top of the Sign-in card, centred; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
 
 ## 4. States
 
@@ -85,7 +88,7 @@ The wireframe uses `staff.lan` and a non-empty sample password as synthetic prev
 | SR-004 | The user may retry after rejection. | FR-04-18; AD-UC-10 `d1`; AD-UC-13 `d1` |
 | SR-005 | A network/load failure uses the shared `MSG-04` wording and `Thử lại` action; retain the account name. | FR-04-20; [ui-conventions.md](../../ui-conventions.md) §4; S-F00-03 wireframe notes |
 | SR-006 | While credentials and role are being checked, show the shared `MSG-05` skeleton without loading text. | FR-04-07; [ui-conventions.md](../../ui-conventions.md) §4 |
-| SR-007 | Do not add Forgot password, Remember me, registration, or other unrequested controls. | Linh-screen-spec.md §1; Ha-wireframe-1.md §2.4 |
+| SR-007 | Do not add Forgot password, Remember me, registration, or other unrequested controls. | FR-04-07; W0 Table 3 (online accounts cut) |
 | SR-008 | After sign-in the staff session does not time out: staff stay signed in until they choose `Đăng xuất` on a staff screen, which ends the session and opens this screen. | FR-04-21; D7 |
 | SR-009 | A successful staff sign-in writes an audit entry with actor, action and time, right after the staff session starts. This has no user interface. A rejected sign-in writes no audit entry. | FR-04-12; AD-UC-10 `s15`; AD-UC-13 `s12`; D30 |
 
@@ -119,8 +122,8 @@ None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f0
 ## Completion checklist
 
 - [x] The mockup paths follow the Screen ID naming convention.
-- [ ] All mockup exports have been corrected to v0.8 tokens and verified at 1280px width.
-- [ ] Default, Loading, rejection Error and network Error state images have been verified.
+- [x] All mockup exports have been corrected to v0.8 tokens and verified at 1280px width. (re-exported from the HTML with ui-tokens.css at 1280px and checked, 03/12/2026)
+- [x] Default, Loading, rejection Error and network Error state images have been verified. (re-exported from the HTML with ui-tokens.css at 1280px and checked, 03/12/2026)
 - [x] Every element in Ha's notes appears in the element inventory, retaining the original `#` (with v0.8 component type correction for #4).
 - [x] Every input element has a validation rule.
 - [x] All five states are filled in or marked not applicable with a reason.

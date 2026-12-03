@@ -31,7 +31,7 @@ sequenceDiagram
   participant W as Web App<br/>(User Interface)
   participant B as Backend<br/>(API)
   participant AI as AI Service<br/>(inside Library Core System)
-  participant RDB as Reader database<br/>(history, preferences, chatbot)
+  participant RDB as Reader database<br/>(history, preferences, chatbot, synced loans)
   participant BDB as Book database<br/>(catalogue, QR scan counts)
   R->>W: Open the recommendations section (FR-03-11)
   W->>B: Request personalised recommendations (FR-03-11)
@@ -55,8 +55,8 @@ sequenceDiagram
     AI->>AI: Compute recommendation scores (FR-03-11)
     AI-->>B: Return ranked recommendations (FR-03-11)
     opt Fewer than three matching titles
-      B->>BDB: Read trending books of the same subjects (FR-03-20)
-      BDB-->>B: Return trending books (FR-03-20)
+      B->>RDB: Find the most borrowed books of the same subjects in the last 30 days (FR-03-20)
+      RDB-->>B: Return trending books (FR-03-20)
     end
     B-->>W: Return the recommended books (FR-03-11)
   end

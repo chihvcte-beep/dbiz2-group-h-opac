@@ -47,6 +47,8 @@
 
     /* Modal M-F02-03-01: A4 portrait, 3 x 8 labels of 70 x 37 mm */
     .modal { max-width: calc(var(--mm) * 210 + var(--space-12) + var(--border-width-strong)); }
+    /* the A4 preview is taller than the frame: anchored to the top, the page grows (ui-conventions §3 Modal exception) */
+    .modal-backdrop { align-items: flex-start; padding-top: var(--space-6); padding-bottom: var(--space-6); }
     .label-sheet { box-sizing: content-box; width: calc(var(--mm) * 210); padding: 0; gap: 0; grid-template-columns: repeat(3, calc(var(--mm) * 70)); grid-auto-rows: calc(var(--mm) * 37); }
     .label-sheet .label { border-radius: 0; padding: var(--space-1) var(--space-2); min-width: 0; overflow: hidden; }
     .label-sheet .qr { width: calc(var(--space-12) + var(--space-4)); height: calc(var(--space-12) + var(--space-4)); }
@@ -78,29 +80,29 @@
         <div class="book-list">
           <div class="book-row has-num"><span class="num row-end">4</span>
             <label class="checkbox has-num"><span class="num">3</span><input type="checkbox" aria-label="Chọn Introduction to Public Policy"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Hoa Tran</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Modern Business Ethics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">An Nguyen</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Principles of Economics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">Minh Anh Pham</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Essentials of Library Science"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Linh Do</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination has-num" aria-label="Phân trang"><span class="num">5</span>
             <button class="secondary-button" type="button" disabled>Trang trước</button>
-            <span class="page-status">Trang 1 / 2</span>
+            <span class="page-status has-num"><span class="num">7</span>Trang 1 / 2</span>
             <button class="secondary-button" type="button">Trang sau</button>
           </nav>
           <div class="print-bar">
@@ -152,29 +154,29 @@
         <div class="book-list">
           <div class="book-row has-num"><span class="num row-end">4</span>
             <label class="checkbox has-num"><span class="num">3</span><input type="checkbox" aria-label="Chọn Introduction to Public Policy"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Hoa Tran</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Modern Business Ethics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">An Nguyen</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Principles of Economics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">Minh Anh Pham</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Essentials of Library Science"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Linh Do</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination has-num" aria-label="Phân trang"><span class="num">5</span>
             <button class="secondary-button" type="button" disabled>Trang trước</button>
-            <span class="page-status">Trang 1 / 2</span>
+            <span class="page-status has-num"><span class="num">7</span>Trang 1 / 2</span>
             <button class="secondary-button" type="button">Trang sau</button>
           </nav>
           <div class="print-bar">
@@ -198,29 +200,29 @@
         <div class="book-list">
           <div class="book-row has-num"><span class="num row-end">4</span>
             <label class="checkbox has-num"><span class="num">3</span><input type="checkbox" aria-label="Chọn Introduction to Public Policy"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Hoa Tran</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Modern Business Ethics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">An Nguyen</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Principles of Economics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">Minh Anh Pham</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Essentials of Library Science"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Linh Do</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination has-num" aria-label="Phân trang"><span class="num">5</span>
             <button class="secondary-button" type="button" disabled>Trang trước</button>
-            <span class="page-status">Trang 1 / 2</span>
+            <span class="page-status has-num"><span class="num">7</span>Trang 1 / 2</span>
             <button class="secondary-button" type="button">Trang sau</button>
           </nav>
           <div class="print-bar">
@@ -244,29 +246,29 @@
         <div class="book-list">
           <div class="book-row has-num"><span class="num row-end">4</span>
             <label class="checkbox has-num"><span class="num">3</span><input type="checkbox" checked aria-label="Chọn Introduction to Public Policy"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Hoa Tran</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Modern Business Ethics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">An Nguyen</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Principles of Economics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">Minh Anh Pham</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Essentials of Library Science"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Linh Do</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination has-num" aria-label="Phân trang"><span class="num">5</span>
             <button class="secondary-button" type="button" disabled>Trang trước</button>
-            <span class="page-status">Trang 1 / 2</span>
+            <span class="page-status has-num"><span class="num">7</span>Trang 1 / 2</span>
             <button class="secondary-button" type="button">Trang sau</button>
           </nav>
           <div class="print-bar">
@@ -290,29 +292,29 @@
         <div class="book-list">
           <div class="book-row has-num"><span class="num row-end">4</span>
             <label class="checkbox has-num"><span class="num">3</span><input type="checkbox" checked aria-label="Chọn Introduction to Public Policy"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Hoa Tran</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Modern Business Ethics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">An Nguyen</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Principles of Economics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">Minh Anh Pham</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Essentials of Library Science"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Linh Do</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination has-num" aria-label="Phân trang"><span class="num">5</span>
             <button class="secondary-button" type="button" disabled>Trang trước</button>
-            <span class="page-status">Trang 1 / 2</span>
+            <span class="page-status has-num"><span class="num">7</span>Trang 1 / 2</span>
             <button class="secondary-button" type="button">Trang sau</button>
           </nav>
           <div class="print-bar">
@@ -336,14 +338,14 @@
         <div class="book-list">
           <div class="book-row has-num"><span class="num row-end">4</span>
             <label class="checkbox has-num"><span class="num">3</span><input type="checkbox" aria-label="Chọn Foundations of Statistics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Foundations of Statistics</span><span class="book-author">Ha Le</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Foundations of Statistics</span><span class="book-author">Lê Thu Hà</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination has-num" aria-label="Phân trang"><span class="num">5</span>
             <button class="secondary-button" type="button">Trang trước</button>
-            <span class="page-status">Trang 2 / 2</span>
+            <span class="page-status has-num"><span class="num">7</span>Trang 2 / 2</span>
             <button class="secondary-button" type="button" disabled>Trang sau</button>
           </nav>
           <div class="print-bar">
@@ -362,34 +364,34 @@
         <button class="secondary-button header-signout" type="button">Đăng xuất</button>
       </header>
       <main class="screen-body">
-        <div class="status-filter has-num"><span class="num">15</span><div class="segmented-control" role="group" aria-label="Trạng thái nhãn"><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Chưa in nhãn</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã in nhãn</button></div></div>
+        <div class="status-filter has-num"><div class="segmented-control" role="group" aria-label="Trạng thái nhãn"><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Chưa in nhãn</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã in nhãn</button></div></div>
         <div class="banner warning has-num" role="status"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không in nhãn cho các sách chưa có mã QR:</span><span>Modern Business Ethics</span></div></div>
         <div class="book-list">
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Introduction to Public Policy"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Hoa Tran</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Modern Business Ethics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">An Nguyen</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Principles of Economics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">Minh Anh Pham</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Essentials of Library Science"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Linh Do</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination" aria-label="Phân trang">
             <button class="secondary-button" type="button" disabled>Trang trước</button>
-            <span class="page-status">Trang 1 / 2</span>
+            <span class="page-status has-num">Trang 1 / 2</span>
             <button class="secondary-button" type="button">Trang sau</button>
           </nav>
           <div class="print-bar">
@@ -445,34 +447,34 @@
         <button class="secondary-button header-signout" type="button">Đăng xuất</button>
       </header>
       <main class="screen-body">
-        <div class="status-filter has-num"><span class="num">15</span><div class="segmented-control" role="group" aria-label="Trạng thái nhãn"><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Chưa in nhãn</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã in nhãn</button></div></div>
+        <div class="status-filter has-num"><div class="segmented-control" role="group" aria-label="Trạng thái nhãn"><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Chưa in nhãn</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã in nhãn</button></div></div>
         
         <div class="book-list">
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Introduction to Public Policy"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Hoa Tran</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Modern Business Ethics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">An Nguyen</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Principles of Economics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">Minh Anh Pham</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Essentials of Library Science"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Linh Do</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination" aria-label="Phân trang">
             <button class="secondary-button" type="button" disabled>Trang trước</button>
-            <span class="page-status">Trang 1 / 2</span>
+            <span class="page-status has-num">Trang 1 / 2</span>
             <button class="secondary-button" type="button">Trang sau</button>
           </nav>
           <div class="print-bar">
@@ -533,29 +535,29 @@
         <div class="book-list">
           <div class="book-row has-num"><span class="num row-end">4</span>
             <label class="checkbox has-num"><span class="num">3</span><input type="checkbox" aria-label="Chọn Library Management Today"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Library Management Today</span><span class="book-author">Mai Tran</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Library Management Today</span><span class="book-author">Trần Ngọc Mai</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Research Methods Handbook"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Research Methods Handbook</span><span class="book-author">Quang Vu</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Research Methods Handbook</span><span class="book-author">Vũ Đức Quang</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Microeconomics in Practice"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Microeconomics in Practice</span><span class="book-author">Thu Pham</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Microeconomics in Practice</span><span class="book-author">Phạm Anh Thư</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Applied Corporate Finance"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Applied Corporate Finance</span><span class="book-author">Nam Hoang</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Applied Corporate Finance</span><span class="book-author">Hoàng Văn Nam</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination has-num" aria-label="Phân trang"><span class="num">5</span>
             <button class="secondary-button" type="button" disabled>Trang trước</button>
-            <span class="page-status">Trang 1 / 2</span>
+            <span class="page-status has-num"><span class="num">7</span>Trang 1 / 2</span>
             <button class="secondary-button" type="button">Trang sau</button>
           </nav>
           <div class="print-bar">
@@ -589,34 +591,34 @@
         <button class="secondary-button header-signout" type="button">Đăng xuất</button>
       </header>
       <main class="screen-body">
-        <div class="status-filter has-num"><span class="num">15</span><div class="segmented-control" role="group" aria-label="Trạng thái nhãn"><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Chưa in nhãn</button><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã in nhãn</button></div></div>
+        <div class="status-filter has-num"><div class="segmented-control" role="group" aria-label="Trạng thái nhãn"><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Chưa in nhãn</button><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã in nhãn</button></div></div>
         
         <div class="book-list">
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Library Management Today"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Library Management Today</span><span class="book-author">Mai Tran</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Library Management Today</span><span class="book-author">Trần Ngọc Mai</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Research Methods Handbook"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Research Methods Handbook</span><span class="book-author">Quang Vu</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Research Methods Handbook</span><span class="book-author">Vũ Đức Quang</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Microeconomics in Practice"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Microeconomics in Practice</span><span class="book-author">Thu Pham</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Microeconomics in Practice</span><span class="book-author">Phạm Anh Thư</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Applied Corporate Finance"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Applied Corporate Finance</span><span class="book-author">Nam Hoang</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Applied Corporate Finance</span><span class="book-author">Hoàng Văn Nam</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination" aria-label="Phân trang">
             <button class="secondary-button" type="button" disabled>Trang trước</button>
-            <span class="page-status">Trang 1 / 2</span>
+            <span class="page-status has-num">Trang 1 / 2</span>
             <button class="secondary-button" type="button">Trang sau</button>
           </nav>
           <div class="print-bar">
@@ -672,34 +674,34 @@
         <button class="secondary-button header-signout" type="button">Đăng xuất</button>
       </header>
       <main class="screen-body">
-        <div class="status-filter has-num"><span class="num">15</span><div class="segmented-control" role="group" aria-label="Trạng thái nhãn"><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Chưa in nhãn</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã in nhãn</button></div></div>
+        <div class="status-filter has-num"><div class="segmented-control" role="group" aria-label="Trạng thái nhãn"><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Chưa in nhãn</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã in nhãn</button></div></div>
         
         <div class="book-list">
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Introduction to Public Policy"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Hoa Tran</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Modern Business Ethics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">An Nguyen</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" checked aria-label="Chọn Principles of Economics"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">Minh Anh Pham</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
           <div class="book-row">
             <label class="checkbox"><input type="checkbox" aria-label="Chọn Essentials of Library Science"></label>
-            <div class="cover">Cover</div>
-            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Linh Do</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
+            <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
+            <div class="book-meta"><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div>
           </div>
         </div>
         <div class="list-footer">
           <nav class="pagination" aria-label="Phân trang">
             <button class="secondary-button" type="button" disabled>Trang trước</button>
-            <span class="page-status">Trang 1 / 2</span>
+            <span class="page-status has-num">Trang 1 / 2</span>
             <button class="secondary-button" type="button">Trang sau</button>
           </nav>
           <div class="print-bar">

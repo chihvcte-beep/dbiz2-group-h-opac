@@ -39,6 +39,7 @@ swimlane-beta TB
     r1("Open the recommendations section (FR-03-11)")
     d1{"Sign in now?"}
     c1[["Sign in (UC-11) (FR-04-01)"]]
+    stopC@{ shape: fr-circ }
     r2("View the recommended books (FR-03-11)")
     d4{"What does the reader do next?"}
     c2[["View book shelf location (UC-01) (FR-01-01)"]]
@@ -66,7 +67,9 @@ swimlane-beta TB
 
   start --> r1 --> m0 --> s0 --> d0
   d0 -->|"[No]"| s1 --> d1
-  d1 -->|"[Yes]"| c1 --> m0
+  d1 -->|"[Yes]"| c1
+  c1 -->|"[Signed in]"| m0
+  c1 -->|"[Huỷ]"| stopC
   d1 -->|"[No]"| stop1
   d0 -->|"[Yes]"| s2 --> d2
   d2 -->|"[No]"| s3 --> m1
@@ -104,7 +107,8 @@ Reading notes:
 | d0 | Decision | Valid signed-in session? | FR-03-21, FR-04-08 |
 | s1 | Action | Display a sign-in prompt: personalised recommendations require a library card account | FR-03-21 |
 | d1 | Decision (Reader) | Sign in now? | FR-03-21 |
-| c1 | Call (Reader) | Sign in (UC-11) | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
+| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-07, the action is not done and is not asked again (D64) | FR-04-01 |
 | s2 | Action | Retrieve the reader's Reading history & preferences and chatbot conversations | FR-03-11 |
 | d2 | Decision | Any reading history, preferences or chatbot conversations? | FR-03-19 |
 | s3 | Action | Select popular books by QR scan count and prompt the reader to set reading preferences | FR-03-19 |
@@ -122,6 +126,7 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
+| c1 [Huỷ] → stopC | the reader is not signed in | they open Gợi ý cho bạn, choose «Đăng nhập», then «Huỷ» on S-F00-01 | they are back on S-F03-07 in the sign-in-required state (D68); the modal does not show again by itself (D64) |
 | d0 [No] → d1 [No] | the visitor is not signed in | they open recommendations and decline to sign in | a prompt says personalised recommendations need a library card account; no list is shown |
 | d0 [No] → d1 [Yes] | the visitor is not signed in | they sign in with card 0012345 | the session is checked again and the flow goes on |
 | d0 [Yes] → d2 [No] | a new signed-in reader has no history, no preferences and no chatbot messages | they open recommendations | the books with the highest QR scan counts are shown with a prompt to set reading preferences |
@@ -148,7 +153,7 @@ Filled in during Lesson 8, from the Screen List.
 |---|---|
 | Open the recommendations section (r1) | S-F03-07 (from a link on the existing OPAC main menu) |
 | Sign in now? (d1) | S-F03-07 (modal M-F00-01 "Sign in to continue?", text FR-03-21) |
-| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-07 |
+| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-07; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
 | View the recommended books (r2), What does the reader do next? (d4) | S-F03-07 |
 | View book shelf location (UC-01) (c2) | S-F03-07 → existing OPAC Book Detail → S-F01-01 |
 | Update reading preferences (UC-07) (c3) | S-F03-07 → S-F03-02, then back to S-F03-07 |

@@ -55,6 +55,8 @@
 Overview sheet of all states (reference only, not the main image): [s-f01-02-states.png](../img/s-f01-02/s-f01-02-states.png).
 
 Use UI Conventions v0.8 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f01-02-error-2-numbered](../img/s-f01-02/s-f01-02-error-2-numbered.png) · [s-f01-02-error-2](../img/s-f01-02/s-f01-02-error-2.png) · [s-f01-02-error-3-numbered](../img/s-f01-02/s-f01-02-error-3-numbered.png) · [s-f01-02-error-3](../img/s-f01-02/s-f01-02-error-3.png) · [s-f01-02-error-menu-numbered](../img/s-f01-02/s-f01-02-error-menu-numbered.png) · [s-f01-02-error-menu](../img/s-f01-02/s-f01-02-error-menu.png) · [s-f01-02-error-numbered](../img/s-f01-02/s-f01-02-error-numbered.png) · [s-f01-02-error](../img/s-f01-02/s-f01-02-error.png) · [s-f01-02-loading](../img/s-f01-02/s-f01-02-loading.png) · [s-f01-02-numbered](../img/s-f01-02/s-f01-02-numbered.png) · [s-f01-02-selected-room-numbered](../img/s-f01-02/s-f01-02-selected-room-numbered.png) · [s-f01-02-selected-room](../img/s-f01-02/s-f01-02-selected-room.png) · [s-f01-02-states](../img/s-f01-02/s-f01-02-states.png) · [s-f01-02-success-numbered](../img/s-f01-02/s-f01-02-success-numbered.png) · [s-f01-02-success](../img/s-f01-02/s-f01-02-success.png) · [s-f01-02](../img/s-f01-02/s-f01-02.png)
+
 ## 3. Element inventory
 
 Numbering follows Nhi's wireframe notes and [s-f01-02-numbered.png](../img/s-f01-02/s-f01-02-numbered.png) (marker 1 = Back button, marker 2 = screen title).

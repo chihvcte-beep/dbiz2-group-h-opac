@@ -45,12 +45,14 @@ Visual styling, spacing, typography, and colour tokens follow [ui-conventions.md
 
 Numbered reference image: [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04-01-numbered.png) (element numbers `#1`–`#3` match Section 3.1). Rendered centred over `S-F02-04` (header with «Đăng xuất» still visible behind the overlay) dimmed by `colour/overlay`.
 
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f02-04-empty-numbered](../img/s-f02-04/s-f02-04-empty-numbered.png) · [s-f02-04-empty](../img/s-f02-04/s-f02-04-empty.png) · [s-f02-04-error-numbered](../img/s-f02-04/s-f02-04-error-numbered.png) · [s-f02-04-error](../img/s-f02-04/s-f02-04-error.png) · [s-f02-04-loading-numbered](../img/s-f02-04/s-f02-04-loading-numbered.png) · [s-f02-04-loading](../img/s-f02-04/s-f02-04-loading.png) · [s-f02-04-numbered](../img/s-f02-04/s-f02-04-numbered.png) · [s-f02-04-states](../img/s-f02-04/s-f02-04-states.png) · [s-f02-04-success-2-numbered](../img/s-f02-04/s-f02-04-success-2-numbered.png) · [s-f02-04-success-2](../img/s-f02-04/s-f02-04-success-2.png) · [s-f02-04-success-numbered](../img/s-f02-04/s-f02-04-success-numbered.png) · [s-f02-04-success](../img/s-f02-04/s-f02-04-success.png) · [s-f02-04](../img/s-f02-04/s-f02-04.png) · [m-f02-04-01-numbered](../img/m-f02-04-01/m-f02-04-01-numbered.png) · [m-f02-04-01-states](../img/m-f02-04-01/m-f02-04-01-states.png) · [m-f02-04-01](../img/m-f02-04-01/m-f02-04-01.png)
+
 ## 3. Element inventory
 
 | # | Element | Type | Content / data source | Required | Validation |
 |---|---|---|---|---|---|
 | 1 | Back and screen title | Screen header | Back icon button (accessible name “Quay lại”); title “Đánh giá bị báo cáo” (`FR-02-14`) | Yes | none |
-| 2 | Open report queue | Review item | Left-column section heading “Báo cáo đang chờ xử lý”; list of `Open` report cards displaying `Book review › review ID` (e.g., “Đánh giá #91”, “Đánh giá #95”), status label “Đang chờ”, `Book catalogue › title` (e.g., “Principles of Economics”), `Book review › posted date` (`dd/MM/yyyy`), `Book review › reviewer` (full registered name or “Bạn đọc ẩn danh”), and truncated `Book review › review text` (`FR-02-14`, `FR-02-19`) | Yes | none |
+| 2 | Open report queue | Review item | Left-column section heading “Báo cáo đang chờ xử lý”; one card per reported review, however many reports it has (D73), displaying `Book review › review ID` (e.g., “Đánh giá #91”, “Đánh giá #95”), status label “Đang chờ”, the number of open reports (e.g., “3 báo cáo”), `Book catalogue › title` (e.g., “Principles of Economics”), `Book review › posted date` (`dd/MM/yyyy`), `Book review › reviewer` (full registered name or “Bạn đọc ẩn danh”), and truncated `Book review › review text` (`FR-02-14`, `FR-02-19`) | Yes | none |
 | 3 | Selected review detail | Review item | Right-column detail panel displaying label “Đánh giá đang chọn”, `Book review › review ID` (e.g., “Đánh giá #91”), `Book review › reviewer`, `Book review › posted date` (`dd/MM/yyyy`), full `Book review › review text`, and section “Thông tin báo cáo” with `Book catalogue › title` and `Review report › status` (“Trạng thái: Đang chờ”); no report-reason field (`FR-02-10`, `FR-02-20`) | Yes | none |
 | 4 | Remove selected review | Primary button | “Gỡ đánh giá” (`FR-02-10`) | Yes | none |
 | 5 | Dismiss selected report | Secondary button | “Bỏ qua báo cáo” (`FR-02-20`) | Yes | none |
@@ -104,7 +106,7 @@ Numbered reference image: [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04
 | SR-003 | **Confirmation and audit logging on removal:** Removing a reported review requires explicit confirmation via modal `M-F02-04-01` (`FR-02-10`), transitions the review to `Removed` (no longer publicly displayed) and the report to `Upheld`, and records an audit entry (`FR-04-12`). | `FR-02-10`, `FR-04-12`, `AD-UC-13` s5/s6 |
 | SR-004 | **Dismissal preserves public review:** Dismissing a report (`#5` “Bỏ qua báo cáo”) requires no confirmation modal, sets the report status to `Dismissed`, removes the report from `#2` open queue, and leaves the review `Published` publicly (`FR-02-20`). | `FR-02-20`, `AD-UC-13` a5/s7 |
 | SR-005 | **Distinct action feedback:** Removing a review displays Toast “Đã gỡ đánh giá.” (`Success`), whereas dismissing a report displays Toast “Đã bỏ qua báo cáo.” (`Success-2`), reloading the open queue after each action (`AD-UC-13` m1). | `FR-02-10`, `FR-02-20`, `AD-UC-13` m1 |
-| SR-006 | **Queue reload for concurrent moderation:** After each remove or dismiss action, the open report queue reloads from the server so reports already handled by another staff member are no longer listed (`AD-UC-13` m1). | `AD-UC-13` reading notes (`m1`) |
+| SR-006 | **Queue reload for concurrent moderation:** After each remove or dismiss action, the open report queue reloads from the server so reports already handled by another staff member are no longer listed (`AD-UC-13` m1). Removing or dismissing acts on the review card, so all its open reports close together. When the author deletes the review (`FR-02-04`), its open reports close and the card leaves the queue (D73). | `AD-UC-13` reading notes (`m1`); D73 |
 | SR-007 | **Staff session until sign-out:** The staff session does not expire by time; staff stay signed in until they click «Đăng xuất» (`#11`), which ends the session and opens `S-F00-03`. | `FR-04-21`, D7 |
 
 ## 7. Linked requirements
@@ -112,7 +114,7 @@ Numbered reference image: [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04
 | FR ID | What this screen does for it |
 |---|---|
 | `FR-02-10` | Displays selected reported review details (`#3`), provides “Gỡ đánh giá” (`#4`), confirms removal in modal `M-F02-04-01`, hides the review from public display, and shows “Đã gỡ đánh giá.” (`#9`). |
-| `FR-02-14` | Retrieves and displays the queue of reviews with `Open` reports (`#2`) for On-site Staff moderation. |
+| `FR-02-14` | Retrieves and displays the queue of reviews with `Open` reports (`#2`), one card per review with its number of open reports (D73), for On-site Staff moderation. |
 | `FR-02-19` | Displays Empty state `#6` (“Không có đánh giá bị báo cáo nào đang chờ xử lý.”) when no reported reviews are waiting. |
 | `FR-02-20` | Provides “Bỏ qua báo cáo” (`#5`) to dismiss the report, keep the review publicly visible, remove it from `#2` queue, and show “Đã bỏ qua báo cáo.” (`#9`). |
 | `FR-04-12` | Triggers backend audit entry logging when staff confirm review removal in `M-F02-04-01` (`AD-UC-13` s6). |

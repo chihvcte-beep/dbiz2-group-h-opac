@@ -45,6 +45,8 @@ Styles follow [UI conventions v0.8](../../ui-conventions.md#6-design-tokens). Ea
 
 ![M-F00-01 numbered](../img/m-f00-01/m-f00-01-numbered.png)
 
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f00-01-error-2-numbered](../img/s-f00-01/s-f00-01-error-2-numbered.png) · [s-f00-01-error-2](../img/s-f00-01/s-f00-01-error-2.png) · [s-f00-01-error-3-numbered](../img/s-f00-01/s-f00-01-error-3-numbered.png) · [s-f00-01-error-3](../img/s-f00-01/s-f00-01-error-3.png) · [s-f00-01-error-numbered](../img/s-f00-01/s-f00-01-error-numbered.png) · [s-f00-01-error](../img/s-f00-01/s-f00-01-error.png) · [s-f00-01-loading-numbered](../img/s-f00-01/s-f00-01-loading-numbered.png) · [s-f00-01-loading](../img/s-f00-01/s-f00-01-loading.png) · [s-f00-01-numbered](../img/s-f00-01/s-f00-01-numbered.png) · [s-f00-01-states](../img/s-f00-01/s-f00-01-states.png) · [s-f00-01](../img/s-f00-01/s-f00-01.png) · [m-f00-01-chatbot-numbered](../img/m-f00-01/m-f00-01-chatbot-numbered.png) · [m-f00-01-chatbot](../img/m-f00-01/m-f00-01-chatbot.png) · [m-f00-01-numbered](../img/m-f00-01/m-f00-01-numbered.png) · [m-f00-01-recommendations-numbered](../img/m-f00-01/m-f00-01-recommendations-numbered.png) · [m-f00-01-recommendations](../img/m-f00-01/m-f00-01-recommendations.png) · [m-f00-01-states](../img/m-f00-01/m-f00-01-states.png) · [m-f00-01](../img/m-f00-01/m-f00-01.png)
+
 ## 3. Element inventory
 
 | # | Element | Type | Content / data source | Required | Validation |
@@ -56,7 +58,8 @@ Styles follow [UI conventions v0.8](../../ui-conventions.md#6-design-tokens). Ea
 | 5 | Card format error | Inline error | Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé. | No | none |
 | 6 | Rejection / load error | Banner | Không thể đăng nhập. Bạn kiểm tra thông tin rồi thử lại. / MSG-04 | No | none |
 | 7 | Card lookup | Skeleton | MSG-05 | No | none |
-| 8 | Try again | Secondary button | Thử lại | Yes | none |
+| 8 | Try again | Secondary button | Thử lại | Yes | none |
+| 9 | Brand header | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, above the Screen header, centred; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
 
 ### 3.1 Modal M-F00-01 Sign in to continue?
 
@@ -156,4 +159,3 @@ None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f0
 - [x] Every element that displays data names its field.
 - [x] Every linked FR exists in the current Function List and every AD user action has an interaction row.
 - [x] Modal inventory and interactions are included where applicable.
-- [ ] Cross-review by Hoa and final review by Chi are complete.

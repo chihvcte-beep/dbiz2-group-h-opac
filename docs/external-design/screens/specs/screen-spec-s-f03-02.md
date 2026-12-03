@@ -48,6 +48,8 @@
 
 *Visual styling strictly follows design tokens defined in [ui-conventions.md#6-design-tokens](../../ui-conventions.md#6-design-tokens).*
 
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f03-02-empty-numbered](../img/s-f03-02/s-f03-02-empty-numbered.png) · [s-f03-02-empty](../img/s-f03-02/s-f03-02-empty.png) · [s-f03-02-error-2-numbered](../img/s-f03-02/s-f03-02-error-2-numbered.png) · [s-f03-02-error-2](../img/s-f03-02/s-f03-02-error-2.png) · [s-f03-02-error-numbered](../img/s-f03-02/s-f03-02-error-numbered.png) · [s-f03-02-error](../img/s-f03-02/s-f03-02-error.png) · [s-f03-02-loading-numbered](../img/s-f03-02/s-f03-02-loading-numbered.png) · [s-f03-02-loading](../img/s-f03-02/s-f03-02-loading.png) · [s-f03-02-numbered](../img/s-f03-02/s-f03-02-numbered.png) · [s-f03-02-sign-in-required-numbered](../img/s-f03-02/s-f03-02-sign-in-required-numbered.png) · [s-f03-02-sign-in-required](../img/s-f03-02/s-f03-02-sign-in-required.png) · [s-f03-02-states](../img/s-f03-02/s-f03-02-states.png) · [s-f03-02-success-numbered](../img/s-f03-02/s-f03-02-success-numbered.png) · [s-f03-02-success](../img/s-f03-02/s-f03-02-success.png) · [s-f03-02](../img/s-f03-02/s-f03-02.png)
+
 ---
 
 ## 3. Element inventory
@@ -57,7 +59,7 @@
 | 1 | Back navigation | Screen header | Icon button `<` (Quay lại); returns to OPAC Personal Area or S-F03-07 | Yes | none |
 | 2 | Screen title | Screen header | Static text: “Lịch sử đọc và sở thích” | Yes | none |
 | 3 | History section title | Headings | Static text: “Lịch sử đọc” with count badge (e.g. “3 cuốn”) and subtext | Yes | none |
-| 4 | Reading history entry | Book card | Book catalogue › title, author, neutral grey “Cover” placeholder; loan/read timestamp (e.g. “12/10/2026”), format label (“Bản giấy” / “Trực tuyến”) with icon, and reading status badge | Yes | none |
+| 4 | Reading history entry | Book card | Book catalogue › title, author, book cover image (D67); loan/read timestamp (e.g. “12/10/2026”), format label (“Bản giấy” / “Trực tuyến”) with icon, and reading status badge | Yes | none |
 | 5 | Reading status badge | Status badge | Reading history & preferences › reading status; exactly two states: “Đang đọc” (info style) or “Đã đọc xong” (success style) | Yes | none |
 | 6 | Progress indicator | Progress bar | Reading history & preferences › reading progress; numeric percentage (0–100%) and visual progress bar fill | Yes | none |
 | 7 | Update progress trigger | Secondary button | Static text: “Cập nhật tiến độ”; expands inline edit panel on the selected history card | Yes | none |
@@ -73,6 +75,8 @@
 | 17 | Page-level load error | Banner | Static text: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” (`MSG-04`) with secondary button “Thử lại” | Yes | none |
 | 18 | Success confirmation | Toast | Floating toast with text: “Đã cập nhật tiến độ đọc.” or “Đã lưu sở thích đọc.” | Yes | none |
 | 19 | Loading placeholder | Skeleton | Skeleton cards and lines for reading history entries and subject chips | Yes | none |
+| 20 | Sign-in required message | Empty state | `MSG-01` body: “Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.” with lock icon; shown only in the Sign-in required state (D68) | Conditional | none |
+| 21 | Sign-in button | Primary button | Static text: “Đăng nhập”; opens `M-F00-01` again (D68) | Conditional | none |
 
 ---
 
@@ -84,6 +88,7 @@
 | Empty (no data) | Empty state with book icon and `MSG-13` “Chưa có lịch sử đọc nào. Sách bạn mượn hoặc đọc trực tuyến sẽ tự động xuất hiện tại đây.” (D24); preferences section remains visible and editable. | Active reader session has zero loan transactions and zero online reading records (`FR-03-01*`). |
 | Loading | Skeleton cards and lines across history and preferences sections (`aria-busy="true"`). | Screen initial load or network retrieval in progress (`MSG-05`). |
 | Error (Inline) | 2px red border around progress input (#9), inline error with “!” (#16) appears directly under input; previous saved progress (e.g. 20%) is retained without data loss. Also handles invalid subject preferences (`AD-UC-07 d4 [No]`). | Reader submits a progress value outside 0–100% (e.g. 120%) or invalid subject choices (`FR-03-22`). |
+| Sign-in required | Header `#1`–`#2`; body shows `#20` and the Primary button `#21` «Đăng nhập». No history or preference is shown. | The reader chose «Để sau» in `M-F00-01` (D68). |
 | Error (Page load) | Page-level banner (`banner.error`) with text `MSG-04` and secondary button “Thử lại”. | Network failure or Library Core System unresponsive during initial page load (`FR-04-20`). |
 | Success / confirmation | Updated progress (e.g. 65%) or subject preferences reflected in UI; floating toast notification (`.toast.is-floating`) “Đã cập nhật tiến độ đọc.” appears for 4 seconds (ui-conventions §3 Toast). | Reader successfully submits valid status & progress or valid preferences. |
 
@@ -102,6 +107,7 @@
 | 7 | Subject chips (#13) | Tap a chip | Toggles the selected state of that subject | `stays` |
 | 8 | Lưu sở thích (#14) | Tap “Lưu sở thích” button | Validates subjects against synced catalogue; persists preferences; displays floating toast (#18) | `stays` (`FR-03-05`) |
 | 9 | Thử lại (#17) | Tap “Thử lại” button on error banner | Retries fetching reading history and preferences from backend | `stays` |
+| 10 | Đăng nhập (#21) | Tap button in the Sign-in required state | Opens the sign-in prompt again | `M-F00-01` (variant `MSG-01`) |
 
 ---
 
@@ -109,7 +115,7 @@
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-F03-02-001 | Unauthenticated access strictly opens modal `M-F00-01` with message `MSG-01` (“Bạn cần đăng nhập bằng thẻ thư viện để xem và quản lý lịch sử đọc.”). Successful login via `S-F00-01` → `S-F00-02` returns directly to `S-F03-02`. | `FR-04-08`, `AD-UC-07 d1, c1`, [ui-conventions.md](../../ui-conventions.md) §4 |
+| SR-F03-02-001 | Unauthenticated access strictly opens modal `M-F00-01` with message `MSG-01` (“Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.”). «Để sau» or «Huỷ» leaves the reader on `S-F03-02` in the Sign-in required state (D64, D68). Successful login via `S-F00-01` → `S-F00-02` returns directly to `S-F03-02`. | `FR-04-08`, `AD-UC-07 d1, c1`, [ui-conventions.md](../../ui-conventions.md) §4 |
 | SR-F03-02-002 | Reading progress must be an integer constrained strictly between 0 and 100 inclusive. | `FR-03-04`, `AD-UC-07 r2` |
 | SR-F03-02-003 | If validation of reading progress or reading preferences fails, the system must retain previously saved data without data loss or corruption. | `FR-03-22`, `AD-UC-07 d3 [No]` |
 | SR-F03-02-004 | Reading status and reading progress are decoupled inputs: a reader can mark a book as "Đã đọc xong" (Finished) even if progress is recorded at less than 100%. | `AD-UC-07 Q4` |
@@ -147,7 +153,7 @@
   - Header font: Plus Jakarta Sans 20px (`--font-heading`).
   - Body text: Inter 16px (`--font-size-body`), line height 1.5.
   - Interactive touch targets: minimum 48px height (`--size-control`) with minimum 44px hit area.
-  - Form inputs provide clear `:focus-visible` outline (3px focus ring).
+  - Form inputs provide clear `:focus-visible` outline (2px focus ring, [ui-conventions.md](../../ui-conventions.md) §5).
 
 ---
 

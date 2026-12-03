@@ -29,6 +29,7 @@
       flex-direction: column;
       gap: var(--space-3);
     }
+    .composer-label { display: block; padding: var(--space-2) var(--screen-padding) 0; }
     .composer-wrap {
       flex: none;
       background: var(--colour-card);
@@ -61,10 +62,11 @@
         </main>
 
         <div class="composer-wrap">
+          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
           <div class="message-composer">
             <div class="has-num" style="flex:1;">
               <span class="num">8</span>
-              <input class="text-input" type="text" placeholder="Nhập câu hỏi của bạn...">
+              <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
             </div>
             <button class="primary-button has-num" type="button"><span class="num">9</span>Gửi</button>
           </div>
@@ -93,8 +95,9 @@
         </main>
 
         <div class="composer-wrap">
+          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" placeholder="Nhập câu hỏi của bạn...">
+            <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
             <button class="primary-button" type="button">Gửi</button>
           </div>
         </div>
@@ -169,8 +172,9 @@
         </main>
 
         <div class="composer-wrap">
+          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" placeholder="Nhập câu hỏi tiếp theo...">
+            <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
             <button class="primary-button" type="button">Gửi</button>
           </div>
         </div>
@@ -204,8 +208,9 @@
         </main>
 
         <div class="composer-wrap">
+          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" disabled placeholder="Đang tra cứu danh mục...">
+            <input class="text-input" type="text" disabled placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
             <button class="primary-button" type="button" disabled>Gửi</button>
           </div>
         </div>
@@ -236,8 +241,9 @@
         </main>
 
         <div class="composer-wrap">
+          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" placeholder="Nhập câu hỏi khác...">
+            <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
             <button class="primary-button" type="button">Gửi</button>
           </div>
         </div>
@@ -272,8 +278,44 @@
         </main>
 
         <div class="composer-wrap">
+          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" disabled placeholder="Tìm kiếm AI tạm thời gián đoạn">
+            <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
+            <button class="primary-button" type="button" disabled>Gửi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATE: ERROR-2 (network or server failure, MSG-04, D74) -->
+    <section data-state="error-2">
+      <div class="chat-layout">
+        <header class="screen-header">
+          <button class="back" aria-label="Quay lại">
+            <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h1 class="screen-title">Trợ lý tìm sách AI</h1>
+        </header>
+
+        <main class="chat-content">
+          <div class="chat-bubble reader">
+            <span>Tìm giúp mình các sách về chuỗi cung ứng và logistics</span>
+          </div>
+
+          <div class="banner error has-num" role="alert">
+            <span class="num">14</span>
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+            <div class="banner-body">
+              <span>Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.</span>
+              <button class="secondary-button has-num" type="button"><span class="num">15</span>Thử lại</button>
+            </div>
+          </div>
+        </main>
+
+        <div class="composer-wrap">
+          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
+          <div class="message-composer">
+            <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
             <button class="primary-button" type="button" disabled>Gửi</button>
           </div>
         </div>

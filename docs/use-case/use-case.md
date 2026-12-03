@@ -4,7 +4,7 @@ Who uses the system for what, and the full list of use cases with links to their
 
 | Field | Value |
 |---|---|
-| Version | v1.0 · 23/11/2026 |
+| Version | v1.1 · 03/12/2026 |
 | Redrawn from | [Use case diagram.pdf @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/Use%20case%20diagram.pdf) (original, kept in Git history) and W0 Table 1 of the frozen workbook |
 | Status | Draft, waiting for group review |
 | Changes from the PDF | Applied the changes agreed on 23/11/2026 (D48; check of 23/11/2026): UC-15 added, started by time; On-site Staff no longer linked to UC-11 (staff sign in with their internal account, FR-04-07); relation UC-14 → UC-06 removed; UC-04 and UC-14 now extend UC-05. UC-14 is named as in W0 Table 1. |
@@ -22,7 +22,7 @@ flowchart LR
 
   subgraph SYS["Library Core System"]
     direction TB
-    subgraph G1["Book access and availability"]
+    subgraph G1["Book access"]
       UC03(["UC-03 Filter books by access format<br/>(online, physical or both)"])
     end
     subgraph G2["Book reviews"]
@@ -68,6 +68,7 @@ flowchart LR
   UC04 -.->|extend| UC06
   UC04 -.->|extend| UC05
   UC14 -.->|extend| UC05
+  UC04 & UC07 & UC08 & UC09 & UC12 & UC14 -.->|include| UC11
 ```
 
 ## 2. Actors
@@ -110,3 +111,11 @@ Indexes: [activity-index.md](../activity/activity-index.md) · [sequence-index.m
 | UC-04 extend UC-06 | From the QR page a signed-in reader may write, edit or delete own review (L8-07). |
 | UC-04 extend UC-05 | From a book's reviews (S-F02-01) a signed-in reader may write, edit or delete own review (L8-17; AD-UC-05 `c2`–`c4`). |
 | UC-14 extend UC-05 | From a book's reviews (S-F02-01) a signed-in reader may report another reader's review. Not on the QR page: S-F02-02 omits Report ([screen-spec-s-f02-02.md](../external-design/screens/specs/screen-spec-s-f02-02.md) SR-001), so the original UC-14 → UC-06 arrow was removed. |
+| UC-04, UC-07, UC-08, UC-09, UC-12, UC-14 include UC-11 | Each needs a signed-in reader; without a session it calls Sign in (UC-11) and continues afterwards (D1). «Huỷ» on the sign-in screens ends the call without a session (D64). Drawn as the call `c1` in each activity diagram. |
+
+## 5. Change log
+
+| Version | Date | Change |
+|---|---|---|
+| v1.0 | 23/11/2026 | Redrawn in Mermaid from the PDF with the changes of D48 and the check of 23/11/2026 (UC-15 added; Staff no longer linked to UC-11; UC-14 → UC-06 removed; UC-04 and UC-14 extend UC-05). |
+| v1.1 | 03/12/2026 | The six include relations to UC-11 drawn and listed, as every activity diagram already cites them; group G1 renamed "Book access" (availability is not in scope). |

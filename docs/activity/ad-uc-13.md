@@ -100,6 +100,9 @@ swimlane-beta TB
 Reading notes:
 
 - `d3` is a staff judgement, not a system rule: it sits in the staff lane.
+- The list shows one item per reported review with its number of open reports; removing or dismissing
+  closes all open reports of that review. A review its author deleted (FR-02-04) leaves the list, and
+  its open reports close (D73).
 - `d4 [No]` (removal not confirmed) changes nothing; the review stays in the reported list.
 - `m1` is the merge the staff come back through to handle the next reported review; the list is
   loaded again each time, so a review handled by a colleague in the meantime is gone.

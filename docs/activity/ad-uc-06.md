@@ -7,7 +7,7 @@
 | Feature | F-02 Reviews & QR |
 | Primary actor | Reader |
 | Lanes | Reader · Library Core System |
-| Inputs (L3-L5) | Context Diagram (Reader flows "QR scan", "Book info & availability", "Reviews from other readers") · Use Case Diagram (UC-06, with UC-04 for reviews) · Sequence: [SD-UC-06](../use-case/sd-uc-06.md) · W0 Table 3 (no QR codes for online-only books), Table 4 (Book QR codes, ILF) · W1 rows FR-02-05, FR-02-06, FR-02-16, FR-02-22 |
+| Inputs (L3-L5) | Context Diagram (Reader flows "QR scan", "book info", "Reviews from other readers") · Use Case Diagram (UC-06, with UC-04 for reviews) · Sequence: [SD-UC-06](../use-case/sd-uc-06.md) · W0 Table 3 (no QR codes for online-only books), Table 4 (Book QR codes, ILF) · W1 rows FR-02-05, FR-02-06, FR-02-16, FR-02-22 |
 | Trigger | The reader scans the QR code on a physical book |
 | Preconditions | The book has a QR code (FR-02-07) and a printed label (UC-10). No sign-in is needed to view the page. |
 | Success end state | The information and review page of the book is open, the scan count of the QR code is one higher, and the reader has either acted on a review (UC-04) or not. |

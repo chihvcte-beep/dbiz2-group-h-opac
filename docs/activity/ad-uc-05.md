@@ -11,7 +11,7 @@
 | Trigger | The reader asks to see the reviews of a book |
 | Preconditions | None: no sign-in is needed to read reviews (W0 Table 1). |
 | Success end state | The reader has read the reviews one page at a time, without any removed review, and either finishes or goes on to report a review (UC-14) or to write, edit or delete own review (UC-04). |
-| Failure end state | The book is not found: the request ends without a review list and the reader sees that there are no reviews to show (FR-02-15). A book with no reviews yet shows the same empty message, and the reader can write the first review (UC-04). |
+| Failure end state | The book is not found: the request ends without a review list and the reader sees that there are no reviews to show (FR-02-15). A book with no reviews yet shows a different message, that it has no reviews yet, with an invitation to write the first review (UC-04) (FR-02-15, MSG-15). |
 | FRs covered | FR-02-02, FR-02-13, FR-02-15; FR-02-09 through the call to UC-14; FR-02-01, FR-02-03, FR-02-04 through the calls to UC-04 |
 | Business rules applied | Removed reviews are never shown (FR-02-13). Reviews are shown one page at a time and the next page is offered only if more reviews exist (FR-02-02). |
 | Version / status | v1.2 · Draft |

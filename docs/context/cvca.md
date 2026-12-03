@@ -1,5 +1,14 @@
 # Customer Value Chain Analysis: Group H Library Core System
 
+Who pays whom, who gives what information to whom, and where our system sits among them.
+
+| Field | Value |
+|---|---|
+| Version | v1.1 · 28/11/2026 |
+| Redrawn from | [CVCA.pdf @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/CVCA.pdf) (original, kept in Git history), with "availability" removed (check of 23/11/2026) |
+| Status | Draft, waiting for group review |
+| Next | [Context Diagram](context-diagram.md) |
+
 ## 1. Diagram
 
 Solid arrows carry **information** (`!` in the original). Thick arrows carry **money** (`$`). The arrows from the
@@ -96,7 +105,7 @@ into the bounded DBIZ2 product. The existing OPAC and Library Internal System re
 | P-11 | Readers, On-site Staff, National Library of Vietnam | Personal reader actions and staff-only tasks must be linked to the correct existing library identity and role without creating a second account-registration service. |
 | P-12 | National Library of Vietnam | The add-on depends on catalogue, location, layout and loan information owned by the internal system; it needs refreshed data without changing the library's authoritative records or losing the last usable data during a failed sync. |
 | P-13 | National Library of Vietnam | Sign-ins, label printing, review removals and sync runs need an actor/action/time record so operational events can be traced without adding a reporting dashboard. |
-| P-14 | Web developers, Readers, On-site Staff | Changes can disrupt reader and staff journeys; developers need repeatable checks and controlled delivery, while users need a way to recover from failed network requests. |
+| P-14 | Readers, On-site Staff | Readers and On-site Staff need to retry a failed network or loading request while retaining the information already shown on the screen. |
 | P-15 | Ministry of Culture, Sport and Tourism, National Library of Vietnam | The funding-and-approval chain offers an opportunity to review a clearly bounded service improvement through the library's proposal and agreed project deliverables, rather than expanding into a replacement library-management system. |
 
 ## 4. Stakeholder requirements
@@ -130,10 +139,10 @@ Features marked **Could** there remain optional; adding a stakeholder trace does
 | StR-19 | The National Library of Vietnam shall be able to limit protected reader actions to signed-in readers and staff tasks to authenticated accounts with the staff role. | P-11 |
 | StR-20 | The National Library of Vietnam shall be able to have catalogue, shelf, floor, room and loan data refreshed daily from its internal system without writes back to it, while retaining the last successful data if an import fails. | P-12 |
 | StR-21 | The National Library of Vietnam shall be able to retain an actor/action/time audit record of successful sign-ins, confirmed label prints, review removals and sync runs. | P-13 |
-| StR-22 | Web developers shall be able to receive automated unit- and integration-test results for every change pushed to the repository. | P-14 |
-| StR-23 | Web developers shall be able to deliver a change merged to the main branch through an automated build and deployment only after the automated tests pass. | P-14 |
 | StR-24 | Readers and On-site Staff shall be able to retry a failed network or loading request while retaining the information already shown on the screen. | P-14 |
 | StR-25 | The Ministry of Culture, Sport and Tourism shall be able to review the library's proposed service improvement for approval through the existing proposal process, supported by the project's agreed scope and design deliverables. | P-15 |
+
+StR-22 and StR-23 were retired on 28/11/2026 (D58); their IDs are not reused.
 
 ### Feature coverage and downstream handoff
 
@@ -145,8 +154,9 @@ existing examples for the architecture author, not new or changed FRs.
 | F-01 Book Location & Library Map | StR-01, StR-02 | UC-01, UC-02; [FR-01-01](../function-list/fr-list.md#fr-01-01), [FR-01-02](../function-list/fr-list.md#fr-01-02), [FR-01-03](../function-list/fr-list.md#fr-01-03), [FR-01-04](../function-list/fr-list.md#fr-01-04), [FR-01-05](../function-list/fr-list.md#fr-01-05), [FR-01-06](../function-list/fr-list.md#fr-01-06). |
 | F-02 Reviews & QR | StR-03–StR-09 | UC-04, UC-05, UC-06, UC-10, UC-13, UC-14; [FR-02-01](../function-list/fr-list.md#fr-02-01), [FR-02-02](../function-list/fr-list.md#fr-02-02), [FR-02-03](../function-list/fr-list.md#fr-02-03), [FR-02-04](../function-list/fr-list.md#fr-02-04), [FR-02-05](../function-list/fr-list.md#fr-02-05), [FR-02-07](../function-list/fr-list.md#fr-02-07), [FR-02-08](../function-list/fr-list.md#fr-02-08), [FR-02-09](../function-list/fr-list.md#fr-02-09), [FR-02-10](../function-list/fr-list.md#fr-02-10), [FR-02-20](../function-list/fr-list.md#fr-02-20), [FR-02-23](../function-list/fr-list.md#fr-02-23), [FR-02-25](../function-list/fr-list.md#fr-02-25). |
 | F-03 Discovery, Reading History & Recommendation | StR-10–StR-16 | UC-03, UC-07, UC-08, UC-09, UC-12; [FR-03-01](../function-list/fr-list.md#fr-03-01), [FR-03-02](../function-list/fr-list.md#fr-03-02), [FR-03-03](../function-list/fr-list.md#fr-03-03), [FR-03-04](../function-list/fr-list.md#fr-03-04), [FR-03-05](../function-list/fr-list.md#fr-03-05), [FR-03-06](../function-list/fr-list.md#fr-03-06), [FR-03-07](../function-list/fr-list.md#fr-03-07), [FR-03-08](../function-list/fr-list.md#fr-03-08), [FR-03-09](../function-list/fr-list.md#fr-03-09), [FR-03-10](../function-list/fr-list.md#fr-03-10), [FR-03-11](../function-list/fr-list.md#fr-03-11), [FR-03-12](../function-list/fr-list.md#fr-03-12), [FR-03-19](../function-list/fr-list.md#fr-03-19), [FR-03-20](../function-list/fr-list.md#fr-03-20). |
-| F-04 Platform, Access & Operations | StR-17–StR-24 | UC-11, UC-15 and staff access in UC-10/UC-13; [FR-04-01](../function-list/fr-list.md#fr-04-01), [FR-04-04](../function-list/fr-list.md#fr-04-04), [FR-04-07](../function-list/fr-list.md#fr-04-07), [FR-04-08](../function-list/fr-list.md#fr-04-08), [FR-04-09](../function-list/fr-list.md#fr-04-09), [FR-04-10](../function-list/fr-list.md#fr-04-10), [FR-04-11](../function-list/fr-list.md#fr-04-11), [FR-04-12](../function-list/fr-list.md#fr-04-12), [FR-04-13](../function-list/fr-list.md#fr-04-13), [FR-04-14](../function-list/fr-list.md#fr-04-14), [FR-04-20](../function-list/fr-list.md#fr-04-20), [FR-04-21](../function-list/fr-list.md#fr-04-21). |
+| F-04 Platform, Access & Operations | StR-17–StR-21, StR-24 | UC-11, UC-15 and staff access in UC-10/UC-13; [FR-04-01](../function-list/fr-list.md#fr-04-01), [FR-04-04](../function-list/fr-list.md#fr-04-04), [FR-04-07](../function-list/fr-list.md#fr-04-07), [FR-04-08](../function-list/fr-list.md#fr-04-08), [FR-04-09](../function-list/fr-list.md#fr-04-09), [FR-04-10](../function-list/fr-list.md#fr-04-10), [FR-04-11](../function-list/fr-list.md#fr-04-11), [FR-04-12](../function-list/fr-list.md#fr-04-12), [FR-04-20](../function-list/fr-list.md#fr-04-20), [FR-04-21](../function-list/fr-list.md#fr-04-21). |
 
+- FR-04-13 and FR-04-14 stay in F-04 without a stakeholder requirement ([D58](../project/decision-index.md#group-decisions-22112026)).
 - **Project-level requirement:** StR-25 belongs to the existing funding/approval relationship, not an application
   feature. It requires no Ministry account, approval screen, analytics dashboard or new data exchange.
 - **Boundaries preserved:** no loans, keyword-search engine, online-content viewer, Google sign-in, account
@@ -155,7 +165,7 @@ existing examples for the architecture author, not new or changed FRs.
 - **Priority and decisions preserved:** the Could pool (chatbot, recommendations, reporting/moderation) remains
   optional. [D40–D42 and D47–D50](../project/decision-index.md#group-decisions-22112026) remain the basis for
   reprinting, multi-page label sheets, online-selection events, integration and delivery rules.
-- **Trace check:** P-1 through P-15 each have at least one StR. StR-01 through StR-24 cover F-01 through F-04;
+- **Trace check:** P-1 through P-15 each have at least one StR. StR-01 through StR-21 and StR-24 cover F-01 through F-04;
   StR-25 is handed over as a project constraint. Linh can use these IDs in the architecture's From column
   without adding an unsupported system feature.
 
@@ -170,4 +180,3 @@ existing examples for the architecture author, not new or changed FRs.
 - "Availability" was removed from the flow "book catalogue and availability" (check of 23/11/2026): copy
   availability stays on the existing OPAC. The reader flow "book status and location" is kept as drawn.
 - Payment flows: Readers → National Library, National Library → Web developers.
-

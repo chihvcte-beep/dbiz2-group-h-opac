@@ -20,8 +20,9 @@ Should and Could ones (drawn now rather than marked "later").
 Priority: W0 Table 1 has no priority column, so the column below shows the effective priority (W4)
 of the use case's main FR.
 
-Business rules: the workbook has no separate business-rule IDs (BR-xx). Each AD file names the rule
-in words and cites the FR that states it.
+Business rules: the business rules BR-01 … BR-20 are listed in
+[scope.md](../function-list/scope.md#business-rules). Each AD file names the rule in words and cites the FR that
+states it.
 
 | Use case | Name | Feature | Priority | Activity diagram | Status | Reason if not needed |
 |---|---|---|---|---|---|---|
@@ -49,9 +50,9 @@ Object state lists collected from all diagrams (copy into the data model in DBIZ
 | Object | States |
 |---|---|
 | Review | Published, Removed |
-| Review report | Open, Dismissed, Upheld |
+| Review report | Open, Dismissed, Upheld, Closed (the author deleted the review, D73) |
 | OTP | Active, Used, Expired, Invalidated |
-| Reader session | Signed-in |
+| Reader session | Signed-in, Ended (when the reader closes the browser; no sign-out, no time-out, D66) |
 | Staff session | Signed-in, Ended (only by «Đăng xuất»; no time-out) |
 | Reading history entry | Reading, Finished (automatic entries start as Reading, 0 percent) |
 | Online book read log entry | Recorded |

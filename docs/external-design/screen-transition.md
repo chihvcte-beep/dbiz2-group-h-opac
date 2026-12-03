@@ -106,8 +106,9 @@ The reader returns to the screen where sign-in started (from the OPAC main menu:
 the action they asked for continues there by itself (Save, review, report, message): the reader
 does not choose or type it again. **Cancel** («Huỷ») on S-F00-01 or S-F00-02 follows the same return
 rule and is not drawn, to keep the diagram readable: the reader is back on the starting screen with
-nothing lost and the action still waiting; repeating it opens the sign-in dialog again. **Not now** in
-the dialog closes it and the reader stays on the same screen. S-F00-01 has no Back; S-F00-02 keeps
+nothing lost and the action still waiting; repeating it opens the sign-in dialog again (D64). **Not now** in
+the dialog closes it and the reader stays on the same screen; on S-F03-02, S-F03-03 and S-F03-07, which show
+only the reader's own data, the screen then shows its Sign-in required state with a «Đăng nhập» button (D68). S-F00-01 has no Back; S-F00-02 keeps
 its back arrow to S-F00-01. A reader who signs in without a pending action does so from the
 «Đăng nhập» link, which is only on the OPAC main menu (D34).
 

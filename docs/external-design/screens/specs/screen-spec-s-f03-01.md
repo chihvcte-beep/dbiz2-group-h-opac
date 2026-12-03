@@ -43,21 +43,24 @@ Overview sheet of all states (reference only, not the main image): [s-f03-01-sta
 
 Use [ui-conventions.md](../../ui-conventions.md) v0.8 §6 for all design tokens. Reader frame: 360px, exported at 3x (1080px). Titles use Plus Jakarta Sans; other text uses Inter.
 
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f03-01-empty-numbered](../img/s-f03-01/s-f03-01-empty-numbered.png) · [s-f03-01-empty](../img/s-f03-01/s-f03-01-empty.png) · [s-f03-01-error-numbered](../img/s-f03-01/s-f03-01-error-numbered.png) · [s-f03-01-error](../img/s-f03-01/s-f03-01-error.png) · [s-f03-01-loading](../img/s-f03-01/s-f03-01-loading.png) · [s-f03-01-numbered](../img/s-f03-01/s-f03-01-numbered.png) · [s-f03-01-page-2-numbered](../img/s-f03-01/s-f03-01-page-2-numbered.png) · [s-f03-01-page-2](../img/s-f03-01/s-f03-01-page-2.png) · [s-f03-01-states](../img/s-f03-01/s-f03-01-states.png) · [s-f03-01-success-numbered](../img/s-f03-01/s-f03-01-success-numbered.png) · [s-f03-01-success](../img/s-f03-01/s-f03-01-success.png) · [s-f03-01](../img/s-f03-01/s-f03-01.png)
+
 ## 3. Element inventory
 
-**Numbering check:** Items 1–4 are the main numbered Default wireframe elements. Conditional results, empty, loading and error UI must be reconciled against their corresponding state images; system logging/history actions are not visible numbered controls. No format is selected on first entry (D19).
+**Numbering check:** #1–#4 show on the Default and results images, #5 on Empty, #6, #7 and #10 on the results image, #8 and #9 on Error (03/12/2026).
 
 | # | Element | Type | Content / data source | Required | Validation |
 |---|---|---|---|---|---|
 | 1 | Back navigation | Screen header | Returns to where the reader opened the filter: the existing OPAC catalogue / search results, or `S-F03-06` (D35). | Yes | Navigation only; preserve the originating destination. |
 | 2 | Screen title | Screen header | `Lọc theo hình thức`. | Yes | Static text; title is confirmed in [ui-conventions.md](../../ui-conventions.md) v0.8 §1. |
 | 3 | Access-format selector | Segmented control | Exactly three choices: `Trực tuyến`, `Bản giấy`, and `Cả hai`. `Cả hai` means books that have both a physical copy and an online version. | Yes | One option can be selected at a time. No option is selected on first entry; no results are shown until the reader chooses a format (D19). |
-| 4 | Matching book results | Book row | Book catalogue (W0 Table 4) › book title, author, cover placeholder, and applicable access-format label(s). Each format label uses an icon + Vietnamese word (`Trực tuyến` and/or `Bản giấy`). A book that has both formats shows both Format labels, `Bản giấy` and `Trực tuyến` (D9). | No (shown when results exist) | Read-only catalogue data. Only display the format information returned for each book; do not infer availability or stock status. |
-| 5 (empty state) | No-results message | Empty state | `Không tìm thấy sách. Hãy chọn hình thức khác.` ([ui-conventions.md](../../ui-conventions.md) §4, No results; Nhi's notes #7). | No (shown when no matches exist) | Not an input. Keep the selector available so the reader can choose another format. |
-| 6 (results state) | Online-book link | Text link | Opens the selected online book on the current OPAC. No new online reader or download function is part of this product. | No (shown for online book results) | Open the matching book's existing OPAC online-book page. |
-| 8 (error state) | Load error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | No (shown on a load failure) | Not an input. Keep the selected format and any data already shown. |
-| 9 (error state) | Try again | Secondary button | `Thử lại` | No (shown with the error Banner) | Retries loading results for the currently selected format. |
-| 10 (results state) | Pagination | Secondary button | `Trang trước` / `Trang sau`, same pagination component as `S-F02-03`; 20 results per page (D9). | No (shown when results exceed one page) | Navigation only. `Trang trước` disabled on the first page, `Trang sau` disabled on the last page. |
+| 4 | Matching book results | Book row | Book catalogue (W0 Table 4) › book title, author, cover image (D67), and applicable access-format label(s). Each format label uses an icon + Vietnamese word (`Trực tuyến` and/or `Bản giấy`). A book that has both formats shows both Format labels, `Bản giấy` and `Trực tuyến` (D9). | No (shown when results exist) | Read-only catalogue data. Only display the format information returned for each book; do not infer availability or stock status. |
+| 5 | No-results message | Empty state | `Không tìm thấy sách. Hãy chọn hình thức khác.` ([ui-conventions.md](../../ui-conventions.md) §4, No results; Nhi's notes #7). | No (shown when no matches exist) | Not an input. Keep the selector available so the reader can choose another format. |
+| 6 | Online-book link | Text link | Opens the selected online book on the current OPAC. No new online reader or download function is part of this product. | No (shown for online book results) | Open the matching book's existing OPAC online-book page. |
+| 7 | Page status | Page status | «Trang `<n>` / `<m>`» between «Trang trước» and «Trang sau» (D9) | No (shown with #10) | none |
+| 8 | Load error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | No (shown on a load failure) | Not an input. Keep the selected format and any data already shown. |
+| 9 | Try again | Secondary button | `Thử lại` | No (shown with the error Banner) | Retries loading results for the currently selected format. |
+| 10 | Pagination | Secondary button | `Trang trước` / `Trang sau`, same pagination component as `S-F02-03`; 20 results per page (D9). | No (shown when results exceed one page) | Navigation only. `Trang trước` disabled on the first page, `Trang sau` disabled on the last page. |
 | — (system) | Anonymous online-read log | Background system action; not a visible UI element | Online read log › book and read time only; no reader identity. | Yes (system action) | Create an anonymous record each time an online book is opened; do not include reader identity. |
 | — (system) | Signed-in reader history update | Background system action; not a visible UI element | Reader reading history › book entry. | Conditional (system action) | Add the book to reading history only if the reader is signed in with a library card; otherwise do not create a history entry. |
 
@@ -92,7 +95,7 @@ Use [ui-conventions.md](../../ui-conventions.md) v0.8 §6 for all design tokens.
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | The access-format filter does not require reader sign-in. | AD-UC-03 preconditions; Nhi-wireframe-2.md §2.3 |
+| SR-001 | The access-format filter does not require reader sign-in. | AD-UC-03 preconditions; W0 Table 1 |
 | SR-002 | The selector contains exactly three choices: `Trực tuyến`, `Bản giấy`, and `Cả hai`; `Cả hai` means the book has both a physical copy and an online version. | FR-03-12; AD-UC-03; [ui-conventions.md](../../ui-conventions.md) §2 |
 | SR-003 | Retrieve matches from the whole synced catalogue, not only the current OPAC search results. | FR-03-12; L8-12 |
 | SR-004 | Each result displays the applicable access-format label using an icon and a Vietnamese word; colour must not be the only signal. A book with both formats shows both Format labels, `Bản giấy` and `Trực tuyến`. | FR-03-12; [ui-conventions.md](../../ui-conventions.md) §§2, 3, 5; D9 |
@@ -101,7 +104,7 @@ Use [ui-conventions.md](../../ui-conventions.md) v0.8 §6 for all design tokens.
 | SR-007 | Every online-book opening creates an anonymous read-log record containing the book and time only; no reader identity is stored in that log. | FR-03-13; AD-UC-03 `s4` |
 | SR-008 | Add an online-book opening to reading history only when the reader is signed in with a library card. | FR-03-02; AD-UC-03 `d3`, `s5` |
 | SR-009 | When the screen first opens, no access format is selected and no results are shown until the reader chooses a format. | D19; S-F03-01 wireframe notes |
-| SR-010 | Do not add keyword search, collection-status filtering, an online reader, or PDF download controls. | W0 Table 3; Nhi-wireframe-2.md §2.3 |
+| SR-010 | Do not add keyword search, collection-status filtering, an online reader, or PDF download controls. | W0 Table 3 |
 | SR-011 | The results list is paginated, 20 books per page, using the same pagination component as `S-F02-03` (`Trang trước` / `Trang sau`). | D9 |
 | SR-012 | Changing the access format always returns the results to page 1. | D14 |
 | SR-013 | A network or loading failure shows the shared `MSG-04` Banner with `Thử lại`; the selected format and the data already shown are kept. | FR-04-20; [ui-conventions.md](../../ui-conventions.md) §4 |

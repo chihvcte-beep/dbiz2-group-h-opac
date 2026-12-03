@@ -50,6 +50,8 @@
 Overview sheet of all states (reference only, not the main image): [s-f01-01-states.png](../img/s-f01-01/s-f01-01-states.png).
 
 Use UI Conventions v0.8 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f01-01-error-2-numbered](../img/s-f01-01/s-f01-01-error-2-numbered.png) · [s-f01-01-error-2](../img/s-f01-01/s-f01-01-error-2.png) · [s-f01-01-error-numbered](../img/s-f01-01/s-f01-01-error-numbered.png) · [s-f01-01-error](../img/s-f01-01/s-f01-01-error.png) · [s-f01-01-loading](../img/s-f01-01/s-f01-01-loading.png) · [s-f01-01-numbered](../img/s-f01-01/s-f01-01-numbered.png) · [s-f01-01-online-only-numbered](../img/s-f01-01/s-f01-01-online-only-numbered.png) · [s-f01-01-online-only](../img/s-f01-01/s-f01-01-online-only.png) · [s-f01-01-states](../img/s-f01-01/s-f01-01-states.png) · [s-f01-01-success-2-numbered](../img/s-f01-01/s-f01-01-success-2-numbered.png) · [s-f01-01-success-2](../img/s-f01-01/s-f01-01-success-2.png) · [s-f01-01-success-numbered](../img/s-f01-01/s-f01-01-success-numbered.png) · [s-f01-01-success](../img/s-f01-01/s-f01-01-success.png) · [s-f01-01](../img/s-f01-01/s-f01-01.png)
+
 ## 3. Element inventory
 
 Numbering follows `S-F01-01` wireframe notes. State-only retry behaviour is listed separately and is not a permanent Default control.
@@ -64,8 +66,9 @@ Numbering follows `S-F01-01` wireframe notes. State-only retry behaviour is list
 | 6 | Save to my list | Primary button | `Lưu vào danh sách` | Conditional | Show only for physical books. One Primary button is visible at a time. Requires a valid Reader session; otherwise open `M-F00-01`. |
 | 7 | View on map | Secondary button | `Xem trên bản đồ` | Conditional | Show only when a physical copy has a usable room location. Opens `S-F01-02`. This is a Could-scope action (`FR-01-03`). |
 | 8 | Save confirmation | Toast | `Đã lưu sách vào danh sách của bạn.` | Conditional | Show after a successful save. |
-| State only | Already-saved feedback | Informational Toast | `Sách này đã có trong danh sách của bạn.` | Conditional | Show when the book is already saved; do not add a duplicate entry. |
-| State only | Network retry | Secondary button | `Thử lại` with shared `MSG-04` | Conditional | Show after a network/load failure; retain data already shown. |
+| 9 | Load error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Show after a network/load failure; retain data already shown (`FR-04-20`). |
+| 10 | Retry | Secondary button | `Thử lại` inside `#9` | Conditional | Retries the failed request (`FR-04-20`). |
+| 11 | Already-saved feedback | Toast (informational) | `Sách này đã có trong danh sách của bạn.` | Conditional | Show when the book is already saved; do not add a duplicate entry (`FR-03-24`). |
 
 ## 4. States
 

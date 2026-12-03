@@ -9,7 +9,7 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v0.8 · Au
 | 1 | Back navigation | Screen header | Returns to OPAC Personal Area (or S-F03-07 if invoked from recommendations prompt) | — |
 | 2 | Screen title | Screen header | “Lịch sử đọc và sở thích” | — |
 | 3 | History section title | Headings / Section title | “Lịch sử đọc” with count badge (e.g. “3 cuốn”) and subtext | FR-03-01 |
-| 4 | Reading history entry | Book card | Book catalogue › title, author, neutral grey “Cover” placeholder; loan/read timestamp (e.g. 12/10/2026), format label (“Bản giấy” / “Trực tuyến”) with icon, and reading status badge | FR-03-01, FR-03-02, FR-03-03 |
+| 4 | Reading history entry | Book card | Book catalogue › title, author, book cover image (D67); loan/read timestamp (e.g. 12/10/2026), format label (“Bản giấy” / “Trực tuyến”) with icon, and reading status badge | FR-03-01, FR-03-02, FR-03-03 |
 | 5 | Reading status badge | Status badge | Reading history & preferences › reading status; exactly two valid states: “Đang đọc” (info style) or “Đã đọc xong” (success style) | FR-03-04 |
 | 6 | Progress indicator | Progress bar & label | Reading history & preferences › reading progress; numeric percentage (0–100%) and visual progress bar | FR-03-04 |
 | 7 | Update progress trigger | Secondary button | “Cập nhật tiến độ” button on each history card; expands inline edit panel for status & progress | FR-03-04 |
@@ -41,7 +41,7 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v0.8 · Au
 
 | Element / event | User action / system event | Result / destination |
 |---|---|---|
-| Open without session | Reader navigates to S-F03-02 without active session | M-F00-01 (Sign-in prompt modal with MSG-01: “Bạn cần đăng nhập bằng thẻ thư viện để xem và quản lý lịch sử đọc.”) |
+| Open without session | Reader navigates to S-F03-02 without active session | M-F00-01 (Sign-in prompt modal with MSG-01: “Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.” (was: “Bạn cần đăng nhập bằng thẻ thư viện để xem và quản lý lịch sử đọc.”) |
 | Back navigation | Tap `<` button | Existing OPAC personal area (or S-F03-07 if arrived from recommendations prompt) |
 | Reading history card / Cập nhật tiến độ | Tap button | stays; expands inline status & progress edit panel on S-F03-02 |
 | Lưu thay đổi (valid 0–100%) | Submit updated status & progress | stays; updates history entry, displays floating toast “Đã cập nhật tiến độ đọc.” on S-F03-02 |

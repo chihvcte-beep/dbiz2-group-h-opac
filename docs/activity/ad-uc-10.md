@@ -5,9 +5,9 @@
 | AD ID | AD-UC-10 |
 | Use case | UC-10 Print QR code labels for physical books (QR codes are generated automatically) |
 | Feature | F-02 Reviews & QR |
-| Primary actor | On-site Staff; the automatic QR generation is started by time (daily sync finished) |
+| Primary actor | On-site Staff; the automatic QR generation is started by time (daily sync finished successfully, D70) |
 | Lanes | On-site Staff · Library Core System |
-| Inputs (L3-L5) | Context Diagram (On-site Staff flows "Print QR request", "QR code labels", "Staff sign-in"; Library Internal System flows "Book catalog & availability", "Staff accounts") · Use Case Diagram (UC-10) · Sequence: [SD-UC-10](../use-case/sd-uc-10.md) · W0 Table 1 (staff login), Table 3 (no QR codes for online-only books), Table 4 (Book QR codes, ILF) · W1 rows FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-02-23 (D3), FR-02-25 (D40), FR-04-21 (D7); FR-02-07 as changed by D40; FR-02-08 as changed by D3, D12 and D41 |
+| Inputs (L3-L5) | Context Diagram (On-site Staff flows "Print QR request", "QR code labels", "Staff sign-in"; Library Internal System flows "book catalogue", "staff accounts") · Use Case Diagram (UC-10) · Sequence: [SD-UC-10](../use-case/sd-uc-10.md) · W0 Table 1 (staff login), Table 3 (no QR codes for online-only books), Table 4 (Book QR codes, ILF) · W1 rows FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-02-23 (D3), FR-02-25 (D40), FR-04-21 (D7); FR-02-07 as changed by D40; FR-02-08 as changed by D3, D12 and D41 |
 | Trigger | (a) On-site Staff open the staff page to print QR labels. (b) Time event: the daily catalogue sync has finished. |
 | Preconditions | Staff have an internal library account (FR-04-07). The catalogue is synced daily (FR-04-09). |
 | Success end state | (a) Staff hold a printed QR label sheet for the selected books that have a QR code; after staff confirm «Đã in xong» those books are recorded as label-printed, an audit entry is written and the books leave the list; staff may then print another sheet or sign out. Staff can also reprint the existing QR code of a labelled book for its other copies. (b) Every new physical book title from the sync has one unique QR code, shared by all its copies. |
@@ -148,7 +148,7 @@ swimlane-beta TB
   d8 -->|"[Yes]"| a7 --> s14 --> stop5
   d8 -->|"[No]"| stop3
 
-  t1 -->|"Daily catalogue sync finished"| s6 --> mg --> d5
+  t1 -->|"Daily sync finished successfully (D70)"| s6 --> mg --> d5
   d5 -->|"[Yes]"| s7 --> mg
   d5 -->|"[No]"| stop4
 ```
@@ -256,7 +256,7 @@ Reading notes:
 | d8 | Decision (Staff) | Sign out? | FR-04-21 |
 | a7 | Action (Staff) | Choose Sign out | FR-04-21 |
 | s14 | Action | End the staff session and show the staff sign-in | FR-04-21 |
-| t1 | Time event | Daily catalogue sync finished | FR-02-07 |
+| t1 | Time event | Daily sync finished successfully; not after a failed run (D70) | FR-02-07 |
 | s6 | Action | Find the books added by the sync | FR-02-07 |
 | d5 | Decision | Is there a new physical book without a QR code? | FR-02-07 |
 | s7 | Action | Generate one unique QR code linked to the book title | FR-02-07 |

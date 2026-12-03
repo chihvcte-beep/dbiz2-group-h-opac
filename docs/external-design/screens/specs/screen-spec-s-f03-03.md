@@ -50,6 +50,8 @@ A missing or inconsistent shelf location is a state of the affected book row, no
 Overview sheet of all states (reference only, not the main image): [s-f03-03-states.png](../img/s-f03-03/s-f03-03-states.png).
 
 Use UI Conventions v0.8 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f03-03-empty-numbered](../img/s-f03-03/s-f03-03-empty-numbered.png) · [s-f03-03-empty](../img/s-f03-03/s-f03-03-empty.png) · [s-f03-03-error-2-numbered](../img/s-f03-03/s-f03-03-error-2-numbered.png) · [s-f03-03-error-2](../img/s-f03-03/s-f03-03-error-2.png) · [s-f03-03-error-numbered](../img/s-f03-03/s-f03-03-error-numbered.png) · [s-f03-03-error](../img/s-f03-03/s-f03-03-error.png) · [s-f03-03-loading](../img/s-f03-03/s-f03-03-loading.png) · [s-f03-03-numbered](../img/s-f03-03/s-f03-03-numbered.png) · [s-f03-03-sign-in-required-numbered](../img/s-f03-03/s-f03-03-sign-in-required-numbered.png) · [s-f03-03-sign-in-required](../img/s-f03-03/s-f03-03-sign-in-required.png) · [s-f03-03-states](../img/s-f03-03/s-f03-03-states.png) · [s-f03-03-success-numbered](../img/s-f03-03/s-f03-03-success-numbered.png) · [s-f03-03-success](../img/s-f03-03/s-f03-03-success.png) · [s-f03-03](../img/s-f03-03/s-f03-03.png)
+
 ## 3. Element inventory
 
 Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner belongs to the affected row; it is not a page-level error.
@@ -57,7 +59,7 @@ Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner be
 | # | Element | Type | Content / data source | Required | Validation / visibility |
 |---|---|---|---|---|---|
 | 1 | Screen title and back navigation | Screen header | `Sách đã lưu` | Yes | Back returns to the existing OPAC personal area. |
-| 2 | Saved book entry | Book row | Book cover placeholder, title and author for each saved physical book. Data source: Reader's saved-books list. | Conditional | Show one row per saved physical book. |
+| 2 | Saved book entry | Book row | Book cover image (D67), title and author for each saved physical book. Data source: Reader's saved-books list. | Conditional | Show one row per saved physical book. |
 | 3 | Access-format label | Format label | `Bản giấy` with an icon. | Yes, for each row | UC-12 saves physical books only. Do not rely on colour alone. |
 | 4 | Shelf location | Shelf location line | Synced location in the format `Tầng n · Phòng code · Kệ code`, with a location-pin icon. | Conditional | Show the location for each saved book when available; keep the full shelf code on one line where possible. |
 | 5 | Unavailable shelf location | Banner | Exact `MSG-06`: `Chưa có vị trí kệ của sách này. Bạn hỏi quầy thông tin ở tầng trệt nhé.` | Conditional | Show only for the affected book. Other saved books remain visible. |
@@ -66,16 +68,20 @@ Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner be
 | 8 | Load error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Show when the saved-books list cannot be loaded. Retain data already shown. |
 | 9 | Retry action | Secondary button | `Thử lại` | Conditional | Retry retrieving the saved-books list after a load error. |
 | 10 | Removal success feedback | Toast | `Đã bỏ sách khỏi danh sách.` | Conditional | Show after successful removal while the refreshed list is displayed. |
+| 11 | Screen subtitle | Hint text | `Danh sách sách bản giấy bạn đã lưu` under the title | Yes | none |
+| 12 | Sign-in required message | Empty state | `MSG-01` body: `Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.` with lock icon | Conditional | Show only in the Sign-in required state (D68). |
+| 13 | Sign-in button | Primary button | `Đăng nhập`; opens `M-F00-01` again | Conditional | Show only in the Sign-in required state (D68). |
 
 ## 4. States
 
 | State | What the user sees | Trigger / outcome |
 |---|---|---|
-| Default | `Sách đã lưu` and the Reader's saved physical books. Each row shows a cover placeholder, title, author, `Bản giấy` label, synced shelf location and `Bỏ khỏi danh sách` action. One row may demonstrate an unavailable shelf location. | Signed-in Reader opens the saved-books list and the list contains entries. |
+| Default | `Sách đã lưu` and the Reader's saved physical books. Each row shows a cover image (D67), title, author, `Bản giấy` label, synced shelf location and `Bỏ khỏi danh sách` action. One row may demonstrate an unavailable shelf location. | Signed-in Reader opens the saved-books list and the list contains entries. |
 | Empty | `Bạn chưa lưu sách nào. Bấm Lưu vào danh sách ở trang vị trí kệ sách.` | The Reader has no saved books (`FR-03-25`). |
 | Loading | Skeleton placeholders while saved books and shelf locations are retrieved; no loading text by default (`MSG-05`). | The saved-books list is being retrieved. |
 | Error | Shared `MSG-04` Banner and `Thử lại` action. Retain any data already shown. | The saved-books list fails to load (`FR-04-20`). |
 | Success — removed | The selected book has been removed, the list is refreshed and a short success Toast appears. If no books remain, show Empty. | Reader selects `Bỏ khỏi danh sách` and the removal succeeds (`FR-03-08`). |
+| Sign-in required | Header `#1` and `#11`; body shows `#12` and the Primary button `#13` `Đăng nhập`. No saved book is shown. | The Reader chose `Để sau` in `M-F00-01` (D68). |
 | Location unavailable | Only the affected book row shows exact `MSG-06`. All other saved books remain visible and usable. | The affected book's shelf location is missing or inconsistent (`FR-01-07`). This is a row-level state, not a screen-level Error. |
 
 ## 5. Interactions and navigation
@@ -90,6 +96,7 @@ Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner be
 | 6 | Removal success | System completes the removal. | Show the short success Toast over the refreshed list. | Stays on `S-F03-03` |
 | 7 | Retry | Reader selects `Thử lại` after `MSG-04`. | Retry retrieving the saved-books list. | Stays on `S-F03-03` |
 | 8 | Save a physical book | Reader saves a physical book from the existing OPAC book display / `S-F01-01` flow. | This is outside `S-F03-03`; after saving, the entry becomes available in this list. | Existing OPAC book display / `S-F01-01` (outside this screen) |
+| 9 | Sign in | Reader selects `Đăng nhập` in the Sign-in required state. | Open the sign-in prompt again. | `M-F00-01` (variant `MSG-01`) |
 
 `M-F00-01` and `S-F00-01` are shared sign-in components; their content is specified in the shared screen documentation. No confirmation modal is defined for Remove.
 
@@ -98,7 +105,7 @@ Numbering follows Nhi's v0.8 wireframe notes. The unavailable-location Banner be
 | Rule ID | Rule | Source |
 |---|---|---|
 | SR-001 | Access to the saved-books list requires a valid Reader session. | `FR-04-08`; `AD-UC-12` |
-| SR-002 | If the Reader is not signed in, use shared `M-F00-01`; do not create a separate sign-in screen for UC-12. | `FR-04-08`; Screen List; Nhi wireframe notes |
+| SR-002 | If the Reader is not signed in, use shared `M-F00-01`; do not create a separate sign-in screen for UC-12. `Để sau` or `Huỷ` leaves the Reader on this screen in the Sign-in required state (D64, D68). | `FR-04-08`; Screen List; D68 |
 | SR-003 | The list contains saved physical books only; show the `Bản giấy` format label with an icon. | `FR-03-06`, `FR-03-07`; `AD-UC-12` |
 | SR-004 | Display each saved book's title, author and synced shelf location. | `FR-03-07`; `AD-UC-12` |
 | SR-005 | If a saved book's shelf location is missing or inconsistent, show exact `MSG-06` only on that book's row; other saved books remain visible. | `FR-01-07`; `AD-UC-12` |
@@ -142,7 +149,7 @@ None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f0
 ## Completion checklist
 
 - [x] All ten numbered elements in Nhi's v0.8 notes are accounted for.
-- [x] Default, Empty, Loading, Error, Success and Location unavailable states are described.
+- [x] Default, Empty, Loading, Error, Success, Sign-in required and Location unavailable states are described.
 - [x] Location unavailable is explicitly treated as a row-level state, not a screen-level error.
 - [x] Remove is documented without a confirmation modal.
 - [x] Sign-in uses the shared modal and sign-in screen.

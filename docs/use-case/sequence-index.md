@@ -1,7 +1,7 @@
 # Sequence Diagram Index: Group H Library Core System
 
 One sequence diagram per use case, 15 in total. Each file pairs with the activity diagram of the same
-number: `sd_uc_xx.md` and `ad_uc_xx.md`.
+number: `sd-uc-xx.md` and `ad-uc-xx.md` (D54).
 
 | Field | Value |
 |---|---|
@@ -50,7 +50,7 @@ removed on 23/11/2026. They remain in Git history at commit `4e55347`.
 
 ## Drawing rules
 
-- **File name:** `sd_uc_xx.md`, where `xx` is the use case number. One use case has one diagram (Inputs check 4).
+- **File name:** `sd-uc-xx.md`, where `xx` is the use case number. One use case has one diagram (Inputs check 4).
 - **Participant names:** Reader, On-site Staff, Web App, Backend, AI Service, Reader database, Book database and
   Library Internal System, spelled the same in every file.
 - **Message label:** the text, then exactly one FR at the end, for example `Save the review (FR-02-01)`.

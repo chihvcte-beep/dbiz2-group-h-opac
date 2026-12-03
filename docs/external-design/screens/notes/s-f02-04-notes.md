@@ -6,7 +6,7 @@ Actor: On-site Staff · Frame: 1280px · UI conventions: v0.8 · Author: Hoa
 | # | Element | Component | Content / data source | FR |
 |---|---|---|---|---|
 | 1 | Back and screen title | Screen header | “Đánh giá bị báo cáo”; Back to S-F04-01 | — |
-| 2 | Open report queue | Review item | Book review › report, review text, reviewer, posted date; Open reports #91 and #95 | FR-02-14, FR-02-19 |
+| 2 | Open report queue | Review item | One card per reported review with its number of open reports (D73); Book review › review text, reviewer, posted date; reviews #91 and #95 | FR-02-14, FR-02-19 |
 | 3 | Selected review detail | Review item | Selected review (#91 initially, then #95 after handling #91), text and reviewer; staff judges content manually | FR-02-10, FR-02-20 |
 | 4 | Remove selected review | Primary button | “Gỡ đánh giá” opens confirmation modal; confirmation itself uses Destructive button | FR-02-10 |
 | 5 | Dismiss selected report | Secondary button | “Bỏ qua báo cáo”; review stays public and leaves queue | FR-02-20 |

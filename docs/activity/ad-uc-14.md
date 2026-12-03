@@ -39,6 +39,7 @@ swimlane-beta TB
     r1("Select Report on a review (FR-02-09)")
     d1{"Sign in now?"}
     c1[["Sign in (UC-11) (FR-04-01)"]]
+    stopC@{ shape: fr-circ }
     r2("Submit the report for the selected review (FR-02-09)")
     stop1@{ shape: fr-circ }
   end
@@ -60,7 +61,9 @@ swimlane-beta TB
 
   start --> r1 --> m0 --> s0 --> d0
   d0 -->|"[No]"| s1 --> d1
-  d1 -->|"[Yes]"| c1 --> m0
+  d1 -->|"[Yes]"| c1
+  c1 -->|"[Signed in]"| m0
+  c1 -->|"[Huỷ]"| stopC
   d1 -->|"[No]"| stop1
   d0 -->|"[Yes]"| d3
   d3 -->|"[Yes]"| s5 --> stop4
@@ -71,7 +74,8 @@ swimlane-beta TB
 
 Reading notes:
 
-- After sign-in (`c1`) the flow re-enters through the merge `m0` and the session is checked again.
+- `c1` has two exits (D64): after sign-in (**[Signed in]**) the flow re-enters through the merge `m0` and the
+  session is checked again; **[Huỷ]** ends the flow at `stopC` and nothing is reported.
 - `d3` runs after the session check because a signed-out reader sees Report on every review: the system knows who wrote the review only after sign-in (D39).
 - What happens to the report afterwards (remove or dismiss) is drawn in AD-UC-13.
 
@@ -84,7 +88,8 @@ Reading notes:
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny the request | FR-04-08 |
 | d1 | Decision (Reader) | Sign in now? | FR-04-08 |
-| c1 | Call (Reader) | Sign in (UC-11) | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
+| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F02-01, the action is not done and is not asked again (D64) | FR-04-01 |
 | d3 | Decision | Did the reader write this review? | FR-02-24 |
 | s5 | Action | Display that a reader cannot report their own review | FR-02-24 |
 | r2 | Action (Reader) | Submit the report for the selected review | FR-02-09 |
@@ -97,6 +102,7 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
+| c1 [Huỷ] → stopC | the reader is not signed in | they choose «Báo cáo» on a review, then «Huỷ» on S-F00-01 | they are back on S-F02-01, nothing is reported and the modal does not show again by itself (D64) |
 | d0 [No] → d1 [No] | the reader is not signed in | they select Report on review #91 and decline to sign in | the request is denied; no report is saved |
 | d0 [No] → d1 [Yes] | the reader is not signed in | they sign in with card 0012345 | the session is checked again and the report form opens |
 | d0 [No] → d1 [Yes] → d3 [Yes] | the signed-out reader with card 0012345 wrote review #88 | they select Report on #88 and sign in | no report is saved; a message says a reader cannot report their own review |
@@ -118,7 +124,7 @@ Filled in during Lesson 8, from the Screen List.
 |---|---|
 | Select Report on a review (r1) | S-F02-01 |
 | Sign in now? (d1) | S-F02-01 (modal M-F00-01 "Sign in to continue?") |
-| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F02-01 |
+| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F02-01; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
 | Submit the report for the selected review (r2) | S-F02-01 (modal M-F02-01-02 "Report this review?") |
 | See the confirmation (s4) | S-F02-01 (success state) |
 | See that the review has already been reported (s2) | S-F02-01 (already-reported state) |

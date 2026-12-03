@@ -4,7 +4,7 @@ The system boundary: the outside parties our system talks to and the information
 
 | Field | Value |
 |---|---|
-| Version | v1.0 · 23/11/2026 |
+| Version | v1.1 · 03/12/2026 |
 | Redrawn from | [Context diagram.pdf @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/Context%20diagram.pdf) (original, kept in Git history), with "availability" removed (check of 23/11/2026) |
 | Status | Draft, waiting for group review |
 | Used by | [scope.md](../function-list/scope.md#table-4-data-functions) (data the system keeps or only reads), [system-architecture.md](../architecture/system-architecture.md), source traces "DFD L0" in [fr-list.md](../function-list/fr-list.md) |
@@ -50,4 +50,13 @@ flowchart LR
   its pages ([screen-list.md](../external-design/screen-list.md)).
 - "Availability" was removed from the flows of the original (check of 23/11/2026): copy availability and borrow
   status stay on the existing OPAC and are not read by this product ([scope.md](../function-list/scope.md#table-3-wont-have)).
-- The daily sync that brings the internal data in is UC-15, started by time (D48).
+- The daily sync that brings the internal data in is UC-15, started by time at 02:00 (D48, D72): catalogue, shelf
+  placement, floors and rooms, and borrow/return records. Reader and staff accounts are not synced: they are
+  checked live at sign-in (D60).
+
+## 4. Change log
+
+| Version | Date | Change |
+|---|---|---|
+| v1.0 | 23/11/2026 | Redrawn in Mermaid from the PDF; "availability" removed from the flows (check of 23/11/2026). |
+| v1.1 | 03/12/2026 | Section 3 says which data comes through the daily sync and which is checked live at sign-in (D60, D72). |

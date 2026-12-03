@@ -1,6 +1,6 @@
 /* =========================================================================
    Group H Library Core System — design tokens and component styles
-   Source of truth: docs/external-design/ui-conventions.md v0.8, sections 3 and 6.
+   Source of truth: docs/external-design/ui-conventions.md v0.14, sections 3 and 6.
    Rule: a colour, size or font is written ONLY in the :root block below.
    Every component rule uses var(--…). Class names = component names of
    section 3 in kebab-case.
@@ -223,7 +223,9 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-he
 .inline-error .bang { flex: none; width: var(--size-icon-small); height: var(--size-icon-small); border-radius: var(--radius-pill); border: var(--border-width-strong) solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-weight: var(--font-weight-heading); font-size: var(--font-size-small); line-height: 1; }
 
 /* ===================== Segmented control ===================== */
-.segmented-control { display: inline-flex; border: var(--border-width) solid var(--colour-border); border-radius: var(--radius); overflow: hidden; background: var(--colour-card); }
+.segmented-control { display: inline-flex; border: var(--border-width) solid var(--colour-border); border-radius: var(--radius); background: var(--colour-card); }
+.segmented-control button:first-child { border-radius: calc(var(--radius) - var(--border-width)) 0 0 calc(var(--radius) - var(--border-width)); }
+.segmented-control button:last-child { border-radius: 0 calc(var(--radius) - var(--border-width)) calc(var(--radius) - var(--border-width)) 0; }
 [data-frame="reader"] .segmented-control { display: flex; }
 .segmented-control button { flex: 1; min-height: var(--size-control); padding: 0 var(--segment-padding); border: 0; border-left: var(--border-width) solid var(--colour-border); background: transparent; color: var(--colour-text); font: var(--font-weight-medium) var(--font-size-button)/1 var(--font-body); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); cursor: pointer; }
 .segmented-control button:first-child { border-left: 0; }
@@ -244,6 +246,11 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-he
 /* ===================== Book row / Book card / Format label ===================== */
 .book-row { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--colour-border-light); color: inherit; text-decoration: none; }
 .cover { flex: none; width: var(--space-12); height: calc(var(--space-12) + var(--space-6)); background: var(--colour-skeleton); border-radius: var(--space-1); display: flex; align-items: center; justify-content: center; font-size: var(--font-size-small); color: var(--colour-text-muted); }
+img.cover { object-fit: cover; background: var(--colour-surface); border: var(--border-width) solid var(--colour-border-light); }
+.cover.no-cover { flex-direction: column; gap: var(--space-1); padding: var(--space-1); background: var(--colour-surface); border: var(--border-width) solid var(--colour-border-light); text-align: center; line-height: 1.2; }
+.cover.no-cover .icon { width: var(--size-icon); height: var(--size-icon); }
+.cover.no-cover span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.screen-header .screen-title.has-num { overflow: visible; }
 .book-title { color: var(--colour-text); font-weight: var(--font-weight-semibold); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .book-author { color: var(--colour-text-muted); font-size: var(--font-size-book-author); }
 .book-meta { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; min-width: 0; }
@@ -265,6 +272,8 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-he
 .status-badge { display: inline-flex; align-items: center; gap: var(--space-1); align-self: flex-start; padding: 0 var(--space-2); min-height: var(--space-6); border: var(--border-width) solid; border-radius: var(--radius-pill); font-size: var(--font-size-small); font-weight: var(--font-weight-medium); }
 .status-badge.reading { border-color: var(--colour-info-border); background: var(--colour-info-bg); color: var(--colour-info-text); }
 .status-badge.finished { border-color: var(--colour-success-border); background: var(--colour-success-bg); color: var(--colour-success-text); }
+.status-badge.pending { border-color: var(--colour-warning-border); background: var(--colour-warning-bg); color: var(--colour-warning-text); }
+.status-badge.own { border-color: var(--colour-info-border); background: var(--colour-info-bg); color: var(--colour-info-text); }
 
 /* ===================== Trend tag (v0.9) =====================
    Marks a book added to a short recommendation list from trending titles (FR-03-20). Text «Xu hướng» always shown. */
@@ -336,7 +345,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-he
 
 /* ===================== Toast ===================== */
 .toast { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--colour-text); color: var(--colour-on-primary); border-radius: var(--radius); box-shadow: var(--shadow-modal); font-size: var(--font-size-button); }
-.toast.is-floating { position: absolute; left: 50%; bottom: var(--space-6); transform: translateX(-50%); white-space: nowrap; }
+.toast.is-floating { position: absolute; left: 50%; bottom: var(--space-6); transform: translateX(-50%); width: max-content; max-width: calc(100% - var(--screen-padding) * 2); white-space: normal; }
 
 /* ===================== Empty state ===================== */
 .empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-3); padding: var(--space-8) var(--space-4); color: var(--colour-text-muted); }
@@ -352,9 +361,8 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-he
 /* ===================== Label sheet ===================== */
 .label-sheet { background: var(--colour-card); border: var(--border-width) solid var(--colour-border-light); padding: var(--space-4); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
 .label-sheet .label { border: var(--border-width) dashed var(--colour-border); border-radius: var(--space-1); padding: var(--space-2); display: flex; gap: var(--space-2); align-items: center; font-size: var(--font-size-small); color: var(--colour-text); }
-.label-sheet .qr { flex: none; width: var(--space-12); height: var(--space-12); background:
-  repeating-linear-gradient(90deg, var(--colour-text) 0 var(--space-1), var(--colour-card) var(--space-1) var(--space-2)),
-  var(--colour-card); border: var(--space-1) solid var(--colour-text); }
+/* sample QR picture (qr-sample.svg): it looks like a QR code but encodes nothing */
+.label-sheet .qr { flex: none; width: var(--space-12); height: var(--space-12); background: var(--colour-card) url("qr-sample.svg") center / contain no-repeat; }
 
 /* ===================== Sign-in card =====================
    Staff sign-in (S-F00-03): the form sits in one card centred horizontally and vertically
@@ -365,9 +373,15 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-he
 .sign-in-card .primary-button { width: 100%; }
 .sign-in-card .banner { font-size: var(--font-size-button); }
 
+/* ===================== Brand header (ui-conventions §3, D67) ===================== */
+.brand-header { display: flex; justify-content: center; padding: var(--space-4) var(--screen-padding) 0; background: var(--colour-card); }
+.brand-logo { display: block; height: var(--space-8); width: auto; }
+.screen-header .brand-logo { margin-right: var(--space-3); }
+.sign-in-card .brand-logo { align-self: center; }
+
 /* ===================== Template mechanics (state + numbered) ===================== */
 [data-state] { display: none; }
 [data-state].is-active { display: block; }
-.num { display: none; position: absolute; top: calc(var(--space-2) * -1); left: calc(var(--space-2) * -1); z-index: 10; width: var(--size-icon); height: var(--size-icon); border-radius: var(--radius-pill); background: var(--annotation-num); color: var(--colour-on-primary); font: var(--font-weight-heading) var(--font-size-small)/var(--size-icon) var(--font-body); text-align: center; }
+.num { display: none; position: absolute; top: calc((var(--space-3) + var(--border-width-strong)) * -1); left: calc((var(--space-3) + var(--border-width-strong)) * -1); z-index: 10; width: var(--size-icon-small); height: var(--size-icon-small); border-radius: var(--radius-pill); background: var(--annotation-num); color: var(--colour-on-primary); font: var(--font-weight-heading) var(--font-size-small)/var(--size-icon-small) var(--font-body); text-align: center; }
 body.numbered .num { display: block; }
 .has-num { position: relative; }

@@ -1,22 +1,22 @@
 <!doctype html>
 <!--
-  Screen ID: S-Fxx-nn            (copy this file to s_fxx_nn.html or m_xxx.html)
+  Screen ID: S-Fxx-nn            (copy this file to s-fxx-nn.html; a modal is a state of its parent's file, D54)
   Screen name: <name from screen-list.md>
   Vietnamese title: <title from ui-conventions.md section 1>
   Frame: reader (360px, export 3x) | staff (1280px, export 1x)  -> set data-frame on <body>
-  ui-conventions version: v0.9
+  ui-conventions version: v0.14
   Author / date: <name> · <dd/MM/yyyy>
 
   HOW TO USE
   - Open in Chrome straight from disk (file://). No build step, no external JavaScript.
   - Each state is one <section data-state="...">: default, empty, loading, error, success
     (add error-2, error-3 ... when the screen has several errors).
-  - s_fxx_nn.html#empty           shows only the "empty" section. No # shows "default".
-  - s_fxx_nn.html#default-numbered shows "default" AND the numbered circles <span class="num">3</span>.
+  - s-fxx-nn.html#empty           shows only the "empty" section. No # shows "default".
+  - s-fxx-nn.html#default-numbered shows "default" AND the numbered circles <span class="num">3</span>.
     Put a .num inside an element that has class "has-num"; it sits on its top-left corner.
   - Use only classes from ui-tokens.css (component names of ui-conventions.md section 3).
     Never write a colour, size or font here.
-  - MODAL (m_xxx.html): keep the parent screen in the section, then add
+  - MODAL (a state of the parent file, or m-fxx-nn.html when shared): keep the parent screen in the section, then add
     <div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true">...</div></div>
     as the last child of .frame. The backdrop dims the parent with colour/overlay.
 -->

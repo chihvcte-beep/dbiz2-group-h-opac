@@ -55,6 +55,8 @@ Styles follow [UI conventions v0.8](../../ui-conventions.md#6-design-tokens). Ea
 
 Variants: [reprint](../img/m-f02-03-01/m-f02-03-01-reprint.png) (D40) · [more than one A4 page](../img/m-f02-03-01/m-f02-03-01-multipage.png) (D41).
 
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f02-03-empty-numbered](../img/s-f02-03/s-f02-03-empty-numbered.png) · [s-f02-03-empty](../img/s-f02-03/s-f02-03-empty.png) · [s-f02-03-error-2-numbered](../img/s-f02-03/s-f02-03-error-2-numbered.png) · [s-f02-03-error-2](../img/s-f02-03/s-f02-03-error-2.png) · [s-f02-03-error-3-numbered](../img/s-f02-03/s-f02-03-error-3-numbered.png) · [s-f02-03-error-3](../img/s-f02-03/s-f02-03-error-3.png) · [s-f02-03-error-numbered](../img/s-f02-03/s-f02-03-error-numbered.png) · [s-f02-03-error](../img/s-f02-03/s-f02-03-error.png) · [s-f02-03-loading-numbered](../img/s-f02-03/s-f02-03-loading-numbered.png) · [s-f02-03-loading](../img/s-f02-03/s-f02-03-loading.png) · [s-f02-03-numbered](../img/s-f02-03/s-f02-03-numbered.png) · [s-f02-03-page-2-numbered](../img/s-f02-03/s-f02-03-page-2-numbered.png) · [s-f02-03-page-2](../img/s-f02-03/s-f02-03-page-2.png) · [s-f02-03-reprint-empty-numbered](../img/s-f02-03/s-f02-03-reprint-empty-numbered.png) · [s-f02-03-reprint-empty](../img/s-f02-03/s-f02-03-reprint-empty.png) · [s-f02-03-reprint-numbered](../img/s-f02-03/s-f02-03-reprint-numbered.png) · [s-f02-03-reprint](../img/s-f02-03/s-f02-03-reprint.png) · [s-f02-03-states](../img/s-f02-03/s-f02-03-states.png) · [s-f02-03-success-numbered](../img/s-f02-03/s-f02-03-success-numbered.png) · [s-f02-03-success](../img/s-f02-03/s-f02-03-success.png) · [s-f02-03-warning-numbered](../img/s-f02-03/s-f02-03-warning-numbered.png) · [s-f02-03-warning](../img/s-f02-03/s-f02-03-warning.png) · [s-f02-03](../img/s-f02-03/s-f02-03.png) · [m-f02-03-01-multipage-numbered](../img/m-f02-03-01/m-f02-03-01-multipage-numbered.png) · [m-f02-03-01-multipage](../img/m-f02-03-01/m-f02-03-01-multipage.png) · [m-f02-03-01-numbered](../img/m-f02-03-01/m-f02-03-01-numbered.png) · [m-f02-03-01-partial-numbered](../img/m-f02-03-01/m-f02-03-01-partial-numbered.png) · [m-f02-03-01-partial](../img/m-f02-03-01/m-f02-03-01-partial.png) · [m-f02-03-01-reprint-numbered](../img/m-f02-03-01/m-f02-03-01-reprint-numbered.png) · [m-f02-03-01-reprint](../img/m-f02-03-01/m-f02-03-01-reprint.png) · [m-f02-03-01-states](../img/m-f02-03-01/m-f02-03-01-states.png) · [m-f02-03-01](../img/m-f02-03-01/m-f02-03-01.png)
+
 ## 3. Element inventory
 
 | # | Element | Type | Content / data source | Required | Validation |
@@ -64,7 +66,8 @@ Variants: [reprint](../img/m-f02-03-01/m-f02-03-01-reprint.png) (D40) · [more t
 | 3 | Select physical books | Checkbox | Selection for each physical book | Yes | Only listed physical books (never label-printed) can be selected. Ticks are kept when staff change pages. Require at least one on Print labels (FR-02-17). |
 | 4 | Physical book | Book row | Book catalogue › title, author, access format. One row per book title. List = physical books in the synced catalogue with no QR label printed yet, 20 rows per page, ordered by the book's primary shelf location returned by the sync (Book placement & library layout › floor, then room code, then shelf code; the same location shown on S-F01-01) (FR-02-23; D13). | Yes | none |
 | 5 | Pagination | Secondary button | Trang trước / Trang sau (20 rows per page) | Yes | none |
-| 6 | Print labels | Primary button | In nhãn; «In lại nhãn» under the filter «Đã in nhãn» (FR-02-25; D40) | Yes | none |
+| 6 | Print labels | Primary button | In nhãn; «In lại nhãn» under the filter «Đã in nhãn» (FR-02-25; D40) | Yes | none |
+| 7 | Page status | Page status | «Trang `<n>` / `<m>`» between «Trang trước» and «Trang sau» (D3c) | Yes | none |
 | 8 | Validation / load error | Banner | Hãy chọn ít nhất 1 sách bản giấy. / MSG-04 | No | none |
 | 9 | Books without QR codes | Banner | Book catalogue › title for each omitted book | No | none |
 | 10 | Catalogue loading | Skeleton | MSG-05 | No | none |
@@ -169,7 +172,7 @@ Variants: [reprint](../img/m-f02-03-01/m-f02-03-01-reprint.png) (D40) · [more t
 ## 8. Responsive and accessibility notes
 
 - Staff screen: designed at 1280px. Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui-conventions.md), Responsive section; D45).
-- Use the shared token fonts, 16px input text, body 16px and small text at least 12px. Reader targets are at least 44 × 44px. Text contrast must meet ui-conventions §5.
+- Use the shared token fonts with the staff sizes: inputs and controls 40px high, labels and button text 14px, body 16px, small text at least 12px ([ui-conventions.md](../../ui-conventions.md) §6.1). Staff targets are at least 40 × 40px. Text contrast must meet ui-conventions §5.
 - Error feedback has a message, icon and error styling. Use visible labels, keyboard focus rings and DOM order matching the inventory. Loading disables duplicate submissions.
 - Modal focus enters the dialog, remains within it while open, and returns to its trigger on dismissal. Print is a browser-controlled exit. After closing the preview, return focus to In nhãn.
 
@@ -189,4 +192,3 @@ None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f0
 - [x] Every element that displays data names its field.
 - [x] Every linked FR exists in the current Function List and every AD user action has an interaction row.
 - [x] Modal inventory and interactions are included where applicable.
-- [ ] Cross-review by Hoa and final review by Chi are complete.

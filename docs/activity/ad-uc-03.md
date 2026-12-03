@@ -7,7 +7,7 @@
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Primary actor | Reader |
 | Lanes | Reader · Library Core System |
-| Inputs (L3-L5) | Context Diagram (Reader flows "Filters queries", "Reading format"; Library Internal System flow "Book catalog & availability") · Use Case Diagram (UC-03) · Sequence: [SD-UC-03](../use-case/sd-uc-03.md) · W0 Table 3 (FR-03-14 and FR-03-15 cut; no viewer or download on this platform), Table 4 (Online book read log, ILF; Reading history & preferences, ILF) · W1 rows FR-03-12, FR-03-23, FR-03-13, FR-03-02 |
+| Inputs (L3-L5) | Context Diagram (Reader flows "Filters queries", "Reading format"; Library Internal System flow "book catalogue") · Use Case Diagram (UC-03) · Sequence: [SD-UC-03](../use-case/sd-uc-03.md) · W0 Table 3 (FR-03-14 and FR-03-15 cut; no viewer or download on this platform), Table 4 (Online book read log, ILF; Reading history & preferences, ILF) · W1 rows FR-03-12, FR-03-23, FR-03-13, FR-03-02 |
 | Trigger | The reader opens the access-format filter |
 | Preconditions | No sign-in is needed (W0 Table 1). The catalogue, with the access format of each book, has been synced (FR-04-09). |
 | Success end state | The reader sees the books in the chosen access format, each with its access-format label. Every online book the reader opened from the results is recorded in the anonymous read log and, for a signed-in reader, in their reading history. |

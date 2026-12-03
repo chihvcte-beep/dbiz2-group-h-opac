@@ -1,20 +1,21 @@
 # Wireframe notes: S-F03-01 Access-format filter and results
 
-Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Nhi
+Actor: Reader · Frame: 360px · UI conventions: v0.14 (numbers match the screen spec, 03/12/2026) · Author: Nhi
 
 ## Elements
 
 | # | Element | Component | Content / data source | FR |
 |---|---|---|---|---|
 | 1 | Back button | Screen header | Accessible name: “Quay lại”. Return to where the reader opened the filter: the existing OPAC catalogue / search results, or `S-F03-06` (D35). | — |
-| 2 | Screen title | Screen header | “Lọc theo hình thức”. | — |
-| 3 | Instruction label | Section title | “Chọn hình thức truy cập”. | FR-03-12 |
-| 4 | Access-format selector | Segmented control | Exactly three choices: “Trực tuyến”, “Bản giấy”, “Cả hai”. “Cả hai” means books that have both a physical copy and an online version. | FR-03-12 |
-| 5 | Matching book results | Book row | Retrieve matching books from the whole synced catalogue, not only the current OPAC search results. Each row opens the corresponding existing OPAC book detail destination. | FR-03-12 |
-| 6 | Access-format label | Format label | Show the format with an icon and word: “Bản giấy” and/or “Trực tuyến”. Never rely on colour alone. | FR-03-12 |
-| 7 | No-results message | Empty state | “Không tìm thấy sách. Hãy chọn hình thức khác.” Keep the selector available so the reader can choose another format. | FR-03-23 |
+| 2 | Screen title | Screen header | “Lọc theo hình thức”; the instruction line “Chọn hình thức truy cập” under it is part of #2. | — |
+| 3 | Access-format selector | Segmented control | Exactly three choices: “Trực tuyến”, “Bản giấy”, “Cả hai”. “Cả hai” means books that have both a physical copy and an online version. | FR-03-12 |
+| 4 | Matching book results | Book row | Book cover, title, author and the Format label(s) (icon + word, never colour alone); matching books from the whole synced catalogue. | FR-03-12 |
+| 5 | No-results message | Empty state | “Không tìm thấy sách. Hãy chọn hình thức khác.” Keep the selector available so the reader can choose another format. | FR-03-23 |
+| 6 | Online-book link | Text link | «Mở trên OPAC»; opens the online book on the existing OPAC and is logged (D42, D62). | FR-03-02, FR-03-13 |
+| 7 | Page status | Page status | «Trang n / m» between the Pagination buttons. | FR-03-12 |
 | 8 | Load error | Banner | MSG-04: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” Keep data already shown. | FR-04-20 |
 | 9 | Retry action | Secondary button | “Thử lại”. Retry retrieval for the currently selected access format. | FR-04-20 |
+| 10 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 results per page (D9). | FR-03-12 |
 
 ## States drawn
 

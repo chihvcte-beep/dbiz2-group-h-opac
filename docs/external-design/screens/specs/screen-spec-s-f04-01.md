@@ -36,6 +36,8 @@
 | Error (network/load) | [s-f04-01-error.png](../img/s-f04-01/s-f04-01-error.png), [s-f04-01-error-numbered.png](../img/s-f04-01/s-f04-01-error-numbered.png) |
 | Success | N/A — opening the menu is the Default state; tile actions navigate to their target screens |
 
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f04-01-error-numbered](../img/s-f04-01/s-f04-01-error-numbered.png) · [s-f04-01-error](../img/s-f04-01/s-f04-01-error.png) · [s-f04-01-loading-numbered](../img/s-f04-01/s-f04-01-loading-numbered.png) · [s-f04-01-loading](../img/s-f04-01/s-f04-01-loading.png) · [s-f04-01-numbered](../img/s-f04-01/s-f04-01-numbered.png) · [s-f04-01-states](../img/s-f04-01/s-f04-01-states.png) · [s-f04-01](../img/s-f04-01/s-f04-01.png)
+
 ## 3. Element inventory
 
 Numbering follows [s-f04-01-notes.md](../notes/s-f04-01-notes.md) exactly. Elements #4–#6 are state-specific, not permanent Default controls. #7 `Đăng xuất` follows D7. Component names follow UI Conventions v0.8 §3.
@@ -48,7 +50,8 @@ Numbering follows [s-f04-01-notes.md](../notes/s-f04-01-notes.md) exactly. Eleme
 | 4 (Loading) | Staff page loading | Skeleton | `MSG-05`; no text by default | Conditional | Visible while the staff page loads; replaces task tiles as appropriate. |
 | 5 (Error) | Network error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Error Banner at top of content after a load/network failure. |
 | 6 (Error) | Try again | Secondary button | `Thử lại` | Conditional | Retries the failed load; remains on this screen unless the staff session is invalid. |
-| 7 | Sign out | Secondary button | `Đăng xuất`, in the Screen header (FR-04-21) | Yes | Shown in every state where the staff menu is shown; ends the staff session and opens `S-F00-03`. |
+| 7 | Sign out | Secondary button | `Đăng xuất`, in the Screen header (FR-04-21) | Yes | Shown in every state where the staff menu is shown; ends the staff session and opens `S-F00-03`. |
+| 8 | Brand header | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, left of the screen title in the header; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
 
 ## 4. States
 
@@ -117,5 +120,4 @@ None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f0
 - [x] All required UI messages use the shared v0.8 wording.
 - [x] Could-scope staff action is marked conditional.
 - [x] The scope of UC-13 is stated: Could, as in [screen-list.md](../../screen-list.md).
-- [ ] Ha's exports have been verified at 1280px and reviewed against v0.8 tokens.
-- [ ] Final cross-review and approval completed.
+- [x] Ha's exports have been verified at 1280px and reviewed against v0.8 tokens. (re-exported from the HTML with ui-tokens.css at 1280px and checked, 03/12/2026)

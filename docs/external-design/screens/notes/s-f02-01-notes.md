@@ -6,7 +6,7 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Hoa
 | # | Element | Component | Content / data source | FR |
 |---|---|---|---|---|
 | 1 | Back and screen title | Screen header | Back to existing OPAC Book Detail; title “Đánh giá sách” | — |
-| 2 | Book context | Book row | Book catalogue › title, author plus neutral grey “Cover” placeholder, no Format label (D21): “Principles of Economics” · N. Gregory Mankiw | FR-02-02 |
+| 2 | Book context | Book row | Book catalogue › title, author plus book cover image (D67), no Format label (D21): “Principles of Economics” · N. Gregory Mankiw | FR-02-02 |
 | 3 | Review editor | Text area with counter | Book review › review text; plain text, 1–2,000 characters; counter n/2.000; in edit mode pre-fills existing review text and shows cancel action | FR-02-01, FR-02-03, FR-02-11 |
 | 4 | Anonymous posting | Checkbox | Reader accounts › full registered name; unchecked by default, checked displays “Bạn đọc ẩn danh” | FR-02-22 |
 | 5 | Review hint | Text area with counter | Hint line under the review field, small muted text: “Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.” (MSG-14, D20); not a link | D20 |
@@ -14,7 +14,7 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Hoa
 | 7 | Own review | Review item | Book review › review text, reviewer, posted date, is own review (no review ID code on UI); text buttons “Sửa”, “Xoá đánh giá” | FR-02-03, FR-02-04 |
 | 8 | Other readers’ reviews | Review item | Book review › review text, reviewer, posted date (no review ID code on UI); text button “Báo cáo đánh giá” on S-F02-01 only | FR-02-02, FR-02-13, FR-02-09, FR-02-21 |
 | 9 | Next page | Load more button | “Xem thêm đánh giá”; appends the next 10 reviews, newest first; shown while more published reviews remain (D6) | FR-02-02 |
-| 10 | Empty list message | Empty state | “Không có đánh giá nào để hiển thị. Hãy là người đầu tiên viết đánh giá cho cuốn sách này.” (or book-not-found variant when book does not exist); replaces review list | FR-02-15 |
+| 10 | Empty list message | Empty state | Book without reviews: MSG-15 “Chưa có đánh giá nào. Hãy là người đầu tiên viết đánh giá cho cuốn sách này.”. Book not found: MSG-16 “Không có đánh giá nào để hiển thị.”, no editor. Replaces review list | FR-02-15 |
 | 11 | Page-level feedback | Banner | MSG-04 network error; “Bạn đã báo cáo đánh giá này.” for duplicate report; “Bạn không thể báo cáo đánh giá của chính mình.” for the reader's own review (D39); “Không thể thực hiện thao tác trên đánh giá không thuộc về bạn.” for non-owner edit/delete | FR-04-20, FR-02-21, FR-02-24, FR-02-11 |
 | 12 | Field validation feedback | Inline error | Empty review text / over 2,000 characters (inline error message under field) | FR-02-01, FR-02-11 |
 | 13 | Success confirmation | Toast | “Đã đăng đánh giá.” / “Đã cập nhật đánh giá.” / “Đã xoá đánh giá.” / “Đã gửi báo cáo.” | FR-02-12, FR-02-09 |

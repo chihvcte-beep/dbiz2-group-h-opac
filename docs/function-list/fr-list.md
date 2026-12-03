@@ -4,7 +4,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 
 | Field | Value |
 |---|---|
-| Version | v1.0 · 23/11/2026 |
+| Version | v1.1 · 03/12/2026 (decisions D60–D76) |
 | Exported from | Sheets W1_FunctionList and W4_Prioritization of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen, read-only). Documents that cite "W1" mean the FR sections of this file; "W4" means the Priority field and [Priority changes](#priority-changes-w4). |
 | Counts | 81 FRs (L2) · 136 work items (L3) · Must 33, Should 17, Could 24, Won't 7 |
 | How to change | Edit the FR here, in the same commit add the decision row to [decision-index.md](../project/decision-index.md) that explains it, and tell the cost owner to update the matching rows of [cost.md](cost.md). Never reuse a removed FR ID. |
@@ -28,6 +28,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-01-05](#fr-01-05) | Check room codes against the internal system | F-01 | UC-15 | Should |
 | [FR-01-06](#fr-01-06) | Show that an online-only book has no shelf location | F-01 | UC-01 | Must |
 | [FR-01-07](#fr-01-07) | Handle a missing or inconsistent shelf location | F-01 | UC-01, UC-12 | Must |
+| FR-01-08 | *Not used: numbering jumped from FR-01-07 to FR-01-09 on 01/11/2026 ([D76](../project/decision-index.md#group-decisions-03122026)); never reuse* | F-01 | – | – |
 | [FR-01-09](#fr-01-09) | Handle a room not found on the floor plan | F-01 | UC-01, UC-02 | Could |
 | [FR-01-10](#fr-01-10) | Handle an unavailable floor plan | F-01 | UC-01, UC-02 | Must |
 | [FR-01-11](#fr-01-11) | Select a reading room on the map | F-01 | UC-02 | Must |
@@ -92,7 +93,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-04-09](#fr-04-09) | Sync catalogue, shelf placement and library layout | F-04 | UC-15 | Must |
 | [FR-04-10](#fr-04-10) | Sync loan records | F-04 | UC-15 | Must |
 | [FR-04-11](#fr-04-11) | Handle sync failures | F-04 | UC-15 | Should |
-| [FR-04-12](#fr-04-12) | Keep an audit log | F-04 | – | Must |
+| [FR-04-12](#fr-04-12) | Keep an audit log | F-04 | UC-10, UC-11, UC-13, UC-15 | Must |
 | [FR-04-13](#fr-04-13) | Deploy automatically | F-04 | – | Must |
 | [FR-04-14](#fr-04-14) | Run automated tests on every change | F-04 | – | Must |
 | [FR-04-15](#fr-04-15) | Monitor errors and availability | F-04 | – | Won't |
@@ -334,7 +335,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a signed-in reader confirms the deletion of their own review, the system SHALL remove that review from public display. |
+| Criterion | WHEN a signed-in reader confirms the deletion of their own review, the system SHALL remove that review from public display and SHALL close the open reports of that review (D73). |
 | Source trace | UC:UC-04 (extension: delete own review, team decision); DFD L0: Book review (ILF) |
 | Depends on | FR-02-01 |
 | Priority | Could |
@@ -500,7 +501,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN signed-in On-site Staff request the reported-reviews list, the system SHALL retrieve and display the reviews that have been reported. |
+| Criterion | WHEN signed-in On-site Staff request the reported-reviews list, the system SHALL retrieve and display each reported review once, with the number of its open reports (D73). |
 | Source trace | UC:UC-13; PCCV (activity diagram edge case) |
 | Depends on | FR-02-09; FR-04-07 |
 | Priority | Could |
@@ -550,7 +551,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF signed-in On-site Staff choose Print labels without selecting any physical book, THEN the system SHALL not produce a label sheet and SHALL ask them to select at least one physical book. |
+| Criterion | IF signed-in On-site Staff choose Print labels or Reprint labels («In lại nhãn», FR-02-25) without selecting any physical book, THEN the system SHALL not produce a label sheet and SHALL ask them to select at least one physical book. |
 | Source trace | UC:UC-10; PCCV (activity diagram edge case) |
 | Depends on | FR-02-08 |
 | Priority | Must |
@@ -723,7 +724,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a signed-in library card reader selects an online book in the results of this platform to open it on the OPAC, the system SHALL add that book to the reading history of that reader. |
+| Criterion | WHEN a signed-in library card reader selects an online book in the format filter results of this platform to open it on the OPAC (D62), the system SHALL add that book to the reading history of that reader. |
 | Source trace | UC:UC-07; UC:UC-03 |
 | Depends on | FR-03-12; FR-04-01 |
 | Priority | Should |
@@ -908,7 +909,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN any reader selects an online book in the results of this platform to open it on the OPAC, the system SHALL record the book and the time of the selection without any reader identity. |
+| Criterion | WHEN any reader selects an online book in the format filter results of this platform to open it on the OPAC (D62), the system SHALL record the book and the time of the selection without any reader identity. |
 | Source trace | UC:UC-03; team decision: anonymous read log kept to train the AI features; W0 Table 4 (Online book read log, ILF) |
 | Depends on | FR-03-12 |
 | Priority | Could |
@@ -1128,7 +1129,7 @@ Readers sign in (library card with email OTP), On-site Staff sign in with their 
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a reader submits a library card number, the system SHALL look up the card in the Library Internal System reader accounts and, if the card is found, SHALL send an OTP to the email declared on that card. WHEN the reader submits an OTP that is correct, not expired and not used before, the system SHALL start a signed-in session for that reader and SHALL write an audit entry with the actor, the action and the time. IF the card number is not found, or the OTP is expired or already used, THEN the system SHALL reject the sign-in and display an error message. |
+| Criterion | WHEN a reader submits a library card number, the system SHALL look up the card in the Library Internal System reader accounts and, if the card is found, SHALL send an OTP to the email declared on that card. WHEN the reader submits an OTP that is correct, not expired and not used before, the system SHALL start a signed-in session for that reader and SHALL write an audit entry with the actor, the action and the time. IF the card number is not found, or the OTP is expired or already used, THEN the system SHALL reject the sign-in and display an error message. The reader session SHALL end when the reader closes the browser; there is no reader sign-out and no time-out (D66). |
 | Source trace | UC:UC-11; DFD L0: Reader accounts (EIF) |
 | Depends on | FR-04-04 |
 | Priority | Must |
@@ -1265,7 +1266,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN the daily sync time is reached, the system SHALL import the catalogue, the shelf codes, and the floors and rooms from the internal library system without writing back to it. |
+| Criterion | WHEN the daily sync time (02:00, D72) is reached, the system SHALL import the catalogue, the shelf codes, and the floors and rooms from the internal library system without writing back to it. |
 | Source trace | UC:UC-15; DFD L0: Book catalogue (EIF), Book placement & library layout (EIF) |
 | Depends on | – |
 | Priority | Must |
@@ -1281,7 +1282,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN the daily sync time is reached, the system SHALL import the loan records of library card accounts from the internal library system without writing back to it. |
+| Criterion | WHEN the daily sync time (02:00, D72) is reached, the system SHALL import the loan records of library card accounts from the internal library system without writing back to it. |
 | Source trace | UC:UC-15; DFD L0: Reader loan records (EIF) |
 | Depends on | – |
 | Priority | Must |
@@ -1297,7 +1298,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF a sync run fails, THEN the system SHALL keep the last successful data, retry up to 3 times and write the error to the audit log. |
+| Criterion | IF a sync run fails, THEN the system SHALL keep the last successful data, retry the whole run from the start up to 3 times and write the error to the audit log. QR code generation (FR-02-07) and reading history from loans (FR-03-01) SHALL start only after a fully successful run (D70). |
 | Source trace | UC:UC-15; Derived: FR-04-09 and FR-04-10 |
 | Depends on | FR-04-09; FR-04-10 |
 | Priority | Should |
@@ -1313,7 +1314,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a sign-in, a label print, a review removal or a sync run happens, the system SHALL write an audit entry with the actor, the action and the time. |
+| Criterion | WHEN a sign-in, a label print or reprint (FR-02-25), a review removal or a sync run happens, the system SHALL write an audit entry with the actor, the action and the time. |
 | Source trace | Derived: F-04 scope (audit log) |
 | Depends on | – |
 | Priority | Must |
@@ -1411,7 +1412,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF On-site Staff submit credentials that the internal library accounts do not accept, or an account without the On-site Staff role, THEN the system SHALL reject the sign-in, display an error message, and allow the staff to try again. |
+| Criterion | IF On-site Staff submit credentials that the internal library accounts do not accept, or an account without the On-site Staff role, THEN the system SHALL reject the sign-in, display an error message, and allow the staff to try again. This product sets no lock-out; any lock-out rule belongs to the internal library accounts (D71). |
 | Source trace | UC:UC-10; UC:UC-13; PCCV (activity diagram edge case) |
 | Depends on | FR-04-07 |
 | Priority | Must |

@@ -4,8 +4,8 @@ The Library Core System is a web-based add-on to the National Library of Vietnam
 
 | Field | Value |
 |---|---|
-| Version | v1.4 · 28/11/2026 |
-| Status | Draft — aligned with D55–D59; canonical CVCA and ADR updates require synchronization |
+| Version | v1.5 · 03/12/2026 |
+| Status | Draft — aligned with D55–D59 and D60–D76; the CVCA and the six ADR files are synchronised |
 | Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case.md) |
 | Detailed requirements | [Function List](../function-list/fr-list.md); [Scope and data functions](../function-list/scope.md) |
 | Design basis | [Sequence diagrams](../use-case/sequence-index.md); [Decision index](../project/decision-index.md) |
@@ -90,7 +90,7 @@ flowchart TB
     RDB[("Reader database: reviews, saved lists, history, preferences")]
     MAP[("Digital floor-plan asset")]
     AUD[("Audit log")]
-    STATE[("Authentication state (storage TBD)")]
+    STATE[("Authentication state (storage: §8)")]
   end
 
   OPAC["Existing OPAC pages (links only)"]
@@ -141,7 +141,7 @@ Solid arrows show internal interactions and reader navigation to existing OPAC p
 | Retain displayed data and offer retry | Web app | Presentation |
 | Keep catalogue, locations and QR data | Book database | Data access |
 | Keep reviews, history, preferences, saved lists, loans and conversations | Reader database | Data access |
-| Maintain transient OTP and session state | Authentication state (storage TBD) | Data access |
+| Maintain transient OTP and session state | Authentication state (storage not decided, §8) | Data access |
 | Keep audit records | Audit log | Data access |
 | Provide floor-plan representation | Digital floor-plan asset | Data access |
 
@@ -149,7 +149,7 @@ All Lesson 8 screens belong to the Presentation layer. The data groups follow [s
 
 ## 4. Decisions
 
-The six records below link to the actual files in [adr/](adr/) and the [Decision Index](../project/decision-index.md#group-decisions-22112026). Status `Accepted` reflects the group decisions confirmed by Chi on 28/11/2026; the revised Accepted ADR copies uploaded on 29/11 must replace the canonical files in this directory. The canonical CVCA still lists the retired StR-22 and StR-23; D58 governs this architecture until the CVCA is updated.
+The six records below link to the actual files in [adr/](adr/) and the [Decision Index](../project/decision-index.md#group-decisions-22112026). Status `Accepted` reflects the group decisions confirmed by Chi on 28/11/2026; the ADR files in this directory carry the same status (the copies uploaded on 29/11 replaced them on 03/12/2026), and the CVCA marks StR-22 and StR-23 as retired (D58).
 
 | ADR | Decision | Status |
 |---|---|---|
@@ -197,7 +197,7 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 | Reader database — loans | Synced loan records | EIF | Read-only daily 02:00 loan sync (FR-04-10) |
 | Reader database — anonymous reads | Book and time only, no reader identity | ILF | Online-book openings (FR-03-13) |
 | Library Internal System — accounts | Library-card holder and staff account/role information | External read-only source; no local account master | On-demand sign-in checks (FR-04-01, FR-04-07) |
-| Authentication state | Temporary OTP validity, attempt count and authenticated session/role state; logical requirement only, storage mechanism TBD | Transient operational state; not a new W0 data group | Authentication and access control (FR-04-08, FR-04-17, FR-04-21) |
+| Authentication state | Temporary OTP validity, attempt count and authenticated session/role state; logical requirement only; a reader session ends when the browser closes (D66), a staff session on sign-out (D7); storage mechanism not decided (§8) | Transient operational state; not a new W0 data group | Authentication and access control (FR-04-08, FR-04-17, FR-04-21) |
 | Audit log | Actor, action and time | ILF | Backend and scheduled operations (FR-04-12) |
 
 | Outside system | Interaction / direction | Failure handling |
@@ -242,3 +242,4 @@ The [28/11 architecture assignment](../project/task-assignment-28-11.md) require
 | v1.2 | 26/11/2026 | Traced SyR to CVCA StR IDs; recorded StR-25 as a project-level constraint | Complete stakeholder-to-system requirements trace without adding scope |
 | v1.3 | 26/11/2026 | Refined SyR coverage, separated delivery from runtime, aligned function allocation and clarified authentication state and risks | Architecture review; no change to agreed scope or FR priorities |
 | v1.4 | 28/11/2026 | Added stakeholder/Feature mapping (D57), retired developer SyRs and delivery allocation (D58), marked external functions (D56), clarified links-only OPAC (D59), linked six ADRs including the one-web-app decision (D55) | Fulfil the [28/11 task assignment](../project/task-assignment-28-11.md) |
+| v1.5 | 03/12/2026 | Status and §4 updated after the ADR files and the CVCA were synchronised; "TBD" storage now points to §8; session ends written for readers (D66) and staff (D7); accounts are checked live at sign-in (D60) | Full check against the teacher's repository, 03/12/2026 |

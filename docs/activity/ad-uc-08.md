@@ -40,6 +40,7 @@ swimlane-beta TB
     r1("Send an inquiry message to the chatbot (FR-03-09)")
     d1{"Sign in now?"}
     c1[["Sign in (UC-11) (FR-04-01)"]]
+    stopC@{ shape: fr-circ }
     d4{"What does the reader do next?"}
     c2[["View book shelf location (UC-01) (FR-01-01)"]]
     c3[["Filter books by access format (UC-03) (FR-03-12)"]]
@@ -69,7 +70,9 @@ swimlane-beta TB
 
   start --> m0 --> r1 --> mS --> s0 --> d0
   d0 -->|"[No]"| s1 --> d1
-  d1 -->|"[Yes]"| c1 --> mS
+  d1 -->|"[Yes]"| c1
+  c1 -->|"[Signed in]"| mS
+  c1 -->|"[Huỷ]"| stopC
   d1 -->|"[No]"| stop1
   d0 -->|"[Yes]"| s2 --> s3 --> a1 --> d2
   d2 -->|"[No]"| s4 --> m2
@@ -110,7 +113,8 @@ Reading notes:
 | d0 | Decision | Valid signed-in session? | FR-03-18, FR-04-08 |
 | s1 | Action | Deny the request and prompt the reader to sign in with a library card | FR-03-18 |
 | d1 | Decision (Reader) | Sign in now? | FR-03-18 |
-| c1 | Call (Reader) | Sign in (UC-11) | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
+| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-06, the action is not done and is not asked again (D64) | FR-04-01 |
 | s2 | Action | Save the reader message to the conversation history | FR-03-10 |
 | s3 | Action | Forward the message and reader context to the AI Service | FR-03-09 |
 | a1 | Action (AI Service, in the system) | Find matching catalogue books and compose the reply | FR-03-09 |
@@ -129,6 +133,7 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
+| c1 [Huỷ] → stopC | the reader is not signed in | they send a chatbot message, choose «Đăng nhập», then «Huỷ» on S-F00-01 | they are back on S-F03-06 with the typed message kept; the modal does not show again by itself (D64) |
 | d0 [No] → d1 [No] | the reader is not signed in | they send "books about supply chains" and decline to sign in | the message is not sent; a prompt to sign in with a library card is shown |
 | d0 [No] → d1 [Yes] | the reader is not signed in | they send the message and sign in with card 0012345 | the session is checked again and the message goes on by itself, without sending it again |
 | d0 [Yes] → d2 [No] | the AI Service does not answer within 10 seconds | the signed-in reader sends "books about supply chains" | the message is saved; a notice says AI search is temporarily unavailable and suggests the format filter |
@@ -157,7 +162,7 @@ Filled in during Lesson 8, from the Screen List.
 | Filter books by access format (UC-03) (c3) | S-F03-06 → S-F03-01 |
 | Open an online book from a result card on the OPAC (r2) | S-F03-06 → existing OPAC Book Detail (exit) |
 | Sign in now? (d1) | S-F03-06 (modal M-F00-01 "Sign in to continue?", text FR-03-18) |
-| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-06 |
+| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-06; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
 | See the reply with book result cards (s6) | S-F03-06 |
 | See that no results were found (s7) | S-F03-06 (no-results state) |
 | See that AI search is temporarily unavailable (s4) | S-F03-06 (error state) |

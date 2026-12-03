@@ -11,10 +11,10 @@
 | Trigger | The reader submits their library card number, directly or from the "Sign in (UC-11)" step of another use case |
 | Preconditions | The reader holds a library card whose record in the Library Internal System has an email address. |
 | Success end state | A signed-in session has started for the reader, and an audit entry with actor, action and time is written. |
-| Failure end state | No session: the card number is not found; or the OTP is expired or already used; or 5 incorrect attempts were made; or the OTP email could not be sent; and the reader does not ask for a new OTP. |
+| Failure end state | No session: the reader chooses «Huỷ» on S-F00-01 or S-F00-02; or the card number is not found and the reader does not try another; or the OTP is expired or already used; or 5 incorrect attempts were made; or the OTP email could not be sent; and the reader does not ask for a new OTP. |
 | FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19 |
 | Business rules applied | An OTP expires after 5 minutes and works only once (FR-04-04). A new OTP cancels the previous one (FR-04-04). After an incorrect code the reader sees how many attempts are left (FR-04-19). After 5 incorrect attempts the OTP is cancelled (FR-04-17). Every sign-in writes an audit entry (FR-04-01, FR-04-12). Reader accounts are read, never written (W0 Table 4). |
-| Version / status | v1.4 · Draft |
+| Version / status | v1.5 · Draft |
 | Author | Owner A (F-04) |
 
 ## 1. Diagram
@@ -36,7 +36,10 @@ config:
 swimlane-beta TB
   subgraph RDR["Reader"]
     start@{ shape: sm-circ }
+    m0{" "}
     r1("Submit the library card number (FR-04-01)")
+    d7{"Try another card number?"}
+    stop4@{ shape: fr-circ }
     m2{" "}
     d6{"Enter the code or request a new OTP?"}
     r2("Submit the OTP received by email (FR-04-01)")
@@ -72,13 +75,16 @@ swimlane-beta TB
     i1("Return the reader account for the card number (FR-04-01)")
   end
 
-  start --> r1 --> s1 --> i1 --> d1
-  d1 -->|"[No]"| s2 --> stop1
+  start --> m0 --> r1 --> s1 --> i1 --> d1
+  d1 -->|"[No]"| s2 --> d7
+  d7 -->|"[Yes]"| m0
+  d7 -->|"[No: Huỷ]"| stop1
   d1 -->|"[Yes]"| m1 --> s3 --> s4 --> d2
   d2 -->|"[No]"| s5 --> m3
   d2 -->|"[Yes]"| m2 --> d6
   d6 -->|"[Enter the code]"| r2 --> s6 --> d3
   d6 -->|"[Request a new OTP]"| m4
+  d6 -->|"[Huỷ]"| stop4
   d3 -->|"[Correct, not expired, not used]"| s7 --> s8 --> stop2
   d3 -->|"[Incorrect]"| d4
   d4 -->|"[Yes]"| s9 --> s13 --> m2
@@ -99,6 +105,9 @@ Reading notes:
   may ask for a new OTP.
 - v1.4: `d6` lets the reader ask for a new OTP at any time on the code screen, as «Gửi mã mới» is
   always shown on S-F00-02 (for example when the email has not arrived). `m4` gathers it with `d5 [Yes]`.
+- v1.5 (D69): after a card number that is not found, `d7` lets the reader type another number (back
+  through the merge `m0`) or leave with «Huỷ». «Huỷ» on S-F00-02 is `d6 [Huỷ]`. Both end without a
+  session; the calling use case then takes its [Huỷ] exit (D64).
 - "Register" stays in the use case name, but no registration step is left: online accounts
   (FR-04-02, FR-04-03) are Won't, and library card accounts already exist in the Library Internal
   System (AD-UC-11 Q1).
@@ -112,6 +121,7 @@ Reading notes:
 | i1 | Action (Library Internal System) | Return the reader account for the card number | FR-04-01 |
 | d1 | Decision | Is the card number found? | FR-04-01 |
 | s2 | Action | Reject the sign-in and display an error message | FR-04-01 |
+| d7 | Decision (Reader) | Try another card number? | FR-04-01 |
 | s3 | Action | Generate an OTP that expires after 5 minutes and can be used only once | FR-04-04 |
 | s4 | Action | Email the OTP to the email declared on the card | FR-04-04 |
 | d2 | Decision | Was the OTP email sent? | FR-04-16 |
@@ -136,6 +146,9 @@ Reading notes:
 | Branch | Given | When | Then |
 |---|---|---|---|
 | d1 [No] | card number 9999999 is not in the Library Internal System | the reader submits it | the sign-in is rejected with an error message; no OTP is sent |
+| d1 [No] → d7 [Yes] | 9999999 was rejected | the reader corrects it to 0012345 and submits | the card is looked up again and an OTP is sent |
+| d7 [No: Huỷ] | 9999999 was rejected | the reader chooses «Huỷ» on S-F00-01 | the activity ends without a session; the reader is back on the starting screen (D64) |
+| d6 [Huỷ] | an OTP was sent | the reader chooses «Huỷ» on S-F00-02 | the activity ends without a session; the OTP stays unused and expires |
 | d1 [Yes] → d2 [No] | card 0012345 exists but its email server refuses the message | the reader submits 0012345 | a message says the code could not be sent and offers a new OTP |
 | d2 [Yes] → d3 [Correct, not expired, not used] | an OTP 482913 was sent 2 minutes ago | the reader submits 482913 | a signed-in session starts and an audit entry "reader 0012345, sign-in, time" is written |
 | d3 [Incorrect] → d4 [Yes] | the reader has made 1 incorrect attempt | they submit 111111 | a message says the code is incorrect and 3 attempts are left, and the reader can enter it again |
@@ -159,7 +172,7 @@ Filled in during Lesson 8, from the Screen List.
 
 | Reader action | Screen ID |
 |---|---|
-| Submit the library card number (r1) | S-F00-01 |
+| Submit the library card number (r1), Try another card number? (d7) | S-F00-01 (field kept for a new number; «Huỷ» leaves) |
 | See that the card number is not found (s2) | S-F00-01 (error state) |
 | Enter the code or request a new OTP? (d6), Submit the OTP received by email (r2), Request a new OTP? (d5), Request a new OTP (r3) | S-F00-02 |
 | See that the code could not be sent (s5), is incorrect with the attempts left (s9, s13), or that the sign-in is rejected (s10, s11) | S-F00-02 (error state) |
@@ -184,4 +197,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-11).
 | v1.3: `s13` (FR-04-19) added between `s9` and `m2` | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.4: `d6` and merge `m4` added; the new decision has guards on both flows | Pass (checked by script) | AI assistant | 2026-11-23 |
+| v1.5: merge `m0`, decision `d7` and final `stop4` added (D69); every new decision has guards on all flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run, findings resolved or logged | Not yet run by the team | | |

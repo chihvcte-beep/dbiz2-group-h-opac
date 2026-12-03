@@ -11,7 +11,8 @@ Actor: On-site Staff · Frame: 1280px · UI conventions: v0.8 · Author: Ha
 | 3 | Select physical books | Checkbox | Selection for each physical book | FR-02-08 |
 | 4 | Physical book | Book row | Book catalogue › title, author, access format; ordered by the book's primary shelf location returned by the sync (floor → room → shelf; D13) | FR-02-08, FR-02-23 |
 | 5 | Pagination | Secondary button | Trang trước / Trang sau | FR-02-08 |
-| 6 | Print labels | Primary button | In nhãn | FR-02-08, FR-02-17, FR-02-18 |
+| 6 | Print labels | Primary button | In nhãn | FR-02-08, FR-02-17, FR-02-18 |
+| 7 | Page status | Page status | «Trang n / m» between the Pagination buttons | FR-02-23 |
 | 8 | Validation / load error | Banner | No selection or MSG-04 | FR-02-17, FR-04-20 |
 | 9 | Books without QR codes | Banner | Book catalogue › title for each omitted book | FR-02-18 |
 | 10 | Catalogue loading | Skeleton | MSG-05 | FR-02-08 |
@@ -55,4 +56,4 @@ Actor: On-site Staff · Frame: 1280px · UI conventions: v0.8 · Author: Ha
 
 None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f02-03).
 
-Sample-only catalogue additions: Introduction to Public Policy — Hoa Tran; Modern Business Ethics — An Nguyen; Essentials of Library Science — Linh Do; Foundations of Statistics — Ha Le; labelled-book samples: Library Management Today — Mai Tran, Research Methods Handbook — Quang Vu, Microeconomics in Practice — Thu Pham, Applied Corporate Finance — Nam Hoang. Principles of Economics uses placeholder author Minh Anh Pham. These names are fictional wireframe data.
+Sample-only catalogue additions: Introduction to Public Policy — Trần Thị Hoa; Modern Business Ethics — Nguyễn Văn An; Essentials of Library Science — Đỗ Khánh Linh; Foundations of Statistics — Lê Thu Hà; labelled-book samples: Library Management Today — Trần Ngọc Mai, Research Methods Handbook — Vũ Đức Quang, Microeconomics in Practice — Phạm Anh Thư, Applied Corporate Finance — Hoàng Văn Nam. Principles of Economics uses placeholder author Phạm Minh Anh. These names are fictional wireframe data.

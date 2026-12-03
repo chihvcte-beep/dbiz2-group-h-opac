@@ -7,7 +7,7 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Nhi
 | # | Element | Component | Content / data source | FR |
 |---|---|---|---|---|
 | 1 | Screen title and back navigation | Screen header | “Sách đã lưu”. Back returns to the existing OPAC personal area. | — |
-| 2 | Saved book entry | Book row | Book cover placeholder, title and author for each saved physical book. Data comes from the reader’s saved-books list. | FR-03-07 |
+| 2 | Saved book entry | Book row | Book cover image (D67), title and author for each saved physical book. Data comes from the reader’s saved-books list. | FR-03-07 |
 | 3 | Access-format label | Format label | “Bản giấy”. UC-12 saves physical books only. Show an icon with the label; do not rely on colour alone. | FR-03-06, FR-03-07 |
 | 4 | Shelf location | Shelf location line | Show the synced location in the format “Tầng n · Phòng code · Kệ code”, with a location-pin icon. Keep the full shelf code on one line where possible. | FR-03-07 |
 | 5 | Unavailable shelf location | Banner | Use MSG-06 exactly: “Chưa có vị trí kệ của sách này. Bạn hỏi quầy thông tin ở tầng trệt nhé.” Show it only for the affected book; other saved books remain visible. | FR-01-07 |

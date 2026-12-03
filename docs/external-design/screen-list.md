@@ -70,7 +70,7 @@ Messages the system shows (errors, empty lists, no results, confirmations, denie
 | "Map unavailable" (shelf details kept), including for another floor | Error state of S-F01-02 (FR-01-10; AD-UC-01 s6, AD-UC-02 s2, s7) |
 | "Room cannot be identified on the map" (shelf details kept) | Error state of S-F01-02 (FR-01-09; AD-UC-01 s7, AD-UC-02 s4) |
 | Book's room highlighted / selected room with name, code and floor | Content of S-F01-02 (FR-01-03, FR-01-11; AD-UC-01 s8, AD-UC-02 s3, s8) |
-| "No reviews to show" (book not found or no reviews) | Empty state of S-F02-01 (FR-02-15; AD-UC-05 s4) |
+| "No reviews to show" (book not found, MSG-16) and "No reviews yet" with an invitation (MSG-15) | Two Empty-state messages of S-F02-01; MSG-15 also on S-F02-02 (FR-02-15; AD-UC-05 s4, s8) |
 | Review text rejected, or not the reader's own review | Error state of S-F02-01 / S-F02-02 (FR-02-11; AD-UC-04 s7) |
 | Review saved, replaced or removed, with the refreshed list | Success state of S-F02-01 / S-F02-02 (FR-02-12; AD-UC-04 s8) |
 | Reviewer shown as the card full name or "Bạn đọc ẩn danh" | Content rule of S-F02-01 / S-F02-02 (FR-02-22) |

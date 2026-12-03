@@ -39,6 +39,7 @@ swimlane-beta TB
     r1("Request a review action on a book (FR-04-08)")
     d1{"Sign in now?"}
     c1[["Sign in (UC-11) (FR-04-01)"]]
+    stopC@{ shape: fr-circ }
     d2{"Which action?"}
     r6("Choose to post under own name or anonymously (FR-02-22)")
     r2("Submit a new review text (FR-02-01)")
@@ -77,11 +78,13 @@ swimlane-beta TB
 
   start --> r1 --> d2
   d2 -->|"[Write]"| r6 --> r2 --> m0
-  d2 -->|"[Edit]"| r7 --> r3 --> m0
-  d2 -->|"[Delete]"| r4 --> m0
+  d2 -->|"[Edit] (signed-in author only)"| r7 --> r3 --> m0
+  d2 -->|"[Delete] (signed-in author only)"| r4 --> m0
   m0 --> s0 --> d0
   d0 -->|"[No]"| s1 --> d1
-  d1 -->|"[Yes]"| c1 --> m0
+  d1 -->|"[Yes]"| c1
+  c1 -->|"[Signed in]"| m0
+  c1 -->|"[Huỷ]"| stopC
   d1 -->|"[No]"| stop1
   d0 -->|"[Yes]"| d8
   d8 -->|"[Write]"| s2 --> d3
@@ -105,15 +108,16 @@ swimlane-beta TB
 Reading notes:
 
 - `c1` is a call to another use case (the rake symbol): sign-in is drawn once in AD-UC-11, not
-  copied here. After sign-in the flow re-enters through the merge `m0` and the session is checked
-  again.
+  copied here. It has two exits (D64): **[Signed in]** re-enters through the merge `m0` and the session is
+  checked again; **[Huỷ]** ends the flow at `stopC`.
+- «Sửa» and «Xoá đánh giá» show only to the signed-in author (D65), so `[Edit]` and `[Delete]` are chosen only
+  by a signed-in reader; a signed-out reader reaches `d0 [No]` only through `[Write]`.
 - The pending action is kept (D1). After the code is accepted the reader is back on the screen
   where sign-in started and the action already chosen in `d2` continues by itself: the flow
   re-enters at `m0` and the system decision `d8` takes that action, so the reader does not choose
-  or type again. If the reader cancels sign-in («Huỷ»), `c1`
-  ends without a session and the reader is back on the starting screen with nothing lost (the
-  review text stays); the request is denied (`s1`) until the reader repeats the action, and then
-  `d1` is asked again.
+  or type again. If the reader cancels sign-in («Huỷ»), `c1` takes its [Huỷ] exit to `stopC`: the reader
+  is back on the starting screen with nothing lost (the review text stays), and `d1` is asked again only
+  when the reader repeats the action (D1, D64).
 - `r6` and `r7` are the checkbox «Đăng ẩn danh» in the review panel (FR-02-22). `m3` gathers the
   saved and the replaced review before `s9` sets the name shown on the review.
 - `me` gathers every rejection so one action (`s7`) shows the error; `m2` gathers every success so
@@ -129,7 +133,8 @@ Reading notes:
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny the request | FR-04-08 |
 | d1 | Decision (Reader) | Sign in now? | FR-04-08 |
-| c1 | Call (Reader) | Sign in (UC-11) | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
+| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F02-01 / S-F02-02, the action is not done and is not asked again (D64) | FR-04-01 |
 | d2 | Decision (Reader) | Which action? | FR-02-01, FR-02-03, FR-02-04 |
 | d8 | Decision | Which action was requested? | FR-02-01, FR-02-03, FR-02-04 |
 | r6 | Action (Reader) | Choose to post under own name or anonymously | FR-02-22 |
@@ -156,10 +161,12 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
+| c1 [Huỷ] → stopC | the reader is not signed in | they choose «Đăng đánh giá», then «Huỷ» on S-F00-01 | they are back on the same screen with the text kept and no sign-in question shows again (D64) |
 | d0 [No] → d1 [No] | the reader is not signed in | they choose Write review and then decline to sign in | the request is denied and nothing is saved |
 | d0 [No] → d1 [Yes] | the reader is not signed in | they submit a review and sign in with card 0012345 | the session is checked again and the review is posted without submitting it again |
 | d0 [No] → d1 [Yes] (pending action) | the reader is not signed in and has typed a 350-character review | they choose «Đăng đánh giá» and sign in with card 0012345 | they are back on the same screen and the review is posted without typing it again; a confirmation and the updated list are shown |
-| d1 [Yes] → sign-in cancelled | the reader is not signed in and has typed a review | they choose «Đăng đánh giá», then «Huỷ» on the sign-in screen | they are back on the same screen with the text kept; nothing is saved until they choose «Đăng đánh giá» again, which asks them to sign in again |
+| d1 [Yes] → sign-in cancelled | the reader is not signed in and has typed a review | they choose «Đăng đánh giá», then «Huỷ» on the sign-in screen | they are back on the same screen with the text kept; nothing is saved until they choose «Đăng đánh giá» again, which asks them to sign in again (D64) |
+| d2 [Edit] / [Delete] hidden | the reader is not signed in and wrote review #88 earlier | they open the review list | #88 shows without «Sửa» and «Xoá đánh giá» (D65) |
 | d2 [Write] → d0 [Yes] → d8 [Write] → d3 [Yes] | a signed-in reader | they submit a 350-character plain-text review | the review is saved for that book and reader; a confirmation and the updated list are shown |
 | d3 [Yes] (anonymous) | a signed-in reader | they tick «Đăng ẩn danh» and submit a review | the review is saved and shown under «Bạn đọc ẩn danh» |
 | d3 [No] | a signed-in reader | they submit a review of 2,001 characters | nothing is saved and an error message says the text is too long |
@@ -184,7 +191,7 @@ Filled in during Lesson 8, from the Screen List.
 |---|---|
 | Request a review action on a book (r1), Which action? (d2) | S-F02-01 (or S-F02-02 when reached by QR, UC-06) |
 | Sign in now? (d1) | S-F02-01 / S-F02-02 (modal M-F00-01 "Sign in to continue?") |
-| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F02-01 / S-F02-02, where the pending action continues; «Huỷ» on S-F00-01 / S-F00-02 also goes back, with the action still waiting |
+| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F02-01 / S-F02-02, where the pending action continues; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`), with the typed text kept (D64) |
 | Choose to post under own name or anonymously (r6, r7) | S-F02-01 / S-F02-02 (Checkbox «Đăng ẩn danh») |
 | Submit a new review text (r2), Submit an edited text of own review (r3), Choose own review to delete (r4) | S-F02-01 / S-F02-02 (review panel) |
 | Confirm the deletion? (d6), Cancel the deletion (r5) | S-F02-01 / S-F02-02 (modal M-F02-01-01 "Delete your review?") |

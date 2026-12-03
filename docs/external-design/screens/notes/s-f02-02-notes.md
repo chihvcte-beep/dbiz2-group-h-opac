@@ -6,21 +6,22 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Hoa
 | # | Element | Component | Content / data source | FR |
 |---|---|---|---|---|
 | 1 | Screen title | Screen header | Title “Thông tin và đánh giá sách” only; no Back button in any state (page opened only by scanning the QR label; D5) | — |
-| 2 | Book information | Book row | Book catalogue › neutral grey “Cover” placeholder, title, author, subjects, summary; no Format label (D21); sample “Principles of Economics” | FR-02-05 |
+| 2 | Book information | Book row | Book catalogue › book cover image (D67), title, author, subjects, summary; no Format label (D21); sample “Principles of Economics” | FR-02-05 |
 | 3 | OPAC book link | Text link | “Xem sách trên OPAC” → existing OPAC Book Detail | FR-02-05 |
 | 4 | Review editor (same review panel as S-F02-01) | Text area with counter | Book review › review text; plain text, 1–2,000 characters; counter n/2.000 (same review panel as S-F02-01) | FR-02-01, FR-02-03, FR-02-04, FR-02-11 |
 | 5 | Anonymous posting (same review panel as S-F02-01) | Checkbox | “Đăng ẩn danh”; full registered name or “Bạn đọc ẩn danh” (same review panel as S-F02-01) | FR-02-22 |
 | 6 | Review hint (same review panel as S-F02-01) | Text area with counter | Hint line under the review field, small muted text: “Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.” (MSG-14, D20); not a link (same review panel as S-F02-01) | D20 |
 | 7 | Submit review (same review panel as S-F02-01) | Primary button | “Đăng đánh giá” / “Lưu thay đổi” (same review panel as S-F02-01) | FR-02-01, FR-02-03 |
 | 8 | Own review (same review panel as S-F02-01) | Review item | Same Review item component as S-F02-01 (no review ID code on UI); text buttons “Sửa”, “Xoá đánh giá”; no Report on QR page | FR-02-03, FR-02-04, FR-02-13 |
-| 9 | Other readers’ reviews / Page-level feedback | Review item / Banner | Same Review item component as S-F02-01 (no review ID code on UI, no Report on QR page); Banner for QR error “Không tìm thấy sách.”, MSG-04 network error, or invalid review content | FR-02-02, FR-02-13, FR-02-16, FR-04-20, FR-02-11 |
+| 9 | Other readers’ reviews | Review item | Same Review item component as S-F02-01 (no review ID code on UI, no Report on QR page) | FR-02-02, FR-02-13 |
 | 10 | Load more reviews (same review panel as S-F02-01) | Load more button | “Xem thêm đánh giá”, full width at the end of the review list; shown while more published reviews remain; next 10 reviews (D6) | FR-02-02 |
-| 11 | Empty list message | Empty state | “Không có đánh giá nào để hiển thị. Hãy là người đầu tiên viết đánh giá cho cuốn sách này.” while book information remains visible | FR-02-15 |
+| 11 | Empty list message | Empty state | MSG-15 “Chưa có đánh giá nào. Hãy là người đầu tiên viết đánh giá cho cuốn sách này.” while book information remains visible | FR-02-15 |
 | 12 | Success confirmation | Toast | “Đã đăng đánh giá.” / “Đã cập nhật đánh giá.” / “Đã xoá đánh giá.” | FR-02-12 |
 | 13 | Loading placeholder | Skeleton | Replaces book information and review content | MSG-05 |
 | 14 | Field validation feedback | Inline error | Shared review-panel text validation (empty or over 2,000 characters) | FR-02-01, FR-02-11 |
 | 15 | Retry action | Secondary button | “Thử lại” inside MSG-04 Banner | FR-04-20 |
-| 16 | Way out of the invalid-QR error | Text link | “Về OPAC” in the error Banner, shown only when the QR code is linked to no book; opens the existing OPAC main menu | D37 |
+| 16 | Way out of the invalid-QR error | Text link | “Về OPAC” in the error Banner, shown only when the QR code is linked to no book; opens the existing OPAC main menu | D37 |
+| 17 | Page-level feedback | Banner | QR error “Không tìm thấy sách. …”, MSG-04 network error, or invalid review content; icon + text | FR-02-16, FR-04-20, FR-02-11 |
 
 ## States drawn
 | State | Image | What the user sees | FR |
