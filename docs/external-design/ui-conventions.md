@@ -6,7 +6,7 @@ One page. It keeps screens consistent with each other when different members, or
 tools, draw them. In DBIZ3 the coding agent reads this file before it builds any screen.
 -->
 
-Version v0.14 · 03/12/2026 · Owner: Linh · Reviewer: Chi · Applies to the 15 screens and 5 modals in [screen-list.md](screen-list.md).
+Version v0.15 · 03/12/2026 · Owner: Linh · Reviewer: Chi · Applies to the 15 screens and 5 modals in [screen-list.md](screen-list.md).
 A picture of every component: [ui-components.png](screens/img/ui-components.png) (from [ui-components.html](screens/src/ui-components.html)).
 
 Every mockup, notes file and screen spec follows this file. A value (colour, size, wording pattern) is defined
@@ -229,6 +229,8 @@ Shared wording — use exactly as written:
 | MSG-14 | S-F02-01, S-F02-02, hint line under the review field | "Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân." — the three criteria staff apply when they remove a reported review (UC-13) | FR-02-01, FR-02-10; D20 |
 | MSG-15 | S-F02-01, S-F02-02, Empty state (book without reviews) | "Chưa có đánh giá nào. Hãy là người đầu tiên viết đánh giá cho cuốn sách này." | FR-02-15 (D49) |
 | MSG-16 | S-F02-01, Empty state (book not found; no review editor) | "Không có đánh giá nào để hiển thị." | FR-02-15 (D49) |
+| MSG-17 | S-F00-01, Banner error (card found but expired, locked or without an email; one message for all three) | "Thẻ thư viện này hiện chưa dùng được để đăng nhập. Bạn hỏi quầy thông tin ở tầng trệt nhé." | FR-04-22 (D79) |
+| MSG-18 | S-F03-03, saved book no longer in the catalogue (in place of the shelf location) | "Sách này không còn trong danh mục của thư viện." | FR-03-26 (D78) |
 
 Where messages go:
 
@@ -407,6 +409,7 @@ stacks under these rules.
 | v0.12 | 23/11/2026 | D45 applied: Staff screens supported from 1280px (was 1024px) |
 | v0.13 | 23/11/2026 | D46: links inside an error Banner use `colour/error-red`; the S-F02-02 link is «Xem sách trên OPAC» everywhere |
 | v0.14 | 03/12/2026 | D60–D76 applied: Brand header (client logo, D67), Book cover with real images (replaces the grey "Cover" block, UI Q6), Sign-in required state (D68), Data list, Count text, Page status, Hint text; Status badge extended to report and own-review status; one back icon; Toast, Modal, Empty state, Skeleton / busy button and Banner rules tightened; MSG-15, MSG-16 (two empty review messages, D49); formats for review ID, reading dates, cut text, report count; accessibility additions; section 8 Images (names, sizes, numbered images, markers, sample data); change log sorted by version |
+| v0.15 | 03/12/2026 | D78, D79: MSG-17 (card that cannot be used, S-F00-01), MSG-18 (saved book no longer in the catalogue, S-F03-03) |
 
 ## 8. Images
 

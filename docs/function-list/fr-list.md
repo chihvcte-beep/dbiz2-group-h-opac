@@ -4,9 +4,9 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 
 | Field | Value |
 |---|---|
-| Version | v1.1 · 03/12/2026 (decisions D60–D76) |
+| Version | v1.2 · 03/12/2026 (decisions D60–D81) |
 | Exported from | Sheets W1_FunctionList and W4_Prioritization of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen, read-only). Documents that cite "W1" mean the FR sections of this file; "W4" means the Priority field and [Priority changes](#priority-changes-w4). |
-| Counts | 81 FRs (L2) · 136 work items (L3) · Must 33, Should 17, Could 24, Won't 7 |
+| Counts | 83 FRs (L2) · 140 work items (L3) · Must 34, Should 18, Could 24, Won't 7 |
 | How to change | Edit the FR here, in the same commit add the decision row to [decision-index.md](../project/decision-index.md) that explains it, and tell the cost owner to update the matching rows of [cost.md](cost.md). Never reuse a removed FR ID. |
 
 ## How to read an FR
@@ -82,6 +82,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-03-23](#fr-03-23) | Show no results for an access-format filter | F-03 | UC-03 | Should |
 | [FR-03-24](#fr-03-24) | Reject saving a book twice | F-03 | UC-12 | Should |
 | [FR-03-25](#fr-03-25) | Show an empty saved books list | F-03 | UC-12 | Should |
+| [FR-03-26](#fr-03-26) | Show a saved book that is no longer in the catalogue | F-03 | UC-12 | Should |
 | [FR-04-01](#fr-04-01) | Sign in with library card and email OTP | F-04 | UC-11 | Must |
 | [FR-04-02](#fr-04-02) | Register or sign in with email OTP | F-04 | UC-11 | Won't |
 | [FR-04-03](#fr-04-03) | Sign in with Google | F-04 | UC-11 | Won't |
@@ -103,6 +104,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-04-19](#fr-04-19) | Show the remaining OTP attempts | F-04 | UC-11 | Should |
 | [FR-04-20](#fr-04-20) | Handle a network or loading error | F-04 | – | Must |
 | [FR-04-21](#fr-04-21) | Sign out of the staff page | F-04 | UC-10, UC-13 | Should |
+| [FR-04-22](#fr-04-22) | Reject sign-in with a card that cannot be used | F-04 | UC-11 | Must |
 
 ## F-01 Book Location & Library Map
 
@@ -318,7 +320,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a signed-in reader submits an edited text for their own review, the system SHALL apply the same text check as FR-02-01, and SHALL replace the review text and keep the review linked to the same book only if the check passes. |
+| Criterion | WHEN a signed-in reader submits an edited text for their own review, the system SHALL apply the same text check as FR-02-01, and SHALL replace the review text and keep the review linked to the same book only if the check passes. IF the review has open reports, THEN the system SHALL keep those reports open and SHALL mark the review as edited after it was reported (D77). A review removed from public display can no longer be edited (D77). |
 | Source trace | UC:UC-04 (extension: edit own review, team decision); DFD L0: Book review (ILF) |
 | Depends on | FR-02-01 |
 | Priority | Could |
@@ -485,7 +487,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN the system displays the reviews of a book, the system SHALL leave out every review that has been removed from public display. |
+| Criterion | WHEN the system displays the reviews of a book, the system SHALL leave out every review that has been removed from public display, also for the reader who wrote it (D77). |
 | Source trace | UC:UC-05; PCCV (activity diagram edge case) |
 | Depends on | FR-02-02 |
 | Priority | Must |
@@ -501,7 +503,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN signed-in On-site Staff request the reported-reviews list, the system SHALL retrieve and display each reported review once, with the number of its open reports (D73). |
+| Criterion | WHEN signed-in On-site Staff request the reported-reviews list, the system SHALL retrieve and display each reported review once, with the number of its open reports (D73), its current text and, when the review was edited after it was reported, the mark «Đã sửa» (D77). |
 | Source trace | UC:UC-13; PCCV (activity diagram edge case) |
 | Depends on | FR-02-09; FR-04-07 |
 | Priority | Could |
@@ -534,7 +536,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF a scanned QR code is not linked to any book in the catalogue, THEN the system SHALL display that the book cannot be found and SHALL not increase any scan count. |
+| Criterion | IF a scanned QR code is not linked to any book in the catalogue, including a book that is no longer in the synced catalogue (D78), THEN the system SHALL display that the book cannot be found and SHALL not increase any scan count. |
 | Source trace | UC:UC-06; PCCV (activity diagram edge case) |
 | Depends on | FR-02-05 |
 | Priority | Must |
@@ -909,7 +911,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN any reader selects an online book in the format filter results of this platform to open it on the OPAC (D62), the system SHALL record the book and the time of the selection without any reader identity. |
+| Criterion | WHEN any reader selects an online book in the format filter results of this platform to open it on the OPAC (D62), the system SHALL record the book and the time of the selection without any reader identity. No privacy notice is shown, because no reader identity is stored; the product deletes no entries, and the library applies its own record-keeping policy (D81). |
 | Source trace | UC:UC-03; team decision: anonymous read log kept to train the AI features; W0 Table 4 (Online book read log, ILF) |
 | Depends on | FR-03-12 |
 | Priority | Could |
@@ -1118,6 +1120,23 @@ Work items (L3):
 
 - `FR-03-25-FE` · FE · Empty state: no books saved yet
 
+<a id="fr-03-26"></a>
+
+### FR-03-26 Show a saved book that is no longer in the catalogue
+
+| Field | Value |
+|---|---|
+| Criterion | IF a book in a signed-in reader's saved books list is no longer in the synced catalogue (FR-04-09), THEN the system SHALL keep it in the list with its title, SHALL display that the book is no longer in the library catalogue instead of a shelf location, and SHALL offer only its removal (FR-03-08) (D78). |
+| Source trace | UC:UC-12; Group decision 03/12/2026 (D78) |
+| Depends on | FR-03-07; FR-04-09 |
+| Priority | Should |
+| Hidden work | No |
+
+Work items (L3):
+
+- `FR-03-26-FE` · FE · Saved-list item for a book no longer in the catalogue: title, MSG-18, no shelf location, remove only
+- `FR-03-26-BE` · BE · Return saved books that are no longer in the catalogue with that mark
+
 
 ## F-04 Platform, Access & Operations
 
@@ -1131,7 +1150,7 @@ Readers sign in (library card with email OTP), On-site Staff sign in with their 
 |---|---|
 | Criterion | WHEN a reader submits a library card number, the system SHALL look up the card in the Library Internal System reader accounts and, if the card is found, SHALL send an OTP to the email declared on that card. WHEN the reader submits an OTP that is correct, not expired and not used before, the system SHALL start a signed-in session for that reader and SHALL write an audit entry with the actor, the action and the time. IF the card number is not found, or the OTP is expired or already used, THEN the system SHALL reject the sign-in and display an error message. The reader session SHALL end when the reader closes the browser; there is no reader sign-out and no time-out (D66). |
 | Source trace | UC:UC-11; DFD L0: Reader accounts (EIF) |
-| Depends on | FR-04-04 |
+| Depends on | FR-04-04; FR-04-22 |
 | Priority | Must |
 | Hidden work | No |
 
@@ -1139,7 +1158,7 @@ Work items (L3):
 
 - `FR-04-01-FE` · FE · Screen: card number and OTP entry, with error message
 - `FR-04-01-BE` · BE · API: check card, request OTP, verify OTP, create session, reject with error when card not found or OTP wrong or expired
-- `FR-04-01-INT` · INT · Look up the card number and declared email in the internal reader accounts
+- `FR-04-01-INT` · INT · Look up the card number, its validity (expired or locked, D79) and declared email in the internal reader accounts
 
 <a id="fr-04-02"></a>
 
@@ -1266,7 +1285,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN the daily sync time (02:00, D72) is reached, the system SHALL import the catalogue, the shelf codes, and the floors and rooms from the internal library system without writing back to it. |
+| Criterion | WHEN the daily sync time (02:00, D72) is reached, the system SHALL import the catalogue, the shelf codes, and the floors and rooms from the internal library system without writing back to it. IF a book of the previous catalogue is missing from a successful import, THEN the system SHALL mark it as no longer in the catalogue and SHALL keep the reading-history entries, reviews and saved-list entries that refer to it (D78). |
 | Source trace | UC:UC-15; DFD L0: Book catalogue (EIF), Book placement & library layout (EIF) |
 | Depends on | – |
 | Priority | Must |
@@ -1474,6 +1493,23 @@ Work items (L3):
 - `FR-04-21-FE` · FE · Button "Đăng xuất" in the header of the staff page, QR label printing and reported reviews; open the staff sign-in after sign-out
 - `FR-04-21-BE` · BE · API: end the staff session; staff session stays valid with no time-out
 
+<a id="fr-04-22"></a>
+
+### FR-04-22 Reject sign-in with a card that cannot be used
+
+| Field | Value |
+|---|---|
+| Criterion | IF a reader submits a library card number that is found in the Library Internal System, but the card is expired or locked or has no declared email, THEN the system SHALL not send an OTP, SHALL reject the sign-in and SHALL display MSG-17, which directs the reader to the information desk without saying which of these reasons applies (D79). |
+| Source trace | UC:UC-11; DFD L0: Reader accounts (EIF); Group decision 03/12/2026 (D79) |
+| Depends on | FR-04-01 |
+| Priority | Must |
+| Hidden work | No |
+
+Work items (L3):
+
+- `FR-04-22-FE` · FE · Error state on the card entry screen with MSG-17
+- `FR-04-22-BE` · BE · Check card validity and declared email before an OTP is sent; reject with one error
+
 
 ## Priority rules (W4)
 
@@ -1509,5 +1545,5 @@ Every priority change names the rule it followed. Cut scope by lowering priority
 | 2 | Resolved 23/11/2026 (D47): the internal library system holds the access format (online, physical or both) of every book. | No | F-03 | FR-03-12 filters on the synced access format (D47) |
 | 3 | Resolved 23/11/2026 (D47): library staff tell the team when a room is added, renamed or removed. | No | F-01 | Library staff report room changes; FR-01-05 checks the codes after each sync (D47) |
 | 4 | Resolved 23/11/2026 (D47): library staff watch errors and availability after release; no uptime report is needed in release 1. | No | F-04 | Library staff check the system by hand in release 1 (D47) |
-| 5 | [NEEDS CLARIFICATION: does the anonymous read log (FR-03-13) need a privacy notice or a retention period?] | No | F-03 | Assuming only the book ID and the time are stored, with no reader identity |
+| 5 | Resolved 03/12/2026 (D81): the anonymous read log needs no privacy notice, because it holds no reader identity; the product deletes no entries and the library applies its own record-keeping policy. | No | F-03 | FR-03-13 stores only the book ID and the time (D81) |
 | 6 | Resolved 23/11/2026 (D43): the 360 h team capacity covers Must + Should; the Could pool is optional. | No | All | Must + Should = 345.6 h, within 360 h (D43) |

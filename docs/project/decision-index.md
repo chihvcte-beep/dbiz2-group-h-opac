@@ -8,7 +8,7 @@ the anonymous read log, D47), which does not block the design: anything still to
 
 | Field | Value |
 |---|---|
-| Version | v1.7 · 03/12/2026 |
+| Version | v1.8 · 03/12/2026 |
 | Covers | [external-design/](../external-design/) (screen list, screen transition, usage flow, UI conventions, 15 screen specs and wireframe notes) [activity/](../activity/) (AD-UC-01 … AD-UC-15, activity index), [use-case/](../use-case/) (use cases, SD-UC-01 … SD-UC-15), [architecture/](../architecture/) (system architecture), [context/](../context/) (CVCA, context diagram), [function-list/](../function-list/) (scope, FR list, cost) and this [project/](.) folder |
 | Removed guide files | The `huong-dan/` guide folder was removed on 23/11/2026 when the repository was reorganised. Citations to it below stay as the historical source; the files remain in Git history at commit `4e55347`. |
 | How to use | Find the ID cited in a document, read the decision here. To change a decision, add a new row (new ID) that supersedes the old one; never edit a document's requirement without a row here. |
@@ -102,7 +102,8 @@ Group decisions of 22/11/2026, taken after the screen-spec review. D30 and later
 ## Group decisions 03122026
 
 Decisions taken by Chi on 03/12/2026 after the full check of the repository against the teacher's LabDesk example.
-They settle the conflicts and unclear flows that check found.
+They settle the conflicts and unclear flows that check found. D77–D81 answer the logic gaps found by the second check of
+the same day (situations that no document covered).
 
 | ID | Question | Decision | Applies to |
 |---|---|---|---|
@@ -123,6 +124,11 @@ They settle the conflicts and unclear flows that check found.
 | D74 | S-F03-06: does a network failure show MSG-04 or the AI-unavailable banner? | **Network or server failure: MSG-04 with «Thử lại» (FR-04-20).** The AI-unavailable banner (FR-03-17) only when the AI service itself fails or does not answer within 10 s. Decided by Chi, 03/12/2026. | S-F03-06; AD-UC-08 |
 | D75 | AD-UC-12 loops back to a decision that offers «Lưu sách» while the reader is on S-F03-03, which has no Save. | **The loop is split by screen:** saving happens on S-F01-01 and ends with the Toast «Đã lưu sách vào danh sách của bạn.»; viewing and removing happen on S-F03-03. Decided by Chi, 03/12/2026. | AD-UC-12; S-F01-01; S-F03-03 |
 | D76 | FR-01-08 is missing from the FR series. | **Never used:** every workbook version from 01/11/2026 numbers FR-01-07 then FR-01-09; the 30/10 version stopped at FR-01-05. The ID is marked "not used" in [fr-list.md](../function-list/fr-list.md) and is never reused. Checked by Chi, 03/12/2026. | [fr-list.md](../function-list/fr-list.md) |
+| D77 | A reader edits a review that has open reports: do staff judge the old or the new text? Can the author still see or edit a review that was removed? | **The open reports stay open.** The reported-reviews card shows the **current text** and the mark «Đã sửa» (plain text after the posted date) when the review was edited after it was reported; staff judge the current text. **A removed review is hidden from everyone, its author included, and can no longer be edited.** Decided by Chi, 03/12/2026. | FR-02-03, FR-02-13, FR-02-14; S-F02-04; AD-UC-04, AD-UC-13; SD-UC-04, SD-UC-13 |
+| D78 | A book disappears from the catalogue in the daily sync (withdrawn by the library): what happens to saved lists, reading history, reviews and its QR code? | **The sync marks the book "no longer in the catalogue" and keeps** its reading-history entries, reviews and saved-list entries. In the saved list the book keeps its title, shows MSG-18 «Sách này không còn trong danh mục của thư viện.» instead of a shelf location, and offers only «Bỏ lưu» (new FR-03-26). **Scanning its QR code shows the "book cannot be found" page** (FR-02-16). It leaves the QR label list (FR-02-23 lists only books in the catalogue). Decided by Chi, 03/12/2026. | FR-04-09, FR-02-16, FR-03-26 (new); S-F03-03; AD-UC-12, AD-UC-15, AD-UC-06; SD-UC-12, SD-UC-15 |
+| D79 | The card number is found but the card is expired or locked, or no email is declared on it. FR-04-01 only covered "card not found". | **No OTP is sent and the sign-in is rejected with MSG-17** «Thẻ thư viện này hiện chưa dùng được để đăng nhập. Bạn hỏi quầy thông tin ở tầng trệt nhé.» One message for all three reasons, so the screen does not reveal the state of someone's card (new FR-04-22, Must, rule R1). Assumes the reader account read at sign-in carries the card's validity and email (D60). Decided by Chi, 03/12/2026. | FR-04-01, FR-04-22 (new); S-F00-01; AD-UC-11; SD-UC-11 |
+| D80 | Shared computers in the library: with D66 a reader who does not close the browser leaves the next person signed in. Add an idle time-out or a reader «Đăng xuất»? | **No. D66 stays as it is:** the reader session ends when the browser closes; no reader sign-out and no time-out. Decided by Chi, 03/12/2026. | D66; FR-04-01 |
+| D81 | Does the anonymous read log (FR-03-13) need a privacy notice or a retention period? (fr-list open question 5, D47 W5 question 5) | **No privacy notice**, because the log holds no reader identity (book and time only). **The product deletes no entries; the library applies its own record-keeping policy.** Decided by Chi, 03/12/2026. | FR-03-13; [scope.md](../function-list/scope.md) BR-19; [ADR-006](../architecture/adr/adr-006-read-only-library-integration-and-daily-sync.md) |
 
 ### Requirement changes from the decisions of 03/12/2026
 
@@ -138,6 +144,15 @@ The cost owner updates the matching rows of [cost.md](../function-list/cost.md) 
 | FR-04-09, FR-04-10 | "The daily sync time" → "02:00 each day". | D72 |
 | FR-04-11 | The retry repeats the whole run; QR generation and history from loans wait for a fully successful run. | D70 |
 | FR-04-18 | Adds: no lock-out in this product. | D71 |
+| FR-02-03 | Adds: open reports stay open and the review is marked as edited; a removed review cannot be edited. | D77 |
+| FR-02-13 | Adds: a removed review is hidden from its author too. | D77 |
+| FR-02-14 | Adds: the current text and the mark «Đã sửa». | D77 |
+| FR-04-09 | Adds: a book missing from a successful import is marked "no longer in the catalogue"; its history, reviews and saved entries are kept. | D78 |
+| FR-02-16 | Adds: a book no longer in the catalogue counts as "not linked to any book". | D78 |
+| FR-03-26 (new) | Show a saved book that is no longer in the catalogue. Should (follows FR-03-07). Work items FE + BE. | D78 |
+| FR-04-01 | Depends on FR-04-22; the INT work item also reads the card's validity. | D79 |
+| FR-04-22 (new) | Reject sign-in with a card that cannot be used (expired, locked or no email). Must (rule R1). Work items FE + BE. | D79 |
+| FR-03-13 | Adds: no privacy notice; no deletion by the product. | D81 |
 
 # Shared documents
 
@@ -715,7 +730,7 @@ Work still to be done. These are tasks, not open questions.
 | ~~Decide FR-04-13 "Deploy automatically" (Must): it needs FR-04-14 "Run automated tests on every change" (Should). Raise FR-04-14 to Must or remove the test condition from FR-04-13~~ — **closed 23/11/2026:** FR-04-14 raised to Must (D50) | W1 column G (D49) |
 | Choose the technology for DBIZ3 and record each choice as a decision row: languages and frameworks, database product, hosting and the test/deploy tool (FR-04-13, FR-04-14), AI model, how the OTP email is sent without an outside email service (AD-UC-11 Q2), how the Library Internal System is read | [system-architecture.md](../architecture/system-architecture.md#8-not-decided-here) |
 | Fix the cash-flow figures listed in [cost.md §10](../function-list/cost.md#10-known-inconsistencies-to-fix) (base scenario year-0 investment, pessimistic heading and decision signal) | Workbook export of 23/11/2026 (D51) |
-| W5 question 5: does the anonymous read log (FR-03-13) need a privacy notice or a retention period? Not blocking | D47 |
+| ~~W5 question 5: does the anonymous read log (FR-03-13) need a privacy notice or a retention period? Not blocking~~ — **closed 03/12/2026:** no notice; the product deletes no entries (D81) | D47 |
 | **Trieu, due 26/11/2026:** write the project brief (a short text summarising DBIZ1) as `project_brief.md` in this [project/](.) folder, as in the [LabDesk project brief](https://github.com/chienact-code/dbiz2-labdesk-example/blob/main/docs/project/project-brief.md) | Task split by Chi, 24/11/2026; moved from Linh to Trieu the same day |
 | **Linh, due 26/11/2026:** rework [system-architecture.md](../architecture/system-architecture.md) to the teacher's format ([LabDesk architecture.md](https://github.com/chienact-code/dbiz2-labdesk-example/blob/main/docs/architecture/architecture.md): §1 system requirements SyR-nn with a "From" column, §2 functional design, §3 physical design in three layers with a function → element table, §4 decisions, change log). "From" cites the StR-nn that Ha adds to [cvca.md](../context/cvca.md) | Task split by Chi, 24/11/2026; comparison with the teacher's repo |
 | **Ha, due 25/11/2026 (Linh needs it for the architecture):** add §"Problems and opportunities" (P-nn) and §"Stakeholder requirements" (StR-nn, each citing its P-nn and stakeholder) to [cvca.md](../context/cvca.md), as in the [LabDesk CVCA](https://github.com/chienact-code/dbiz2-labdesk-example/blob/main/docs/context/cvca.md) | Task split by Chi, 24/11/2026; comparison with the teacher's repo |
