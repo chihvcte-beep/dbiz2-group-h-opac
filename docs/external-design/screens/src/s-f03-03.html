@@ -4,11 +4,12 @@
   Screen name: Saved books list
   Vietnamese title: Sách đã lưu
   Frame: reader (360px, export 3x = 1080px)
-  ui-conventions version: v0.12
-  Author / date: Nhi (screen) · HTML source rebuilt from the exported images by Chi, 23/11/2026
+  ui-conventions version: v0.16
+  Author / date: Nhi (screen) · Updated 04/12/2026 per task-assignment-03-12 (D99, D102, C1, C3)
   States (URL hash; add "-numbered" to show element numbers):
-    #default #empty #loading #error #success (Kinh tế học Vi mô removed) #error-2 (row-level MSG-06 on Quản trị học only)
-    #warning (Quản trị học is no longer in the catalogue: MSG-18, remove only; D78, FR-03-26)
+    #default #empty #sign-in-required #loading #error #success (Kinh tế học Vi mô removed)
+    #error-2 (row-level Row notice MSG-06 on Quản trị học only)
+    #withdrawn (Quản trị học is no longer in the catalogue: Row notice MSG-18, remove only; D78, FR-03-26)
   Element numbers follow screen-spec-s-f03-03.md section 3.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -26,6 +27,9 @@
     .saved-card .book-row { border-bottom: 0; padding: 0; }
     .saved-card .secondary-button { align-self: flex-end; }
     .result-list .book-row:last-child { border-bottom: 0; }
+    .load-more-wrap { display: flex; justify-content: center; padding-top: var(--space-2); }
+    .skeleton-cover { width: 48px; height: 68px; border-radius: var(--radius-sm, 4px); flex-shrink: 0; }
+    .skeleton-meta { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; min-width: 0; }
   </style>
 </head>
 <body data-frame="reader">
@@ -40,12 +44,13 @@
         <span class="muted small has-num"><span class="num">11</span>Danh sách sách bản giấy bạn đã lưu</span>
         <div class="card saved-card has-num"><span class="num">2</span><div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label has-num"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div></div><div class="shelf-location-line has-num"><span class="num">4</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><button class="secondary-button has-num" type="button"><span class="num">6</span>Bỏ khỏi danh sách</button></div>
         <div class="card saved-card"><div class="book-row"><img class="cover" src="covers/intermediate-microeconomics.jpg" alt="Kinh tế học Vi mô"><div class="book-meta"><span class="book-title">Kinh tế học Vi mô</span><span class="book-author">Hal R. Varian</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 1 · Phòng R-102 · Kệ B-03</span></div><button class="secondary-button" type="button">Bỏ khỏi danh sách</button></div>
+        <div class="load-more-wrap"><button class="secondary-button has-num" type="button"><span class="num">16</span>Xem thêm</button></div>
       </main>
     </section>
 
     <section data-state="empty">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Sách đã lưu</h1>
       </header>
       <main class="screen-body">
@@ -55,11 +60,11 @@
 
     <section data-state="sign-in-required">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Sách đã lưu</h1>
       </header>
       <main class="screen-body">
-        <span class="muted small">Danh sách sách bản giấy bạn đã lưu</span>
+        <span class="muted small has-num"><span class="num">11</span>Danh sách sách bản giấy bạn đã lưu</span>
         <div class="empty-state has-num"><span class="num">12</span><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p>Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.</p></div>
         <button class="primary-button has-num" type="button" style="width:100%;"><span class="num">13</span>Đăng nhập</button>
       </main>
@@ -67,62 +72,62 @@
 
     <section data-state="loading">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Sách đã lưu</h1>
       </header>
       <main class="screen-body">
-        <span class="muted small">Danh sách sách bản giấy bạn đã lưu</span>
-        <div class="card group"><div class="skeleton line"></div><div class="skeleton line short"></div></div>
-        <div class="card group"><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+        <span class="muted small has-num"><span class="num">11</span>Danh sách sách bản giấy bạn đã lưu</span>
+        <div class="card saved-card has-num"><span class="num">15</span><div class="book-row"><div class="skeleton skeleton-cover"></div><div class="skeleton-meta"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div></div>
+        <div class="card saved-card"><div class="book-row"><div class="skeleton skeleton-cover"></div><div class="skeleton-meta"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div></div>
       </main>
     </section>
 
     <section data-state="error">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Sách đã lưu</h1>
       </header>
       <main class="screen-body">
-        <span class="muted small">Danh sách sách bản giấy bạn đã lưu</span>
+        <span class="muted small has-num"><span class="num">11</span>Danh sách sách bản giấy bạn đã lưu</span>
         <div class="banner error has-num" role="alert"><span class="num">8</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.</span><button class="secondary-button has-num" type="button"><span class="num">9</span>Thử lại</button></div></div>
       </main>
     </section>
 
     <section data-state="success">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Sách đã lưu</h1>
       </header>
       <main class="screen-body">
-        <span class="muted small">Danh sách sách bản giấy bạn đã lưu</span>
-        <div class="card saved-card"><div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><button class="secondary-button" type="button">Bỏ khỏi danh sách</button></div>
+        <span class="muted small has-num"><span class="num">11</span>Danh sách sách bản giấy bạn đã lưu</span>
+        <div class="card saved-card has-num"><span class="num">2</span><div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label has-num"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div></div><div class="shelf-location-line has-num"><span class="num">4</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><button class="secondary-button has-num" type="button"><span class="num">6</span>Bỏ khỏi danh sách</button></div>
       </main>
       <div class="toast is-floating wrap has-num" role="status"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Đã bỏ sách khỏi danh sách.</span></div>
     </section>
 
     <section data-state="error-2">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Sách đã lưu</h1>
       </header>
       <main class="screen-body">
-        <span class="muted small">Danh sách sách bản giấy bạn đã lưu</span>
+        <span class="muted small has-num"><span class="num">11</span>Danh sách sách bản giấy bạn đã lưu</span>
         <div class="card saved-card"><div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><button class="secondary-button" type="button">Bỏ khỏi danh sách</button></div>
         <div class="card saved-card"><div class="book-row"><img class="cover" src="covers/intermediate-microeconomics.jpg" alt="Kinh tế học Vi mô"><div class="book-meta"><span class="book-title">Kinh tế học Vi mô</span><span class="book-author">Hal R. Varian</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 1 · Phòng R-102 · Kệ B-03</span></div><button class="secondary-button" type="button">Bỏ khỏi danh sách</button></div>
-        <div class="card saved-card"><div class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Quản trị học</span><span class="book-author">Nguyễn Hữu Thân</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div></div><div class="banner error has-num" role="alert"><span class="num">5</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Chưa có vị trí kệ của sách này. Bạn hỏi quầy thông tin ở tầng trệt nhé.</span></div></div><button class="secondary-button" type="button">Bỏ khỏi danh sách</button></div>
+        <div class="card saved-card"><div class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Quản trị học</span><span class="book-author">Nguyễn Hữu Thân</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div></div><div class="row-notice warning has-num" role="status"><span class="num">5</span><svg class="icon" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span>Chưa có vị trí kệ của sách này. Bạn hỏi quầy thông tin ở tầng trệt nhé.</span></div><button class="secondary-button" type="button">Bỏ khỏi danh sách</button></div>
       </main>
     </section>
 
-    <section data-state="warning">
+    <section data-state="withdrawn">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Sách đã lưu</h1>
       </header>
       <main class="screen-body">
-        <span class="muted small">Danh sách sách bản giấy bạn đã lưu</span>
+        <span class="muted small has-num"><span class="num">11</span>Danh sách sách bản giấy bạn đã lưu</span>
         <div class="card saved-card"><div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><button class="secondary-button" type="button">Bỏ khỏi danh sách</button></div>
         <!-- D78 / FR-03-26: the book left the catalogue in the daily sync. Title and author kept; no format label, no shelf location; remove is the only action. -->
-        <div class="card saved-card"><div class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Quản trị học</span><span class="book-author">Nguyễn Hữu Thân</span></div></div><div class="banner info has-num" role="status"><span class="num">14</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="banner-body"><span>Sách này không còn trong danh mục của thư viện.</span></div></div><button class="secondary-button has-num" type="button"><span class="num">6</span>Bỏ khỏi danh sách</button></div>
+        <div class="card saved-card"><div class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Quản trị học</span><span class="book-author">Nguyễn Hữu Thân</span></div></div><div class="row-notice info has-num" role="status"><span class="num">14</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sách này không còn trong danh mục của thư viện.</span></div><button class="secondary-button has-num" type="button"><span class="num">6</span>Bỏ khỏi danh sách</button></div>
       </main>
     </section>
 
