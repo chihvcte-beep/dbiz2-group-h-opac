@@ -1,40 +1,105 @@
 # Wireframe notes: S-F00-03 Staff sign in
 
-Actor: On-site Staff · Frame: 1280px · UI conventions: v0.9 · Author: Ha · Source: [s-f00-03.html](../src/s-f00-03.html) (centred Sign-in card, D29)
+Actor: On-site Staff · Frame: 1280px × DPR 1 · UI conventions: v0.16 · Author: Ha · Updated: 04/12/2026
+
+Source: [s-f00-03.html](../src/s-f00-03.html). Specification: [S-F00-03](../specs/screen-spec-s-f00-03.md).
 
 ## Elements
 
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Title | Sign-in card (title) | Đăng nhập nhân viên | FR-04-07 |
-| 2 | Staff account | Text input | Staff accounts › staff account name | FR-04-07 |
-| 3 | Password | Password input | Internal library account password (masked) | FR-04-07 |
-| 4 | Show password | Password input | Hiện / Ẩn | FR-04-07 |
-| 5 | Sign in | Primary button | Đăng nhập | FR-04-07 |
-| 6 | Rejection / load error | Banner | Generic rejection or MSG-04 | FR-04-18, FR-04-20 |
-| 7 | Checking credentials | Skeleton | MSG-05 | FR-04-07 |
-| 8 | Try again | Secondary button | Thử lại | FR-04-20 |
+Numbers restart at 1 on each state image and follow visual reading order (top to bottom, left to right within a row). Match a number against the table for that same state. Repeated book rows reuse the first row’s component pattern; every distinct Row notice is numbered. The Password input includes its Hiện/Ẩn control, not a separate element.
+
+| # | Element | Type | Content / data source | Required | Validation |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../img/brand/logo-nlv.png). | Yes | none |
+| 2 | Sign-in card | Sign-in card | Đăng nhập nhân viên | Yes | none |
+| 3 | Library account | Text input | Tài khoản thư viện | Yes | Required on press. |
+| 4 | Password and visibility toggle | Password input | Mật khẩu Hiện | Yes | Required on press; Hiện/Ẩn toggles visibility without altering the value. |
+| 5 | Primary button | Primary button | Đăng nhập | Yes | none |
+
+<details>
+<summary>loading — numbers on this state image</summary>
+
+| # | Element | Type | Content / data source | Required | Validation |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../img/brand/logo-nlv.png). | Yes | none |
+| 2 | Sign-in card | Sign-in card | Đăng nhập nhân viên | Yes | none |
+| 3 | Library account | Text input | Tài khoản thư viện | Yes | Required on press. |
+| 4 | Password and visibility toggle | Password input | Mật khẩu Hiện | Yes | Required on press; Hiện/Ẩn toggles visibility without altering the value. |
+| 5 | Primary button | Primary button | Đang gửi… | Yes | none |
+
+</details>
+
+<details>
+<summary>error — numbers on this state image</summary>
+
+| # | Element | Type | Content / data source | Required | Validation |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../img/brand/logo-nlv.png). | Yes | none |
+| 2 | Sign-in card | Sign-in card | Đăng nhập nhân viên | Yes | none |
+| 3 | Banner | Banner | Không thể đăng nhập. Bạn kiểm tra thông tin tài khoản rồi thử lại. | No | none |
+| 4 | Library account | Text input | Tài khoản thư viện | Yes | Required on press. |
+| 5 | Password and visibility toggle | Password input | Mật khẩu Hiện | Yes | Required on press; Hiện/Ẩn toggles visibility without altering the value. |
+| 6 | Primary button | Primary button | Đăng nhập | Yes | none |
+
+</details>
+
+<details>
+<summary>error-2 — numbers on this state image</summary>
+
+| # | Element | Type | Content / data source | Required | Validation |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../img/brand/logo-nlv.png). | Yes | none |
+| 2 | Sign-in card | Sign-in card | Đăng nhập nhân viên | Yes | none |
+| 3 | Banner | Banner | Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ. Thử lại | No | none |
+| 4 | Secondary button | Secondary button | Thử lại | Yes | none |
+| 5 | Library account | Text input | Tài khoản thư viện | Yes | Required on press. |
+| 6 | Password and visibility toggle | Password input | Mật khẩu Hiện | Yes | Required on press; Hiện/Ẩn toggles visibility without altering the value. |
+| 7 | Primary button | Primary button | Đăng nhập | Yes | none |
+
+</details>
+
+<details>
+<summary>error-3 — numbers on this state image</summary>
+
+| # | Element | Type | Content / data source | Required | Validation |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../img/brand/logo-nlv.png). | Yes | none |
+| 2 | Sign-in card | Sign-in card | Đăng nhập nhân viên | Yes | none |
+| 3 | Library account | Text input | Tài khoản thư viện !Bạn chưa nhập tài khoản thư viện. | Yes | Required on press. |
+| 4 | Inline error | Inline error | !Bạn chưa nhập tài khoản thư viện. | No | none |
+| 5 | Password and visibility toggle | Password input | Mật khẩu Hiện !Bạn chưa nhập mật khẩu. | Yes | Required on press; Hiện/Ẩn toggles visibility without altering the value. |
+| 6 | Inline error | Inline error | !Bạn chưa nhập mật khẩu. | No | none |
+| 7 | Primary button | Primary button | Đăng nhập | Yes | none |
+
+</details>
 
 ## States drawn
 
-| State | Image | What the user sees | FR |
-| --- | --- | --- | --- |
-| Default | [s-f00-03.png](../img/s-f00-03/s-f00-03.png), [s-f00-03-numbered.png](../img/s-f00-03/s-f00-03-numbered.png) | Sign-in card centred in the frame: title, account and password fields, full-width «Đăng nhập». | FR-04-07 |
-| Empty | Not applicable: this is a form. | — | — |
-| Loading | [s-f00-03-loading.png](../img/s-f00-03/s-f00-03-loading.png), [s-f00-03-loading-numbered.png](../img/s-f00-03/s-f00-03-loading-numbered.png) | Credential and role check. | FR-04-07 |
-| Error | [s-f00-03-error.png](../img/s-f00-03/s-f00-03-error.png), [s-f00-03-error-numbered.png](../img/s-f00-03/s-f00-03-error-numbered.png) | Không thể đăng nhập. Bạn kiểm tra thông tin tài khoản rồi thử lại. The same text covers invalid credentials and a missing staff role. | FR-04-18 |
-| Error — network | [s-f00-03-error-2.png](../img/s-f00-03/s-f00-03-error-2.png), [s-f00-03-error-2-numbered.png](../img/s-f00-03/s-f00-03-error-2-numbered.png) | MSG-04. Account name retained. | FR-04-20 |
-| Success | S-F04-01 | Valid staff session starts and the staff page opens. | FR-04-07 |
+| State | What the user sees / trigger |
+| --- | --- |
+| default | Brand header, internal account, Password input including Hiện/Ẩn, enabled Đăng nhập. |
+| loading | Busy Đang gửi…; submitted account retained and masked password; no Skeleton. |
+| error | One generic account/role rejection; allow retry. |
+| error-2 | MSG-20 plus Thử lại, submitted account retained; password not exposed. |
+| error-3 | Empty internal account/password validated on press with Inline errors. |
+| Empty | Not applicable: an input form, not a data list. |
+| Accepted | Open S-F04-01 after the staff role is accepted; no separate success page. |
+
+| State | Image files |
+| --- | --- |
+| default | [s-f00-03.png](../img/s-f00-03/s-f00-03.png), [s-f00-03-numbered.png](../img/s-f00-03/s-f00-03-numbered.png) |
+| loading | [s-f00-03-loading.png](../img/s-f00-03/s-f00-03-loading.png), [s-f00-03-loading-numbered.png](../img/s-f00-03/s-f00-03-loading-numbered.png) |
+| error | [s-f00-03-error.png](../img/s-f00-03/s-f00-03-error.png), [s-f00-03-error-numbered.png](../img/s-f00-03/s-f00-03-error-numbered.png) |
+| error-2 | [s-f00-03-error-2.png](../img/s-f00-03/s-f00-03-error-2.png), [s-f00-03-error-2-numbered.png](../img/s-f00-03/s-f00-03-error-2-numbered.png) |
+| error-3 | [s-f00-03-error-3.png](../img/s-f00-03/s-f00-03-error-3.png), [s-f00-03-error-3-numbered.png](../img/s-f00-03/s-f00-03-error-3-numbered.png) |
+| States overview | [s-f00-03-states.png](../img/s-f00-03/s-f00-03-states.png) |
 
 ## Actions and where they go
 
-| Element | User action | Goes to |
-| --- | --- | --- |
-| Staff account and Password | Enter internal library credentials. | stays |
-| Show password | Toggle password visibility. | stays |
-| Sign in | Submit or retry with Sign in, element 5 (AD-UC-10 a3, AD-UC-13 a2, d1). The preview uses staff.lan and a non-empty sample password; lib.reader demonstrates rejection. | S-F04-01 / stays |
-| Try again | Retry after a network failure. | stays |
+Đăng nhập checks the internal account and staff role → S-F04-01 on acceptance. Hiện/Ẩn belongs to Password input. Generic rejection permits retry. No registration, remember-me or forgot-password actions are added. Linh owns the matching staff spec; copy these state-local number tables into it.
+
+These files are design mockups. They store no real credentials, authenticate no user and call no backend. Accepted service responses and saved-origin continuation are specified for the later implementation; local validation, password visibility, selection and page scrolling are demonstrable.
 
 ## Open questions
 
-None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f00-03).
+No new product decision is introduced. Shared v0.16 convention approval and the two staff-spec updates remain with Linh under [task assignment](../../../project/task-assignment-03-12.md).
