@@ -4,10 +4,10 @@
   Screen name: Interactive digital library map
   Vietnamese title: Bản đồ thư viện
   Frame: reader (360px, export 3x = 1080px)
-  ui-conventions version: v0.12
-  Author / date: Nhi (screen) · HTML source rebuilt from the exported images by Chi, 23/11/2026
+  ui-conventions version: v0.16
+  Author / date: Nhi (screen) · Updated 04/12/2026 per task-assignment-03-12 (D95, C1, C3, FR-04-20)
   States (URL hash; add "-numbered" to show element numbers):
-    #default (from the OPAC menu, Tầng 1) #loading #error (from a book, MSG-07) #error-menu (from the menu, MSG-12, D23) #error-2 (room not found) #error-3 (Tầng 3 cannot be read; Tầng 2 stays shown) #success (book room highlighted) #selected-room
+    #default (from the OPAC menu, Tầng 1) #loading #error (from a book, MSG-07 warning) #error-menu (from the menu, MSG-12, D23) #error-2 (room not found, MSG-08 warning) #error-3 (Tầng 3 cannot be read; MSG-07 warning, no floor plan drawn) #error-4 (network/load failure, MSG-04) #success (book room highlighted) #selected-room
   Element numbers follow screen-spec-s-f01-02.md section 3.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -25,6 +25,25 @@
     .saved-card .book-row { border-bottom: 0; padding: 0; }
     .saved-card .secondary-button { align-self: flex-end; }
     .result-list .book-row:last-child { border-bottom: 0; }
+    button.room-tile {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      width: 100%;
+    }
+    button.room-tile:focus-visible {
+      outline: 2px solid var(--brand-red, #b91c1c);
+      outline-offset: 2px;
+    }
+    .room-tile.skeleton-tile {
+      min-height: 64px;
+      border-style: dashed;
+      pointer-events: none;
+    }
+    .room-tile.skeleton-tile .skeleton.line {
+      width: 56%;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body data-frame="reader">
@@ -39,21 +58,20 @@
         <div class="group"><span class="field-label">Chọn tầng</span>
         <div class="segmented-control has-num" role="group" aria-label="Chọn tầng"><span class="num">3</span><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 1</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 2</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 3</button></div>
         </div>
-        <div class="floor-plan has-num" aria-label="Sơ đồ Tầng 1"><span class="num">4</span><div class="room-tile"><span>R-101</span></div><div class="room-tile has-num"><span class="num">5</span><span>R-102</span></div><div class="room-tile"><span>R-103</span></div><div class="room-tile"><span>R-104</span></div></div>
+        <div class="floor-plan has-num" aria-label="Sơ đồ Tầng 1"><span class="num">4</span><button type="button" class="room-tile" aria-pressed="false"><span>R-101</span></button><button type="button" class="room-tile has-num" aria-pressed="false"><span class="num">5</span><span>R-102</span></button><button type="button" class="room-tile" aria-pressed="false"><span>R-103</span></button><button type="button" class="room-tile" aria-pressed="false"><span>R-104</span></button></div>
       </main>
     </section>
 
     <section data-state="loading">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <h1 class="screen-title">Bản đồ thư viện</h1>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <span class="title-wrap has-num"><span class="num">2</span><h1 class="screen-title">Bản đồ thư viện</h1></span>
       </header>
       <main class="screen-body">
         <div class="group"><span class="field-label">Chọn tầng</span>
-        <div class="segmented-control" role="group" aria-label="Chọn tầng"><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 1</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 2</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 3</button></div>
+        <div class="segmented-control has-num" role="group" aria-label="Chọn tầng"><span class="num">3</span><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 1</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 2</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 3</button></div>
         </div>
-        <div class="skeleton line"></div>
-        <div class="card group"><div class="skeleton line"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+        <div class="floor-plan has-num" aria-label="Đang tải sơ đồ tầng"><span class="num">12</span><div class="room-tile skeleton-tile"><span class="skeleton line"></span></div><div class="room-tile skeleton-tile"><span class="skeleton line"></span></div><div class="room-tile skeleton-tile"><span class="skeleton line"></span></div><div class="room-tile skeleton-tile"><span class="skeleton line"></span></div></div>
       </main>
     </section>
 
@@ -67,7 +85,7 @@
         <div class="group"><span class="field-label">Chọn tầng</span>
         <div class="segmented-control" role="group" aria-label="Chọn tầng"><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 1</button><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 2</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 3</button></div>
         </div>
-        <div class="banner error has-num" role="alert"><span class="num">7</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Bản đồ tạm thời không hiển thị được. Thông tin vị trí kệ vẫn ở phía trên.</span></div></div>
+        <div class="banner warning has-num" role="status"><span class="num">7</span><svg class="icon" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="banner-body"><span>Bản đồ tạm thời không hiển thị được. Thông tin vị trí kệ vẫn ở phía trên.</span></div></div>
       </main>
     </section>
 
@@ -94,8 +112,8 @@
         <div class="group"><span class="field-label">Chọn tầng</span>
         <div class="segmented-control" role="group" aria-label="Chọn tầng"><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 1</button><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 2</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 3</button></div>
         </div>
-        <div class="banner error has-num" role="alert"><span class="num">8</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không tìm thấy phòng này trên bản đồ. Thông tin vị trí kệ vẫn ở phía trên.</span></div></div>
-        <div class="floor-plan" aria-label="Sơ đồ Tầng 2"><div class="room-tile"><span>R-201</span></div><div class="room-tile"><span>R-202</span></div><div class="room-tile"><span>R-203</span></div><div class="room-tile"><span>R-204</span></div></div>
+        <div class="banner warning has-num" role="status"><span class="num">8</span><svg class="icon" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="banner-body"><span>Không tìm thấy phòng này trên bản đồ. Thông tin vị trí kệ vẫn ở phía trên.</span></div></div>
+        <div class="floor-plan" aria-label="Sơ đồ Tầng 2"><button type="button" class="room-tile" aria-pressed="false"><span>R-201</span></button><button type="button" class="room-tile" aria-pressed="false"><span>R-202</span></button><button type="button" class="room-tile" aria-pressed="false"><span>R-203</span></button><button type="button" class="room-tile" aria-pressed="false"><span>R-204</span></button></div>
       </main>
     </section>
 
@@ -107,10 +125,19 @@
       <main class="screen-body">
         <div class="shelf-location-line has-num"><span class="num">6</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
         <div class="group"><span class="field-label">Chọn tầng</span>
-        <div class="segmented-control" role="group" aria-label="Chọn tầng"><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 1</button><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 2</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 3</button></div>
+        <div class="segmented-control" role="group" aria-label="Chọn tầng"><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 1</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 2</button><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 3</button></div>
         </div>
-        <div class="banner error has-num" role="alert"><span class="num">7</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Bản đồ tạm thời không hiển thị được. Thông tin vị trí kệ vẫn ở phía trên.</span></div></div>
-        <div class="floor-plan" aria-label="Sơ đồ Tầng 2"><div class="room-tile"><span>R-201</span></div><div class="room-tile"><span>R-202</span></div><div class="room-tile"><span>R-203</span></div><div class="room-tile is-highlighted"><span>R-204</span><span class="tag"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Sách của bạn ở đây</span></div></div>
+        <div class="banner warning has-num" role="status"><span class="num">7</span><svg class="icon" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="banner-body"><span>Bản đồ tạm thời không hiển thị được. Thông tin vị trí kệ vẫn ở phía trên.</span></div></div>
+      </main>
+    </section>
+
+    <section data-state="error-4">
+      <header class="screen-header">
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <span class="title-wrap has-num"><span class="num">2</span><h1 class="screen-title">Bản đồ thư viện</h1></span>
+      </header>
+      <main class="screen-body">
+        <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.</span><button class="secondary-button has-num" type="button"><span class="num">11</span>Thử lại</button></div></div>
       </main>
     </section>
 
@@ -124,7 +151,7 @@
         <div class="group"><span class="field-label">Chọn tầng</span>
         <div class="segmented-control" role="group" aria-label="Chọn tầng"><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 1</button><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 2</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 3</button></div>
         </div>
-        <div class="floor-plan" aria-label="Sơ đồ Tầng 2"><div class="room-tile has-num"><span class="num">5</span><span>R-201</span></div><div class="room-tile"><span>R-202</span></div><div class="room-tile"><span>R-203</span></div><div class="room-tile is-highlighted"><span>R-204</span><span class="tag"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Sách của bạn ở đây</span></div></div>
+        <div class="floor-plan" aria-label="Sơ đồ Tầng 2"><button type="button" class="room-tile has-num" aria-pressed="false"><span class="num">5</span><span>R-201</span></button><button type="button" class="room-tile" aria-pressed="false"><span>R-202</span></button><button type="button" class="room-tile" aria-pressed="false"><span>R-203</span></button><button type="button" class="room-tile is-highlighted" aria-pressed="false"><span>R-204</span><span class="tag"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Sách của bạn ở đây</span></button></div>
       </main>
     </section>
 
@@ -137,8 +164,8 @@
         <div class="group"><span class="field-label">Chọn tầng</span>
         <div class="segmented-control" role="group" aria-label="Chọn tầng"><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 1</button><button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 2</button><button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Tầng 3</button></div>
         </div>
-        <div class="floor-plan" aria-label="Sơ đồ Tầng 2"><div class="room-tile"><span>R-201</span></div><div class="room-tile"><span>R-202</span></div><div class="room-tile"><span>R-203</span></div><div class="room-tile is-selected" aria-pressed="true"><span class="tag"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>R-204</span><span class="small">Đã chọn</span></div></div>
-        <div class="banner info has-num" role="status"><span class="num">9</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="banner-body"><span>Phòng đọc A (R-204), Tầng 2</span></div></div>
+        <div class="floor-plan" aria-label="Sơ đồ Tầng 2"><button type="button" class="room-tile" aria-pressed="false"><span>R-201</span></button><button type="button" class="room-tile" aria-pressed="false"><span>R-202</span></button><button type="button" class="room-tile" aria-pressed="false"><span>R-203</span></button><button type="button" class="room-tile is-selected" aria-pressed="true"><span class="tag"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>R-204</span><span class="small">Đã chọn</span></button></div>
+        <div class="card group has-num"><span class="num">9</span><strong>Phòng đọc A (R-204), Tầng 2</strong></div>
       </main>
     </section>
 

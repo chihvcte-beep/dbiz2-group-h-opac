@@ -4,8 +4,8 @@
   Screen name: Shelf location (with Save to my list)
   Vietnamese title: Vị trí kệ sách
   Frame: reader (360px, export 3x = 1080px)
-  ui-conventions version: v0.12
-  Author / date: Nhi (screen) · HTML source rebuilt from the exported images by Chi, 23/11/2026
+  ui-conventions version: v0.16
+  Author / date: Nhi (screen) · Updated 04/12/2026 per task-assignment-03-12 (D89, C1, C3)
   States (URL hash; add "-numbered" to show element numbers):
     #default #loading #error #error-2 #success #success-2 #online-only
   Element numbers follow screen-spec-s-f01-01.md section 3.
@@ -44,11 +44,11 @@
 
     <section data-state="loading">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Vị trí kệ sách</h1>
       </header>
       <main class="screen-body">
-        <div class="group"><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+        <div class="group has-num"><span class="num">12</span><div class="skeleton line"></div><div class="skeleton line short"></div></div>
         <div class="card group"><div class="skeleton line"></div><div class="skeleton line short"></div></div>
         <div class="skeleton line"></div>
       </main>
@@ -81,26 +81,26 @@
 
     <section data-state="success">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Vị trí kệ sách</h1>
       </header>
       <main class="screen-body">
-        <div class="group"><h2 class="section-title">Principles of Economics</h2><span class="muted">N. Gregory Mankiw</span></div>
-        <div class="card group"><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 1 · Phòng R-102 · Kệ B-01</span></div></div>
-        <div class="actions"><button class="primary-button" type="button">Lưu vào danh sách</button><button class="secondary-button" type="button">Xem trên bản đồ</button></div>
+        <div class="group has-num"><span class="num">2</span><h2 class="section-title">Principles of Economics</h2><span class="muted">N. Gregory Mankiw</span></div>
+        <div class="card group"><div class="shelf-location-line has-num"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 1 · Phòng R-102 · Kệ B-01</span></div></div>
+        <div class="actions"><button class="primary-button has-num" type="button"><span class="num">6</span>Lưu vào danh sách</button><button class="secondary-button has-num" type="button"><span class="num">7</span>Xem trên bản đồ</button></div>
       </main>
       <div class="toast is-floating wrap has-num" role="status"><span class="num">8</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Đã lưu sách vào danh sách của bạn.</span></div>
     </section>
 
     <section data-state="success-2">
       <header class="screen-header">
-        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Vị trí kệ sách</h1>
       </header>
       <main class="screen-body">
-        <div class="group"><h2 class="section-title">Principles of Economics</h2><span class="muted">N. Gregory Mankiw</span></div>
-        <div class="card group"><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 1 · Phòng R-102 · Kệ B-01</span></div></div>
-        <div class="actions"><button class="primary-button" type="button">Lưu vào danh sách</button><button class="secondary-button" type="button">Xem trên bản đồ</button></div>
+        <div class="group has-num"><span class="num">2</span><h2 class="section-title">Principles of Economics</h2><span class="muted">N. Gregory Mankiw</span></div>
+        <div class="card group"><div class="shelf-location-line has-num"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 1 · Phòng R-102 · Kệ B-01</span></div></div>
+        <div class="actions"><button class="primary-button has-num" type="button"><span class="num">6</span>Lưu vào danh sách</button><button class="secondary-button has-num" type="button"><span class="num">7</span>Xem trên bản đồ</button></div>
       </main>
       <div class="toast is-floating wrap has-num" role="status"><span class="num">11</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sách này đã có trong danh sách của bạn.</span></div>
     </section>
