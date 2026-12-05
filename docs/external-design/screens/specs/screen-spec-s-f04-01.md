@@ -14,7 +14,7 @@
 | Wireframe source | [s-f04-01.html](../src/s-f04-01.html) |
 | Wireframe author | Ha |
 | Screen spec author | Linh |
-| UI conventions | v0.8 |
+| UI conventions | v0.16 |
 
 ## 1. Purpose
 
@@ -40,18 +40,18 @@
 
 ## 3. Element inventory
 
-Numbering follows [s-f04-01-notes.md](../notes/s-f04-01-notes.md) exactly. Elements #4–#6 are state-specific, not permanent Default controls. #7 `Đăng xuất` follows D7. Component names follow UI Conventions v0.8 §3.
+Numbering follows [s-f04-01-notes.md](../notes/s-f04-01-notes.md) exactly. Elements #4–#6 are state-specific, not permanent Default controls. #7 `Đăng xuất` follows D7. Component names follow UI Conventions v0.16 §3.
 
 | # | Element | Type | Content / data source | Required | Validation / visibility |
 |---|---|---|---|---|---|
-| 1 | Title | Screen header | `Trang nhân viên` (static title) | Yes | Show only after staff-session access check; no extra controls invented. |
-| 2 | Print QR labels | Menu tile | `In nhãn mã QR` (staff task entry) | Yes | Selecting opens `S-F02-03`; requires a valid staff session. |
-| 3 | Reported reviews | Menu tile | `Đánh giá bị báo cáo` (Could feature) | Conditional | Selecting opens `S-F02-04` **only if UC-13 is in the shipped scope**. Do not silently treat Could as Must. |
-| 4 (Loading) | Staff page loading | Skeleton | `MSG-05`; no text by default | Conditional | Visible while the staff page loads; replaces task tiles as appropriate. |
-| 5 (Error) | Network error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Error Banner at top of content after a load/network failure. |
-| 6 (Error) | Try again | Secondary button | `Thử lại` | Conditional | Retries the failed load; remains on this screen unless the staff session is invalid. |
-| 7 | Sign out | Secondary button | `Đăng xuất`, in the Screen header (FR-04-21) | Yes | Shown in every state where the staff menu is shown; ends the staff session and opens `S-F00-03`. |
-| 8 | Brand header | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, left of the screen title in the header; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
+| 1 | Brand header | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, left of the screen title in the header; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
+| 2 | Title | Screen header | `Trang nhân viên` (static title) | Yes | Show only after staff-session access check; no extra controls invented. |
+| 3 | Sign out | Secondary button | `Đăng xuất`, in the Screen header (FR-04-21) | Yes | Shown in every state where the staff menu is shown; ends the staff session and opens `S-F00-03`. |
+| 4 | Print QR labels | Menu tile | `In nhãn mã QR` — `Chọn sách bản giấy để in nhãn.` | Yes | Selecting opens `S-F02-03`; requires a valid staff session. |
+| 5 | Reported reviews | Menu tile | `Đánh giá bị báo cáo` — `Xem và xử lý các đánh giá bị báo cáo.` (Could feature) | Conditional | Selecting opens `S-F02-04` **only if UC-13 is in the shipped scope**. Do not silently treat Could as Must. |
+| 6 (Loading) | Staff page loading | Skeleton | `MSG-05`; no text by default | Conditional | Visible while the staff page loads; replaces task tiles as appropriate. |
+| 7 (Error) | Network error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Error Banner at top of content after a load/network failure. |
+| 8 (Error) | Try again | Secondary button | `Thử lại` | Conditional | Retries the failed load; remains on this screen unless the staff session is invalid. |
 
 ## 4. States
 
@@ -83,7 +83,7 @@ Numbering follows [s-f04-01-notes.md](../notes/s-f04-01-notes.md) exactly. Eleme
 | SR-004 | `Đánh giá bị báo cáo` is a Could-scope entry; it navigates to `S-F02-04` only if UC-13 ships. | FR-02-14; Ha notes |
 | SR-005 | Loading uses `MSG-05` Skeleton; a network failure uses `MSG-04` Banner and `Thử lại`. | FR-04-08, FR-04-20; UI Conventions §4 |
 | SR-006 | `Đăng xuất` in the header ends the staff session and opens `S-F00-03`. The staff session does not time out; it stays valid until the staff member signs out. Do not add other unapproved staff actions. | FR-04-21; D7 |
-| SR-007 | Keep component names, labels, colours, and layout consistent with UI Conventions v0.8. | UI Conventions §§1, 3–6 |
+| SR-007 | Keep component names, labels, colours, and layout consistent with UI Conventions v0.16. | UI Conventions §§1, 3–6 |
 | SR-008 | Each time this page opens and before each staff task opens, the staff account and role are checked again in the Library Internal System. If the role has been withdrawn, the staff session ends and `S-F00-03` opens; if the internal system does not answer, the `MSG-04` Error state shows and the session is kept. | FR-04-23; D84 |
 
 ## 7. Linked requirements
@@ -102,10 +102,10 @@ Numbering follows [s-f04-01-notes.md](../notes/s-f04-01-notes.md) exactly. Eleme
 
 - **Frame:** Staff 1280px wide; export at 1x (1280px).
 - **Narrower screens:** Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui-conventions.md), Responsive section; D45).
-- **Typography and tokens:** Use UI Conventions v0.8 §6, including the agreed title/body fonts, brand-red and neutral surfaces. No arbitrary Draw.io colours.
+- **Typography and tokens:** Use UI Conventions v0.16 §6, including the agreed title/body fonts, brand-red and neutral surfaces. No arbitrary Draw.io colours.
 - **Keyboard:** Both Menu tiles, `Đăng xuất` and `Thử lại` must be keyboard accessible, with a visible 2px focus ring and clear accessible names.
 - **Contrast:** At least 4.5:1 for normal text and 3:1 for meaningful control boundaries. Do not rely on colour alone to communicate errors or selection.
-- **Staff controls:** Apply the v0.8 Staff sizing and spacing tokens; preserve legible text and visible focus.
+- **Staff controls:** Apply the v0.16 Staff sizing and spacing tokens; preserve legible text and visible focus.
 - **Access:** A failed session check must not reveal staff task contents.
 
 ## 9. Open questions
@@ -116,10 +116,10 @@ None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f0
 
 ## Completion checklist
 
-- [x] All seven numbered elements in Ha's notes are accounted for.
+- [x] All eight numbered elements in Ha's notes are accounted for.
 - [x] All five states are described or explicitly marked N/A.
 - [x] Navigation targets follow Ha's notes and use existing Screen IDs.
-- [x] All required UI messages use the shared v0.8 wording.
+- [x] All required UI messages use the shared v0.16 wording.
 - [x] Could-scope staff action is marked conditional.
 - [x] The scope of UC-13 is stated: Could, as in [screen-list.md](../../screen-list.md).
-- [x] Ha's exports have been verified at 1280px and reviewed against v0.8 tokens. (re-exported from the HTML with ui-tokens.css at 1280px and checked, 03/12/2026)
+- [x] Ha's exports have been verified at 1280px and reviewed against v0.16 tokens. (re-exported from the HTML with ui-tokens.css at 1280px and checked, 03/12/2026)

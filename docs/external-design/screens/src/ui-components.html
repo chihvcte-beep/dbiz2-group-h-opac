@@ -1,9 +1,9 @@
 <!doctype html>
 <!--
-  ui-components.html — every component of ui-conventions.md v0.9 section 3, with its states.
+  ui-components.html — every component of ui-conventions.md v0.16 section 3, with its states.
   Open in Chrome from disk, then screenshot to ../img/ui-components.png
   (full page, window 1360px wide, device scale 1; the 1280px page is centred with 40px either side).
-  Updated 22/11/2026 for v0.9: staff Screen header with «Đăng xuất», Text button, Section title, Multi-select chips,
+  Updated 04/12/2026 for v0.16: staff Screen header with «Đăng xuất», Text button, Section title, Multi-select chips,
   Status badge, Progress bar & label, Trend tag, Pagination, Selection counter, both Format labels,
   Toast success + informational, Label sheet A4 3 × 8 (70×37 mm).
   Reader components are drawn inside a 360px reader frame; staff components inside the staff frame.
@@ -45,6 +45,7 @@
 <body data-frame="staff">
   <!-- icon set: stroke icons, colour comes from the text (currentColor) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
@@ -63,7 +64,7 @@
   <div class="page">
     <header>
       <h1>UI components</h1>
-      <p class="muted">Group H Library Core System · ui-conventions.md v0.9 · sample data: Digital Marketing Basics, Tầng 2 · Phòng R-204 · Kệ S-12, thẻ 0012345, OTP 482913, staff.lan</p>
+      <p class="muted">Group H Library Core System · ui-conventions.md v0.16 · sample data: Digital Marketing Basics, Tầng 2 · Phòng R-204 · Kệ S-12, thẻ 0012345, OTP 482913, staff.lan</p>
     </header>
 
     <!-- Screen header -->
@@ -74,7 +75,7 @@
         <div class="state"><span class="cap">focus on Back</span>
           <div class="reader-box" data-frame="reader"><header class="screen-header"><button class="back is-focus" aria-label="Quay lại"><svg class="icon icon-lg"><use href="#i-back"/></svg></button><h1 class="screen-title">Thông tin và đánh giá sách</h1></header></div></div>
         <div class="state"><span class="cap">reader, «Sở thích» Secondary button right (S-F03-07)</span>
-          <div class="reader-box" data-frame="reader"><header class="screen-header"><button class="back" aria-label="Quay lại"><svg class="icon icon-lg"><use href="#i-back"/></svg></button><h1 class="screen-title">Sách gợi ý cho bạn</h1><button class="secondary-button header-right" style="min-height:var(--space-9); padding:0 var(--space-3); font-size:var(--font-size-button-staff)">Sở thích</button></header></div></div>
+          <div class="reader-box" data-frame="reader"><header class="screen-header"><button class="back" aria-label="Quay lại"><svg class="icon icon-lg"><use href="#i-back"/></svg></button><h1 class="screen-title">Sách gợi ý cho bạn</h1><button class="secondary-button header-right" style="min-height:var(--space-11); padding:0 var(--space-3); font-size:var(--font-size-button-staff)">Sở thích</button></header></div></div>
         <div class="state"><span class="cap">staff, «Đăng xuất» Secondary button right (FR-04-21)</span>
           <div class="wide-box" data-frame="staff"><header class="screen-header"><button class="back" aria-label="Quay lại"><svg class="icon icon-lg"><use href="#i-back"/></svg></button><h1 class="screen-title">Đánh giá bị báo cáo</h1><button class="secondary-button header-right">Đăng xuất</button></header></div></div>
       </div></div>
@@ -345,8 +346,9 @@
     <!-- Inline error -->
     <div class="comp"><div class="comp-name"><h2>Inline error</h2><code>.inline-error</code><span class="small muted">light bg · "!" · under the field · field 2px border</span></div>
       <div class="states">
-        <div class="state"><span class="cap">under a field</span><div class="field is-error reader-box" data-frame="reader"><label class="field-label">Mã xác thực</label><input class="code-input" value="111111" aria-invalid="true"><div class="inline-error"><span class="bang">!</span><span>Bạn đã nhập sai 5 lần. Mã này không còn dùng được, hãy bấm Gửi mã mới.</span></div></div></div>
-        <div class="state"><span class="cap">vs Primary button (never alike)</span><div class="stack reader-box" data-frame="reader"><div class="inline-error"><span class="bang">!</span><span>Hãy chọn ít nhất 1 sách bản giấy.</span></div><button class="primary-button">In nhãn</button></div></div>
+        <div class="state"><span class="cap">under a field</span><div class="field is-error reader-box" data-frame="reader"><label class="field-label">Mã xác thực</label><input class="code-input" value="482931" aria-invalid="true"><div class="inline-error"><span class="bang">!</span><span>Mã chưa đúng. Bạn còn 3 lần thử.</span></div></div></div>
+        <div class="state"><span class="cap">form-level error (Banner)</span><div class="field is-error reader-box" data-frame="reader"><label class="field-label">Mã xác thực</label><input class="code-input" value="111111" aria-invalid="true"><div class="banner error" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Bạn đã nhập sai 5 lần. Mã này không còn dùng được, hãy bấm Gửi mã mới.</span></div></div></div>
+        <div class="state"><span class="cap">list-level error (Banner)</span><div class="stack reader-box" data-frame="reader"><div class="banner error" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Hãy chọn ít nhất 1 sách bản giấy.</span></div><button class="primary-button">In nhãn</button></div></div>
       </div></div>
 
     <!-- Modal -->
@@ -359,21 +361,21 @@
             <div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true"><h2 class="modal-title">Đăng nhập để tiếp tục?</h2><p style="margin:0">Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.</p><div class="modal-actions"><button class="primary-button">Đăng nhập</button><button class="secondary-button">Để sau</button></div></div></div>
           </div></div>
         <div class="state"><span class="cap">M-F02-04-01 (staff)</span>
-          <div class="modal" role="dialog" style="width:calc(var(--frame-width-reader) * 1.4)"><h2 class="modal-title">Gỡ đánh giá này?</h2><p style="margin:0">Đánh giá sẽ không còn hiển thị công khai.</p><div class="modal-actions"><button class="destructive-button"><svg class="icon"><use href="#i-trash"/></svg>Gỡ đánh giá</button><button class="secondary-button">Huỷ</button></div></div></div>
+          <div class="modal" role="dialog" style="width:calc(var(--frame-width-reader) * 1.4)"><h2 class="modal-title">Gỡ đánh giá?</h2><p style="margin:0">Đánh giá sẽ không còn hiển thị công khai.</p><div class="modal-actions"><button class="destructive-button"><svg class="icon"><use href="#i-trash"/></svg>Gỡ đánh giá</button><button class="secondary-button">Huỷ</button></div></div></div>
       </div></div>
 
     <!-- Toast -->
     <div class="comp"><div class="comp-name"><h2>Toast</h2><code>.toast</code><span class="small muted">4 seconds · success and informational · never the only place an error is shown</span></div>
       <div class="states">
         <div class="state"><span class="cap">success</span><div class="toast" role="status"><svg class="icon"><use href="#i-check"/></svg>Đã đăng đánh giá.</div></div>
-        <div class="state"><span class="cap">informational</span><div class="toast" role="status"><svg class="icon"><use href="#i-info"/></svg>Đã bỏ qua báo cáo.</div></div>
+        <div class="state"><span class="cap">success</span><div class="toast" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Đã bỏ qua báo cáo.</div></div><div class="state"><span class="cap">informational</span><div class="toast" role="status"><svg class="icon"><use href="#i-info"/></svg>Sách này đã có trong danh sách của bạn.</div></div>
       </div></div>
 
     <!-- Empty state -->
     <div class="comp"><div class="comp-name"><h2>Empty state</h2><code>.empty-state</code></div>
       <div class="states">
         <div class="state"><span class="cap">saved books (FR-03-25)</span><div class="reader-box" data-frame="reader"><div class="empty-state"><svg class="icon"><use href="#i-book"/></svg><p>Bạn chưa lưu sách nào. Bấm Lưu vào danh sách ở trang vị trí kệ sách.</p></div></div></div>
-        <div class="state"><span class="cap">with next action (FR-03-23)</span><div class="reader-box" data-frame="reader"><div class="empty-state"><svg class="icon"><use href="#i-book"/></svg><p>Không tìm thấy sách. Hãy chọn hình thức khác.</p><a class="text-link">Đổi hình thức</a></div></div></div>
+        <div class="state"><span class="cap">with next action (FR-03-23)</span><div class="reader-box" data-frame="reader"><div class="empty-state"><svg class="icon"><use href="#i-book"/></svg><p>Không tìm thấy sách. Hãy chọn hình thức khác.</p></div></div></div>
       </div></div>
 
     <!-- Skeleton -->
@@ -382,7 +384,17 @@
         <div class="state"><span class="cap">book row loading</span><div class="reader-box" data-frame="reader"><div class="book-row" aria-busy="true"><div class="skeleton block"></div><div class="book-meta"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div></div></div>
       </div></div>
 
-    <!-- Label sheet (v0.9: A4 portrait decal, 3 columns x 8 rows = 24 labels of 70x37 mm, one label per title) -->
+    <!-- Label sheet (v0.16: A4 portrait decal, 3 columns x 8 rows = 24 labels of 70x37 mm, one label per title) -->
+<div class="comp"><div class="comp-name"><h2>Brand header</h2><code>.brand-header</code></div><div class="states"><div class="state"><div class="reader-box" data-frame="reader"><div class="brand-header"><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></div></div></div></div></div>
+<div class="comp"><div class="comp-name"><h2>Book cover</h2><code>.cover</code></div><div class="states"><div class="state"><div class="reader-box" data-frame="reader"><div class="row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="cover no-cover" role="img" aria-label="Chưa có ảnh bìa"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Chưa có ảnh bìa</span></div></div></div></div></div></div>
+<div class="comp"><div class="comp-name"><h2>Sign-in card</h2><code>.sign-in-card</code></div><div class="states"><div class="state"><div class="reader-box" data-frame="reader"><div class="sign-in-card"><h2 class="screen-title">Đăng nhập nhân viên</h2><label class="field-label" for="demo-account">Tài khoản</label><input id="demo-account" class="text-input"><button class="primary-button">Đăng nhập</button></div></div></div></div></div>
+<div class="comp"><div class="comp-name"><h2>Sign-in required state</h2><code>.sign-in-required</code></div><div class="states"><div class="state"><div class="reader-box" data-frame="reader"><div class="empty-state sign-in-required"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><p>Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.</p><button class="primary-button">Đăng nhập</button></div></div></div></div></div>
+<div class="comp"><div class="comp-name"><h2>Data list</h2><code>.data-list</code></div><div class="states"><div class="state"><div class="reader-box" data-frame="reader"><div class="card data-list"><label class="checkbox"><input type="checkbox">Chọn cả trang</label><div class="book-row"><label class="checkbox"><input type="checkbox" aria-label="Principles of Economics"></label><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="shelf-location-line">Tầng 2 · Phòng R-204 · Kệ S-12</span></div></div></div><div class="pagination"><button class="secondary-button" disabled>Trang trước</button><span class="page-status">Trang 1 / 2</span><button class="secondary-button">Trang sau</button></div><span class="selection-counter">Đã chọn 0 sách</span></div></div></div></div>
+<div class="comp"><div class="comp-name"><h2>Count text</h2><code>.count-text</code></div><div class="states"><div class="state"><div class="reader-box" data-frame="reader"><span class="count-text small muted">25 nhãn</span></div></div></div></div>
+<div class="comp"><div class="comp-name"><h2>Page status</h2><code>.page-status</code></div><div class="states"><div class="state"><div class="reader-box" data-frame="reader"><span class="page-status small muted">Trang 1 / 2</span></div></div></div></div>
+<div class="comp"><div class="comp-name"><h2>Hint text</h2><code>.hint-text</code></div><div class="states"><div class="state"><div class="reader-box" data-frame="reader"><p class="hint-text small muted">Bạn muốn tìm sách gì?</p></div></div></div></div>
+<div class="comp"><div class="comp-name"><h2>Row notice</h2><code>.row-notice</code></div><div class="states"><div class="state"><div class="reader-box" data-frame="reader"><div class="row-notice warning"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg><span>Sách này chưa có mã QR nên chưa in được.</span></div><div class="row-notice info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Sách này không còn trong danh mục của thư viện.</span></div></div></div></div></div>
+<div class="comp"><div class="comp-name"><h2>Checkbox — select page</h2><code>.checkbox</code></div><div class="states"><div class="state"><div class="reader-box" data-frame="reader"><label class="checkbox"><input type="checkbox">Chọn cả trang</label></div></div></div></div>
     <div class="comp"><div class="comp-name"><h2>Label sheet</h2><code>.label-sheet</code><span class="small muted">M-F02-03-01 · A4 portrait · 3 × 8 = 24 labels · 70×37 mm · one label per book title · 24 per A4 page</span></div>
       <div class="states">
         <div class="state"><span class="cap">preview, 5 titles ticked (title max 2 lines, cut with "…")</span><div class="label-sheet a4">

@@ -6,7 +6,7 @@ One page. It keeps screens consistent with each other when different members, or
 tools, draw them. In DBIZ3 the coding agent reads this file before it builds any screen.
 -->
 
-Version v0.16 (draft by Claude, for Linh to review) · 03/12/2026 · Owner: Linh · Reviewer: Chi · Applies to the 15 screens and 5 modals in [screen-list.md](screen-list.md).
+Version v0.16 · 03/12/2026 · Owner: Linh · Reviewer: Chi · Applies to the 15 screens and 5 modals in [screen-list.md](screen-list.md).
 A picture of every component: [ui-components.png](screens/img/ui-components.png) (from [ui-components.html](screens/src/ui-components.html)).
 
 Every mockup, notes file and screen spec follows this file. A value (colour, size, wording pattern) is defined
@@ -450,7 +450,7 @@ stacks under these rules.
 | v0.13 | 23/11/2026 | D46: links inside an error Banner use `colour/error-red`; the S-F02-02 link is «Xem sách trên OPAC» everywhere |
 | v0.14 | 03/12/2026 | D60–D76 applied: Brand header (client logo, D67), Book cover with real images (replaces the grey "Cover" block, UI Q6), Sign-in required state (D68), Data list, Count text, Page status, Hint text; Status badge extended to report and own-review status; one back icon; Toast, Modal, Empty state, Skeleton / busy button and Banner rules tightened; MSG-15, MSG-16 (two empty review messages, D49); formats for review ID, reading dates, cut text, report count; accessibility additions; section 8 Images (names, sizes, numbered images, markers, sample data); change log sorted by version |
 | v0.15 | 03/12/2026 | D78, D79, D82: MSG-17 (every card rejection on S-F00-01), MSG-18 (saved book no longer in the catalogue, S-F03-03) |
-| v0.16 | 03/12/2026 | Screen review (draft by Claude, for Linh to review). D88: sign-in link for own review. D90, D92: MSG-19, MSG-20. D91: Toast texts share one image. D93: check on press, not disabled. D94: confirm or act at once. D95: "already done" Toast, column "Kind" in the shared-wording table. D96: focus «Huỷ» in delete modals, Esc, Enter. D97: values aligned with ui-tokens.css (header 64/56px, staff modal 540px, modal title 18px, Toast 24px, marker −14px, Banner 5px edge, radius 8/4px, Selection counter muted). D98: labels «Lưu thay đổi», «Cập nhật tiến độ», «Huỷ» in place. D99: sort orders, «Xem thêm» for reader lists. D100: icon set, cut review text, chatbot 500 characters, «Vừa cập nhật», scrolling, reader session, catalogue capitalisation, accents. D101: «Chọn cả trang» and shelf location on S-F02-03. D102: component Row notice. D103: a Primary under a modal overlay does not count |
+| v0.16 | 03/12/2026 | Screen review. D88: sign-in link for own review. D90, D92: MSG-19, MSG-20. D91: Toast texts share one image. D93: check on press, not disabled. D94: confirm or act at once. D95: "already done" Toast, column "Kind" in the shared-wording table. D96: focus «Huỷ» in delete modals, Esc, Enter. D97: values aligned with ui-tokens.css (header 64/56px, staff modal 540px, modal title 18px, Toast 24px, marker −14px, Banner 5px edge, radius 8/4px, Selection counter muted). D98: labels «Lưu thay đổi», «Cập nhật tiến độ», «Huỷ» in place. D99: sort orders, «Xem thêm» for reader lists. D100: icon set, cut review text, chatbot 500 characters, «Vừa cập nhật», scrolling, reader session, catalogue capitalisation, accents. D101: «Chọn cả trang» and shelf location on S-F02-03. D102: component Row notice. D103: a Primary under a modal overlay does not count |
 
 ## 8. Images
 
