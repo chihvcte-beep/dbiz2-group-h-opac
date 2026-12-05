@@ -4,11 +4,12 @@ Analysis and design documents of **Group H, course DBIZ2**. The product is an ad
 catalogue system (OPAC, [opac.nlv.gov.vn](https://opac.nlv.gov.vn)). It helps readers find the right shelf, browse a
 map of the library, read and write book reviews, scan a QR code on a physical book and get book recommendations.
 
-This repository holds documents only, no product code. The screens are wireframes, the input for the build in DBIZ3.
+This repository holds documents only, no product code. The screens are mockups drawn in HTML and exported to PNG
+(D67), the input for the build in DBIZ3.
 
 ## Status
 
-Updated 23/11/2026.
+Updated 03/12/2026 (decisions D60–D76).
 
 | Item | Count | Status |
 |---|---|---|
@@ -30,7 +31,7 @@ Two groups of users: **Readers** and **On-site Staff**.
 | F-01 | Book location and library map | Reader | UC-01, 02 | S-F01-01, 02 |
 | F-02 | Book reviews and QR codes | Reader, On-site Staff | UC-04, 05, 06, 10, 13, 14 | S-F02-01 to 04 |
 | F-03 | Discovery, reading history and recommendations | Reader | UC-03, 07, 08, 09, 12 | S-F03-01, 02, 03, 06, 07 |
-| F-04 | Sign-in, access and operations | All | UC-11, 15 | S-F00-01 to 03, S-F04-01 |
+| F-04 | Sign-in, access and operations | All | UC-11, 15 | S-F00-01 to 03 (shared sign-in, numbered `F00`), S-F04-01 |
 
 Use case priority:
 
@@ -46,6 +47,10 @@ reasons: [scope.md, Table 3](docs/function-list/scope.md#table-3-wont-have).
 
 Folders follow the teacher's example
 [LabDesk](https://github.com/chienact-code/dbiz2-labdesk-example/tree/main/docs), with lower-case names joined by hyphens like the example (D53, D54).
+Three differences are on purpose: IDs in file names are lower case (`ad-uc-10.md`, the example uses `AD-UC-10.md`);
+`external-design/screens/` is split into `specs/`, `notes/`, `img/<screen-id>/` and `src/` because the product has 20
+screens and modals with up to 20 images each; and the W0 … W6 workbook sheets became `scope.md`, `fr-list.md` and
+`cost.md` ([Workbook labels](#workbook-labels)).
 
 | Folder | File | What it holds |
 |---|---|---|
@@ -68,9 +73,9 @@ Folders follow the teacher's example
 | | [screen-transition.md](docs/external-design/screen-transition.md) | Screen transition diagram |
 | | [ui-conventions.md](docs/external-design/ui-conventions.md) | UI rules, standard messages and design tokens |
 | | [screens/specs/](docs/external-design/screens/specs/) | One screen spec per screen, with its mock-up |
-| | [screens/notes/](docs/external-design/screens/notes/) | Wireframe notes per screen and modal |
-| | [screens/img/](docs/external-design/screens/img/) | Mock-up images of every screen and state |
-| | [screens/src/](docs/external-design/screens/src/) | Wireframe sources (HTML, CSS, draw.io) |
+| | [screens/notes/](docs/external-design/screens/notes/) | Screen notes per screen and modal (elements, states, actions) |
+| | [screens/img/](docs/external-design/screens/img/) | Mock-up images of every screen and state, one folder per screen; [ui-components.png](docs/external-design/screens/img/ui-components.png) shows every component; `brand/` holds the logo |
+| | [screens/src/](docs/external-design/screens/src/) | Mock-up sources: one HTML file per screen, [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css), [ui-template.html](docs/external-design/screens/src/ui-template.html), [ui-components.html](docs/external-design/screens/src/ui-components.html) |
 
 ## Reading order
 
@@ -89,14 +94,54 @@ Folders follow the teacher's example
 7. **Why something was decided:** [decision-index.md](docs/project/decision-index.md); search for the ID cited in
    the document, for example `D7` or `L8-01`.
 
+## Which file owns which fact
+
+Each fact is written in one place. Other files cite its ID and do not repeat it.
+
+| Fact | Owner file |
+|---|---|
+| Who pays whom, stakeholder problems (P-n) and requirements (StR-nn) | [cvca.md](docs/context/cvca.md) |
+| What crosses the system boundary | [context-diagram.md](docs/context/context-diagram.md) |
+| Features, what is out of scope, data groups, business rules (BR-nn) | [scope.md](docs/function-list/scope.md) |
+| Use cases, actors and their relations | [use-case.md](docs/use-case/use-case.md) |
+| Functional requirements, priorities, work items | [fr-list.md](docs/function-list/fr-list.md) |
+| Effort, cost and cash flow | [cost.md](docs/function-list/cost.md) |
+| System requirements (SyR-nn), components, data stores | [system-architecture.md](docs/architecture/system-architecture.md) |
+| Why an architecture choice was made | [adr/](docs/architecture/adr/) |
+| The business flow of one use case | `ad-uc-nn.md` in [activity/](docs/activity/) |
+| The messages between parts for one use case | `sd-uc-nn.md` in [use-case/](docs/use-case/) |
+| Which screens exist and how a user moves between them | [screen-list.md](docs/external-design/screen-list.md), [screen-transition.md](docs/external-design/screen-transition.md), [usage-flow.md](docs/external-design/usage-flow.md) |
+| Wording, formats, components, colours and sizes | [ui-conventions.md](docs/external-design/ui-conventions.md) (copied into [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css)) |
+| What one screen shows and does | its spec in [screens/specs/](docs/external-design/screens/specs/) |
+| Every decision (D-n, UI Q-n, L8-nn) and the pending tasks | [decision-index.md](docs/project/decision-index.md) |
+
+## How to do common tasks
+
+| Task | Steps |
+|---|---|
+| Change a requirement | Edit the FR in [fr-list.md](docs/function-list/fr-list.md); add a decision row; update every AD, SD and spec that cites the FR; tell the cost owner to update [cost.md](docs/function-list/cost.md). |
+| Add or change a screen state | Add the state to the screen's HTML in [screens/src/](docs/external-design/screens/src/); export its PNG (and a `-numbered` PNG if it adds elements, [ui-conventions.md](docs/external-design/ui-conventions.md) §8); add the element rows and the state row to the spec. |
+| Change wording on a screen | Change it in [ui-conventions.md](docs/external-design/ui-conventions.md) §4 if it is a standard message, then in the spec, the notes and the HTML; re-export the images. |
+| Remove an ID | Never delete it: mark it retired or "not used" where it is listed (for example FR-01-08 in [fr-list.md](docs/function-list/fr-list.md)). |
+
+Traceability checks before a hand-in:
+
+- **A. Use cases:** every UC in [use-case.md](docs/use-case/use-case.md) has an `ad-uc` and an `sd-uc` file.
+- **B. FRs:** every action in an activity diagram cites one FR that exists; every FR that is not Won't appears in a diagram or a spec.
+- **C. Screens:** every reader or staff action in an activity diagram happens on a screen in [screen-list.md](docs/external-design/screen-list.md) or a modal of one; every screen has a spec (modals: inside the parent spec) and images.
+- **D. Images:** every row of a spec's element table has a number on a `-numbered` image, and the numbers match.
+- **E. Decisions:** every changed rule has a row in [decision-index.md](docs/project/decision-index.md); the latest row wins.
+
 ## ID conventions
 
 | ID | Meaning | Example |
 |---|---|---|
+| `F-nn` | Feature in [scope.md Table 2](docs/function-list/scope.md#table-2-feature-list) | `F-02` |
 | `UC-nn` | Use case | `UC-04` |
 | `FR-<feature>-<nn>` | Functional requirement | `FR-02-23` |
 | `AD-UC-nn` / `SD-UC-nn` | Activity / sequence diagram of one use case | `AD-UC-10` |
-| `S-F<feature>-<nn>` | Screen. `S-F00` is the shared sign-in | `S-F01-02` |
+| `S-F<feature>-<nn>` | Screen. `S-F00` is the shared sign-in (part of F-04) | `S-F01-02` |
+| `SR-…` | Screen rule, inside one screen spec §6 | `SR-F03-07-004` |
 | `M-F00-<nn>` | Modal shared by several screens | `M-F00-01` |
 | `M-<screen>-<nn>` | Modal of one screen | `M-F02-03-01` |
 | `MSG-nn` | Standard message in [ui-conventions.md](docs/external-design/ui-conventions.md) | `MSG-04` |
@@ -104,7 +149,7 @@ Folders follow the teacher's example
 | `P-n` | Stakeholder problem or opportunity in [cvca.md](docs/context/cvca.md#3-problems-and-opportunities) | `P-1` |
 | `StR-nn` | Stakeholder requirement in [cvca.md](docs/context/cvca.md#4-stakeholder-requirements) | `StR-01` |
 | `SyR-nn` | System requirement in [system-architecture.md](docs/architecture/system-architecture.md#1-system-requirements) | `SyR-01` |
-| `BR-nn` | Business rule in [scope.md](docs/function-list/scope.md) | `BR-12` |
+| `BR-nn` | Business rule in [scope.md](docs/function-list/scope.md#business-rules) | `BR-12` |
 | `ADR-nnn` | Architecture decision record in [adr/](docs/architecture/adr/) | `ADR-001` |
 
 IDs keep their upper-case form inside documents. File names are the same ID in lower case, joined by hyphens:
@@ -152,5 +197,8 @@ AI assistants working in this repository follow [AGENTS.md](AGENTS.md). In short
 
 - Diagrams in `.md` files are written in Mermaid. Activity diagrams use `swimlane-beta`, checked with Mermaid 12.3.0
   in Chrome; older viewers may fail to draw them.
-- `.html` files in [screens/src/](docs/external-design/screens/src/) open directly in a browser.
-- `.drawio` files open in [diagrams.net](https://app.diagrams.net).
+- `.html` files in [screens/src/](docs/external-design/screens/src/) open directly in a browser. Add `#<state>` to show
+  one state and `#<state>-numbered` to show its numbers, for example `s-f02-01.html#empty-numbered`.
+- Dates are written `dd/MM/yyyy` and numbers with Vietnamese separators; money is in VND
+  ([ui-conventions.md](docs/external-design/ui-conventions.md) §2).
+- The draw.io wireframe file was removed on 03/12/2026 (D67); it stays in Git history.

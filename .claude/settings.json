@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./docs/function-list/cost.md)",
+      "Read(./docs/requirements/cost.md)",
+      "Read(./docs/archive/**)"
+    ]
+  }
+}
