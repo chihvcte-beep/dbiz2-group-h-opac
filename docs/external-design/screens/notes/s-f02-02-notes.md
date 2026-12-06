@@ -13,7 +13,7 @@ The delete confirmation M-F02-01-01 is drawn over S-F02-01 ([m-f02-01-01-notes.m
 | 3 | OPAC book link | Text link | “Xem sách trên OPAC” → existing OPAC Book Detail | FR-02-05 |
 | 4 | Review editor (same review panel as S-F02-01) | Text area with counter | Book review › review text; plain text, 1–2,000 characters, checked on press (D93); counter n/2.000; in edit mode pre-fills the existing text and shows #20 «Huỷ» | FR-02-01, FR-02-03, FR-02-11 |
 | 5 | Anonymous posting (same review panel as S-F02-01) | Checkbox | “Đăng ẩn danh”; full registered name or “Bạn đọc ẩn danh” (Could since D111) | FR-02-22 |
-| 6 | Review hint (same review panel as S-F02-01) | Text area with counter | Hint line under the review field, small muted text: “Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.” (MSG-14, D20); not a link | D20 |
+| 6 | Review hint (same review panel as S-F02-01) | Hint text | Hint line under the review field, small muted text: “Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.” (MSG-14, D20); not a link | D20 |
 | 7 | Submit review (same review panel as S-F02-01) | Primary button | “Đăng đánh giá” / “Lưu thay đổi”; «Đang gửi…» and disabled while sending (busy button, D93) | FR-02-01, FR-02-03 |
 | 8 | Own review (same review panel as S-F02-01) | Review item | Same Review item component as S-F02-01: text cut after 4 lines with «Xem thêm» (D100), Status badge «Đánh giá của bạn», no review ID code on UI; text buttons “Sửa”, “Xoá đánh giá”, signed-in author only (D65); no Report on QR page | FR-02-03, FR-02-04, FR-02-13 |
 | 9 | Other readers’ reviews | Review item | Same Review item component as S-F02-01: text cut after 4 lines with «Xem thêm» (D100), no review ID code on UI, no Report on QR page | FR-02-02, FR-02-13 |
@@ -26,8 +26,8 @@ The delete confirmation M-F02-01-01 is drawn over S-F02-01 ([m-f02-01-01-notes.m
 | 16 | Way out of the invalid-QR error | Text link | “Về OPAC” in the error Banner, shown only when the QR code is linked to no book; opens the existing OPAC main menu | D37, FR-02-16 |
 | 17 | Page-level feedback | Banner | Error Banner: QR error “Không tìm thấy sách. Mã QR không gắn với sách nào. Bạn quét lại mã trên sách hoặc tìm sách trên OPAC nhé.”; MSG-04 load failure; MSG-20 send failure (D92); MSG-19 review removed by the library (D90); non-owner edit/delete; icon + text | FR-02-16, FR-04-20, FR-02-11 |
 | 18 | Brand header | Brand header | National Library of Vietnam logo, 32px high, above the Screen header, centred; alt «Thư viện Quốc gia Việt Nam» (D67) | — |
-| 19 | Sign-in link for review ownership | Text link | “Đăng nhập để sửa hoặc xoá đánh giá của bạn” under the review editor, every signed-out reader; opens M-F00-01, back to this page after sign-in (D88; AD-UC-04 r8, d10, c2) | FR-04-08 |
-| 20 | Cancel edit | Secondary button | “Huỷ” under «Lưu thay đổi», edit mode only; leaves the edit without saving (D98) | FR-02-03 |
+| 19 | Sign-in link for review ownership (same review panel as S-F02-01) | Text link | “Đăng nhập để sửa hoặc xoá đánh giá của bạn” under the review editor, every signed-out reader; opens M-F00-01, back to this page after sign-in (D88; AD-UC-04 r8, d10, c2) | FR-04-08 |
+| 20 | Cancel edit (same review panel as S-F02-01) | Secondary button | “Huỷ” under «Lưu thay đổi», edit mode only; leaves the edit without saving (D98) | FR-02-03 |
 
 ## States drawn
 | State | Image | What the user sees | FR |
