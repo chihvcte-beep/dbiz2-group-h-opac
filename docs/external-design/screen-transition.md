@@ -1,6 +1,6 @@
 # Screen Transition Diagram: Group H Library Core System
 
-Product: Group H Library Core System · Version v1.4 · Date 2026-12-03 (v1.3 2026-11-23, v1.2 2026-11-23, v1.1 2026-11-22, v1.0 2026-11-08) · Screen IDs from [screen-list.md](screen-list.md)
+Product: Group H Library Core System · Version v1.5 · Date 2026-12-06 (v1.4 2026-12-03, v1.3 2026-11-23, v1.2 2026-11-23, v1.1 2026-11-22, v1.0 2026-11-08) · Screen IDs from [screen-list.md](screen-list.md)
 
 One diagram per actor. The Reader sees 11 product screens (fewer than 15), so the Reader has one
 diagram; On-site Staff see 4 screens and have their own diagram.
@@ -210,6 +210,8 @@ Conventions:
       the three "chooses Đăng xuất" arrows and the new S-F03-07 → S-F03-02 label, and on 2026-11-23
       after the two new Reader arrows and the three "[staff session no longer valid]" arrows. Re-checked
       2026-12-03 after the v1.4 label changes (D82, D88, D68, D46); no arrow added or removed.
+      Re-checked 2026-12-06 (v1.5): the usage-flow table now quotes the S-F03-06 → S-F03-01 arrow as drawn
+      («Lọc theo hình thức», as in the S-F03-06 spec); the diagrams are unchanged.
 - [x] Usage-flow paths: all 20 Reader arrows between use cases in [usage-flow.md](usage-flow.md) (3 of them dashed
       "not signed in") and the 2 staff arrows have a path (table below; flows joined, L8-22).
       UC-03, UC-08 and UC-09 → UC-01 pass through the existing OPAC Book Detail, and UC-07 → UC-09
@@ -229,7 +231,7 @@ Conventions:
 | Reader | UC-01 to UC-02 | S-F01-01 → S-F01-02 ("chooses View on map") |
 | Reader | UC-01 to UC-12 | Same screen: S-F01-01 "chooses Save to my list [signed in]"; "Saved" and "Already saved" are states |
 | Reader | UC-11 to UC-12 | S-F01-01 → S-F00-01 ("Save without a session, chooses Sign in in dialog") → S-F00-02 → S-F01-01 ("[OTP accepted]"), or S-F03-03 → S-F00-01 → S-F00-02 → S-F03-03 |
-| Reader | UC-08 to UC-03 | S-F03-06 → S-F03-01 ("[AI search unavailable] chooses Use the format filter") |
+| Reader | UC-08 to UC-03 | S-F03-06 → S-F03-01 ("[AI search unavailable] chooses Lọc theo hình thức", the link in the error Banner, D46) |
 | Reader | UC-08 to UC-01 | S-F03-06 → entry point "OPAC Book Detail" ("opens a book card") → S-F01-01 ("requests the shelf location") |
 | Reader | UC-09 to UC-07 | S-F03-07 → S-F03-02 ("chooses Sở thích (any time), or Set your preferences [no reading data yet]") |
 | Reader | UC-07 to UC-09 | S-F03-02 → S-F03-07 ("back, when opened from recommendations"); when opened from the personal area: S-F03-02 → entry point "OPAC personal area" ("back") → OPAC main menu → S-F03-07 ("chooses Recommended for you") |

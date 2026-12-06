@@ -12,7 +12,7 @@
 | FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08 |
 | Activity diagram | [AD-UC-07](../activity/ad-uc-07.md) |
 | Redrawn from | `Reader Interaction Flow-2026-10-12-031246.png` |
-| Version / status | v2.0 · Draft |
+| Version / status | v2.1 · Draft |
 
 ## 1. Diagram
 
@@ -41,8 +41,13 @@ sequenceDiagram
   end
   B->>RDB: Read history with reading status, and preferences (FR-03-01)
   RDB-->>B: Return the entries and preferences (FR-03-01)
-  B-->>W: Return the entries and preferences (FR-03-01)
-  W-->>R: Display the reading history with status (FR-03-01)
+  alt The reader has at least one history entry
+    B-->>W: Return the entries and preferences (FR-03-01)
+    W-->>R: Display the reading history with status (FR-03-01)
+  else No history entry yet
+    B-->>W: Return no entries, with the preferences (FR-03-01)
+    W-->>R: Display that there is no reading history yet (MSG-13), with the preferences (FR-03-01)
+  end
   rect rgba(120, 160, 220, 0.12)
     Note over R,B: Reader's choice, repeatable: update status and progress (AD-UC-07 d2)
     R->>W: Submit the reading status and progress of a book (FR-03-04)
@@ -91,3 +96,5 @@ sequenceDiagram
 - Split from the combined UC-07 + UC-09 image (Inputs check 4). Recommendations are now in SD-UC-09.
 - Viewing history and setting preferences are reader's choices, so they are no longer `alt` (Inputs check 5).
 - The yellow note on automatic history entries is now two drawn flows. Added the session check and rejected updates (FR-03-22).
+- v2.1 (06/12/2026): a reader with no history entry yet sees the Empty state MSG-13 and can still set preferences,
+  as `dH` / `s14` in AD-UC-07 v1.4 (D24).

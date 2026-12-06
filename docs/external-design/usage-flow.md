@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Product | Group H Library Core System |
-| Version | v1.2 |
-| Date | 2026-12-03 (v1.1 2026-11-23, v1.0 2026-11-08); v1.2 adds the D88 sign-in link to the UC-11 → UC-04 path, diagrams unchanged |
+| Version | v1.3 |
+| Date | 2026-12-06 (v1.2 2026-12-03, v1.1 2026-11-23, v1.0 2026-11-08); v1.3 removes the stale note that UC-15 still had to be added to the use case diagram (done on 23/11/2026); v1.2 adds the D88 sign-in link to the UC-11 → UC-04 path, diagrams unchanged |
 | Sources | W0 Table 1 (use case inventory); Use Case Diagram; Context Diagram; [activity-index.md](../activity/activity-index.md) and [ad-uc-01.md](../activity/ad-uc-01.md) to [ad-uc-14.md](../activity/ad-uc-14.md) |
 
 The product is an add-on to the library's existing OPAC. Existing OPAC pages (catalogue and search
@@ -16,9 +16,8 @@ goes back to; they are situations or exits in the flows below, never boxes.
 - [x] Every row of the Inputs check table in [decision-index.md](../project/decision-index.md#activity-index) is "Done" or is
       a task in its source document. Rows 1, 2, 4, 5, 6, 7 and 8 are Done (rows 4, 5 and 7 in
       [use-case/](../use-case/), 23/11/2026). Row 3 is Done: the daily sync is
-      UC-15 with [ad-uc-15.md](../activity/ad-uc-15.md) (D48); it has no flow because no person starts it. Adding UC-15 to the
-      Use Case Diagram PDF is a task in
-      [decision-index.md](../project/decision-index.md#pending-tasks).
+      UC-15 with [ad-uc-15.md](../activity/ad-uc-15.md) (D48); it has no flow because no person starts it. UC-15 has been in the
+      use case diagram since 23/11/2026 ([use-case-diagram.md](../use-case/use-case-diagram.md), D48).
 
 Sign-in convention used in every flow: UC-11 is drawn as a box reached by a dashed arrow
 `"not signed in"`, then the flow goes on to the use case that needed it. A reader who is already
