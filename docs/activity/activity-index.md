@@ -21,7 +21,7 @@ Priority: W0 Table 1 has no priority column, so the column below shows the effec
 of the use case's main FR.
 
 Business rules: the business rules BR-01 … BR-20 are listed in
-[scope.md](../function-list/scope.md#business-rules). Each AD file names the rule in words and cites the FR that
+[w0-scope.md](../function-list/w0-scope.md#business-rules). Each AD file names the rule in words and cites the FR that
 states it.
 
 | Use case | Name | Feature | Priority | Activity diagram | Status | Reason if not needed |

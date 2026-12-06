@@ -16,8 +16,8 @@ Updated 03/12/2026 (decisions D60–D76).
 | Use cases, each with an activity and a sequence diagram | 15 | Draft |
 | Screens, each with a screen spec | 15 | Draft |
 | Modals (specified inside the spec of their parent screen) | 5 | Draft |
-| Functional requirements (FR) | 81 | In [fr-list.md](docs/function-list/fr-list.md) |
-| Effort and cost | | In [cost.md](docs/function-list/cost.md) |
+| Functional requirements (FR) | 81 | In [w1-function-list.md](docs/function-list/w1-function-list.md) |
+| Effort and cost | | In [w2-cost.md](docs/function-list/w2-cost.md) |
 
 Work still to be done, with owners, is tracked in one place:
 [Pending tasks](docs/project/decision-index.md#pending-tasks).
@@ -41,7 +41,7 @@ Use case priority:
 
 **Out of scope:** borrowing, returning and renewing books; reading books online inside the platform; keyword search
 (the OPAC already has it); online reader accounts and Google sign-in; a full librarian workspace. The full list and
-reasons: [scope.md, Table 3](docs/function-list/scope.md#table-3-wont-have).
+reasons: [w0-scope.md, Table 3](docs/function-list/w0-scope.md#table-3-wont-have).
 
 ## Documents
 
@@ -49,8 +49,8 @@ Folders follow the teacher's example
 [LabDesk](https://github.com/chienact-code/dbiz2-labdesk-example/tree/main/docs), with lower-case names joined by hyphens like the example (D53, D54).
 Three differences are on purpose: IDs in file names are lower case (`ad-uc-10.md`, the example uses `AD-UC-10.md`);
 `external-design/screens/` is split into `specs/`, `notes/`, `img/<screen-id>/` and `src/` because the product has 20
-screens and modals with up to 20 images each; and the W0 … W6 workbook sheets became `scope.md`, `fr-list.md` and
-`cost.md` ([Workbook labels](#workbook-labels)).
+screens and modals with up to 20 images each; and the W0 … W6 workbook sheets became `w0-scope.md`, `w1-function-list.md` and
+`w2-cost.md` ([Workbook labels](#workbook-labels)).
 
 | Folder | File | What it holds |
 |---|---|---|
@@ -60,13 +60,13 @@ screens and modals with up to 20 images each; and the W0 … W6 workbook sheets 
 | | [task-assignment-28-11.md](docs/project/task-assignment-28-11.md) | Fixes after the check of 28/11/2026, in Vietnamese, due 29/11/2026 |
 | [context/](docs/context/) | [cvca.md](docs/context/cvca.md) | Customer value chain: who pays whom and who gives what information |
 | | [context-diagram.md](docs/context/context-diagram.md) | System boundary and the flows that cross it |
-| [use-case/](docs/use-case/) | [use-case.md](docs/use-case/use-case.md) | Use case diagram and the list of all use cases |
-| | [sequence-index.md](docs/use-case/sequence-index.md) | Index of the 15 sequence diagrams (`sd-uc-01.md` … `sd-uc-15.md`) |
-| [architecture/](docs/architecture/) | [system-architecture.md](docs/architecture/system-architecture.md) | System requirements, functional and physical design, data stores, connections to outside systems |
+| [use-case/](docs/use-case/) | [use-case-diagram.md](docs/use-case/use-case-diagram.md) | Use case diagram and the list of all use cases |
+| | [use-case-diagram.md#5-sequence-diagrams](docs/use-case/use-case-diagram.md#5-sequence-diagrams) | Index of the 15 sequence diagrams (`sd-uc-01.md` … `sd-uc-15.md`) |
+| [architecture/](docs/architecture/) | [architecture.md](docs/architecture/architecture.md) | System requirements, functional and physical design, data stores, connections to outside systems |
 | | [adr/](docs/architecture/adr/) | One file per architecture decision (`adr-001-….md` …) |
-| [function-list/](docs/function-list/) | [scope.md](docs/function-list/scope.md) | W0: features, what is left out, data the system keeps or reads |
-| | [fr-list.md](docs/function-list/fr-list.md) | All functional requirements, priorities and work items |
-| | [cost.md](docs/function-list/cost.md) | Effort, cost and cash flow (kept apart from the FRs) |
+| [function-list/](docs/function-list/) | [w0-scope.md](docs/function-list/w0-scope.md) | W0: features, what is left out, data the system keeps or reads |
+| | [w1-function-list.md](docs/function-list/w1-function-list.md) | All functional requirements, priorities and work items |
+| | [w2-cost.md](docs/function-list/w2-cost.md) | Effort, cost and cash flow (kept apart from the FRs) |
 | [activity/](docs/activity/) | [activity-index.md](docs/activity/activity-index.md) | Index of the 15 activity diagrams (`ad-uc-01.md` … `ad-uc-15.md`) |
 | [external-design/](docs/external-design/) | [usage-flow.md](docs/external-design/usage-flow.md) | How a user moves through the product |
 | | [screen-list.md](docs/external-design/screen-list.md) | All screens and modals, with links to their specs |
@@ -80,12 +80,12 @@ screens and modals with up to 20 images each; and the W0 … W6 workbook sheets 
 ## Reading order
 
 1. **The problem:** [cvca.md](docs/context/cvca.md), [context-diagram.md](docs/context/context-diagram.md),
-   [scope.md](docs/function-list/scope.md).
-2. **Use cases and system:** [use-case.md](docs/use-case/use-case.md),
-   [system-architecture.md](docs/architecture/system-architecture.md).
-3. **Requirements:** [fr-list.md](docs/function-list/fr-list.md).
+   [w0-scope.md](docs/function-list/w0-scope.md).
+2. **Use cases and system:** [use-case-diagram.md](docs/use-case/use-case-diagram.md),
+   [architecture.md](docs/architecture/architecture.md).
+3. **Requirements:** [w1-function-list.md](docs/function-list/w1-function-list.md).
 4. **Business flow of each use case:** [activity-index.md](docs/activity/activity-index.md), then
-   [sequence-index.md](docs/use-case/sequence-index.md).
+   [use-case-diagram.md#5-sequence-diagrams](docs/use-case/use-case-diagram.md#5-sequence-diagrams).
 5. **How a user moves through the product:** [usage-flow.md](docs/external-design/usage-flow.md),
    [screen-list.md](docs/external-design/screen-list.md),
    [screen-transition.md](docs/external-design/screen-transition.md).
@@ -102,11 +102,11 @@ Each fact is written in one place. Other files cite its ID and do not repeat it.
 |---|---|
 | Who pays whom, stakeholder problems (P-n) and requirements (StR-nn) | [cvca.md](docs/context/cvca.md) |
 | What crosses the system boundary | [context-diagram.md](docs/context/context-diagram.md) |
-| Features, what is out of scope, data groups, business rules (BR-nn) | [scope.md](docs/function-list/scope.md) |
-| Use cases, actors and their relations | [use-case.md](docs/use-case/use-case.md) |
-| Functional requirements, priorities, work items | [fr-list.md](docs/function-list/fr-list.md) |
-| Effort, cost and cash flow | [cost.md](docs/function-list/cost.md) |
-| System requirements (SyR-nn), components, data stores | [system-architecture.md](docs/architecture/system-architecture.md) |
+| Features, what is out of scope, data groups, business rules (BR-nn) | [w0-scope.md](docs/function-list/w0-scope.md) |
+| Use cases, actors and their relations | [use-case-diagram.md](docs/use-case/use-case-diagram.md) |
+| Functional requirements, priorities, work items | [w1-function-list.md](docs/function-list/w1-function-list.md) |
+| Effort, cost and cash flow | [w2-cost.md](docs/function-list/w2-cost.md) |
+| System requirements (SyR-nn), components, data stores | [architecture.md](docs/architecture/architecture.md) |
 | Why an architecture choice was made | [adr/](docs/architecture/adr/) |
 | The business flow of one use case | `ad-uc-nn.md` in [activity/](docs/activity/) |
 | The messages between parts for one use case | `sd-uc-nn.md` in [use-case/](docs/use-case/) |
@@ -119,14 +119,14 @@ Each fact is written in one place. Other files cite its ID and do not repeat it.
 
 | Task | Steps |
 |---|---|
-| Change a requirement | Edit the FR in [fr-list.md](docs/function-list/fr-list.md); add a decision row; update every AD, SD and spec that cites the FR; tell the cost owner to update [cost.md](docs/function-list/cost.md). |
+| Change a requirement | Edit the FR in [w1-function-list.md](docs/function-list/w1-function-list.md); add a decision row; update every AD, SD and spec that cites the FR; tell the cost owner to update [w2-cost.md](docs/function-list/w2-cost.md). |
 | Add or change a screen state | Add the state to the screen's HTML in [screens/src/](docs/external-design/screens/src/); export its PNG (and a `-numbered` PNG if it adds elements, [ui-conventions.md](docs/external-design/ui-conventions.md) §8); add the element rows and the state row to the spec. |
 | Change wording on a screen | Change it in [ui-conventions.md](docs/external-design/ui-conventions.md) §4 if it is a standard message, then in the spec, the notes and the HTML; re-export the images. |
-| Remove an ID | Never delete it: mark it retired or "not used" where it is listed (for example FR-01-08 in [fr-list.md](docs/function-list/fr-list.md)). |
+| Remove an ID | Never delete it: mark it retired or "not used" where it is listed (for example FR-01-08 in [w1-function-list.md](docs/function-list/w1-function-list.md)). |
 
 Traceability checks before a hand-in:
 
-- **A. Use cases:** every UC in [use-case.md](docs/use-case/use-case.md) has an `ad-uc` and an `sd-uc` file.
+- **A. Use cases:** every UC in [use-case-diagram.md](docs/use-case/use-case-diagram.md) has an `ad-uc` and an `sd-uc` file.
 - **B. FRs:** every action in an activity diagram cites one FR that exists; every FR that is not Won't appears in a diagram or a spec.
 - **C. Screens:** every reader or staff action in an activity diagram happens on a screen in [screen-list.md](docs/external-design/screen-list.md) or a modal of one; every screen has a spec (modals: inside the parent spec) and images.
 - **D. Images:** every row of a spec's element table has a number on a `-numbered` image, and the numbers match.
@@ -136,7 +136,7 @@ Traceability checks before a hand-in:
 
 | ID | Meaning | Example |
 |---|---|---|
-| `F-nn` | Feature in [scope.md Table 2](docs/function-list/scope.md#table-2-feature-list) | `F-02` |
+| `F-nn` | Feature in [w0-scope.md Table 2](docs/function-list/w0-scope.md#table-2-feature-list) | `F-02` |
 | `UC-nn` | Use case | `UC-04` |
 | `FR-<feature>-<nn>` | Functional requirement | `FR-02-23` |
 | `AD-UC-nn` / `SD-UC-nn` | Activity / sequence diagram of one use case | `AD-UC-10` |
@@ -148,8 +148,8 @@ Traceability checks before a hand-in:
 | `D<n>`, `UI Q<n>`, `L8-<nn>` | Decision in [decision-index.md](docs/project/decision-index.md) | `D12` |
 | `P-n` | Stakeholder problem or opportunity in [cvca.md](docs/context/cvca.md#3-problems-and-opportunities) | `P-1` |
 | `StR-nn` | Stakeholder requirement in [cvca.md](docs/context/cvca.md#4-stakeholder-requirements) | `StR-01` |
-| `SyR-nn` | System requirement in [system-architecture.md](docs/architecture/system-architecture.md#1-system-requirements) | `SyR-01` |
-| `BR-nn` | Business rule in [scope.md](docs/function-list/scope.md#business-rules) | `BR-12` |
+| `SyR-nn` | System requirement in [architecture.md](docs/architecture/architecture.md#1-system-requirements) | `SyR-01` |
+| `BR-nn` | Business rule in [w0-scope.md](docs/function-list/w0-scope.md#business-rules) | `BR-12` |
 | `ADR-nnn` | Architecture decision record in [adr/](docs/architecture/adr/) | `ADR-001` |
 
 IDs keep their upper-case form inside documents. File names are the same ID in lower case, joined by hyphens:
@@ -157,7 +157,7 @@ IDs keep their upper-case form inside documents. File names are the same ID in l
 
 ## Traceability
 
-Follow **StR** ([cvca.md §4](docs/context/cvca.md#4-stakeholder-requirements)) → **SyR** ([system-architecture.md §1](docs/architecture/system-architecture.md#1-system-requirements)) → **UC** ([use-case.md](docs/use-case/use-case.md)) → **F** ([scope.md Table 2](docs/function-list/scope.md#table-2-feature-list)) → **FR** ([fr-list.md](docs/function-list/fr-list.md)). Stakeholder names and feature IDs are in the architecture's **From** and **Feature** columns. StR-22, StR-23, SyR-13 and SyR-14 are retired under [D58](docs/project/decision-index.md#group-decisions-22112026); delivery FR-04-13 and FR-04-14 remain in F-04 without stakeholder requirements.
+Follow **StR** ([cvca.md §4](docs/context/cvca.md#4-stakeholder-requirements)) → **SyR** ([architecture.md §1](docs/architecture/architecture.md#1-system-requirements)) → **UC** ([use-case-diagram.md](docs/use-case/use-case-diagram.md)) → **F** ([w0-scope.md Table 2](docs/function-list/w0-scope.md#table-2-feature-list)) → **FR** ([w1-function-list.md](docs/function-list/w1-function-list.md)). Stakeholder names and feature IDs are in the architecture's **From** and **Feature** columns. StR-22, StR-23, SyR-13 and SyR-14 are retired under [D58](docs/project/decision-index.md#group-decisions-22112026); delivery FR-04-13 and FR-04-14 remain in F-04 without stakeholder requirements.
 
 <a id="workbook-labels"></a>
 
@@ -168,30 +168,30 @@ text still cites its sheets. They now mean:
 
 | Label in older text | Now in |
 |---|---|
-| W0 Table 1 (use case inventory) | [use-case.md §3](docs/use-case/use-case.md#3-use-case-inventory-w0-table-1) |
-| W0 Tables 2, 3, 4 (features, won't have, data functions) | [scope.md](docs/function-list/scope.md) |
-| W1 (function list), W4 (priorities), W5 §4 (open questions) | [fr-list.md](docs/function-list/fr-list.md) |
-| Parameters, W2_Costing, W2_Rollup, W5 §1–3, W6 | [cost.md](docs/function-list/cost.md) |
+| W0 Table 1 (use case inventory) | [use-case-diagram.md §3](docs/use-case/use-case-diagram.md#3-use-case-inventory-w0-table-1) |
+| W0 Tables 2, 3, 4 (features, won't have, data functions) | [w0-scope.md](docs/function-list/w0-scope.md) |
+| W1 (function list), W4 (priorities), W5 §4 (open questions) | [w1-function-list.md](docs/function-list/w1-function-list.md) |
+| Parameters, W2_Costing, W2_Rollup, W5 §1–3, W6 | [w2-cost.md](docs/function-list/w2-cost.md) |
 
 ## Rules for updating documents
 
 - **Changing a decision:** add a new row with a new ID to
   [decision-index.md](docs/project/decision-index.md) that supersedes the old one. Do not change a requirement
   in any document without that row.
-- **Changing an FR:** edit [fr-list.md](docs/function-list/fr-list.md) directly (D51), then ask the cost owner to
-  update [cost.md](docs/function-list/cost.md). Totals in cost.md are not automatic.
+- **Changing an FR:** edit [w1-function-list.md](docs/function-list/w1-function-list.md) directly (D51), then ask the cost owner to
+  update [w2-cost.md](docs/function-list/w2-cost.md). Totals in w2-cost.md are not automatic.
 - **UI values:** colours, font sizes and message wording are defined once in
   [ui-conventions.md](docs/external-design/ui-conventions.md).
   [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css) copies its section 6 exactly.
 - **Screens and states:** error messages, empty lists and confirmations are states of a screen, not new screens.
 - **Retired IDs** are never reused, for example `S-F03-04` and `S-F03-05`.
 - **Language:** documents in English; text on the screens in Vietnamese with diacritics.
-- **File names:** lower-case words joined by hyphens (`fr-list.md`), inside `docs/` (D54). Every mention of another file is a clickable link.
+- **File names:** lower-case words joined by hyphens (`w1-function-list.md`), inside `docs/` (D54). Every mention of another file is a clickable link.
 
 ## AI tools
 
 AI assistants working in this repository follow [AGENTS.md](AGENTS.md). In short: they do not read
-[cost.md](docs/function-list/cost.md) or the archived workbook unless asked for cost work in so many words.
+[w2-cost.md](docs/function-list/w2-cost.md) or the archived workbook unless asked for cost work in so many words.
 
 ## Viewing diagrams and wireframes
 

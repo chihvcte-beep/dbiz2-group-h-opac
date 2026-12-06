@@ -1,9 +1,10 @@
 {
   "permissions": {
     "deny": [
-      "Read(./docs/function-list/cost.md)",
-      "Read(./docs/requirements/cost.md)",
-      "Read(./docs/archive/**)"
+      "Read(./docs/archive/**)",
+      "Read(./docs/function-list/w2-cost.md)",
+      "Read(./docs/function-list/w5-handover.md)",
+      "Read(./docs/function-list/w6-cash-flow.md)"
     ]
   }
 }

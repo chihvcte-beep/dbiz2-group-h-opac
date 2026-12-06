@@ -32,17 +32,17 @@ The project delivers a lightweight add-on to the existing OPAC that directly res
 - **Discover and Personalise:** Readers filter books by access format (online / physical / both), maintain a personal reading history with manual progress tracking, save physical books with shelf locations to an organized list, and discover books via an AI chatbot and tailored recommendations.
 - **Enable Operations:** On-site Staff access a minimal operational interface to batch-print 24-up A4 QR code label sheets (enabling reader QR scanning) and review reported text reviews (keeping reader discussions safe and constructive).
 - **Non-disruptive Integration:** The system integrates as a lightweight add-on, performing automated one-way daily synchronization from the Library Internal System (catalogue, shelf placements and layout, and loan records); library card and staff accounts are checked live at sign-in, never copied (D60) without modifying internal master databases.
-Measures and stakeholder requirements agreed with the client are documented in [the CVCA](../context/cvca.md) and [scope.md](../function-list/scope.md), with effort and financial estimates detailed in [cost.md](../function-list/cost.md).
+Measures and stakeholder requirements agreed with the client are documented in [the CVCA](../context/cvca.md) and [w0-scope.md](../function-list/w0-scope.md), with effort and financial estimates detailed in [w2-cost.md](../function-list/w2-cost.md).
 
 ## Team and roles
 | Member | Role | Owns |
 |---|---|---|
 | Chi | Integrator and Project Manager | F-04 Platform, Access & Operations; repository integrity, merges, task assignments, decision log, cross-document integration |
 | Triệu | Feature Owner | F-03 Discovery, Reading History & Recommendation (UC-07, UC-08, UC-09; screens S-F03-02, S-F03-06, S-F03-07) |
-| Linh | System Architecture | System architecture ([system-architecture.md](../architecture/system-architecture.md)), system requirements (SyR) |
+| Linh | System Architecture | System architecture ([architecture.md](../architecture/architecture.md)), system requirements (SyR) |
 | Hà | Feature Owner | F-04 Platform, Access & Operations (UC-10, UC-11, UC-13 staff part; screens S-F00-01 to S-F00-03, S-F04-01; CVCA stakeholder requirements) |
 | Hoa | Feature Owner | F-02 Reviews & QR (UC-04, UC-05, UC-06, UC-13, UC-14; screens S-F02-01 to S-F02-04; Architecture Decision Records / ADRs) |
-| Nhi | Feature Owner | F-01 Book Location & Library Map, plus F-03 format filter & saved list (UC-01, UC-02, UC-03, UC-12; screens S-F01-01, S-F01-02, S-F03-01, S-F03-03; Business Rules in [scope.md](../function-list/scope.md)) |
+| Nhi | Feature Owner | F-01 Book Location & Library Map, plus F-03 format filter & saved list (UC-01, UC-02, UC-03, UC-12; screens S-F01-01, S-F01-02, S-F03-01, S-F03-03; Business Rules in [w0-scope.md](../function-list/w0-scope.md)) |
 
 ## Milestones in DBIZ2
 | When | Milestone | What the client sees |

@@ -32,15 +32,16 @@ Visual styling, spacing, typography, and colour tokens follow [ui-conventions.md
 
 | State | Image |
 |---|---|
-| Default | [s-f02-02.png](../img/s-f02-02/s-f02-02.png) |
-| Empty | [s-f02-02-empty.png](../img/s-f02-02/s-f02-02-empty.png) |
-| Loading | [s-f02-02-loading.png](../img/s-f02-02/s-f02-02-loading.png) |
-| Error (invalid QR / book not found) | [s-f02-02-error.png](../img/s-f02-02/s-f02-02-error.png) |
-| Error-2 (network / load failure) | [s-f02-02-error-2.png](../img/s-f02-02/s-f02-02-error-2.png) |
-| Error-3 (review validation / ownership rejection) | [s-f02-02-error-3.png](../img/s-f02-02/s-f02-02-error-3.png) |
-| Success | [s-f02-02-success.png](../img/s-f02-02/s-f02-02-success.png) |
-
-**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f02-02-empty-numbered](../img/s-f02-02/s-f02-02-empty-numbered.png) · [s-f02-02-empty](../img/s-f02-02/s-f02-02-empty.png) · [s-f02-02-error-2-numbered](../img/s-f02-02/s-f02-02-error-2-numbered.png) · [s-f02-02-error-2](../img/s-f02-02/s-f02-02-error-2.png) · [s-f02-02-error-3-numbered](../img/s-f02-02/s-f02-02-error-3-numbered.png) · [s-f02-02-error-3](../img/s-f02-02/s-f02-02-error-3.png) · [s-f02-02-error-numbered](../img/s-f02-02/s-f02-02-error-numbered.png) · [s-f02-02-error](../img/s-f02-02/s-f02-02-error.png) · [s-f02-02-loading-numbered](../img/s-f02-02/s-f02-02-loading-numbered.png) · [s-f02-02-loading](../img/s-f02-02/s-f02-02-loading.png) · [s-f02-02-numbered](../img/s-f02-02/s-f02-02-numbered.png) · [s-f02-02-states](../img/s-f02-02/s-f02-02-states.png) · [s-f02-02-success-numbered](../img/s-f02-02/s-f02-02-success-numbered.png) · [s-f02-02-success](../img/s-f02-02/s-f02-02-success.png) · [s-f02-02](../img/s-f02-02/s-f02-02.png)
+| Default | [s-f02-02-default.png](../img/s-f02-02/s-f02-02-default.png) · [s-f02-02-default-numbered.png](../img/s-f02-02/s-f02-02-default-numbered.png) |
+| Unauthenticated | [s-f02-02-unauthenticated.png](../img/s-f02-02/s-f02-02-unauthenticated.png) · [s-f02-02-unauthenticated-numbered.png](../img/s-f02-02/s-f02-02-unauthenticated-numbered.png) |
+| Editing | [s-f02-02-editing.png](../img/s-f02-02/s-f02-02-editing.png) · [s-f02-02-editing-numbered.png](../img/s-f02-02/s-f02-02-editing-numbered.png) |
+| Empty | [s-f02-02-empty.png](../img/s-f02-02/s-f02-02-empty.png) · [s-f02-02-empty-numbered.png](../img/s-f02-02/s-f02-02-empty-numbered.png) |
+| Loading | [s-f02-02-loading.png](../img/s-f02-02/s-f02-02-loading.png) · [s-f02-02-loading-numbered.png](../img/s-f02-02/s-f02-02-loading-numbered.png) |
+| Error (invalid QR) | [s-f02-02-error.png](../img/s-f02-02/s-f02-02-error.png) · [s-f02-02-error-numbered.png](../img/s-f02-02/s-f02-02-error-numbered.png) |
+| Error-2 (network) | [s-f02-02-error-2.png](../img/s-f02-02/s-f02-02-error-2.png) · [s-f02-02-error-2-numbered.png](../img/s-f02-02/s-f02-02-error-2-numbered.png) |
+| Error-3 (field validation) | [s-f02-02-error-3.png](../img/s-f02-02/s-f02-02-error-3.png) · [s-f02-02-error-3-numbered.png](../img/s-f02-02/s-f02-02-error-3-numbered.png) |
+| Error-5 (review removed by library) | [s-f02-02-error-5.png](../img/s-f02-02/s-f02-02-error-5.png) · [s-f02-02-error-5-numbered.png](../img/s-f02-02/s-f02-02-error-5-numbered.png) |
+| Success | [s-f02-02-success.png](../img/s-f02-02/s-f02-02-success.png) · [s-f02-02-success-numbered.png](../img/s-f02-02/s-f02-02-success-numbered.png) |
 
 ## 3. Element inventory
 
@@ -63,9 +64,11 @@ This screen embeds the **same review panel as `S-F02-01`** (`#4`–`#10`, `#12`,
 | 13 | Loading placeholder | Skeleton | Placeholder blocks matching `#2` Book information, `#4–#7` review editor, and `#8–#9` review list (`MSG-05`) | No | none |
 | 14 | Field validation feedback | Inline error | Shared review-panel validation error displayed directly under `#4` Review editor with “!” icon and 2px `colour/error-red` field border when review text is empty or exceeds 2,000 characters (`FR-02-01`, `FR-02-11`) | No | none |
 | 15 | Retry action | Secondary button | “Thử lại” inside the `MSG-04` error Banner (`FR-04-20`) | No | none |
-| 16 | Way out of the invalid-QR error | Text link | “Về OPAC”, in the error Banner; shown only when the QR code is linked to no book, because `#3` has no book to open (D37) | No | none |
+| 16 | Way out of the invalid-QR error | Text link | “Về OPAC”, in the error Banner; shown only when the QR code is linked to no book, because `#3` has no book to open (D37) | No | none |
+
 | 17 | Page-level feedback | Banner | Invalid QR error (“Không tìm thấy sách. Mã QR không gắn với sách nào. Bạn quét lại mã trên sách hoặc tìm sách trên OPAC nhé.”, `FR-02-16`), `MSG-04` network error (“Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.”, `FR-04-20`), or invalid review content (`FR-02-11`); icon + text, no bold title line | No | none |
 | 18 | Brand header | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, above the Screen header, centred; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
+| 19 | Sign-in link for review ownership | Text link | “Đăng nhập để sửa hoặc xoá đánh giá của bạn”; shown only while signed out; opens `M-F00-01` and returns to this QR page after OTP sign-in (`D88`, `FR-04-08`). | No | none |
 
 ## 4. States
 

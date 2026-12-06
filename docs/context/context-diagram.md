@@ -7,7 +7,7 @@ The system boundary: the outside parties our system talks to and the information
 | Version | v1.1 · 03/12/2026 |
 | Redrawn from | [Context diagram.pdf @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/Context%20diagram.pdf) (original, kept in Git history), with "availability" removed (check of 23/11/2026) |
 | Status | Draft, waiting for group review |
-| Used by | [scope.md](../function-list/scope.md#table-4-data-functions) (data the system keeps or only reads), [system-architecture.md](../architecture/system-architecture.md), source traces "DFD L0" in [fr-list.md](../function-list/fr-list.md) |
+| Used by | [w0-scope.md](../function-list/w0-scope.md#table-4-data-functions) (data the system keeps or only reads), [architecture.md](../architecture/architecture.md), source traces "DFD L0" in [w1-function-list.md](../function-list/w1-function-list.md) |
 
 ## 1. Diagram
 
@@ -45,11 +45,11 @@ flowchart LR
 ## 3. Rules the boundary sets
 
 - **Read only from the Library Internal System.** Nothing flows back to it: the system never writes the catalogue,
-  shelf codes, loans or accounts (FR-04-09, FR-04-10; [scope.md](../function-list/scope.md#table-3-wont-have)).
+  shelf codes, loans or accounts (FR-04-09, FR-04-10; [w0-scope.md](../function-list/w0-scope.md#table-3-wont-have)).
 - The existing OPAC is not an external entity here: it is where readers already are, and this product adds links to
   its pages ([screen-list.md](../external-design/screen-list.md)).
 - "Availability" was removed from the flows of the original (check of 23/11/2026): copy availability and borrow
-  status stay on the existing OPAC and are not read by this product ([scope.md](../function-list/scope.md#table-3-wont-have)).
+  status stay on the existing OPAC and are not read by this product ([w0-scope.md](../function-list/w0-scope.md#table-3-wont-have)).
 - The daily sync that brings the internal data in is UC-15, started by time at 02:00 (D48, D72): catalogue, shelf
   placement, floors and rooms, and borrow/return records. Reader and staff accounts are not synced: they are
   checked live at sign-in (D60).

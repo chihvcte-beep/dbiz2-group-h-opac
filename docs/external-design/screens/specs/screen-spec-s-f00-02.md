@@ -15,7 +15,7 @@
 | Author | Ha |
 | UI conventions | v0.16, 04/12/2026 |
 | Sequence diagram | [SD-UC-11](../../../use-case/sd-uc-11.md) |
-| Use case | UC-11, [use-case inventory](../../../use-case/use-case.md) |
+| Use case | UC-11, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
 ## 1. Purpose
 
@@ -241,7 +241,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | FR-04-20 | Network failure and retry. |
 | FR-04-12 | Sign-in audit entry. |
 
-Trace: [UC-11](../../../use-case/use-case.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/fr-list.md).
+Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 ## 8. Responsive and accessibility notes
 

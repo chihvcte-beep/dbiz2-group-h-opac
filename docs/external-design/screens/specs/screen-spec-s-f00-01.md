@@ -15,7 +15,7 @@
 | Author | Ha |
 | UI conventions | v0.16, 04/12/2026 |
 | Sequence diagram | [SD-UC-11](../../../use-case/sd-uc-11.md) |
-| Use case | UC-11, [use-case inventory](../../../use-case/use-case.md) |
+| Use case | UC-11, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
 ## 1. Purpose
 
@@ -208,7 +208,7 @@ Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» /
 | FR-04-16 | Handoff to OTP email-delivery failure. |
 | FR-04-20 | Retain data and retry after network failure. |
 
-Trace: [UC-11](../../../use-case/use-case.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/fr-list.md).
+Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 Shared modal entry traces: [AD-UC-04](../../../activity/ad-uc-04.md) / [SD-UC-04](../../../use-case/sd-uc-04.md), [AD-UC-07](../../../activity/ad-uc-07.md) / [SD-UC-07](../../../use-case/sd-uc-07.md), [AD-UC-08](../../../activity/ad-uc-08.md) / [SD-UC-08](../../../use-case/sd-uc-08.md), [AD-UC-09](../../../activity/ad-uc-09.md) / [SD-UC-09](../../../use-case/sd-uc-09.md), [AD-UC-12](../../../activity/ad-uc-12.md) / [SD-UC-12](../../../use-case/sd-uc-12.md), [AD-UC-14](../../../activity/ad-uc-14.md) / [SD-UC-14](../../../use-case/sd-uc-14.md).
 

@@ -1,20 +1,22 @@
-# Functional Requirements: Group H Library Core System
+# W1 Function List: Group H Library Core System
 
-Every functional requirement (FR) of the product, with its acceptance criterion, source, dependencies, priority and the work items it splits into. **This file is the source of truth for FRs** from 23/11/2026 (D51). It holds no effort or cost: those are in [cost.md](cost.md).
+Every functional requirement (FR) of the product, with its acceptance criterion, source, dependencies, priority and the work items it splits into. **This file is the source of truth for FRs** from 23/11/2026 (D51). Each L3 row carries its size (S = 4, M = 8, L = 16 base hours); each L2 its function-point type. It holds no person-hours and no money: those are in W2, which AI agents do not read when they build.
 
 | Field | Value |
 |---|---|
-| Version | v1.2 · 03/12/2026 (decisions D60–D87) |
-| Exported from | Sheets W1_FunctionList and W4_Prioritization of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen, read-only). Documents that cite "W1" mean the FR sections of this file; "W4" means the Priority field and [Priority changes](#priority-changes-w4). |
-| Counts | 84 FRs (L2) · 142 work items (L3) · Must 35, Should 19, Could 23, Won't 7 |
-| How to change | Edit the FR here, in the same commit add the decision row to [decision-index.md](../project/decision-index.md) that explains it, and tell the cost owner to update the matching rows of [cost.md](cost.md). Never reuse a removed FR ID. |
+| Version | v1.3 · 06/12/2026 (D60–D87, D110–D112; file renamed from fr-list.md) |
+| Exported from | Sheets W1_FunctionList and W4_Prioritization of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen, read-only). Effective priorities and every priority change with its reason: [W4](w4-priorities.md). |
+| Counts | 84 FRs (L2) · 142 work items (L3) · Must 35, Should 16, Could 26, Won't 7 |
+| How to change | Edit the FR here, in the same commit add the decision row to [decision-index.md](../project/decision-index.md) that explains it, change W4 if the priority moved, and tell the cost owner to recompute W2, W5 and W6. Never reuse a removed FR ID. |
 
 ## How to read an FR
 
 - **ID** `FR-<feature>-<nn>`. Work items (L3) add the layer: `-FE` screen, `-BE` server, `-INT` integration.
 - **Criterion** is written in EARS form (WHEN / IF … THEN … the system SHALL …).
-- **Priority** is the effective priority after the W4 review. Rules R1–R4 are in [Priority rules](#priority-rules-w4).
-- **Won't** rows stay in the list so their IDs are never reused; they are out of scope, see [scope.md](scope.md#table-3-wont-have).
+- **Priority** is the effective priority after the W4 review. Rules R1–R4 are in [Priority rules](w4-priorities.md#priority-rules).
+- **Won't** rows stay in the list so their IDs are never reused; they are out of scope, see [w0-scope.md](w0-scope.md#table-3-wont-have).
+- **Size** of an L3 row: S = 4, M = 8, L = 16 base hours. "EARS vague" marks the rows whose criterion needs a person to reason the answer out (verification factor 0.40 instead of 0.15).
+- **FP type** of an L2: EI, EO, EQ or NC (not countable: a rule inside another transaction). Data functions are in [W0 Table 4](w0-scope.md#table-4-data-functions).
 - **Hidden work** = Yes marks technical work no user asked for directly (floor plan, sync, deploy, tests).
 
 ## Summary
@@ -53,14 +55,14 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-02-19](#fr-02-19) | Show an empty reported-reviews list | F-02 | UC-13 | Could |
 | [FR-02-20](#fr-02-20) | Dismiss a report on a review that follows the rules | F-02 | UC-13 | Could |
 | [FR-02-21](#fr-02-21) | Reject a duplicate report | F-02 | UC-14 | Could |
-| [FR-02-22](#fr-02-22) | Post a review under the reader's name or anonymously | F-02 | UC-04, UC-06 | Should |
+| [FR-02-22](#fr-02-22) | Post a review under the reader's name or anonymously | F-02 | UC-04, UC-06 | Could |
 | [FR-02-23](#fr-02-23) | List physical books awaiting a QR label | F-02 | UC-10 | Must |
 | [FR-02-24](#fr-02-24) | Reject a report on the reader's own review | F-02 | UC-14 | Could |
 | [FR-02-25](#fr-02-25) | Reprint QR labels for labelled books | F-02 | UC-10 | Should |
 | [FR-03-01](#fr-03-01) | View reading history | F-03 | UC-07 | Should |
-| [FR-03-02](#fr-03-02) | Add a history entry when an online book is opened from this platform | F-03 | UC-07, UC-03 | Should |
+| [FR-03-02](#fr-03-02) | Add a history entry when an online book is opened from this platform | F-03 | UC-07, UC-03 | Could |
 | [FR-03-03](#fr-03-03) | Add history entries from borrowed physical books | F-03 | UC-07 | Should |
-| [FR-03-04](#fr-03-04) | Mark reading status and progress | F-03 | UC-07 | Should |
+| [FR-03-04](#fr-03-04) | Mark reading status and progress | F-03 | UC-07 | Could |
 | [FR-03-05](#fr-03-05) | Set reading preferences | F-03 | UC-07 | Could |
 | [FR-03-06](#fr-03-06) | Save a physical book to a personal list | F-03 | UC-12 | Should |
 | [FR-03-07](#fr-03-07) | View saved books with shelf locations | F-03 | UC-12 | Should |
@@ -122,11 +124,12 @@ Readers see the exact shelf location of each book and browse a digital map of fl
 | Depends on | FR-04-09 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-01-01-FE` · FE · Screen: shelf location panel on the book detail page
-- `FR-01-01-BE` · BE · API: get floor, room and shelf code by book ID
+- `FR-01-01-FE` · FE · S (4 h) · Screen: shelf location panel on the book detail page
+- `FR-01-01-BE` · BE · S (4 h) · API: get floor, room and shelf code by book ID
 
 <a id="fr-01-02"></a>
 
@@ -139,11 +142,12 @@ Work items (L3):
 | Depends on | FR-01-04; FR-04-09 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-01-02-FE` · FE · Screen: interactive floor plan with floor switcher and clickable rooms
-- `FR-01-02-BE` · BE · API: list floors and rooms
+- `FR-01-02-FE` · FE · L (16 h) · Screen: interactive floor plan with floor switcher and clickable rooms
+- `FR-01-02-BE` · BE · S (4 h) · API: list floors and rooms
 
 <a id="fr-01-03"></a>
 
@@ -154,13 +158,14 @@ Work items (L3):
 | Criterion | WHEN a reader requests the map of the room that holds a book, the system SHALL retrieve the floor plan of the book’s floor and display the library map with that room highlighted, and SHALL keep the shelf details visible. |
 | Source trace | UC:UC-01; UC:UC-02 |
 | Depends on | FR-01-01; FR-01-02 |
-| Priority | Could (was Should, see [Priority changes](#priority-changes-w4)) |
+| Priority | Could (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-01-03-FE` · FE · Screen: map view with highlighted room and deep link from book detail
-- `FR-01-03-BE` · BE · API: return room map coordinates with the shelf location
+- `FR-01-03-FE` · FE · M (8 h) · Screen: map view with highlighted room and deep link from book detail
+- `FR-01-03-BE` · BE · S (4 h) · API: return room map coordinates with the shelf location
 
 <a id="fr-01-04"></a>
 
@@ -173,10 +178,11 @@ Work items (L3):
 | Depends on | – |
 | Priority | Must |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-01-04-FE` · FE · Asset: draw the digital floor plan of each floor and tag every room with its room code
+- `FR-01-04-FE` · FE · L (16 h) · Asset: draw the digital floor plan of each floor and tag every room with its room code
 
 <a id="fr-01-05"></a>
 
@@ -189,10 +195,11 @@ Work items (L3):
 | Depends on | FR-01-04; FR-04-09 |
 | Priority | Should |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-01-05-BE` · BE · Job: compare synced room codes with floor plan room codes and report mismatches
+- `FR-01-05-BE` · BE · M (8 h) · Job: compare synced room codes with floor plan room codes and report mismatches
 
 <a id="fr-01-06"></a>
 
@@ -205,10 +212,11 @@ Work items (L3):
 | Depends on | FR-01-01 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-01-06-FE` · FE · Message: available electronically, no physical shelf location
+- `FR-01-06-FE` · FE · S (4 h) · Message: available electronically, no physical shelf location
 
 <a id="fr-01-07"></a>
 
@@ -221,11 +229,12 @@ Work items (L3):
 | Depends on | FR-01-01 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-01-07-FE` · FE · Message: shelf location unavailable, ask library staff
-- `FR-01-07-BE` · BE · Check that floor, room and shelf codes are complete and consistent
+- `FR-01-07-FE` · FE · S (4 h) · Message: shelf location unavailable, ask library staff
+- `FR-01-07-BE` · BE · S (4 h) · Check that floor, room and shelf codes are complete and consistent
 
 <a id="fr-01-09"></a>
 
@@ -238,10 +247,11 @@ Work items (L3):
 | Depends on | FR-01-03 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-01-09-FE` · FE · Message: room cannot be identified on the map, shelf details kept
+- `FR-01-09-FE` · FE · S (4 h) · Message: room cannot be identified on the map, shelf details kept
 
 <a id="fr-01-10"></a>
 
@@ -254,10 +264,11 @@ Work items (L3):
 | Depends on | FR-01-02 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-01-10-FE` · FE · Message: map unavailable, shelf details kept
+- `FR-01-10-FE` · FE · S (4 h) · Message: map unavailable, shelf details kept
 
 <a id="fr-01-11"></a>
 
@@ -270,11 +281,12 @@ Work items (L3):
 | Depends on | FR-01-02 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-01-11-FE` · FE · Screen: highlight the selected room with its name, code and floor
-- `FR-01-11-BE` · BE · API: room details by room code
+- `FR-01-11-FE` · FE · S (4 h) · Screen: highlight the selected room with its name, code and floor
+- `FR-01-11-BE` · BE · S (4 h) · API: room details by room code
 
 
 ## F-02 Reviews & QR
@@ -292,11 +304,12 @@ Readers write, edit, delete and read reviews of books, including by scanning a Q
 | Depends on | FR-04-01; FR-04-08 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-02-01-FE` · FE · Screen: review form
-- `FR-02-01-BE` · BE · API: validate and save review
+- `FR-02-01-FE` · FE · S (4 h) · Screen: review form
+- `FR-02-01-BE` · BE · S (4 h) · API: validate and save review
 
 <a id="fr-02-02"></a>
 
@@ -309,11 +322,12 @@ Work items (L3):
 | Depends on | FR-02-01 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-02-02-FE` · FE · Screen: paged review list
-- `FR-02-02-BE` · BE · API: list reviews with pagination
+- `FR-02-02-FE` · FE · M (8 h) · Screen: paged review list
+- `FR-02-02-BE` · BE · S (4 h) · API: list reviews with pagination
 
 <a id="fr-02-03"></a>
 
@@ -326,11 +340,12 @@ Work items (L3):
 | Depends on | FR-02-01 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-02-03-FE` · FE · Screen: edit action on own review
-- `FR-02-03-BE` · BE · API: update own review
+- `FR-02-03-FE` · FE · S (4 h) · Screen: edit action on own review
+- `FR-02-03-BE` · BE · S (4 h) · API: update own review
 
 <a id="fr-02-04"></a>
 
@@ -343,11 +358,12 @@ Work items (L3):
 | Depends on | FR-02-01 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-02-04-FE` · FE · Screen: delete action with confirmation on own review
-- `FR-02-04-BE` · BE · API: remove own review from public display
+- `FR-02-04-FE` · FE · S (4 h) · Screen: delete action with confirmation on own review
+- `FR-02-04-BE` · BE · S (4 h) · API: remove own review from public display
 
 <a id="fr-02-05"></a>
 
@@ -360,11 +376,12 @@ Work items (L3):
 | Depends on | FR-02-07; FR-02-02 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-02-05-FE` · FE · Screen: mobile landing page for a scanned QR code
-- `FR-02-05-BE` · BE · API: resolve QR code to book
+- `FR-02-05-FE` · FE · S (4 h) · Screen: mobile landing page for a scanned QR code
+- `FR-02-05-BE` · BE · S (4 h) · API: resolve QR code to book
 
 <a id="fr-02-06"></a>
 
@@ -375,12 +392,13 @@ Work items (L3):
 | Criterion | WHEN a QR code is scanned, the system SHALL increase the scan count of that QR code by one. |
 | Source trace | UC:UC-06; DFD L0: Book QR codes (ILF), scan counts |
 | Depends on | FR-02-05 |
-| Priority | Could (was Should, see [Priority changes](#priority-changes-w4)) |
+| Priority | Could (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-06-BE` · BE · Increase the scan counter on each QR code resolve
+- `FR-02-06-BE` · BE · S (4 h) · Increase the scan counter on each QR code resolve
 
 <a id="fr-02-07"></a>
 
@@ -393,10 +411,11 @@ Work items (L3):
 | Depends on | FR-04-09 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-07-BE` · BE · Job: generate and store a unique QR code for each new physical book
+- `FR-02-07-BE` · BE · M (8 h) · Job: generate and store a unique QR code for each new physical book
 
 <a id="fr-02-08"></a>
 
@@ -409,11 +428,12 @@ Work items (L3):
 | Depends on | FR-02-07; FR-02-23; FR-04-07 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-02-08-FE` · FE · Screen: staff page to select books and preview the label sheet
-- `FR-02-08-BE` · BE · API: build the printable label sheet (PDF)
+- `FR-02-08-FE` · FE · M (8 h) · Screen: staff page to select books and preview the label sheet
+- `FR-02-08-BE` · BE · M (8 h) · API: build the printable label sheet (PDF)
 
 <a id="fr-02-09"></a>
 
@@ -426,11 +446,12 @@ Work items (L3):
 | Depends on | FR-02-02; FR-04-01 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-02-09-FE` · FE · Screen: Report action on a review
-- `FR-02-09-BE` · BE · API: save a report against a review
+- `FR-02-09-FE` · FE · S (4 h) · Screen: Report action on a review
+- `FR-02-09-BE` · BE · S (4 h) · API: save a report against a review
 
 <a id="fr-02-10"></a>
 
@@ -443,11 +464,12 @@ Work items (L3):
 | Depends on | FR-02-14 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-02-10-FE` · FE · Screen: Remove action with confirmation on a reported review
-- `FR-02-10-BE` · BE · API: remove a reported review from public display
+- `FR-02-10-FE` · FE · S (4 h) · Screen: Remove action with confirmation on a reported review
+- `FR-02-10-BE` · BE · S (4 h) · API: remove a reported review from public display
 
 <a id="fr-02-11"></a>
 
@@ -460,11 +482,12 @@ Work items (L3):
 | Depends on | FR-02-01 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-11-FE` · FE · Error messages for rejected review actions
-- `FR-02-11-BE` · BE · Reject failed text checks and edits or deletes of another reader's review
+- `FR-02-11-FE` · FE · S (4 h) · Error messages for rejected review actions
+- `FR-02-11-BE` · BE · S (4 h) · Reject failed text checks and edits or deletes of another reader's review
 
 <a id="fr-02-12"></a>
 
@@ -477,10 +500,11 @@ Work items (L3):
 | Depends on | FR-02-01 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-12-FE` · FE · Confirmation and refreshed review list after save, edit or delete
+- `FR-02-12-FE` · FE · S (4 h) · Confirmation and refreshed review list after save, edit or delete
 
 <a id="fr-02-13"></a>
 
@@ -493,10 +517,11 @@ Work items (L3):
 | Depends on | FR-02-02 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-13-BE` · BE · Filter out reviews removed from public display
+- `FR-02-13-BE` · BE · S (4 h) · Filter out reviews removed from public display
 
 <a id="fr-02-14"></a>
 
@@ -509,11 +534,12 @@ Work items (L3):
 | Depends on | FR-02-09; FR-04-07 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-02-14-FE` · FE · Screen: staff list of reported reviews
-- `FR-02-14-BE` · BE · API: list reported reviews
+- `FR-02-14-FE` · FE · S (4 h) · Screen: staff list of reported reviews
+- `FR-02-14-BE` · BE · S (4 h) · API: list reported reviews
 
 <a id="fr-02-15"></a>
 
@@ -526,10 +552,11 @@ Work items (L3):
 | Depends on | FR-02-02 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-15-FE` · FE · Empty state when the book is not found or has no reviews
+- `FR-02-15-FE` · FE · S (4 h) · Empty state when the book is not found or has no reviews
 
 <a id="fr-02-16"></a>
 
@@ -542,11 +569,12 @@ Work items (L3):
 | Depends on | FR-02-05 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-16-FE` · FE · Page: book cannot be found
-- `FR-02-16-BE` · BE · Return not found for an unknown QR code without counting the scan
+- `FR-02-16-FE` · FE · S (4 h) · Page: book cannot be found
+- `FR-02-16-BE` · BE · S (4 h) · Return not found for an unknown QR code without counting the scan
 
 <a id="fr-02-17"></a>
 
@@ -559,10 +587,11 @@ Work items (L3):
 | Depends on | FR-02-08 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-17-FE` · FE · Validation: select at least one physical book before printing
+- `FR-02-17-FE` · FE · S (4 h) · Validation: select at least one physical book before printing
 
 <a id="fr-02-18"></a>
 
@@ -575,11 +604,12 @@ Work items (L3):
 | Depends on | FR-02-08 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-18-FE` · FE · List of books left out of the label sheet
-- `FR-02-18-BE` · BE · Skip books without a QR code and return the list of skipped books
+- `FR-02-18-FE` · FE · S (4 h) · List of books left out of the label sheet
+- `FR-02-18-BE` · BE · S (4 h) · Skip books without a QR code and return the list of skipped books
 
 <a id="fr-02-19"></a>
 
@@ -592,10 +622,11 @@ Work items (L3):
 | Depends on | FR-02-14 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-19-FE` · FE · Empty state: no reported reviews waiting
+- `FR-02-19-FE` · FE · S (4 h) · Empty state: no reported reviews waiting
 
 <a id="fr-02-20"></a>
 
@@ -608,11 +639,12 @@ Work items (L3):
 | Depends on | FR-02-14 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-02-20-FE` · FE · Dismiss action on a reported review
-- `FR-02-20-BE` · BE · API: close the report and keep the review public
+- `FR-02-20-FE` · FE · S (4 h) · Dismiss action on a reported review
+- `FR-02-20-BE` · BE · S (4 h) · API: close the report and keep the review public
 
 <a id="fr-02-21"></a>
 
@@ -625,11 +657,12 @@ Work items (L3):
 | Depends on | FR-02-09 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-21-FE` · FE · Message: review already reported
-- `FR-02-21-BE` · BE · Reject a second report of the same review by the same reader, unless the review was edited after that reader's last report
+- `FR-02-21-FE` · FE · S (4 h) · Message: review already reported
+- `FR-02-21-BE` · BE · S (4 h) · Reject a second report of the same review by the same reader, unless the review was edited after that reader's last report
 
 <a id="fr-02-22"></a>
 
@@ -640,13 +673,14 @@ Work items (L3):
 | Criterion | WHEN a signed-in reader submits or edits a review, the system SHALL let the reader choose to post it anonymously, and SHALL display the reader's full name as registered on the library card account, or "Bạn đọc ẩn danh" when the reader chose to post anonymously. |
 | Source trace | UC:UC-04; UC:UC-06; Lesson 8 ui-conventions v0.6 (accepted by the team 19/11/2026) |
 | Depends on | FR-02-01 |
-| Priority | Should |
+| Priority | Could (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-22-FE` · FE · Checkbox "Đăng ẩn danh" on the review panel; show the reviewer name or "Bạn đọc ẩn danh" on each review
-- `FR-02-22-BE` · BE · Store the anonymous choice per review; return the card full name or "Bạn đọc ẩn danh" as the display name
+- `FR-02-22-FE` · FE · S (4 h) · Checkbox "Đăng ẩn danh" on the review panel; show the reviewer name or "Bạn đọc ẩn danh" on each review
+- `FR-02-22-BE` · BE · S (4 h) · Store the anonymous choice per review; return the card full name or "Bạn đọc ẩn danh" as the display name
 
 <a id="fr-02-23"></a>
 
@@ -659,11 +693,12 @@ Work items (L3):
 | Depends on | FR-02-07; FR-04-07 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-02-23-FE` · FE · Screen: list of physical books awaiting a QR label, 20 per page, shelf location on each row, «Chọn cả trang», ticks kept across pages, selected-books count (D101)
-- `FR-02-23-BE` · BE · API: list physical books with no label printed yet, ordered by floor, room and shelf code of the primary shelf location from the sync, 20 per page
+- `FR-02-23-FE` · FE · M (8 h) · Screen: list of physical books awaiting a QR label, 20 per page, shelf location on each row, «Chọn cả trang», ticks kept across pages, selected-books count (D101)
+- `FR-02-23-BE` · BE · S (4 h) · API: list physical books with no label printed yet, ordered by floor, room and shelf code of the primary shelf location from the sync, 20 per page
 
 <a id="fr-02-24"></a>
 
@@ -676,11 +711,12 @@ Work items (L3):
 | Depends on | FR-02-09 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-02-24-FE` · FE · Message: a reader cannot report their own review
-- `FR-02-24-BE` · BE · Rule: reject a report when the signed-in reader wrote the review
+- `FR-02-24-FE` · FE · S (4 h) · Message: a reader cannot report their own review
+- `FR-02-24-BE` · BE · S (4 h) · Rule: reject a report when the signed-in reader wrote the review
 
 <a id="fr-02-25"></a>
 
@@ -693,11 +729,12 @@ Work items (L3):
 | Depends on | FR-02-08 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-02-25-FE` · FE · Screen: Chưa in nhãn / Đã in nhãn filter, «In lại nhãn» and reprint preview
-- `FR-02-25-BE` · BE · API: list labelled books; produce a reprint sheet from the existing QR codes, no shelf location
+- `FR-02-25-FE` · FE · S (4 h) · Screen: Chưa in nhãn / Đã in nhãn filter, «In lại nhãn» and reprint preview
+- `FR-02-25-BE` · BE · S (4 h) · API: list labelled books; produce a reprint sheet from the existing QR codes, no shelf location
 
 
 ## F-03 Discovery, Reading History & Recommendation
@@ -715,11 +752,12 @@ Readers filter books by access format (online, physical or both), keep a reading
 | Depends on | FR-04-01; FR-03-03 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-03-01-FE` · FE · Screen: reading history list with status
-- `FR-03-01-BE` · BE · API: list history entries of the signed-in reader
+- `FR-03-01-FE` · FE · M (8 h) · Screen: reading history list with status
+- `FR-03-01-BE` · BE · S (4 h) · API: list history entries of the signed-in reader
 
 <a id="fr-03-02"></a>
 
@@ -730,12 +768,13 @@ Work items (L3):
 | Criterion | WHEN a signed-in library card reader selects an online book in the format filter results of this platform to open it on the OPAC (D62), the system SHALL add that book to the reading history of that reader. |
 | Source trace | UC:UC-07; UC:UC-03 |
 | Depends on | FR-03-12; FR-04-01 |
-| Priority | Should |
+| Priority | Could (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-02-BE` · BE · Event hook: create a history entry when a signed-in library card reader selects an online book to open it on the OPAC
+- `FR-03-02-BE` · BE · S (4 h) · Event hook: create a history entry when a signed-in library card reader selects an online book to open it on the OPAC
 
 <a id="fr-03-03"></a>
 
@@ -748,10 +787,11 @@ Work items (L3):
 | Depends on | FR-04-10 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-03-BE` · BE · Job: create history entries from synced loan records (library card accounts only)
+- `FR-03-03-BE` · BE · M (8 h) · Job: create history entries from synced loan records (library card accounts only)
 
 <a id="fr-03-04"></a>
 
@@ -762,13 +802,14 @@ Work items (L3):
 | Criterion | WHEN a signed-in reader updates the reading status and progress of a book, the system SHALL check that the status is Reading or Finished and that the progress is between 0 and 100 percent, and SHALL save the updated information only if the check passes. |
 | Source trace | UC:UC-07; DFD L0: Reading history & preferences (ILF) |
 | Depends on | FR-03-01 |
-| Priority | Should |
+| Priority | Could (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-03-04-FE` · FE · Screen: status selector and progress input
-- `FR-03-04-BE` · BE · API: update status and progress of a history entry
+- `FR-03-04-FE` · FE · M (8 h) · Screen: status selector and progress input
+- `FR-03-04-BE` · BE · S (4 h) · API: update status and progress of a history entry
 
 <a id="fr-03-05"></a>
 
@@ -781,11 +822,12 @@ Work items (L3):
 | Depends on | FR-04-01 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-03-05-FE` · FE · Screen: reading preferences form
-- `FR-03-05-BE` · BE · API: save reading preferences
+- `FR-03-05-FE` · FE · M (8 h) · Screen: reading preferences form
+- `FR-03-05-BE` · BE · S (4 h) · API: save reading preferences
 
 <a id="fr-03-06"></a>
 
@@ -798,11 +840,12 @@ Work items (L3):
 | Depends on | FR-01-01; FR-04-01 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-03-06-FE` · FE · Screen: Save button on the book detail page
-- `FR-03-06-BE` · BE · API: add a book to the saved books list
+- `FR-03-06-FE` · FE · S (4 h) · Screen: Save button on the book detail page
+- `FR-03-06-BE` · BE · S (4 h) · API: add a book to the saved books list
 
 <a id="fr-03-07"></a>
 
@@ -815,11 +858,12 @@ Work items (L3):
 | Depends on | FR-03-06; FR-01-01 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-03-07-FE` · FE · Screen: saved books list with shelf locations
-- `FR-03-07-BE` · BE · API: list saved books joined with placement data
+- `FR-03-07-FE` · FE · M (8 h) · Screen: saved books list with shelf locations
+- `FR-03-07-BE` · BE · S (4 h) · API: list saved books joined with placement data
 
 <a id="fr-03-08"></a>
 
@@ -830,13 +874,14 @@ Work items (L3):
 | Criterion | WHEN a signed-in reader selects Remove on a saved book, the system SHALL delete the book from that reader's saved books list and refresh and display the updated list. |
 | Source trace | UC:UC-12 (extension: remove from list, team decision); DFD L0: Saved books list (ILF) |
 | Depends on | FR-03-07 |
-| Priority | Should (was Could, see [Priority changes](#priority-changes-w4)) |
+| Priority | Should (was Could, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-03-08-FE` · FE · Screen: Remove action on the saved books list
-- `FR-03-08-BE` · BE · API: remove a book from the saved books list
+- `FR-03-08-FE` · FE · S (4 h) · Screen: Remove action on the saved books list
+- `FR-03-08-BE` · BE · S (4 h) · API: remove a book from the saved books list
 
 <a id="fr-03-09"></a>
 
@@ -849,12 +894,13 @@ Work items (L3):
 | Depends on | FR-04-01; FR-04-09 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | EO |
 
 Work items (L3):
 
-- `FR-03-09-FE` · FE · Screen: chat window with book result cards
-- `FR-03-09-BE` · BE · API: handle chat message, query the catalogue, build the reply
-- `FR-03-09-INT` · INT · Call the AI service inside the Library Core System with the reader message and context
+- `FR-03-09-FE` · FE · M (8 h) · EARS vague · Screen: chat window with book result cards
+- `FR-03-09-BE` · BE · L (16 h) · EARS vague · API: handle chat message, query the catalogue, build the reply
+- `FR-03-09-INT` · INT · M (8 h) · EARS vague · hidden work: Yes · Call the AI service inside the Library Core System with the reader message and context
 
 <a id="fr-03-10"></a>
 
@@ -867,10 +913,11 @@ Work items (L3):
 | Depends on | FR-03-09 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-10-BE` · BE · Persist chat messages per reader
+- `FR-03-10-BE` · BE · S (4 h) · Persist chat messages per reader
 
 <a id="fr-03-11"></a>
 
@@ -883,11 +930,12 @@ Work items (L3):
 | Depends on | FR-03-01; FR-03-05; FR-03-10 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | EO |
 
 Work items (L3):
 
-- `FR-03-11-FE` · FE · Screen: recommendation list
-- `FR-03-11-BE` · BE · Recommendation logic using history, preferences and chat data
+- `FR-03-11-FE` · FE · M (8 h) · EARS vague · Screen: recommendation list
+- `FR-03-11-BE` · BE · L (16 h) · EARS vague · Recommendation logic using history, preferences and chat data
 
 <a id="fr-03-12"></a>
 
@@ -900,11 +948,12 @@ Work items (L3):
 | Depends on | FR-04-09 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-03-12-FE` · FE · Screen: access-format filter and results page (S-F03-01), linked from the OPAC catalogue and search results
-- `FR-03-12-BE` · BE · API: query books by access format
+- `FR-03-12-FE` · FE · S (4 h) · Screen: access-format filter and results page (S-F03-01), linked from the OPAC catalogue and search results
+- `FR-03-12-BE` · BE · S (4 h) · API: query books by access format
 
 <a id="fr-03-13"></a>
 
@@ -917,10 +966,11 @@ Work items (L3):
 | Depends on | FR-03-12 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-13-BE` · BE · Event hook: store the book ID and time of each online book opened from the results, without reader identity
+- `FR-03-13-BE` · BE · S (4 h) · Event hook: store the book ID and time of each online book opened from the results, without reader identity
 
 <a id="fr-03-14"></a>
 
@@ -931,13 +981,14 @@ Work items (L3):
 | Criterion | WHEN a reader opens a book detail page, the system SHALL list the access formats of the book (Physical, Online PDF). |
 | Source trace | UC:UC-03; DFD L0: Book catalogue (EIF) |
 | Depends on | FR-04-09 |
-| Priority | Won't (was Should, see [Priority changes](#priority-changes-w4)) |
+| Priority | Won't (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-03-14-FE` · FE · Screen: access format list on the book detail page
-- `FR-03-14-BE` · BE · API: include access formats in book responses
+- `FR-03-14-FE` · FE · S (4 h) · Screen: access format list on the book detail page
+- `FR-03-14-BE` · BE · S (4 h) · API: include access formats in book responses
 
 <a id="fr-03-15"></a>
 
@@ -948,14 +999,15 @@ Work items (L3):
 | Criterion | WHEN a signed-in reader selects Download PDF on an online book, the system SHALL deliver the PDF file of that book. |
 | Source trace | UC:UC-03; DFD L0: Book catalogue (PDF files, EIF) |
 | Depends on | FR-04-01 |
-| Priority | Won't (was Must, see [Priority changes](#priority-changes-w4)) |
+| Priority | Won't (was Must, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | EQ |
 
 Work items (L3):
 
-- `FR-03-15-FE` · FE · Screen: Download PDF button with sign-in prompt
-- `FR-03-15-BE` · BE · API: check reader session and stream the PDF file
-- `FR-03-15-INT` · INT · Fetch the PDF file from the internal library system
+- `FR-03-15-FE` · FE · S (4 h) · Screen: Download PDF button with sign-in prompt
+- `FR-03-15-BE` · BE · M (8 h) · API: check reader session and stream the PDF file
+- `FR-03-15-INT` · INT · M (8 h) · hidden work: Yes · Fetch the PDF file from the internal library system
 
 <a id="fr-03-16"></a>
 
@@ -968,10 +1020,11 @@ Work items (L3):
 | Depends on | FR-03-09 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-16-BE` · BE · No-results reply with alternative search terms or subjects
+- `FR-03-16-BE` · BE · S (4 h) · No-results reply with alternative search terms or subjects
 
 <a id="fr-03-17"></a>
 
@@ -984,11 +1037,12 @@ Work items (L3):
 | Depends on | FR-03-09 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-17-FE` · FE · Notice: AI search temporarily unavailable, use the format filter
-- `FR-03-17-BE` · BE · Timeout and error handling for AI Service calls
+- `FR-03-17-FE` · FE · S (4 h) · Notice: AI search temporarily unavailable, use the format filter
+- `FR-03-17-BE` · BE · S (4 h) · Timeout and error handling for AI Service calls
 
 <a id="fr-03-18"></a>
 
@@ -1001,10 +1055,11 @@ Work items (L3):
 | Depends on | FR-03-09; FR-04-08 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-18-FE` · FE · Sign-in prompt on the chat screen, shown as the shared modal "Sign in to continue?" (M-F00-01)
+- `FR-03-18-FE` · FE · S (4 h) · Sign-in prompt on the chat screen, shown as the shared modal "Sign in to continue?" (M-F00-01)
 
 <a id="fr-03-19"></a>
 
@@ -1017,11 +1072,12 @@ Work items (L3):
 | Depends on | FR-03-11; FR-02-06 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-19-FE` · FE · Prompt to set reading preferences
-- `FR-03-19-BE` · BE · Fallback list of popular books by QR scan count
+- `FR-03-19-FE` · FE · S (4 h) · Prompt to set reading preferences
+- `FR-03-19-BE` · BE · M (8 h) · Fallback list of popular books by QR scan count
 
 <a id="fr-03-20"></a>
 
@@ -1034,10 +1090,11 @@ Work items (L3):
 | Depends on | FR-03-11 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-20-BE` · BE · Add trending books from the same subject categories when fewer than three titles
+- `FR-03-20-BE` · BE · S (4 h) · Add trending books from the same subject categories when fewer than three titles
 
 <a id="fr-03-21"></a>
 
@@ -1050,10 +1107,11 @@ Work items (L3):
 | Depends on | FR-03-11; FR-04-08 |
 | Priority | Could |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-21-FE` · FE · Sign-in prompt on the recommendations screen, shown as the shared modal "Sign in to continue?" (M-F00-01)
+- `FR-03-21-FE` · FE · S (4 h) · Sign-in prompt on the recommendations screen, shown as the shared modal "Sign in to continue?" (M-F00-01)
 
 <a id="fr-03-22"></a>
 
@@ -1066,11 +1124,12 @@ Work items (L3):
 | Depends on | FR-03-04; FR-03-05 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-22-FE` · FE · Error message for rejected updates
-- `FR-03-22-BE` · BE · Validate status, progress and preferences and reject invalid updates
+- `FR-03-22-FE` · FE · S (4 h) · Error message for rejected updates
+- `FR-03-22-BE` · BE · S (4 h) · Validate status, progress and preferences and reject invalid updates
 
 <a id="fr-03-23"></a>
 
@@ -1083,10 +1142,11 @@ Work items (L3):
 | Depends on | FR-03-12 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-23-FE` · FE · Message: no books found, choose another format
+- `FR-03-23-FE` · FE · S (4 h) · Message: no books found, choose another format
 
 <a id="fr-03-24"></a>
 
@@ -1099,11 +1159,12 @@ Work items (L3):
 | Depends on | FR-03-06 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-24-FE` · FE · Message: book already saved
-- `FR-03-24-BE` · BE · Reject a book already in the saved books list
+- `FR-03-24-FE` · FE · S (4 h) · Message: book already saved
+- `FR-03-24-BE` · BE · S (4 h) · Reject a book already in the saved books list
 
 <a id="fr-03-25"></a>
 
@@ -1116,10 +1177,11 @@ Work items (L3):
 | Depends on | FR-03-07 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-25-FE` · FE · Empty state: no books saved yet
+- `FR-03-25-FE` · FE · S (4 h) · Empty state: no books saved yet
 
 <a id="fr-03-26"></a>
 
@@ -1132,11 +1194,12 @@ Work items (L3):
 | Depends on | FR-03-07; FR-04-09 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-03-26-FE` · FE · Saved-list item for a book no longer in the catalogue: title, MSG-18, no shelf location, remove only
-- `FR-03-26-BE` · BE · Return saved books that are no longer in the catalogue with that mark
+- `FR-03-26-FE` · FE · S (4 h) · Saved-list item for a book no longer in the catalogue: title, MSG-18, no shelf location, remove only
+- `FR-03-26-BE` · BE · S (4 h) · Return saved books that are no longer in the catalogue with that mark
 
 
 ## F-04 Platform, Access & Operations
@@ -1154,12 +1217,13 @@ Readers sign in (library card with email OTP), On-site Staff sign in with their 
 | Depends on | FR-04-04; FR-04-22 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-04-01-FE` · FE · Screen: card number and OTP entry, with error message
-- `FR-04-01-BE` · BE · API: check card, request OTP, verify OTP, create session, reject with error when card not found or OTP wrong or expired
-- `FR-04-01-INT` · INT · Look up the card number, its validity (expired or locked, D79) and declared email in the internal reader accounts
+- `FR-04-01-FE` · FE · M (8 h) · Screen: card number and OTP entry, with error message
+- `FR-04-01-BE` · BE · M (8 h) · API: check card, request OTP, verify OTP, create session, reject with error when card not found or OTP wrong or expired
+- `FR-04-01-INT` · INT · M (8 h) · hidden work: Yes · Look up the card number, its validity (expired or locked, D79) and declared email in the internal reader accounts
 
 <a id="fr-04-02"></a>
 
@@ -1170,13 +1234,14 @@ Work items (L3):
 | Criterion | WHEN a visitor submits an email address and the correct OTP, the system SHALL create an online account if none exists for that email and start a signed-in session. |
 | Source trace | UC:UC-11; DFD L0: Online reader accounts (ILF) |
 | Depends on | FR-04-04 |
-| Priority | Won't (was Must, see [Priority changes](#priority-changes-w4)) |
+| Priority | Won't (was Must, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-04-02-FE` · FE · Screen: email and OTP entry
-- `FR-04-02-BE` · BE · API: create account if new, verify OTP, create session
+- `FR-04-02-FE` · FE · S (4 h) · Screen: email and OTP entry
+- `FR-04-02-BE` · BE · M (8 h) · API: create account if new, verify OTP, create session
 
 <a id="fr-04-03"></a>
 
@@ -1187,14 +1252,15 @@ Work items (L3):
 | Criterion | WHEN a visitor completes the Google sign-in, the system SHALL create an online account if none exists for that Google account and start a signed-in session. |
 | Source trace | UC:UC-11; DFD L0: Online reader accounts (ILF) |
 | Depends on | – |
-| Priority | Won't (was Could, see [Priority changes](#priority-changes-w4)) |
+| Priority | Won't (was Could, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-04-03-FE` · FE · Screen: Continue with Google button
-- `FR-04-03-BE` · BE · API: verify Google token, create account if new, create session
-- `FR-04-03-INT` · INT · Integrate Google sign-in (OAuth 2.0)
+- `FR-04-03-FE` · FE · S (4 h) · Screen: Continue with Google button
+- `FR-04-03-BE` · BE · M (8 h) · API: verify Google token, create account if new, create session
+- `FR-04-03-INT` · INT · M (8 h) · hidden work: Yes · Integrate Google sign-in (OAuth 2.0)
 
 <a id="fr-04-04"></a>
 
@@ -1207,11 +1273,12 @@ Work items (L3):
 | Depends on | – |
 | Priority | Must |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-04-BE` · BE · OTP generation, expiry, single use and new-OTP request
-- `FR-04-04-INT` · INT · Integrate an email delivery service
+- `FR-04-04-BE` · BE · M (8 h) · OTP generation, expiry, single use and new-OTP request
+- `FR-04-04-INT` · INT · M (8 h) · Integrate an email delivery service
 
 <a id="fr-04-05"></a>
 
@@ -1222,13 +1289,14 @@ Work items (L3):
 | Criterion | WHEN a signed-in online account reader submits a valid library card number and the correct OTP sent to the email declared on that card, the system SHALL attach the card number to the profile of that reader. |
 | Source trace | UC:UC-11 (online part, cut in W4; W0 Table 3); DFD L0: Online reader accounts (ILF), Reader accounts (EIF) |
 | Depends on | FR-04-02 |
-| Priority | Won't (was Could, see [Priority changes](#priority-changes-w4)) |
+| Priority | Won't (was Could, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-04-05-FE` · FE · Screen: link library card form with OTP entry
-- `FR-04-05-BE` · BE · API: verify card OTP and attach card number to the profile
+- `FR-04-05-FE` · FE · S (4 h) · Screen: link library card form with OTP entry
+- `FR-04-05-BE` · BE · M (8 h) · API: verify card OTP and attach card number to the profile
 
 <a id="fr-04-06"></a>
 
@@ -1239,12 +1307,13 @@ Work items (L3):
 | Criterion | IF the library card already belongs to a profile that holds data, THEN the system SHALL reject the link request and display a message that merging profiles is not supported. |
 | Source trace | UC:UC-11 (online part, cut in W4); W0 Table 3 (merging two reader profiles is out of scope) |
 | Depends on | FR-04-05 |
-| Priority | Won't (was Could, see [Priority changes](#priority-changes-w4)) |
+| Priority | Won't (was Could, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-06-BE` · BE · Check: reject the link when the card profile already holds data
+- `FR-04-06-BE` · BE · S (4 h) · Check: reject the link when the card profile already holds data
 
 <a id="fr-04-07"></a>
 
@@ -1257,12 +1326,13 @@ Work items (L3):
 | Depends on | – |
 | Priority | Must |
 | Hidden work | No |
+| FP type | EI |
 
 Work items (L3):
 
-- `FR-04-07-FE` · FE · Screen: staff sign-in and staff page menu
-- `FR-04-07-BE` · BE · API: staff sign-in and staff session
-- `FR-04-07-INT` · INT · Verify staff credentials against the internal library accounts
+- `FR-04-07-FE` · FE · S (4 h) · Screen: staff sign-in and staff page menu
+- `FR-04-07-BE` · BE · M (8 h) · API: staff sign-in and staff session
+- `FR-04-07-INT` · INT · M (8 h) · hidden work: Yes · Verify staff credentials against the internal library accounts
 
 <a id="fr-04-08"></a>
 
@@ -1275,10 +1345,11 @@ Work items (L3):
 | Depends on | FR-04-01; FR-04-07 |
 | Priority | Must |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-08-BE` · BE · Session validation and role check (RBAC) middleware on protected endpoints
+- `FR-04-08-BE` · BE · M (8 h) · Session validation and role check (RBAC) middleware on protected endpoints
 
 <a id="fr-04-09"></a>
 
@@ -1291,10 +1362,11 @@ Work items (L3):
 | Depends on | – |
 | Priority | Must |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-09-INT` · INT · Scheduled import of catalogue, shelf codes, floors and rooms from the internal system
+- `FR-04-09-INT` · INT · L (16 h) · Scheduled import of catalogue, shelf codes, floors and rooms from the internal system
 
 <a id="fr-04-10"></a>
 
@@ -1307,10 +1379,11 @@ Work items (L3):
 | Depends on | – |
 | Priority | Must |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-10-INT` · INT · Scheduled import of loan records from the internal system
+- `FR-04-10-INT` · INT · M (8 h) · Scheduled import of loan records from the internal system
 
 <a id="fr-04-11"></a>
 
@@ -1323,10 +1396,11 @@ Work items (L3):
 | Depends on | FR-04-09; FR-04-10 |
 | Priority | Should |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-11-BE` · BE · Retry policy and last-good-data fallback for sync jobs
+- `FR-04-11-BE` · BE · M (8 h) · Retry policy and last-good-data fallback for sync jobs
 
 <a id="fr-04-12"></a>
 
@@ -1339,10 +1413,11 @@ Work items (L3):
 | Depends on | – |
 | Priority | Must |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-12-BE` · BE · Audit logging service and storage
+- `FR-04-12-BE` · BE · M (8 h) · Audit logging service and storage
 
 <a id="fr-04-13"></a>
 
@@ -1355,10 +1430,11 @@ Work items (L3):
 | Depends on | FR-04-14 |
 | Priority | Must |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-13-BE` · BE · CI/CD pipeline and environments (staging, production)
+- `FR-04-13-BE` · BE · L (16 h) · CI/CD pipeline and environments (staging, production)
 
 <a id="fr-04-14"></a>
 
@@ -1369,12 +1445,13 @@ Work items (L3):
 | Criterion | WHEN a change is pushed to the repository, the system SHALL run the automated unit and integration tests and report the result. |
 | Source trace | Derived: F-04 scope (deployment); hidden technical work |
 | Depends on | – |
-| Priority | Must (was Should, see [Priority changes](#priority-changes-w4)) |
+| Priority | Must (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-14-BE` · BE · Automated test suite for core flows and pipeline test stage
+- `FR-04-14-BE` · BE · L (16 h) · Automated test suite for core flows and pipeline test stage
 
 <a id="fr-04-15"></a>
 
@@ -1385,12 +1462,13 @@ Work items (L3):
 | Criterion | WHEN the system raises an unhandled error or a health check fails, the system SHALL record the error with its context and notify the project team. |
 | Source trace | Derived: F-04 scope (operations); hidden technical work |
 | Depends on | – |
-| Priority | Won't (was Should, see [Priority changes](#priority-changes-w4)) |
+| Priority | Won't (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-15-BE` · BE · Error tracking, health check and alert to the project team
+- `FR-04-15-BE` · BE · M (8 h) · Error tracking, health check and alert to the project team
 
 <a id="fr-04-16"></a>
 
@@ -1403,11 +1481,12 @@ Work items (L3):
 | Depends on | FR-04-04 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-16-FE` · FE · Message: code could not be sent, request a new OTP
-- `FR-04-16-BE` · BE · Detect OTP email send failure
+- `FR-04-16-FE` · FE · S (4 h) · Message: code could not be sent, request a new OTP
+- `FR-04-16-BE` · BE · S (4 h) · Detect OTP email send failure
 
 <a id="fr-04-17"></a>
 
@@ -1420,11 +1499,12 @@ Work items (L3):
 | Depends on | FR-04-04 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-17-FE` · FE · Message: incorrect code, enter it again
-- `FR-04-17-BE` · BE · Count incorrect OTP attempts and invalidate the OTP after 5
+- `FR-04-17-FE` · FE · S (4 h) · Message: incorrect code, enter it again
+- `FR-04-17-BE` · BE · S (4 h) · Count incorrect OTP attempts and invalidate the OTP after 5
 
 <a id="fr-04-18"></a>
 
@@ -1437,11 +1517,12 @@ Work items (L3):
 | Depends on | FR-04-07 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-18-FE` · FE · Message on the staff sign-in: sign-in rejected (wrong account or no staff role), try again
-- `FR-04-18-BE` · BE · Reject credentials the internal library accounts do not accept, or an account without the staff role
+- `FR-04-18-FE` · FE · S (4 h) · Message on the staff sign-in: sign-in rejected (wrong account or no staff role), try again
+- `FR-04-18-BE` · BE · S (4 h) · Reject credentials the internal library accounts do not accept, or an account without the staff role
 
 <a id="fr-04-19"></a>
 
@@ -1454,11 +1535,12 @@ Work items (L3):
 | Depends on | FR-04-17 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-19-FE` · FE · Message: incorrect code with the number of attempts left
-- `FR-04-19-BE` · BE · Return the number of attempts left with the incorrect-OTP response
+- `FR-04-19-FE` · FE · S (4 h) · Message: incorrect code with the number of attempts left
+- `FR-04-19-BE` · BE · S (4 h) · Return the number of attempts left with the incorrect-OTP response
 
 <a id="fr-04-20"></a>
 
@@ -1471,11 +1553,12 @@ Work items (L3):
 | Depends on | – |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-20-FE` · FE · Banner error (MSG-04 load, MSG-20 send) with Try again on every screen, keeping the data already shown and typed
-- `FR-04-20-BE` · BE · Standard error response for load and save failures on every API
+- `FR-04-20-FE` · FE · S (4 h) · Banner error (MSG-04 load, MSG-20 send) with Try again on every screen, keeping the data already shown and typed
+- `FR-04-20-BE` · BE · S (4 h) · hidden work: Yes · Standard error response for load and save failures on every API
 
 <a id="fr-04-21"></a>
 
@@ -1488,11 +1571,12 @@ Work items (L3):
 | Depends on | FR-04-07 |
 | Priority | Should |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-21-FE` · FE · Button "Đăng xuất" in the header of the staff page, QR label printing and reported reviews; open the staff sign-in after sign-out
-- `FR-04-21-BE` · BE · API: end the staff session; staff session stays valid with no time-out
+- `FR-04-21-FE` · FE · S (4 h) · Button "Đăng xuất" in the header of the staff page, QR label printing and reported reviews; open the staff sign-in after sign-out
+- `FR-04-21-BE` · BE · S (4 h) · API: end the staff session; staff session stays valid with no time-out
 
 <a id="fr-04-22"></a>
 
@@ -1505,11 +1589,12 @@ Work items (L3):
 | Depends on | FR-04-01 |
 | Priority | Must |
 | Hidden work | No |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-22-FE` · FE · Card rejection on the card entry screen shows MSG-17 (same message as card not found)
-- `FR-04-22-BE` · BE · Check card validity and declared email before an OTP is sent; reject with one error
+- `FR-04-22-FE` · FE · S (4 h) · Card rejection on the card entry screen shows MSG-17 (same message as card not found)
+- `FR-04-22-BE` · BE · S (4 h) · Check card validity and declared email before an OTP is sent; reject with one error
 
 <a id="fr-04-23"></a>
 
@@ -1522,47 +1607,9 @@ Work items (L3):
 | Depends on | FR-04-07; FR-04-08 |
 | Priority | Must |
 | Hidden work | Yes |
+| FP type | NC |
 
 Work items (L3):
 
-- `FR-04-23-BE` · BE · Check the staff role on every staff page request and staff action; end the session when the role is gone
-- `FR-04-23-INT` · INT · Live look-up of the staff account and role in the internal library accounts
-
-
-## Priority rules (W4)
-
-Every priority change names the rule it followed. Cut scope by lowering priority, never by lowering effort.
-
-| Rule | Meaning | Test question | Usual Kano category |
-|---|---|---|---|
-| R1 · Must | The release has no viable use without it | If it is absent on delivery day, is the release unusable? | Must-be — invisible when present, fatal when absent |
-| R2 · Should | Important, but a workaround exists | Painful to leave out, yet the solution still works? | One-dimensional — more of it, more satisfaction |
-| R3 · Could | Desirable, low impact if dropped | Would anyone notice within the first month? | Attractive — a delighter, never a Must |
-| R4 · Won't | Agreed as out of scope for this release | Did the client accept deferring it, and is it in W0 Table 3? | Indifferent — asked for, but nobody actually cares |
-
-## Priority changes (W4)
-
-| FR | Name | Initial | Rule | Kano | Effective | Justification |
-|---|---|---|---|---|---|---|
-| [FR-01-03](#fr-01-03) | Show a book's room on the map | Should | R3 Could | Attractive | Could | Workaround exists: readers still see floor, room and shelf code (FR-01-01) and can browse the map (FR-01-02); the deep link from a book to its highlighted room is a convenience. Nobody would miss it in the first month. |
-| [FR-02-06](#fr-02-06) | Count QR code scans | Should | R3 Could | Attractive | Could | No reader-facing impact: scan counts only feed analysis and AI training, and the AI features are already Could. Dropping it does not block QR access (FR-02-05) or label printing (FR-02-08). |
-| [FR-03-14](#fr-03-14) | View access formats of a book | Should | R4 Won't | Indifferent | Won't | Not rebuilt: for physical books the current OPAC already shows copies and shelf location, and for online books it already shows a download button. Readers still filter by format (FR-03-12). |
-| [FR-03-15](#fr-03-15) | Download the PDF of an online book | Must | R4 Won't | Indifferent | Won't | Not rebuilt: the current OPAC already has the PDF download function for online books. No PDF delivery, session check or PDF fetch from the internal system is built on this platform. |
-| [FR-04-02](#fr-04-02) | Register or sign in with email OTP | Must | R4 Won't | Indifferent | Won't | No online reader accounts in release 1: only library card holders sign in (FR-04-01), and online books need no account. |
-| [FR-04-03](#fr-04-03) | Sign in with Google | Could | R4 Won't | Indifferent | Won't | Follows the removal of online accounts: Google sign-in only created online accounts. |
-| [FR-04-05](#fr-04-05) | Link an online account to a library card | Could | R4 Won't | Indifferent | Won't | Nothing to link once online accounts are removed. |
-| [FR-04-06](#fr-04-06) | Reject linking when both profiles hold data | Could | R4 Won't | Indifferent | Won't | Only checked the link in FR-04-05, which is removed. |
-| [FR-04-14](#fr-04-14) | Run automated tests on every change | Should | R1 Must | Must-be | Must | Raised because FR-04-13 (Must) deploys only when the automated tests pass: without these tests the Must deployment cannot work. Effort unchanged; decided by Chi 23/11/2026 (D50). |
-| [FR-04-15](#fr-04-15) | Monitor errors and availability | Should | R4 Won't | Indifferent | Won't | Deferred to fit team capacity: error tracking, health check and alerts are done by hand in release 1. Revisit if the client asks for uptime reporting. |
-| [FR-03-08](#fr-03-08) | Remove a saved book | Could | R2 Should | One-dimensional | Should | Raised on 03/12/2026 (D85): without it a saved list can only grow, and the only action FR-03-26 (Should) offers for a withdrawn book is its removal. A workaround exists (the reader can ignore old entries), so it is not Must. |
-
-## Open questions (W5 §4)
-
-| # | Question | Blocking? | Feature | Default applied |
-|---|---|---|---|---|
-| 1 | Resolved 23/11/2026 (D42): the platform records the event when a reader selects an online book in its own results («Mở trên OPAC»); what the reader then reads or downloads on the existing OPAC is not seen. | No | F-03 | FR-03-02 and FR-03-13 record the selection, not the download (D42) |
-| 2 | Resolved 23/11/2026 (D47): the internal library system holds the access format (online, physical or both) of every book. | No | F-03 | FR-03-12 filters on the synced access format (D47) |
-| 3 | Resolved 23/11/2026 (D47): library staff tell the team when a room is added, renamed or removed. | No | F-01 | Library staff report room changes; FR-01-05 checks the codes after each sync (D47) |
-| 4 | Resolved 23/11/2026 (D47): library staff watch errors and availability after release; no uptime report is needed in release 1. | No | F-04 | Library staff check the system by hand in release 1 (D47) |
-| 5 | Resolved 03/12/2026 (D81): the anonymous read log needs no privacy notice, because it holds no reader identity; the product deletes no entries and the library applies its own record-keeping policy. | No | F-03 | FR-03-13 stores only the book ID and the time (D81) |
-| 6 | Resolved 23/11/2026 (D43): the 360 h team capacity covers Must + Should; the Could pool is optional. | No | All | Must + Should = 345.6 h, within 360 h (D43) |
+- `FR-04-23-BE` · BE · S (4 h) · Check the staff role on every staff page request and staff action; end the session when the role is gone
+- `FR-04-23-INT` · INT · S (4 h) · Live look-up of the staff account and role in the internal library accounts

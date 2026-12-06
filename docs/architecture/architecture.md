@@ -6,13 +6,13 @@ The Library Core System is a web-based add-on to the National Library of Vietnam
 |---|---|
 | Version | v1.6 · 03/12/2026 |
 | Status | Draft — aligned with D55–D59 and D60–D76; the CVCA and the six ADR files are synchronised |
-| Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case.md) |
-| Detailed requirements | [Function List](../function-list/fr-list.md); [Scope and data functions](../function-list/scope.md) |
-| Design basis | [Sequence diagrams](../use-case/sequence-index.md); [Decision index](../project/decision-index.md) |
+| Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
+| Detailed requirements | [Function List](../function-list/w1-function-list.md); [Scope and data functions](../function-list/w0-scope.md) |
+| Design basis | [Sequence diagrams](../use-case/use-case-diagram.md#5-sequence-diagrams); [Decision index](../project/decision-index.md) |
 
 ## 1. System requirements
 
-The system requirements (SyR) consolidate the in-scope features into system-level capabilities. The **From** column identifies stakeholders and StR IDs in [CVCA §4](../context/cvca.md#4-stakeholder-requirements); **Feature** uses [scope.md Table 2](../function-list/scope.md#table-2-feature-list). StR-22 and StR-23 are retired under [D58](../project/decision-index.md#group-decisions-22112026), and their IDs are not reused.
+The system requirements (SyR) consolidate the in-scope features into system-level capabilities. The **From** column identifies stakeholders and StR IDs in [CVCA §4](../context/cvca.md#4-stakeholder-requirements); **Feature** uses [w0-scope.md Table 2](../function-list/w0-scope.md#table-2-feature-list). StR-22 and StR-23 are retired under [D58](../project/decision-index.md#group-decisions-22112026), and their IDs are not reused.
 
 | ID | System requirement | From | Feature |
 |---|---|---|---|
@@ -31,7 +31,7 @@ The system requirements (SyR) consolidate the in-scope features into system-leve
 
 The source CVCA maps **StR-25** to the Ministry’s existing proposal/approval process. This is a **project-level constraint**, not a software system requirement: it does not add a Ministry user account, approval workflow, dashboard, or new integration. All non-retired application-facing StR-01–StR-21 and StR-24 have at least one SyR above. StR-22 and StR-23 are retired under D58. FR-04-13 and FR-04-14 remain valid delivery requirements without corresponding stakeholder requirements.
 
-The detailed and testable requirements are in [fr-list.md](../function-list/fr-list.md). The four features are F-01 Book Location & Library Map, F-02 Reviews & QR, F-03 Discovery, Reading History & Recommendation, and F-04 Platform, Access & Operations ([scope.md](../function-list/scope.md#table-2-feature-list)). A SyR does not change the priority or scope of its underlying FRs.
+The detailed and testable requirements are in [w1-function-list.md](../function-list/w1-function-list.md). The four features are F-01 Book Location & Library Map, F-02 Reviews & QR, F-03 Discovery, Reading History & Recommendation, and F-04 Platform, Access & Operations ([w0-scope.md](../function-list/w0-scope.md#table-2-feature-list)). A SyR does not change the priority or scope of its underlying FRs.
 
 ## 2. Functional design
 
@@ -145,7 +145,7 @@ Solid arrows show internal interactions and reader navigation to existing OPAC p
 | Keep audit records | Audit log | Data access |
 | Provide floor-plan representation | Digital floor-plan asset | Data access |
 
-All Lesson 8 screens belong to the Presentation layer. The data groups follow [scope.md](../function-list/scope.md#table-4-data-functions).
+All Lesson 8 screens belong to the Presentation layer. The data groups follow [w0-scope.md](../function-list/w0-scope.md#table-4-data-functions).
 
 ## 4. Decisions
 
@@ -231,7 +231,7 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 
 The following implementation choices are **not** established by the current analysis and must not be inferred from this diagram. The decisions are pending for DBIZ3 and should be recorded in [decision-index.md](../project/decision-index.md#pending-tasks) and, where appropriate, an ADR: programming language and framework, database products, hosting and CI/CD tools, AI model and hosting, email delivery mechanism without a separate external email-service component, and the technical method for reading Library Internal System data (export, file or interface).
 
-The [28/11 architecture assignment](../project/task-assignment-28-11.md) requires stakeholder and feature traces for each active SyR, allocation for each function, and links to the ADR files. This document meets those architecture requirements against the currently available [CVCA](../context/cvca.md), [scope](../function-list/scope.md) and six ADR files. The retired identifiers under D58 are not reused. Delivery FR-04-13 and FR-04-14 remain in section 7 without creating new SyRs for Web developers.
+The [28/11 architecture assignment](../project/task-assignment-28-11.md) requires stakeholder and feature traces for each active SyR, allocation for each function, and links to the ADR files. This document meets those architecture requirements against the currently available [CVCA](../context/cvca.md), [scope](../function-list/w0-scope.md) and six ADR files. The retired identifiers under D58 are not reused. Delivery FR-04-13 and FR-04-14 remain in section 7 without creating new SyRs for Web developers.
 
 ## Change log
 

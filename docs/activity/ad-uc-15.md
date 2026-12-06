@@ -84,7 +84,7 @@ Reading notes:
   its QR code and label-printed status, so AD-UC-10 `d5` generates no new code for it.
 - Room codes that do not match (`s5`) go to the sync log; there is no screen for them. Library staff check
   the log by hand (D47(c), D70).
-- This diagram closes Inputs check 3 and L8-20 (D48). UC-15 is drawn in [use-case.md](../use-case/use-case.md).
+- This diagram closes Inputs check 3 and L8-20 (D48). UC-15 is drawn in [use-case-diagram.md](../use-case/use-case-diagram.md).
 
 ## 2. Node trace
 

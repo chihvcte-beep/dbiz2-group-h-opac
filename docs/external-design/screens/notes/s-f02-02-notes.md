@@ -20,19 +20,24 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Hoa
 | 13 | Loading placeholder | Skeleton | Replaces book information and review content | MSG-05 |
 | 14 | Field validation feedback | Inline error | Shared review-panel text validation (empty or over 2,000 characters) | FR-02-01, FR-02-11 |
 | 15 | Retry action | Secondary button | “Thử lại” inside MSG-04 Banner | FR-04-20 |
-| 16 | Way out of the invalid-QR error | Text link | “Về OPAC” in the error Banner, shown only when the QR code is linked to no book; opens the existing OPAC main menu | D37 |
-| 17 | Page-level feedback | Banner | QR error “Không tìm thấy sách. …”, MSG-04 network error, or invalid review content; icon + text | FR-02-16, FR-04-20, FR-02-11 |
+| 16 | Way out of the invalid-QR error | Text link | “Về OPAC” in the error Banner, shown only when the QR code is linked to no book; opens the existing OPAC main menu | D37 |
+
+| 17 | Page-level feedback | Banner | QR error “Không tìm thấy sách. …”, MSG-20 send failure, or invalid review content; icon + text | FR-02-16, FR-04-20, FR-02-11 |
+| 19 | Sign-in link for review ownership | Text link | “Đăng nhập để sửa hoặc xoá đánh giá của bạn” (signed out only) | D88, FR-04-08 |
 
 ## States drawn
 | State | Image | What the user sees | FR |
 |---|---|---|---|
-| Default | [s-f02-02.png](../img/s-f02-02/s-f02-02.png) | Title-only header (no Back), book title, author, subjects, summary, OPAC link, shared review panel (no review IDs, no Report), first 10 reviews and Load more “Xem thêm đánh giá” (#10); numbered variant in [s-f02-02-numbered.png](../img/s-f02-02/s-f02-02-numbered.png) (#1–#10, re-exported 22/11/2026) | FR-02-05, FR-02-01, FR-02-02 |
-| Empty | [s-f02-02-empty.png](../img/s-f02-02/s-f02-02-empty.png) | Book found, no published reviews; empty state message (#11) with prompt to write first review while book information stays visible; no Load more | FR-02-15 |
-| Loading | [s-f02-02-loading.png](../img/s-f02-02/s-f02-02-loading.png) | Title-only header; Skeleton blocks (#13) replace book information and reviews | MSG-05 |
-| Error | [s-f02-02-error.png](../img/s-f02-02/s-f02-02-error.png) | Invalid QR: “Không tìm thấy sách.” with next-step guidance and the “Về OPAC” link in Banner (D37) | FR-02-16 |
-| Error-2 | [s-f02-02-error-2.png](../img/s-f02-02/s-f02-02-error-2.png) | MSG-04 network error with retry action (#15); page content preserved, including Load more (#10) | FR-04-20 |
-| Error-3 | [s-f02-02-error-3.png](../img/s-f02-02/s-f02-02-error-3.png) | Shared review-panel validation error (FR-02-11) with Banner and Inline error (#14); page content preserved, including Load more (#10) | FR-02-11, FR-02-01 |
-| Success | [s-f02-02-success.png](../img/s-f02-02/s-f02-02-success.png) | Review action confirmation Toast (#12) and full refreshed review list with Load more (#10) | FR-02-12 |
+| default | [s-f02-02-default.png](../img/s-f02-02/s-f02-02-default.png) · [s-f02-02-default-numbered.png](../img/s-f02-02/s-f02-02-default-numbered.png) | Default signed-in screen and review list | FR-02-01, FR-02-02 |
+| unauthenticated | [s-f02-02-unauthenticated.png](../img/s-f02-02/s-f02-02-unauthenticated.png) · [s-f02-02-unauthenticated-numbered.png](../img/s-f02-02/s-f02-02-unauthenticated-numbered.png) | Sign-in text link is shown; own-review edit/delete controls are hidden | D88, FR-04-08 |
+| editing | [s-f02-02-editing.png](../img/s-f02-02/s-f02-02-editing.png) · [s-f02-02-editing-numbered.png](../img/s-f02-02/s-f02-02-editing-numbered.png) | Existing review text is prefilled; “Lưu thay đổi” and “Huỷ” are shown | FR-02-03 |
+| empty | [s-f02-02-empty.png](../img/s-f02-02/s-f02-02-empty.png) · [s-f02-02-empty-numbered.png](../img/s-f02-02/s-f02-02-empty-numbered.png) | Book exists but has no published reviews | FR-02-15 |
+| loading | [s-f02-02-loading.png](../img/s-f02-02/s-f02-02-loading.png) · [s-f02-02-loading-numbered.png](../img/s-f02-02/s-f02-02-loading-numbered.png) | Skeleton placeholders | MSG-05 |
+| error | [s-f02-02-error.png](../img/s-f02-02/s-f02-02-error.png) · [s-f02-02-error-numbered.png](../img/s-f02-02/s-f02-02-error-numbered.png) | Inline validation under the review editor | FR-02-01, FR-02-11 |
+| error-2 | [s-f02-02-error-2.png](../img/s-f02-02/s-f02-02-error-2.png) · [s-f02-02-error-2-numbered.png](../img/s-f02-02/s-f02-02-error-2-numbered.png) | MSG-20 send/network failure; typed content is retained | D92, FR-04-20 |
+| error-3 | [s-f02-02-error-3.png](../img/s-f02-02/s-f02-02-error-3.png) · [s-f02-02-error-3-numbered.png](../img/s-f02-02/s-f02-02-error-3-numbered.png) | Informational duplicate-report Toast (S-F02-01); field validation state (S-F02-02) | D95, FR-02-21 |
+| error-5 | [s-f02-02-error-5.png](../img/s-f02-02/s-f02-02-error-5.png) · [s-f02-02-error-5-numbered.png](../img/s-f02-02/s-f02-02-error-5-numbered.png) | MSG-19 Banner: review was removed by the library | D90 |
+| success | [s-f02-02-success.png](../img/s-f02-02/s-f02-02-success.png) · [s-f02-02-success-numbered.png](../img/s-f02-02/s-f02-02-success-numbered.png) | Success Toast after a successful review action | D91, FR-02-12 |
 
 ## Actions and where they go
 | Element | User action | Goes to |

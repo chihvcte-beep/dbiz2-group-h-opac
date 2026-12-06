@@ -1,18 +1,18 @@
 # Wireframe notes: M-F02-04-01 Remove this review?
 
-Actor: On-site Staff · Frame: 1280px · UI conventions: v0.8 · Author: Hoa
+Actor: On-site Staff · Frame: 1280px · UI conventions: v0.16 · Author: Hoa
 
 ## Elements
 | # | Element | Component | Content / data source | FR |
 |---|---|---|---|---|
 | 1 | Removal confirmation dialog | Modal | “Gỡ đánh giá?” · Short text explaining the selected review will no longer be publicly displayed; the review text is not quoted, it stays visible behind the dimmed overlay (D22) | FR-02-10 |
-| 2 | Confirm removal | Destructive button | “Gỡ đánh giá”; trash icon before label | FR-02-10, FR-04-12 |
-| 3 | Cancel removal | Secondary button | “Huỷ”; leaves review public and report Open | FR-02-10 |
+| 2 | Cancel removal | Secondary button | “Huỷ”; leaves review public and report Open | FR-02-10 |
+| 3 | Confirm removal | Destructive button | “Gỡ đánh giá”; trash icon before label | FR-02-10, FR-04-12 |
 
 ## States drawn
 | State | Image | What the user sees | FR |
 |---|---|---|---|
-| Default | [m-f02-04-01.png](../img/m-f02-04-01/m-f02-04-01.png) | Confirmation modal over dimmed S-F02-04 parent showing selected review #91 and the header «Đăng xuất» button behind (D7); numbered variant in [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04-01-numbered.png) (#1–#3, re-exported 22/11/2026) | FR-02-10 |
+| Default | [m-f02-04-01.png](../img/m-f02-04-01/m-f02-04-01.png) | Confirmation modal over dimmed S-F02-04 parent showing selected review #91 and the header «Đăng xuất» button behind (D7); numbered variant in [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04-01-numbered.png) (#1–#3, re-exported 05/12/2026) | FR-02-10 |
 | Empty | Not applicable: confirmation modal has no list | — | — |
 | Loading | Not applicable: no modal-level loading state is specified | — | — |
 | Error | Not applicable: no modal-level error state is specified | — | — |
@@ -23,6 +23,13 @@ Actor: On-site Staff · Frame: 1280px · UI conventions: v0.8 · Author: Hoa
 |---|---|---|
 | Gỡ đánh giá | confirm | stays on S-F02-04; review removed from public display, report Upheld, audit entry written |
 | Huỷ | cancel | stays on S-F02-04; review stays public and remains in the open queue |
+
+## Keyboard and focus behavior
+
+- The staff dialog is 540px wide and centred horizontally and vertically over the dimmed S-F02-04 screen (ui-conventions §3 Modal; D97).
+- When the dialog opens, focus starts on «Huỷ» rather than the destructive «Gỡ đánh giá» action (D96).
+- Pressing Esc closes the dialog in the same way as «Huỷ»; the review remains public and the report stays Open (D96).
+- Focus stays within the modal until it closes, then returns to the control that opened it (ui-conventions §3 Modal).
 
 ## Open questions
 

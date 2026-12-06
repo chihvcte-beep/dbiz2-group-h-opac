@@ -1,6 +1,6 @@
 # Wireframe notes: M-F02-01-01 Delete your review?
 
-Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Hoa
+Actor: Reader · Frame: 360px · UI conventions: v0.16 · Author: Hoa
 
 ## Elements
 | # | Element | Component | Content / data source | FR |
@@ -23,6 +23,11 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Hoa
 |---|---|---|
 | Xoá đánh giá | confirm | stays on S-F02-01 or S-F02-02; review removed from public display and list refreshed |
 | Huỷ | cancel | stays on S-F02-01 or S-F02-02; review remains visible |
+
+## Keyboard and focus behavior
+
+- When the dialog opens, focus starts on «Huỷ» rather than the destructive «Xoá đánh giá» action (D96).
+- Pressing Esc closes the dialog in the same way as «Huỷ»; the review remains visible (D96).
 
 ## Open questions
 

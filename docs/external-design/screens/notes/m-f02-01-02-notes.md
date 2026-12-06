@@ -1,6 +1,6 @@
 # Wireframe notes: M-F02-01-02 Report this review?
 
-Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Hoa
+Actor: Reader · Frame: 360px · UI conventions: v0.16 · Author: Hoa
 
 ## Elements
 | # | Element | Component | Content / data source | FR |
@@ -23,6 +23,10 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Hoa
 |---|---|---|
 | Báo cáo đánh giá | confirm report | stays on S-F02-01; report saved and success feedback shown |
 | Huỷ | cancel | stays on S-F02-01; no report saved |
+
+## Keyboard behavior
+
+- Pressing Esc closes the dialog in the same way as «Huỷ»; no report is saved (ui-conventions §3 Modal).
 
 ## Open questions
 

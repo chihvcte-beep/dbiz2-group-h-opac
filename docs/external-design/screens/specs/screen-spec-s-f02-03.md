@@ -15,7 +15,7 @@
 | Author | Ha |
 | UI conventions | v0.16, 04/12/2026 |
 | Sequence diagram | [SD-UC-10](../../../use-case/sd-uc-10.md) |
-| Use case | UC-10, [use-case inventory](../../../use-case/use-case.md) |
+| Use case | UC-10, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
 ## 1. Purpose
 
@@ -542,7 +542,7 @@ Staff preview is 32px from the top, with internal scrolling and visible actions 
 | FR-04-12 | Print audit entry, written when staff choose «Đã in xong» (D32). |
 | FR-04-20 | Retain data and retry. |
 
-Trace: [UC-10](../../../use-case/use-case.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/fr-list.md).
+Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 ## 8. Responsive and accessibility notes
 

@@ -32,14 +32,17 @@ Visual styling, spacing, typography, and colour tokens follow [ui-conventions.md
 
 | State | Image |
 |---|---|
-| Default | [s-f02-01.png](../img/s-f02-01/s-f02-01.png) |
-| Empty | [s-f02-01-empty.png](../img/s-f02-01/s-f02-01-empty.png) |
-| Loading | [s-f02-01-loading.png](../img/s-f02-01/s-f02-01-loading.png) |
-| Error (field validation) | [s-f02-01-error.png](../img/s-f02-01/s-f02-01-error.png) |
-| Error-2 (network / load failure) | [s-f02-01-error-2.png](../img/s-f02-01/s-f02-01-error-2.png) |
-| Error-3 (duplicate report / non-owner action) | [s-f02-01-error-3.png](../img/s-f02-01/s-f02-01-error-3.png) |
-| Error-4 (report on the reader's own review, D39) | [s-f02-01-error-4.png](../img/s-f02-01/s-f02-01-error-4.png) |
-| Success | [s-f02-01-success.png](../img/s-f02-01/s-f02-01-success.png) |
+| Default | [s-f02-01-default.png](../img/s-f02-01/s-f02-01-default.png) · [s-f02-01-default-numbered.png](../img/s-f02-01/s-f02-01-default-numbered.png) |
+| Unauthenticated | [s-f02-01-unauthenticated.png](../img/s-f02-01/s-f02-01-unauthenticated.png) · [s-f02-01-unauthenticated-numbered.png](../img/s-f02-01/s-f02-01-unauthenticated-numbered.png) |
+| Editing | [s-f02-01-editing.png](../img/s-f02-01/s-f02-01-editing.png) · [s-f02-01-editing-numbered.png](../img/s-f02-01/s-f02-01-editing-numbered.png) |
+| Empty | [s-f02-01-empty.png](../img/s-f02-01/s-f02-01-empty.png) · [s-f02-01-empty-numbered.png](../img/s-f02-01/s-f02-01-empty-numbered.png) |
+| Empty-book (MSG-16) | [s-f02-01-empty-book.png](../img/s-f02-01/s-f02-01-empty-book.png) · [s-f02-01-empty-book-numbered.png](../img/s-f02-01/s-f02-01-empty-book-numbered.png) |
+| Loading | [s-f02-01-loading.png](../img/s-f02-01/s-f02-01-loading.png) · [s-f02-01-loading-numbered.png](../img/s-f02-01/s-f02-01-loading-numbered.png) |
+| Error (field validation) | [s-f02-01-error.png](../img/s-f02-01/s-f02-01-error.png) · [s-f02-01-error-numbered.png](../img/s-f02-01/s-f02-01-error-numbered.png) |
+| Error-2 (network) | [s-f02-01-error-2.png](../img/s-f02-01/s-f02-01-error-2.png) · [s-f02-01-error-2-numbered.png](../img/s-f02-01/s-f02-01-error-2-numbered.png) |
+| Error-3 (duplicate report) | [s-f02-01-error-3.png](../img/s-f02-01/s-f02-01-error-3.png) · [s-f02-01-error-3-numbered.png](../img/s-f02-01/s-f02-01-error-3-numbered.png) |
+| Error-5 (review removed by library) | [s-f02-01-error-5.png](../img/s-f02-01/s-f02-01-error-5.png) · [s-f02-01-error-5-numbered.png](../img/s-f02-01/s-f02-01-error-5-numbered.png) |
+| Success | [s-f02-01-success.png](../img/s-f02-01/s-f02-01-success.png) · [s-f02-01-success-numbered.png](../img/s-f02-01/s-f02-01-success-numbered.png) |
 
 ### Modal M-F02-01-01 Delete your review?
 
@@ -53,7 +56,7 @@ Rendered centred over `S-F02-01` (and reused over `S-F02-02`) dimmed by `colour/
 
 Rendered centred over `S-F02-01` dimmed by `colour/overlay`.
 
-**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f02-01-empty-numbered](../img/s-f02-01/s-f02-01-empty-numbered.png) · [s-f02-01-empty](../img/s-f02-01/s-f02-01-empty.png) · [s-f02-01-error-2-numbered](../img/s-f02-01/s-f02-01-error-2-numbered.png) · [s-f02-01-error-2](../img/s-f02-01/s-f02-01-error-2.png) · [s-f02-01-error-3-numbered](../img/s-f02-01/s-f02-01-error-3-numbered.png) · [s-f02-01-error-3](../img/s-f02-01/s-f02-01-error-3.png) · [s-f02-01-error-4-numbered](../img/s-f02-01/s-f02-01-error-4-numbered.png) · [s-f02-01-error-4](../img/s-f02-01/s-f02-01-error-4.png) · [s-f02-01-error-numbered](../img/s-f02-01/s-f02-01-error-numbered.png) · [s-f02-01-error](../img/s-f02-01/s-f02-01-error.png) · [s-f02-01-loading-numbered](../img/s-f02-01/s-f02-01-loading-numbered.png) · [s-f02-01-loading](../img/s-f02-01/s-f02-01-loading.png) · [s-f02-01-numbered](../img/s-f02-01/s-f02-01-numbered.png) · [s-f02-01-states](../img/s-f02-01/s-f02-01-states.png) · [s-f02-01-success-numbered](../img/s-f02-01/s-f02-01-success-numbered.png) · [s-f02-01-success](../img/s-f02-01/s-f02-01-success.png) · [s-f02-01](../img/s-f02-01/s-f02-01.png) · [m-f02-01-01-numbered](../img/m-f02-01-01/m-f02-01-01-numbered.png) · [m-f02-01-01-states](../img/m-f02-01-01/m-f02-01-01-states.png) · [m-f02-01-01](../img/m-f02-01-01/m-f02-01-01.png) · [m-f02-01-02-numbered](../img/m-f02-01-02/m-f02-01-02-numbered.png) · [m-f02-01-02-states](../img/m-f02-01-02/m-f02-01-02-states.png) · [m-f02-01-02](../img/m-f02-01-02/m-f02-01-02.png)
+**All images (exported from the HTML source; 1080px wide at 3x):** [s-f02-01-default-numbered](../img/s-f02-01/s-f02-01-default-numbered.png) · [s-f02-01-default](../img/s-f02-01/s-f02-01-default.png) · [s-f02-01-editing-numbered](../img/s-f02-01/s-f02-01-editing-numbered.png) · [s-f02-01-editing](../img/s-f02-01/s-f02-01-editing.png) · [s-f02-01-empty-book-numbered](../img/s-f02-01/s-f02-01-empty-book-numbered.png) · [s-f02-01-empty-book](../img/s-f02-01/s-f02-01-empty-book.png) · [s-f02-01-empty-numbered](../img/s-f02-01/s-f02-01-empty-numbered.png) · [s-f02-01-empty](../img/s-f02-01/s-f02-01-empty.png) · [s-f02-01-error-2-numbered](../img/s-f02-01/s-f02-01-error-2-numbered.png) · [s-f02-01-error-2](../img/s-f02-01/s-f02-01-error-2.png) · [s-f02-01-error-3-numbered](../img/s-f02-01/s-f02-01-error-3-numbered.png) · [s-f02-01-error-3](../img/s-f02-01/s-f02-01-error-3.png) · [s-f02-01-error-4-numbered](../img/s-f02-01/s-f02-01-error-4-numbered.png) · [s-f02-01-error-4](../img/s-f02-01/s-f02-01-error-4.png) · [s-f02-01-error-5-numbered](../img/s-f02-01/s-f02-01-error-5-numbered.png) · [s-f02-01-error-5](../img/s-f02-01/s-f02-01-error-5.png) · [s-f02-01-error-numbered](../img/s-f02-01/s-f02-01-error-numbered.png) · [s-f02-01-error](../img/s-f02-01/s-f02-01-error.png) · [s-f02-01-loading-numbered](../img/s-f02-01/s-f02-01-loading-numbered.png) · [s-f02-01-loading](../img/s-f02-01/s-f02-01-loading.png) · [s-f02-01-numbered](../img/s-f02-01/s-f02-01-numbered.png) · [s-f02-01-states](../img/s-f02-01/s-f02-01-states.png) · [s-f02-01-success-numbered](../img/s-f02-01/s-f02-01-success-numbered.png) · [s-f02-01-success](../img/s-f02-01/s-f02-01-success.png) · [s-f02-01-unauthenticated-numbered](../img/s-f02-01/s-f02-01-unauthenticated-numbered.png) · [s-f02-01-unauthenticated](../img/s-f02-01/s-f02-01-unauthenticated.png) · [s-f02-01](../img/s-f02-01/s-f02-01.png)
 
 ## 3. Element inventory
 
@@ -74,6 +77,7 @@ Rendered centred over `S-F02-01` dimmed by `colour/overlay`.
 | 13 | Success confirmation | Toast | “Đã đăng đánh giá.” / “Đã cập nhật đánh giá.” / “Đã xoá đánh giá.” / “Đã gửi báo cáo.” (`FR-02-12`, `FR-02-09`) | No | none |
 | 14 | Loading placeholder | Skeleton | Placeholder blocks matching the layout of `#2` Book context, `#3–#6` review form, and `#7–#8` review list (`MSG-05`) | No | none |
 | 15 | Retry action | Secondary button | “Thử lại” inside the `MSG-04` error Banner (`FR-04-20`) | No | none |
+| 16 | Sign-in link for review ownership | Text link | “Đăng nhập để sửa hoặc xoá đánh giá của bạn”; shown only while signed out; opens `M-F00-01` and returns to this book page after OTP sign-in (`D88`, `FR-04-08`). | No | none |
 
 ### 3.1 Modal M-F02-01-01 Delete your review?
 
