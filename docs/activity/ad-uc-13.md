@@ -7,7 +7,7 @@
 | Feature | F-02 Reviews & QR |
 | Primary actor | On-site Staff |
 | Lanes | On-site Staff · Library Core System |
-| Inputs (L3-L5) | Context Diagram (On-site Staff flows "Reported reviews", "Remove review", "Staff sign-in"; Library Internal System flow "Staff accounts") · Use Case Diagram (UC-13) · Sequence: [SD-UC-13](../use-case/sd-uc-13.md) · W0 Table 1 (staff login), Table 4 (Book review, ILF) · W1 rows FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21 (D7) (FR-04-05 and FR-04-06 are not part of UC-13: AD-UC-13 Q3) |
+| Inputs (L3-L5) | Context Diagram (On-site Staff flows "Reported reviews", "Remove review", "Staff sign-in"; Library Internal System flow "Staff accounts") · Use Case Diagram (UC-13) · Sequence: [SD-UC-13](../use-case/sd-uc-13.md) · W0 Table 1 (staff login), Table 4 (Book review, ILF) · W1 rows FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21 (D7), FR-04-23 (D84) (FR-04-05 and FR-04-06 are not part of UC-13: AD-UC-13 Q3) |
 | Trigger | On-site Staff open the staff page to handle the reported reviews |
 | Preconditions | Staff have an internal library account (FR-04-07). Readers have reported reviews through UC-14. |
 | Success end state | Every reported review the staff handled is either removed from public display (with an audit entry) or kept public with its report dismissed; staff stop when they choose. |
@@ -228,5 +228,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-13).
 | v1.6 (D77): `s4` reworded, test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.7 (D84): `s0`, `s1` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.8 (D84): `d0` third guard [Internal system does not answer] → `s13` → `stop5` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a4`, `a6` named buttons ("Choose Remove", "Choose Sign out"). Fixed per D117 in v1.9: reworded with business verbs, with the screen list and SD-UC-13 | AI assistant | 06/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a4`, `a6` named buttons ("Choose Remove", "Choose Sign out"). Fixed per D117 in v1.9: reworded with business verbs, with the screen list and SD-UC-13; also fixed: the header input list now names FR-04-23, cited by `s0` and `s13` | AI assistant | 06/12/2026 |
 | v1.9 (D117): `a4`, `a6` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |

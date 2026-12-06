@@ -7,7 +7,7 @@
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Primary actor | Reader |
 | Lanes | Reader · Library Core System (the AI Service step sits inside this lane) |
-| Inputs (L3-L5) | Context Diagram (Reader flows "Chatbot questions", "Recommendations & chatbot answers"; system function "AI chatbot & recommendations") · Use Case Diagram (UC-08, includes Sign in UC-11) · Sequence: [SD-UC-08](../use-case/sd-uc-08.md) · W0 Table 1 (login required), Table 4 (Chatbot conversations, ILF) · W1 rows FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08 |
+| Inputs (L3-L5) | Context Diagram (Reader flows "Chatbot questions", "Recommendations & chatbot answers"; system function "AI chatbot & recommendations") · Use Case Diagram (UC-08, includes Sign in UC-11) · Sequence: [SD-UC-08](../use-case/sd-uc-08.md) · W0 Table 1 (login required), Table 4 (Chatbot conversations, ILF) · W1 rows FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20 (D74, D92) |
 | Trigger | The reader sends an inquiry message to the chatbot |
 | Preconditions | The reader may not be signed in yet: the flow checks the session and prompts sign-in with a library card (FR-03-18). |
 | Success end state | Each message got a reply: book result cards, or a no-results message with other search terms. The reader message and the chatbot reply are saved in that reader's conversation history (FR-03-10). |
@@ -198,5 +198,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-08).
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.4: `r2` and `stop5` added for an online book; the new action cites one FR | Pass (checked by script) | AI assistant | 2026-11-23 |
 | v1.5 (D74, D92): decision `dN` and action `s8` added; `dN` has guards on both flows; `s8` joins `m2` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks | AI assistant | 06/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks; also fixed: the header input list now names FR-04-20, cited by `dN` and `s8` | AI assistant | 06/12/2026 |
 | v1.6 (D117 scan): `r2`, `s4`, `s6` and the guards of `d4` no longer name components ("result card", "format filter"); node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |
