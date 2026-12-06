@@ -21,7 +21,7 @@ Priority: W0 Table 1 has no priority column, so the column below shows the effec
 of the use case's main FR.
 
 Business rules: the business rules BR-01 … BR-20 are listed in
-[scope.md](../function-list/scope.md#business-rules). Each AD file names the rule in words and cites the FR that
+[w0-scope.md](../function-list/w0-scope.md#business-rules). Each AD file names the rule in words and cites the FR that
 states it.
 
 | Use case | Name | Feature | Priority | Activity diagram | Status | Reason if not needed |
@@ -61,8 +61,42 @@ Object state lists collected from all diagrams (copy into the data model in DBIZ
 | QR code | Generated, Label printed |
 | Chatbot message | Saved |
 
+## Drawing rules
+
+Rules for the text of every activity diagram (D117, chosen by Chi on 06/12/2026; see
+[decision-index.md](../project/decision-index.md)):
+
+1. Action and decision text uses business verbs: what the actor or the system does or asks for, for example
+   "Ask to print labels for the selected books", "Ask to end the staff session", "Ask to report a review". It never
+   describes a click on a control ("Choose Print labels", "Select Save", "Choose Sign out").
+2. An on-screen label may appear only inside «», in Vietnamese exactly as on the screen, for example
+   "Confirm that the sheet was printed («Đã in xong»)".
+3. Screen IDs (S-…, M-…) and component names (button, Toast, filter, link, card, modal, preview …) never appear in
+   node text or in guards. Section 5 "Screens touched" of each activity diagram is the only place that maps nodes to
+   screens and components.
+4. A reworded node keeps its node ID. The screen list ([screen-list.md](../external-design/screen-list.md)) and the
+   sequence diagrams that quote the node change in the same commit.
+
 ## Exit ticket (one per team)
 
+**Draft by Claude, to be confirmed by Chi** (06/12/2026). The decisions cited are in
+[decision-index.md](../project/decision-index.md#group-decisions-03122026).
+
 1. Which use case surprised you most when you drew it, and why?
+   - Draft answer: **UC-04 Write, edit and delete own book reviews.** It looked like three simple form actions,
+     but AD-UC-04 needed 11 decisions. Drawing it showed that a signed-out author had no way to edit or delete
+     their own review, because «Sửa» and «Xoá đánh giá» show only after sign-in (D65); the Text link «Đăng nhập
+     để sửa hoặc xoá đánh giá của bạn» fixed it (D88). It also showed what happens to open reports when the
+     author edits the review (D77) and which message an author gets for a review staff removed (MSG-19, D90).
 2. One FR you added, changed or questioned because of a diagram.
+   - Draft answer: **FR-02-21 Reject a duplicate report, changed by D86.** The decision `d2` of AD-UC-14 asked
+     "Has the reader already reported this review?". Once AD-UC-04 let an author edit a reported review (D77),
+     that guard would block a fair report of the new text. FR-02-21 now rejects a second report only while the
+     review is unchanged since that reader's last report, and `d2` reads "since it was last edited".
 3. One open question you will take to your client.
+   - Draft answer: the project has no open question left, so this is the last one the team took to the client,
+     with its answer: **"When the library withdraws a book, what happens to saved lists, reading history,
+     reviews and its QR code?"** (raised while drawing AD-UC-15, AD-UC-12 and AD-UC-06). Answer, **D78**: the daily sync marks the
+     book "no longer in the catalogue" and keeps its history, reviews and saved entries; the saved list shows
+     MSG-18 instead of a shelf location and offers only «Bỏ khỏi danh sách» (FR-03-26); its QR code opens the
+     "book cannot be found" page (FR-02-16); it leaves the QR label list (FR-02-23).

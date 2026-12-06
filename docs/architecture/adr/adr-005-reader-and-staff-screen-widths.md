@@ -13,7 +13,7 @@ Readers primarily use the Reader interface on phone-sized screens, while On-site
 
 Reader screens are designed and supported at 360px; narrower widths are not supported. Staff screens are designed and supported at 1280px; narrower widths are not supported. Do not apply the superseded narrower-width behavior from D8.
 
-**Decision sources:** [decision-index.md, D44 and D45](../../project/decision-index.md#group-decisions-22112026), which supersede the corresponding parts of D8. The architecture mapping is in [system-architecture.md](../system-architecture.md), §7.
+**Decision sources:** [decision-index.md, D44 and D45](../../project/decision-index.md#group-decisions-22112026), which supersede the corresponding parts of D8. The architecture mapping is in [architecture.md](../architecture.md), §7.
 
 ## Consequences
 

@@ -73,7 +73,7 @@ swimlane-beta TB
     d9{"Does the review have open reports?"}
     s10("Keep its open reports open and mark the review<br/>as edited after it was reported (FR-02-03)")
     m4{" "}
-    d7{"Is it the reader's own review?"}
+    d7{"Is it the reader's own,<br/>still published review?"}
     s6("Remove the review from public display<br/>and close its open reports (FR-02-04)")
     me{" "}
     s7("Reject the action and show an error message (FR-02-11)")
@@ -148,7 +148,8 @@ Reading notes:
   reports close (D73).
 - v1.4 (D77): `d9` / `s10` keep the open reports of an edited review and mark it «Đã sửa» for staff
   (S-F02-04); staff then judge the current text (AD-UC-13). `d4` also rejects an edit of a review that was
-  removed: it is hidden from its author too (FR-02-13), so the edit can only arrive from an old page.
+  removed: it is hidden from its author too (FR-02-13), so the edit can only arrive from an old page. `d7` rejects a
+  delete of such a review in the same way, with MSG-19 (FR-02-11, D90).
 
 ## 2. Node trace
 
@@ -162,8 +163,8 @@ Reading notes:
 | c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F02-01 / S-F02-02, the action is not done and is not asked again (D64) | FR-04-01 |
 | d2 | Decision (Reader) | Which action? | FR-02-01, FR-02-03, FR-02-04 |
-| r8 | Action (Reader) | Ask to sign in to edit or delete own review (Text link, D88) | FR-04-08 |
-| d10 | Decision (Reader) | Sign in now? (M-F00-01) | FR-04-08 |
+| r8 | Action (Reader) | Ask to sign in to edit or delete own review (D88) | FR-04-08 |
+| d10 | Decision (Reader) | Sign in now? | FR-04-08 |
 | c2 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
 | s11 | Action | Show «Sửa» and «Xoá đánh giá» on the reader's own review | FR-02-03 |
 | d8 | Decision | Which action was requested? | FR-02-01, FR-02-03, FR-02-04 |
@@ -183,7 +184,7 @@ Reading notes:
 | r4 | Action (Reader) | Choose own review to delete | FR-02-04 |
 | d6 | Decision (Reader) | Confirm the deletion? | FR-02-04 |
 | r5 | Action (Reader) | Cancel the deletion | FR-02-04 |
-| d7 | Decision | Is it the reader's own review? | FR-02-04, FR-02-11 |
+| d7 | Decision | Is it the reader's own, still published review? | FR-02-04, FR-02-11 |
 | s6 | Action | Remove the review from public display and close its open reports | FR-02-04 |
 | s9 | Action | Show the reviewer as the full name or «Bạn đọc ẩn danh» | FR-02-22 |
 | s7 | Action | Reject the action and show an error message | FR-02-11 |
@@ -213,6 +214,7 @@ Reading notes:
 | d8 [Delete] → d6 [No] | the reader owns review #88 | they choose Delete and then Cancel | review #88 stays public; the activity ends |
 | d6 [Yes] → d7 [Yes] | the reader owns review #88 | they choose Delete and confirm | review #88 is no longer shown publicly and any open report on it closes (D73); a confirmation and the updated list are shown |
 | d7 [No] | review #91 belongs to another reader | the reader sends a confirmed delete for #91 | review #91 stays public and an error message is shown |
+| d7 [No] (removed) | the reader's review #88 was removed by staff while their old page stayed open | they send a confirmed delete for #88 | nothing changes and MSG-19 «Đánh giá này đã bị thư viện gỡ nên bạn không sửa hoặc xoá được nữa.» is shown (D90) |
 
 ## 4. Object states used
 
@@ -258,4 +260,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-04).
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.4: decision `d9`, action `s10`, merge `m4` added (D77); `s6` and `d4` reworded (D73, D77); `d9` has guards on both flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.5: branch `[Sign in to edit or delete]` (`r8`, `d10`, `c2`, `s11`, merge `mD`) added (D88); MSG-19 for a removed review at `d4` / `d7` (D90); guards on all new flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 2 findings fixed: `d7` now also rejects the delete of a removed review (MSG-19, D90); screen and component names taken out of the trace of `r8` and `d10` | AI assistant | 06/12/2026 |

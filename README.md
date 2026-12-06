@@ -1,204 +1,275 @@
-# Group H Library Core System
+# Group H Library Core System: design package (DBIZ2)
 
-Analysis and design documents of **Group H, course DBIZ2**. The product is an add-on to the library's existing
-catalogue system (OPAC, [opac.nlv.gov.vn](https://opac.nlv.gov.vn)). It helps readers find the right shelf, browse a
-map of the library, read and write book reviews, scan a QR code on a physical book and get book recommendations.
+> Analysis and design documents of Group H, DBIZ2 Digital Business Project II. The product is not built yet.
 
-This repository holds documents only, no product code. The screens are mockups drawn in HTML and exported to PNG
-(D67), the input for the build in DBIZ3.
+The **Group H Library Core System** is an add-on to the existing OPAC catalogue of the National Library of Vietnam
+([opac.nlv.gov.vn](https://opac.nlv.gov.vn)). Readers find the exact shelf of a book, browse a map of the library,
+read and write book reviews, scan the QR label of a physical book, keep a reading history and a saved list, and get
+AI search and recommendations. On-site Staff print the QR labels and remove reviews that break the rules. Catalogue,
+shelf placement, loans and accounts stay in the Library Internal System; the product only reads them.
 
-## Status
+This repository holds the **design package only**: requirements, analysis and external design, written in DBIZ2.
+There is no code. The screens are HTML mockups exported to PNG. In DBIZ3 the team and its AI coding agent build the
+product from these files.
 
-Updated 03/12/2026 (decisions D60–D76).
+**This README is written for two readers.** People start at section 8 (reading order). AI agents read sections 1 to 7
+before any task and follow them.
 
-| Item | Count | Status |
+---
+
+## 1. Rules for AI agents
+
+The full rules are in [AGENTS.md](AGENTS.md); [CLAUDE.md](CLAUDE.md) loads them for Claude Code. Read AGENTS.md before
+any task. In short:
+
+1. The files are the source of truth, not your general knowledge. A fact that is not in this repository is not
+   decided: ask, do not guess.
+2. Every fact has one owning file (section 3). Refer to it by ID (section 4); never retell it and never invent an ID.
+3. Build only what [W1](docs/function-list/w1-function-list.md) lists; the priority that counts is the effective
+   priority in [W4](docs/function-list/w4-priorities.md). Nothing in W0 Table 3 (Won't have) is built.
+4. **Group rule:** never read `docs/archive/`; do not read [W2](docs/function-list/w2-cost.md),
+   [W5](docs/function-list/w5-handover.md) or [W6](docs/function-list/w6-cash-flow.md) unless the user asks for cost,
+   effort, capacity or cash-flow work in so many words (D110). W4 may be read.
+5. A changed decision needs a new row in [decision-index.md](docs/project/decision-index.md). Report what you changed
+   and what you could not check, file by file.
+
+## 2. Repository map
+
+Each lesson writes into its own folder, as in the teacher's LabDesk example.
+
+```text
+README.md                    this file
+AGENTS.md                    rules for AI agents
+CLAUDE.md                    one line, @AGENTS.md, so Claude Code loads the rules
+.claude/settings.json        blocks AI reads of W2, W5, W6 and docs/archive/
+.github/CODEOWNERS           only the repository owner approves pull requests
+docs/
+  project/                   Lessons 1-2   project-brief.md, decision-index.md, ai-log.md
+  context/                   Lesson 3      cvca.md, context-diagram.md
+  use-case/                  Lesson 4      use-case-diagram.md (section 5: index of the sequence
+                                           diagrams), sd-uc-<nn>.md
+  architecture/              Lesson 4      architecture.md, adr/adr-<nnn>-<title>.md
+  function-list/             Lessons 5-6   w0-scope.md, w1-function-list.md, w2-cost.md,
+                                           w4-priorities.md, w5-handover.md, w6-cash-flow.md
+  activity/                  Lesson 7      activity-index.md, ad-uc-<nn>.md
+  external-design/           Lesson 8      usage-flow.md, screen-list.md, screen-transition.md,
+                                           ui-conventions.md
+    screens/
+      specs/                 Lesson 8      screen-spec-<screen-id>.md (a modal is specified in the
+                                           spec of its parent screen)
+      notes/                 Lesson 8      <screen-id>-notes.md, for every screen and modal
+      src/                   Lesson 8      <screen-id>.html (mockup source), ui-tokens.css,
+                                           ui-template.html, ui-components.html, covers/, qr-sample.svg
+      img/                   Lesson 8      <screen-id>/<screen-id>.png, <screen-id>-numbered.png,
+                                           <screen-id>-<state>.png, <screen-id>-states.png;
+                                           brand/ (client logo), ui-components.png
+```
+
+Folders: [docs/project/](docs/project/), [docs/context/](docs/context/), [docs/use-case/](docs/use-case/),
+[docs/architecture/](docs/architecture/) with [adr/](docs/architecture/adr/),
+[docs/function-list/](docs/function-list/), [docs/activity/](docs/activity/),
+[docs/external-design/](docs/external-design/) with [screens/specs/](docs/external-design/screens/specs/),
+[screens/notes/](docs/external-design/screens/notes/), [screens/src/](docs/external-design/screens/src/) and
+[screens/img/](docs/external-design/screens/img/). Settings: [.claude/settings.json](.claude/settings.json).
+
+## 3. Which file owns which fact
+
+| Fact | Owning file | Cited by |
 |---|---|---|
-| Use cases, each with an activity and a sequence diagram | 15 | Draft |
-| Screens, each with a screen spec | 15 | Draft |
-| Modals (specified inside the spec of their parent screen) | 5 | Draft |
-| Functional requirements (FR) | 81 | In [fr-list.md](docs/function-list/fr-list.md) |
-| Effort and cost | | In [cost.md](docs/function-list/cost.md) |
+| Product name, client, team, roles, milestones | [project-brief.md](docs/project/project-brief.md) | every file |
+| Stakeholders, value flows, problems `P-n`, stakeholder requirements `StR-nn` | [cvca.md](docs/context/cvca.md), sections 3 and 4 | architecture |
+| System boundary and external entities | [context-diagram.md](docs/context/context-diagram.md) | use case diagram, AD lanes |
+| Actors, use cases and their relations; use case inventory `UC-nn` (W0 Table 1) | [use-case-diagram.md](docs/use-case/use-case-diagram.md), sections 1–4 | W0, AD, usage flow, screens |
+| How the system's parts talk for one use case | `sd-uc-nn.md` in [use-case/](docs/use-case/), index in [use-case-diagram.md §5](docs/use-case/use-case-diagram.md#5-sequence-diagrams) | W1 source trace, AD |
+| System requirements `SyR-nn`, functional and physical design | [architecture.md](docs/architecture/architecture.md) | ADRs, W1 |
+| Technical decisions `ADR-nnn` | [adr/](docs/architecture/adr/) | W1, architecture |
+| Features `F-nn` | [w0-scope.md](docs/function-list/w0-scope.md), Table 2 | W1, screen IDs |
+| Won't have (out of scope) | [w0-scope.md](docs/function-list/w0-scope.md), Table 3 | everyone: never build these |
+| Data groups (what is stored or only read) | [w0-scope.md](docs/function-list/w0-scope.md), Table 4 | Screen Spec data sources |
+| Business rules `BR-nn` | [w0-scope.md](docs/function-list/w0-scope.md), "Business rules" | W1, AD, Screen Spec |
+| Functions `FR-xx-yy` with the EARS criterion, work items and sizes | [w1-function-list.md](docs/function-list/w1-function-list.md) | AD, SD, Screen Spec, tests |
+| Effective priority (Must, Should, Could, Won't) and every priority change | [w4-priorities.md](docs/function-list/w4-priorities.md) | screen list, build order |
+| Cost, scenarios, baseline for DBIZ3, cash flow | [w2-cost.md](docs/function-list/w2-cost.md), [w5-handover.md](docs/function-list/w5-handover.md), [w6-cash-flow.md](docs/function-list/w6-cash-flow.md) | project decisions (not read by AI agents, D110) |
+| Behaviour of one use case, its branches, object states | `ad-uc-nn.md` in [activity/](docs/activity/) | Screen Spec states, tests |
+| Which use cases have a diagram, and the object states | [activity-index.md](docs/activity/activity-index.md) | |
+| Order in which an actor uses the use cases | [usage-flow.md](docs/external-design/usage-flow.md) | screen transitions |
+| Screens `S-Fxx-nn` and modals `M-…` | [screen-list.md](docs/external-design/screen-list.md) | everything about screens |
+| Navigation between screens | [screen-transition.md](docs/external-design/screen-transition.md) | Screen Spec section 5 |
+| Language, formats, components, messages `MSG-nn`, design tokens, image rules | [ui-conventions.md](docs/external-design/ui-conventions.md) (tokens copied exactly into [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css)) | every screen |
+| One screen: elements, states, interactions, rules `SR-…` | its spec in [screens/specs/](docs/external-design/screens/specs/) | build and test |
+| The elements of each drawn state of a screen or modal | its notes in [screens/notes/](docs/external-design/screens/notes/) (same numbers as the spec) | mockup images |
+| How a screen looks | its HTML in [screens/src/](docs/external-design/screens/src/), exported to [screens/img/](docs/external-design/screens/img/) | Screen Spec section 2 |
+| Every decision (`D<n>`, `UI Q<n>`, `L8-<nn>`) and the answer to every open question | [decision-index.md](docs/project/decision-index.md) | every file |
+| Mistakes AI made and what the team decided | [ai-log.md](docs/project/ai-log.md) | |
 
-Work still to be done, with owners, is tracked in one place:
-[Pending tasks](docs/project/decision-index.md#pending-tasks).
+## 4. IDs
 
-## Product scope
+| ID | Pattern | Example | Defined in |
+|---|---|---|---|
+| Stakeholder problem or opportunity | `P-n` | P-1 | [cvca.md §3](docs/context/cvca.md#3-problems-and-opportunities) |
+| Stakeholder requirement | `StR-nn` | StR-01 | [cvca.md §4](docs/context/cvca.md#4-stakeholder-requirements) |
+| System requirement | `SyR-nn` | SyR-01 | [architecture.md §1](docs/architecture/architecture.md#1-system-requirements) |
+| Architecture decision | `ADR-nnn` | ADR-004 | [adr/](docs/architecture/adr/) |
+| Use case | `UC-nn` | UC-01 | [use-case-diagram.md §3](docs/use-case/use-case-diagram.md#3-use-case-inventory-w0-table-1) |
+| Feature | `F-nn` | F-01 | [w0-scope.md Table 2](docs/function-list/w0-scope.md#table-2-feature-list) |
+| Business rule | `BR-nn` | BR-12 | [w0-scope.md](docs/function-list/w0-scope.md#business-rules) |
+| Function (L2) | `FR-<feature>-<nn>` | FR-02-23 | [W1](docs/function-list/w1-function-list.md) |
+| Work item (L3) | `FR-<feature>-<nn>-FE` / `-BE` / `-INT` | FR-02-23-FE | [W1](docs/function-list/w1-function-list.md) |
+| Sequence diagram | `SD-<UC-ID>` | SD-UC-01 | [use-case/](docs/use-case/) |
+| Activity diagram | `AD-<UC-ID>` | AD-UC-10 | [activity/](docs/activity/) |
+| Screen | `S-F<feature>-<nn>`; `S-F00-nn` is the shared sign-in (part of F-04) | S-F01-02 | [screen-list.md](docs/external-design/screen-list.md) |
+| Modal | `M-F00-<nn>` (shared) or `M-<screen>-<nn>` | M-F02-03-01 | [screen-list.md](docs/external-design/screen-list.md#modals-and-overlays) |
+| Screen rule | `SR-…`, local to one Screen Spec | SR-F03-07-004 | Screen Spec section 6 |
+| Standard message | `MSG-nn` | MSG-04 | [ui-conventions.md §4](docs/external-design/ui-conventions.md#4-messages) |
+| Decision | `D<n>`, `UI Q<n>`, `L8-<nn>`, or `<document> Q<n>` | D12 | [decision-index.md](docs/project/decision-index.md) |
 
-Two groups of users: **Readers** and **On-site Staff**.
+IDs keep their upper-case form inside documents. File names are the same ID in lower case, joined by hyphens
+(D54, D105): `AD-UC-10` is in `ad-uc-10.md`, `S-F01-02` in `screen-spec-s-f01-02.md` and `img/s-f01-02/`. An ID is
+never reused or renumbered; a removed item is marked instead (FR-01-08 "not used", S-F03-04 and S-F03-05 retired,
+StR-22, StR-23, SyR-13 and SyR-14 retired by D58).
 
-| ID | Feature | Users | Use cases | Screens |
-|---|---|---|---|---|
-| F-01 | Book location and library map | Reader | UC-01, 02 | S-F01-01, 02 |
-| F-02 | Book reviews and QR codes | Reader, On-site Staff | UC-04, 05, 06, 10, 13, 14 | S-F02-01 to 04 |
-| F-03 | Discovery, reading history and recommendations | Reader | UC-03, 07, 08, 09, 12 | S-F03-01, 02, 03, 06, 07 |
-| F-04 | Sign-in, access and operations | All | UC-11, 15 | S-F00-01 to 03 (shared sign-in, numbered `F00`), S-F04-01 |
+The chain that every change must keep intact:
 
-Use case priority:
+```text
+StR -> SyR -> UC -> F -> FR (EARS) -> AD (cites FR on each system action) -> S (cites UC and FR)
+```
 
-- **Must:** UC-01, 02, 04, 05, 06, 10, 11, 15
-- **Should:** UC-03, 07, 12
-- **Could:** UC-08, 09, 13, 14
+Stakeholder names and feature IDs are in the **From** and **Feature** columns of
+[architecture.md §1](docs/architecture/architecture.md#1-system-requirements). Delivery functions FR-04-13 and
+FR-04-14 have no stakeholder requirement (D58).
 
-**Out of scope:** borrowing, returning and renewing books; reading books online inside the platform; keyword search
-(the OPAC already has it); online reader accounts and Google sign-in; a full librarian workspace. The full list and
-reasons: [scope.md, Table 3](docs/function-list/scope.md#table-3-wont-have).
+## 5. How to do common tasks
 
-## Documents
+**Before any task:** read this README, [AGENTS.md](AGENTS.md), [project-brief.md](docs/project/project-brief.md),
+then the owning files of the facts the task touches (section 3).
 
-Folders follow the teacher's example
-[LabDesk](https://github.com/chienact-code/dbiz2-labdesk-example/tree/main/docs), with lower-case names joined by hyphens like the example (D53, D54).
-Three differences are on purpose: IDs in file names are lower case (`ad-uc-10.md`, the example uses `AD-UC-10.md`);
-`external-design/screens/` is split into `specs/`, `notes/`, `img/<screen-id>/` and `src/` because the product has 20
-screens and modals with up to 20 images each; and the W0 … W6 workbook sheets became `scope.md`, `fr-list.md` and
-`cost.md` ([Workbook labels](#workbook-labels)).
+**Change or add a function.** Edit [W1](docs/function-list/w1-function-list.md) (ID, EARS criterion, source trace,
+work items and their sizes), then [W4](docs/function-list/w4-priorities.md) if the priority changes (rule and
+justification), and add the decision row in the same change. Then update every AD, SD and Screen Spec that cites the
+FR. W2, W5 and W6 are recomputed by the cost owner; an AI agent tells the user they need it and does not do it.
 
-| Folder | File | What it holds |
-|---|---|---|
-| [project/](docs/project/) | [project-brief.md](docs/project/project-brief.md) | Product, client, problem, goal, team and milestones |
-| | [decision-index.md](docs/project/decision-index.md) | Every decision and the pending tasks |
-| | [task-assignment-26-11.md](docs/project/task-assignment-26-11.md) | Tasks of 24/11/2026, in Vietnamese, due 26/11/2026 |
-| | [task-assignment-28-11.md](docs/project/task-assignment-28-11.md) | Fixes after the check of 28/11/2026, in Vietnamese, due 29/11/2026 |
-| [context/](docs/context/) | [cvca.md](docs/context/cvca.md) | Customer value chain: who pays whom and who gives what information |
-| | [context-diagram.md](docs/context/context-diagram.md) | System boundary and the flows that cross it |
-| [use-case/](docs/use-case/) | [use-case.md](docs/use-case/use-case.md) | Use case diagram and the list of all use cases |
-| | [sequence-index.md](docs/use-case/sequence-index.md) | Index of the 15 sequence diagrams (`sd-uc-01.md` … `sd-uc-15.md`) |
-| [architecture/](docs/architecture/) | [system-architecture.md](docs/architecture/system-architecture.md) | System requirements, functional and physical design, data stores, connections to outside systems |
-| | [adr/](docs/architecture/adr/) | One file per architecture decision (`adr-001-….md` …) |
-| [function-list/](docs/function-list/) | [scope.md](docs/function-list/scope.md) | W0: features, what is left out, data the system keeps or reads |
-| | [fr-list.md](docs/function-list/fr-list.md) | All functional requirements, priorities and work items |
-| | [cost.md](docs/function-list/cost.md) | Effort, cost and cash flow (kept apart from the FRs) |
-| [activity/](docs/activity/) | [activity-index.md](docs/activity/activity-index.md) | Index of the 15 activity diagrams (`ad-uc-01.md` … `ad-uc-15.md`) |
-| [external-design/](docs/external-design/) | [usage-flow.md](docs/external-design/usage-flow.md) | How a user moves through the product |
-| | [screen-list.md](docs/external-design/screen-list.md) | All screens and modals, with links to their specs |
-| | [screen-transition.md](docs/external-design/screen-transition.md) | Screen transition diagram |
-| | [ui-conventions.md](docs/external-design/ui-conventions.md) | UI rules, standard messages and design tokens |
-| | [screens/specs/](docs/external-design/screens/specs/) | One screen spec per screen, with its mock-up |
-| | [screens/notes/](docs/external-design/screens/notes/) | Screen notes per screen and modal (elements, states, actions) |
-| | [screens/img/](docs/external-design/screens/img/) | Mock-up images of every screen and state, one folder per screen; [ui-components.png](docs/external-design/screens/img/ui-components.png) shows every component; `brand/` holds the logo |
-| | [screens/src/](docs/external-design/screens/src/) | Mock-up sources: one HTML file per screen, [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css), [ui-template.html](docs/external-design/screens/src/ui-template.html), [ui-components.html](docs/external-design/screens/src/ui-components.html) |
+**Add a use case.** Add it to [use-case-diagram.md](docs/use-case/use-case-diagram.md) (diagram, actors, inventory
+with its feature), then its functions in W1, then its activity and sequence diagrams and a row in
+[activity-index.md](docs/activity/activity-index.md), then its place in
+[usage-flow.md](docs/external-design/usage-flow.md).
 
-## Reading order
+**Add or change a screen.** Add the row to [screen-list.md](docs/external-design/screen-list.md), the node and arrows
+to [screen-transition.md](docs/external-design/screen-transition.md), the screen to the matching usage-flow step, and
+the Screen ID to section 5 "Screens touched" of each AD it serves. Draw it in its HTML file in
+[screens/src/](docs/external-design/screens/src/) with the classes of [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css)
+and [ui-components.html](docs/external-design/screens/src/ui-components.html), one `<section data-state="…">` per
+state. Write the Screen Spec with [screen-spec-s-f01-02.md](docs/external-design/screens/specs/screen-spec-s-f01-02.md)
+as the model, and the notes with the same numbered elements. List the images to export
+([ui-conventions.md](docs/external-design/ui-conventions.md) section 8).
 
-1. **The problem:** [cvca.md](docs/context/cvca.md), [context-diagram.md](docs/context/context-diagram.md),
-   [scope.md](docs/function-list/scope.md).
-2. **Use cases and system:** [use-case.md](docs/use-case/use-case.md),
-   [system-architecture.md](docs/architecture/system-architecture.md).
-3. **Requirements:** [fr-list.md](docs/function-list/fr-list.md).
-4. **Business flow of each use case:** [activity-index.md](docs/activity/activity-index.md), then
-   [sequence-index.md](docs/use-case/sequence-index.md).
-5. **How a user moves through the product:** [usage-flow.md](docs/external-design/usage-flow.md),
-   [screen-list.md](docs/external-design/screen-list.md),
-   [screen-transition.md](docs/external-design/screen-transition.md).
-6. **Screen detail:** [ui-conventions.md](docs/external-design/ui-conventions.md), then the specs in
-   [screens/specs/](docs/external-design/screens/specs/).
-7. **Why something was decided:** [decision-index.md](docs/project/decision-index.md); search for the ID cited in
-   the document, for example `D7` or `L8-01`.
+**Change wording on a screen.** Change it in [ui-conventions.md](docs/external-design/ui-conventions.md) section 4 if
+it is a standard message, then in the spec, the notes and the HTML; re-export the images.
 
-## Which file owns which fact
+**Change a decision.** Add a new row with a new ID to [decision-index.md](docs/project/decision-index.md) that
+supersedes the old one, then change the documents. Never change a requirement without that row.
 
-Each fact is written in one place. Other files cite its ID and do not repeat it.
+**Build a screen (DBIZ3).** Read in this order: the Screen Spec, the FRs in its section 7, the BRs its rules cite, the
+AD whose actions it covers, [ui-conventions.md](docs/external-design/ui-conventions.md), then the HTML source and the
+images. Build every state in section 4. The acceptance tests are the EARS criteria of the FRs and the branches in
+section 3 of the AD. Build Must and Should first; Could only as D109 allows.
 
-| Fact | Owner file |
-|---|---|
-| Who pays whom, stakeholder problems (P-n) and requirements (StR-nn) | [cvca.md](docs/context/cvca.md) |
-| What crosses the system boundary | [context-diagram.md](docs/context/context-diagram.md) |
-| Features, what is out of scope, data groups, business rules (BR-nn) | [scope.md](docs/function-list/scope.md) |
-| Use cases, actors and their relations | [use-case.md](docs/use-case/use-case.md) |
-| Functional requirements, priorities, work items | [fr-list.md](docs/function-list/fr-list.md) |
-| Effort, cost and cash flow | [cost.md](docs/function-list/cost.md) |
-| System requirements (SyR-nn), components, data stores | [system-architecture.md](docs/architecture/system-architecture.md) |
-| Why an architecture choice was made | [adr/](docs/architecture/adr/) |
-| The business flow of one use case | `ad-uc-nn.md` in [activity/](docs/activity/) |
-| The messages between parts for one use case | `sd-uc-nn.md` in [use-case/](docs/use-case/) |
-| Which screens exist and how a user moves between them | [screen-list.md](docs/external-design/screen-list.md), [screen-transition.md](docs/external-design/screen-transition.md), [usage-flow.md](docs/external-design/usage-flow.md) |
-| Wording, formats, components, colours and sizes | [ui-conventions.md](docs/external-design/ui-conventions.md) (copied into [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css)) |
-| What one screen shows and does | its spec in [screens/specs/](docs/external-design/screens/specs/) |
-| Every decision (D-n, UI Q-n, L8-nn) and the pending tasks | [decision-index.md](docs/project/decision-index.md) |
+**Check traceability.** Report five lists, with file and ID, and write "none" when a list is empty. Do not change
+files while checking.
 
-## How to do common tasks
+- A. FRs with a user-visible effect that no Screen Spec lists in section 7.
+- B. Screens or elements that serve no FR.
+- C. Actor actions in an AD with no Screen ID in its section 5.
+- D. "Goes to" targets in a Screen Spec that are not in the transition diagram.
+- E. Usage-flow steps with no screen, screens in no usage-flow step, usage-flow arrows with no path in the transition
+  diagram.
 
-| Task | Steps |
-|---|---|
-| Change a requirement | Edit the FR in [fr-list.md](docs/function-list/fr-list.md); add a decision row; update every AD, SD and spec that cites the FR; tell the cost owner to update [cost.md](docs/function-list/cost.md). |
-| Add or change a screen state | Add the state to the screen's HTML in [screens/src/](docs/external-design/screens/src/); export its PNG (and a `-numbered` PNG if it adds elements, [ui-conventions.md](docs/external-design/ui-conventions.md) §8); add the element rows and the state row to the spec. |
-| Change wording on a screen | Change it in [ui-conventions.md](docs/external-design/ui-conventions.md) §4 if it is a standard message, then in the spec, the notes and the HTML; re-export the images. |
-| Remove an ID | Never delete it: mark it retired or "not used" where it is listed (for example FR-01-08 in [fr-list.md](docs/function-list/fr-list.md)). |
+Checks of this group on top of A–E: every number on a `-numbered` image matches a row of the spec's element table
+and of the notes, with the same name and component type; every component type is one of
+[ui-conventions.md](docs/external-design/ui-conventions.md) section 3; every link in the repository resolves.
 
-Traceability checks before a hand-in:
+## 6. Notation
 
-- **A. Use cases:** every UC in [use-case.md](docs/use-case/use-case.md) has an `ad-uc` and an `sd-uc` file.
-- **B. FRs:** every action in an activity diagram cites one FR that exists; every FR that is not Won't appears in a diagram or a spec.
-- **C. Screens:** every reader or staff action in an activity diagram happens on a screen in [screen-list.md](docs/external-design/screen-list.md) or a modal of one; every screen has a spec (modals: inside the parent spec) and images.
-- **D. Images:** every row of a spec's element table has a number on a `-numbered` image, and the numbers match.
-- **E. Decisions:** every changed rule has a row in [decision-index.md](docs/project/decision-index.md); the latest row wins.
+- Diagrams are Mermaid code blocks inside the `.md` files. The activity diagrams use `swimlane-beta`, which needs
+  Mermaid 11.16 or later (checked with 12.3.0 in Chrome); if a block does not render, paste it into
+  [mermaid.live](https://mermaid.live).
+- Mermaid has no use case diagram type, so the Use Case Diagram is drawn as a flowchart; so are the CVCA and the
+  Context Diagram.
+- Documents are in English. Interface text is in Vietnamese with full diacritics; there is no language switch
+  (UI Q1). Text on a screen is quoted as «…».
+- Dates `dd/MM/yyyy`, times `HH:mm` (24-hour); numbers on screens use Vietnamese separators (`1.250`)
+  ([ui-conventions.md](docs/external-design/ui-conventions.md) section 2). Some older rows of the decision index
+  write dates as `yyyy-MM-dd`.
+- Effort is in person-hours (p-h). Work-item sizes are S = 4, M = 8, L = 16 base hours (W1). Money is in VND. The
+  benefit figures in W6 are team estimates (D113).
+- A mockup opens directly in a browser. Add `#<state>` to the URL to show one state and `#<state>-numbered` to show
+  its numbers, for example `s-f02-01.html#empty-numbered`.
 
-## ID conventions
+## 7. State of this project
 
-| ID | Meaning | Example |
-|---|---|---|
-| `F-nn` | Feature in [scope.md Table 2](docs/function-list/scope.md#table-2-feature-list) | `F-02` |
-| `UC-nn` | Use case | `UC-04` |
-| `FR-<feature>-<nn>` | Functional requirement | `FR-02-23` |
-| `AD-UC-nn` / `SD-UC-nn` | Activity / sequence diagram of one use case | `AD-UC-10` |
-| `S-F<feature>-<nn>` | Screen. `S-F00` is the shared sign-in (part of F-04) | `S-F01-02` |
-| `SR-…` | Screen rule, inside one screen spec §6 | `SR-F03-07-004` |
-| `M-F00-<nn>` | Modal shared by several screens | `M-F00-01` |
-| `M-<screen>-<nn>` | Modal of one screen | `M-F02-03-01` |
-| `MSG-nn` | Standard message in [ui-conventions.md](docs/external-design/ui-conventions.md) | `MSG-04` |
-| `D<n>`, `UI Q<n>`, `L8-<nn>` | Decision in [decision-index.md](docs/project/decision-index.md) | `D12` |
-| `P-n` | Stakeholder problem or opportunity in [cvca.md](docs/context/cvca.md#3-problems-and-opportunities) | `P-1` |
-| `StR-nn` | Stakeholder requirement in [cvca.md](docs/context/cvca.md#4-stakeholder-requirements) | `StR-01` |
-| `SyR-nn` | System requirement in [system-architecture.md](docs/architecture/system-architecture.md#1-system-requirements) | `SyR-01` |
-| `BR-nn` | Business rule in [scope.md](docs/function-list/scope.md#business-rules) | `BR-12` |
-| `ADR-nnn` | Architecture decision record in [adr/](docs/architecture/adr/) | `ADR-001` |
+The package is complete in structure. A few things are left open on purpose; an agent must not treat them as decided.
 
-IDs keep their upper-case form inside documents. File names are the same ID in lower case, joined by hyphens:
-`AD-UC-10` is in `ad-uc-10.md`, `S-F01-02` in `screen-spec-s-f01-02.md`.
+- **Technology is chosen at the start of DBIZ3 (D106):** programming language and framework, database, hosting (with
+  the test and deploy tool of FR-04-13 and FR-04-14), AI model, how the OTP email is sent without an external email
+  service ([ADR-002](docs/architecture/adr/adr-002-reader-otp-without-external-email-service.md)), and how data is read
+  from the Library Internal System ([ADR-006](docs/architecture/adr/adr-006-read-only-library-integration-and-daily-sync.md)).
+- **Release 1 is Must + Should (D109).** Could functions are fully designed and are built only if hours remain, in the
+  order UC-13, UC-14, UC-08, UC-09.
+- **Status lines say "Draft"** in the specs, notes and diagrams until Chi approves the review (D114).
+  [ui-conventions.md](docs/external-design/ui-conventions.md) reaches v1.0 when every PNG has been re-exported from its
+  HTML and checked against W1 (D114).
+- **Benefit estimates** in W6 are to be checked with the library after one semester of use (D113).
+- Every open question in the AD files, specs and notes has its answer in
+  [decision-index.md](docs/project/decision-index.md); none is open.
 
-## Traceability
+How this repository differs from the teacher's map (D105):
 
-Follow **StR** ([cvca.md §4](docs/context/cvca.md#4-stakeholder-requirements)) → **SyR** ([system-architecture.md §1](docs/architecture/system-architecture.md#1-system-requirements)) → **UC** ([use-case.md](docs/use-case/use-case.md)) → **F** ([scope.md Table 2](docs/function-list/scope.md#table-2-feature-list)) → **FR** ([fr-list.md](docs/function-list/fr-list.md)). Stakeholder names and feature IDs are in the architecture's **From** and **Feature** columns. StR-22, StR-23, SyR-13 and SyR-14 are retired under [D58](docs/project/decision-index.md#group-decisions-22112026); delivery FR-04-13 and FR-04-14 remain in F-04 without stakeholder requirements.
+- **File names are lower case** (D54): `ad-uc-01.md`, `sd-uc-01.md`, `adr-001-one-web-app.md`,
+  `screen-spec-s-f01-02.md`, where the example writes `AD-UC-01.md`. IDs inside documents stay upper case.
+- **The screens folder is split** into `specs/`, `notes/`, `src/` and `img/<screen-id>/`: 15 screens and 5 modals have
+  up to about 20 images each. `src/` keeps the HTML from which every image is exported (D67); `notes/` lists the
+  numbered elements of each drawn state.
+- **[decision-index.md](docs/project/decision-index.md) is kept** in `project/`. The example has none; here every
+  document cites its decision IDs.
+- **The use case inventory (W0 Table 1)** is section 3 of
+  [use-case-diagram.md](docs/use-case/use-case-diagram.md); [w0-scope.md](docs/function-list/w0-scope.md) links to it.
+  As in the example, there is no W3 file.
+- **The AI rules live in [AGENTS.md](AGENTS.md)**, with a short version in section 1. The rule that agents do not
+  read W2, W5 and W6 is the group's own (D110); the example has no such rule.
+- The architecture folder is included.
 
-<a id="workbook-labels"></a>
+### Workbook labels
 
-## Workbook labels
-
-Until 23/11/2026 the FRs and costs lived in an Excel workbook, now frozen at commit [cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/tree/cd61897/%5BDBIZ%202%5D%20GROUP%20H) (D51). Older
-text still cites its sheets. They now mean:
+Until 23/11/2026 the FRs and costs lived in an Excel workbook, now frozen at commit
+[cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/tree/cd61897/%5BDBIZ%202%5D%20GROUP%20H) (D51, D110).
+Older rows of the decision index cite its sheets. They now mean:
 
 | Label in older text | Now in |
 |---|---|
-| W0 Table 1 (use case inventory) | [use-case.md §3](docs/use-case/use-case.md#3-use-case-inventory-w0-table-1) |
-| W0 Tables 2, 3, 4 (features, won't have, data functions) | [scope.md](docs/function-list/scope.md) |
-| W1 (function list), W4 (priorities), W5 §4 (open questions) | [fr-list.md](docs/function-list/fr-list.md) |
-| Parameters, W2_Costing, W2_Rollup, W5 §1–3, W6 | [cost.md](docs/function-list/cost.md) |
+| W0 Table 1 (use case inventory) | [use-case-diagram.md §3](docs/use-case/use-case-diagram.md#3-use-case-inventory-w0-table-1) |
+| W0 Tables 2, 3, 4, business rules | [w0-scope.md](docs/function-list/w0-scope.md) |
+| W1_FunctionList | [w1-function-list.md](docs/function-list/w1-function-list.md) |
+| W4_Prioritization | [w4-priorities.md](docs/function-list/w4-priorities.md) |
+| Parameters, W2_Costing, W2_Rollup | [w2-cost.md](docs/function-list/w2-cost.md) |
+| W5_Handover (scenarios, open questions) | [w5-handover.md](docs/function-list/w5-handover.md) |
+| W6 (cash flow) | [w6-cash-flow.md](docs/function-list/w6-cash-flow.md) |
 
-## Rules for updating documents
+## 8. Reading order for people
 
-- **Changing a decision:** add a new row with a new ID to
-  [decision-index.md](docs/project/decision-index.md) that supersedes the old one. Do not change a requirement
-  in any document without that row.
-- **Changing an FR:** edit [fr-list.md](docs/function-list/fr-list.md) directly (D51), then ask the cost owner to
-  update [cost.md](docs/function-list/cost.md). Totals in cost.md are not automatic.
-- **UI values:** colours, font sizes and message wording are defined once in
-  [ui-conventions.md](docs/external-design/ui-conventions.md).
-  [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css) copies its section 6 exactly.
-- **Screens and states:** error messages, empty lists and confirmations are states of a screen, not new screens.
-- **Retired IDs** are never reused, for example `S-F03-04` and `S-F03-05`.
-- **Language:** documents in English; text on the screens in Vietnamese with diacritics.
-- **File names:** lower-case words joined by hyphens (`fr-list.md`), inside `docs/` (D54). Every mention of another file is a clickable link.
-
-## AI tools
-
-AI assistants working in this repository follow [AGENTS.md](AGENTS.md). In short: they do not read
-[cost.md](docs/function-list/cost.md) or the archived workbook unless asked for cost work in so many words.
-
-## Viewing diagrams and wireframes
-
-- Diagrams in `.md` files are written in Mermaid. Activity diagrams use `swimlane-beta`, checked with Mermaid 12.3.0
-  in Chrome; older viewers may fail to draw them.
-- `.html` files in [screens/src/](docs/external-design/screens/src/) open directly in a browser. Add `#<state>` to show
-  one state and `#<state>-numbered` to show its numbers, for example `s-f02-01.html#empty-numbered`.
-- Dates are written `dd/MM/yyyy` and numbers with Vietnamese separators; money is in VND
-  ([ui-conventions.md](docs/external-design/ui-conventions.md) §2).
-- The draw.io wireframe file was removed on 03/12/2026 (D67); it stays in Git history.
+| Step | Lesson | File | What it shows |
+|---|---|---|---|
+| 1 | L1-L2 | [project-brief.md](docs/project/project-brief.md) | Client, problem, goal, team roles, milestones |
+| 2 | L3 | [cvca.md](docs/context/cvca.md) | Stakeholders, money and information flows, problems, stakeholder requirements |
+| 3 | L3 | [context-diagram.md](docs/context/context-diagram.md) | The product as a black box and the entities around it |
+| 4 | L4 | [use-case-diagram.md](docs/use-case/use-case-diagram.md) | Who wants the product to do what; list of sequence diagrams |
+| 5 | L4 | [sd-uc-01.md](docs/use-case/sd-uc-01.md) … [sd-uc-15.md](docs/use-case/sd-uc-15.md) | How the parts of the product talk for one use case |
+| 6 | L4 | [architecture.md](docs/architecture/architecture.md) and [adr/](docs/architecture/adr/) | System requirements, functional and physical design, decisions |
+| 7 | L5 | [w0-scope.md](docs/function-list/w0-scope.md) | Features, Won't have, data, business rules |
+| 8 | L5 | [w1-function-list.md](docs/function-list/w1-function-list.md) | Every function with its EARS criterion, split into work items |
+| 9 | L5 | [w2-cost.md](docs/function-list/w2-cost.md), [w4-priorities.md](docs/function-list/w4-priorities.md), [w5-handover.md](docs/function-list/w5-handover.md) | Cost, priorities, threshold checks, three scenarios |
+| 10 | L6 | [w6-cash-flow.md](docs/function-list/w6-cash-flow.md) | Cash flow, NPV, IRR, payback for the three scenarios |
+| 11 | L7 | [activity-index.md](docs/activity/activity-index.md), [ad-uc-01.md](docs/activity/ad-uc-01.md) … [ad-uc-15.md](docs/activity/ad-uc-15.md) | Inputs check against L3-L4, then activity diagrams |
+| 12 | L8 | [usage-flow.md](docs/external-design/usage-flow.md) | One usage flow per actor, linked to activity diagrams and screens |
+| 13 | L8 | [screen-list.md](docs/external-design/screen-list.md), [screen-transition.md](docs/external-design/screen-transition.md), [ui-conventions.md](docs/external-design/ui-conventions.md) | Screens, how users move, shared conventions and design tokens |
+| 14 | L8 | [screens/specs/](docs/external-design/screens/specs/), for example [screen-spec-s-f01-02.md](docs/external-design/screens/specs/screen-spec-s-f01-02.md) | One Screen Spec per screen: one image per state, numbered images |
+| all | all | [decision-index.md](docs/project/decision-index.md) | Why something was decided; search for the ID a document cites, for example `D7` or `L8-01` |
+| all | all | [ai-log.md](docs/project/ai-log.md) | Where AI suggested something wrong, and what the team did |

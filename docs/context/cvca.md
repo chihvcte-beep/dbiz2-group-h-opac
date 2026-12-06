@@ -85,10 +85,10 @@ flowchart LR
 ## 3. Problems and opportunities
 
 These are stakeholder needs and opportunities derived from the value flows above and the agreed
-[scope](../function-list/scope.md#table-2-feature-list), not new interview findings or measured claims.
+[scope](../function-list/w0-scope.md#table-2-feature-list), not new interview findings or measured claims.
 They refine the earlier DBIZ1 themes of discoverability, personalisation and continued reader engagement
 into the bounded DBIZ2 product. The existing OPAC and Library Internal System retain the work excluded in
-[Table 3](../function-list/scope.md#table-3-wont-have).
+[Table 3](../function-list/w0-scope.md#table-3-wont-have).
 
 | # | Stakeholder | Problem or opportunity |
 |---|---|---|
@@ -112,8 +112,8 @@ into the bounded DBIZ2 product. The existing OPAC and Library Internal System re
 
 Each requirement states a stakeholder outcome as "<stakeholder> shall be able to ...".
 The **From** column traces the outcome to the problems and opportunities above. These IDs are inputs for
-system requirements in [the system architecture](../architecture/system-architecture.md); they do not
-replace the detailed rules and priorities in [the FR list](../function-list/fr-list.md).
+system requirements in [the system architecture](../architecture/architecture.md); they do not
+replace the detailed rules and priorities in [the FR list](../function-list/w1-function-list.md).
 Features marked **Could** there remain optional; adding a stakeholder trace does not raise their priority.
 
 | ID | Stakeholder requirement | From |
@@ -151,10 +151,10 @@ existing examples for the architecture author, not new or changed FRs.
 
 | Feature | Stakeholder requirements | Existing scope and requirement anchors |
 |---|---|---|
-| F-01 Book Location & Library Map | StR-01, StR-02 | UC-01, UC-02; [FR-01-01](../function-list/fr-list.md#fr-01-01), [FR-01-02](../function-list/fr-list.md#fr-01-02), [FR-01-03](../function-list/fr-list.md#fr-01-03), [FR-01-04](../function-list/fr-list.md#fr-01-04), [FR-01-05](../function-list/fr-list.md#fr-01-05), [FR-01-06](../function-list/fr-list.md#fr-01-06). |
-| F-02 Reviews & QR | StR-03–StR-09 | UC-04, UC-05, UC-06, UC-10, UC-13, UC-14; [FR-02-01](../function-list/fr-list.md#fr-02-01), [FR-02-02](../function-list/fr-list.md#fr-02-02), [FR-02-03](../function-list/fr-list.md#fr-02-03), [FR-02-04](../function-list/fr-list.md#fr-02-04), [FR-02-05](../function-list/fr-list.md#fr-02-05), [FR-02-07](../function-list/fr-list.md#fr-02-07), [FR-02-08](../function-list/fr-list.md#fr-02-08), [FR-02-09](../function-list/fr-list.md#fr-02-09), [FR-02-10](../function-list/fr-list.md#fr-02-10), [FR-02-20](../function-list/fr-list.md#fr-02-20), [FR-02-23](../function-list/fr-list.md#fr-02-23), [FR-02-25](../function-list/fr-list.md#fr-02-25). |
-| F-03 Discovery, Reading History & Recommendation | StR-10–StR-16 | UC-03, UC-07, UC-08, UC-09, UC-12; [FR-03-01](../function-list/fr-list.md#fr-03-01), [FR-03-02](../function-list/fr-list.md#fr-03-02), [FR-03-03](../function-list/fr-list.md#fr-03-03), [FR-03-04](../function-list/fr-list.md#fr-03-04), [FR-03-05](../function-list/fr-list.md#fr-03-05), [FR-03-06](../function-list/fr-list.md#fr-03-06), [FR-03-07](../function-list/fr-list.md#fr-03-07), [FR-03-08](../function-list/fr-list.md#fr-03-08), [FR-03-09](../function-list/fr-list.md#fr-03-09), [FR-03-10](../function-list/fr-list.md#fr-03-10), [FR-03-11](../function-list/fr-list.md#fr-03-11), [FR-03-12](../function-list/fr-list.md#fr-03-12), [FR-03-19](../function-list/fr-list.md#fr-03-19), [FR-03-20](../function-list/fr-list.md#fr-03-20). |
-| F-04 Platform, Access & Operations | StR-17–StR-21, StR-24 | UC-11, UC-15 and staff access in UC-10/UC-13; [FR-04-01](../function-list/fr-list.md#fr-04-01), [FR-04-04](../function-list/fr-list.md#fr-04-04), [FR-04-07](../function-list/fr-list.md#fr-04-07), [FR-04-08](../function-list/fr-list.md#fr-04-08), [FR-04-09](../function-list/fr-list.md#fr-04-09), [FR-04-10](../function-list/fr-list.md#fr-04-10), [FR-04-11](../function-list/fr-list.md#fr-04-11), [FR-04-12](../function-list/fr-list.md#fr-04-12), [FR-04-20](../function-list/fr-list.md#fr-04-20), [FR-04-21](../function-list/fr-list.md#fr-04-21). |
+| F-01 Book Location & Library Map | StR-01, StR-02 | UC-01, UC-02; [FR-01-01](../function-list/w1-function-list.md#fr-01-01), [FR-01-02](../function-list/w1-function-list.md#fr-01-02), [FR-01-03](../function-list/w1-function-list.md#fr-01-03), [FR-01-04](../function-list/w1-function-list.md#fr-01-04), [FR-01-05](../function-list/w1-function-list.md#fr-01-05), [FR-01-06](../function-list/w1-function-list.md#fr-01-06). |
+| F-02 Reviews & QR | StR-03–StR-09 | UC-04, UC-05, UC-06, UC-10, UC-13, UC-14; [FR-02-01](../function-list/w1-function-list.md#fr-02-01), [FR-02-02](../function-list/w1-function-list.md#fr-02-02), [FR-02-03](../function-list/w1-function-list.md#fr-02-03), [FR-02-04](../function-list/w1-function-list.md#fr-02-04), [FR-02-05](../function-list/w1-function-list.md#fr-02-05), [FR-02-07](../function-list/w1-function-list.md#fr-02-07), [FR-02-08](../function-list/w1-function-list.md#fr-02-08), [FR-02-09](../function-list/w1-function-list.md#fr-02-09), [FR-02-10](../function-list/w1-function-list.md#fr-02-10), [FR-02-20](../function-list/w1-function-list.md#fr-02-20), [FR-02-23](../function-list/w1-function-list.md#fr-02-23), [FR-02-25](../function-list/w1-function-list.md#fr-02-25). |
+| F-03 Discovery, Reading History & Recommendation | StR-10–StR-16 | UC-03, UC-07, UC-08, UC-09, UC-12; [FR-03-01](../function-list/w1-function-list.md#fr-03-01), [FR-03-02](../function-list/w1-function-list.md#fr-03-02), [FR-03-03](../function-list/w1-function-list.md#fr-03-03), [FR-03-04](../function-list/w1-function-list.md#fr-03-04), [FR-03-05](../function-list/w1-function-list.md#fr-03-05), [FR-03-06](../function-list/w1-function-list.md#fr-03-06), [FR-03-07](../function-list/w1-function-list.md#fr-03-07), [FR-03-08](../function-list/w1-function-list.md#fr-03-08), [FR-03-09](../function-list/w1-function-list.md#fr-03-09), [FR-03-10](../function-list/w1-function-list.md#fr-03-10), [FR-03-11](../function-list/w1-function-list.md#fr-03-11), [FR-03-12](../function-list/w1-function-list.md#fr-03-12), [FR-03-19](../function-list/w1-function-list.md#fr-03-19), [FR-03-20](../function-list/w1-function-list.md#fr-03-20). |
+| F-04 Platform, Access & Operations | StR-17–StR-21, StR-24 | UC-11, UC-15 and staff access in UC-10/UC-13; [FR-04-01](../function-list/w1-function-list.md#fr-04-01), [FR-04-04](../function-list/w1-function-list.md#fr-04-04), [FR-04-07](../function-list/w1-function-list.md#fr-04-07), [FR-04-08](../function-list/w1-function-list.md#fr-04-08), [FR-04-09](../function-list/w1-function-list.md#fr-04-09), [FR-04-10](../function-list/w1-function-list.md#fr-04-10), [FR-04-11](../function-list/w1-function-list.md#fr-04-11), [FR-04-12](../function-list/w1-function-list.md#fr-04-12), [FR-04-20](../function-list/w1-function-list.md#fr-04-20), [FR-04-21](../function-list/w1-function-list.md#fr-04-21). |
 
 - FR-04-13 and FR-04-14 stay in F-04 without a stakeholder requirement ([D58](../project/decision-index.md#group-decisions-22112026)).
 - **Project-level requirement:** StR-25 belongs to the existing funding/approval relationship, not an application
@@ -176,7 +176,7 @@ existing examples for the architecture author, not new or changed FRs.
   code"; staff **receive** the attached QR code and the reported reviews. QR codes are in fact generated
   automatically for new physical books (FR-02-07); staff print the labels (FR-02-08).
 - The flow "reader feedback and rate books" from readers to the library was removed from the CVCA before this
-  redraw ([scope.md](../function-list/scope.md#table-3-wont-have)): reviews stay inside this product.
+  redraw ([w0-scope.md](../function-list/w0-scope.md#table-3-wont-have)): reviews stay inside this product.
 - "Availability" was removed from the flow "book catalogue and availability" (check of 23/11/2026): copy
   availability stays on the existing OPAC. The reader flow "book status and location" is kept as drawn.
 - Payment flows: Readers → National Library, National Library → Web developers.

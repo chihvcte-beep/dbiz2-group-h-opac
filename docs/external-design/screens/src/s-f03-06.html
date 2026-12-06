@@ -4,8 +4,13 @@
   Screen name: AI chatbot book search
   Vietnamese title: Trợ lý tìm sách AI
   Frame: reader (360px, export 3x = 1080px)
-  ui-conventions version: v0.9
-  Author / date: Trieu · 21/11/2026
+  ui-conventions version: v0.16
+  Author / date: Trieu · 21/11/2026 · updated 06/12/2026: Hint text class, red field border in #error-3 (Inline error)
+  States (URL hash; add "-numbered" to show element numbers):
+    #default #empty #success (results) #loading #no-match #error (AI service unavailable, FR-03-17)
+    #error-2 (send failed, MSG-20, D74) #error-3 (empty question, Inline error, D93)
+  Element numbers follow screen-spec-s-f03-06.md section 3.
+  Colours, sizes and fonts come only from ui-tokens.css.
 -->
 <html lang="vi">
 <head>
@@ -30,6 +35,10 @@
       gap: var(--space-3);
     }
     .composer-label { display: block; padding: var(--space-2) var(--screen-padding) 0; }
+    .composer-field { flex: 1; min-width: 0; }
+    .message-composer > .text-input { min-width: 0; }
+    .message-composer > .primary-button { width: auto; flex: none; }
+    .composer-error { margin: 0 var(--screen-padding) var(--space-3); }
     .composer-wrap {
       flex: none;
       background: var(--colour-card);
@@ -52,23 +61,17 @@
           <h1 class="screen-title has-num"><span class="num">2</span>Trợ lý tìm sách AI</h1>
         </header>
 
-        <main class="chat-content has-num">
-          <span class="num">3</span>
-          <div class="empty-state">
-            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h.01M12 12h.01M16 12h.01M9 16h6"/></svg>
-            <h2 class="section-title">Hỏi trợ lý tìm sách</h2>
-            <p class="muted">Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
-          </div>
+        <main class="chat-content">
+          <p class="hint-text has-num"><span class="num">3</span>Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
         </main>
 
         <div class="composer-wrap">
-          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
+          <label class="field-label composer-label" id="q-label-default">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <div class="has-num" style="flex:1;">
-              <span class="num">8</span>
-              <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
+            <div class="composer-field">
+              <input class="text-input" type="text" maxlength="500" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label-default">
             </div>
-            <button class="primary-button has-num" type="button"><span class="num">9</span>Gửi</button>
+            <button class="primary-button" type="button">Gửi</button>
           </div>
         </div>
       </div>
@@ -87,17 +90,13 @@
         </header>
 
         <main class="chat-content">
-          <div class="empty-state">
-            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h.01M12 12h.01M16 12h.01M9 16h6"/></svg>
-            <h2 class="section-title">Hỏi trợ lý tìm sách</h2>
-            <p class="muted">Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
-          </div>
+          <p class="hint-text has-num"><span class="num">3</span>Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
         </main>
 
         <div class="composer-wrap">
-          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
+          <label class="field-label composer-label" id="q-label-empty">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
+            <input class="text-input" type="text" maxlength="500" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label-empty">
             <button class="primary-button" type="button">Gửi</button>
           </div>
         </div>
@@ -172,10 +171,10 @@
         </main>
 
         <div class="composer-wrap">
-          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
+          <label class="field-label composer-label" id="q-label-success">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
-            <button class="primary-button" type="button">Gửi</button>
+            <div class="has-num composer-field"><span class="num">8</span><input class="text-input" type="text" maxlength="500" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label-success"></div>
+            <button class="primary-button has-num" type="button"><span class="num">9</span>Gửi</button>
           </div>
         </div>
       </div>
@@ -208,10 +207,10 @@
         </main>
 
         <div class="composer-wrap">
-          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
+          <label class="field-label composer-label" id="q-label-loading">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" disabled placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
-            <button class="primary-button" type="button" disabled>Gửi</button>
+            <input class="text-input" type="text" maxlength="500" disabled placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label-loading">
+            <button class="primary-button" type="button" disabled>Đang gửi…</button>
           </div>
         </div>
       </div>
@@ -236,14 +235,14 @@
 
           <div class="chat-bubble bot has-num">
             <span class="num">11</span>
-            <span>Không tìm thấy sách nào phù hợp với yêu cầu trên. Bạn hãy thử tìm với các chủ đề liên quan như Thủ công mỹ nghệ, Kỹ năng dã ngoại hoặc chọn từ khóa khác nhé.</span>
+            <span>Không tìm thấy sách nào phù hợp với yêu cầu trên. Bạn hãy thử tìm với các chủ đề liên quan như Thủ công mỹ nghệ, Kỹ năng dã ngoại hoặc chọn từ khoá khác nhé.</span>
           </div>
         </main>
 
         <div class="composer-wrap">
-          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
+          <label class="field-label composer-label" id="q-label-no-match">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
+            <input class="text-input" type="text" maxlength="500" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label-no-match">
             <button class="primary-button" type="button">Gửi</button>
           </div>
         </div>
@@ -271,23 +270,23 @@
             <span class="num">12</span>
             <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
             <div class="banner-body">
-              <span>Tìm kiếm bằng AI đang tạm ngưng. Bạn hãy dùng bộ lọc hình thức.</span>
-              <a class="text-link has-num" href="#"><span class="num">13</span>Lọc theo hình thức</a>
+              <span>Tìm kiếm bằng AI đang tạm ngưng.</span>
+              <a class="text-link has-num" href="s-f03-01.html"><span class="num">13</span>Lọc theo hình thức</a>
             </div>
           </div>
         </main>
 
         <div class="composer-wrap">
-          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
+          <label class="field-label composer-label" id="q-label-error">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
-            <button class="primary-button" type="button" disabled>Gửi</button>
+            <input class="text-input" type="text" maxlength="500" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label-error">
+            <button class="primary-button" type="button">Gửi</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STATE: ERROR-2 (network or server failure, MSG-04, D74) -->
+    <!-- STATE: ERROR-2 (failed send, MSG-20, D74, D92) -->
     <section data-state="error-2">
       <div class="chat-layout">
         <header class="screen-header">
@@ -298,26 +297,48 @@
         </header>
 
         <main class="chat-content">
-          <div class="chat-bubble reader">
-            <span>Tìm giúp mình các sách về chuỗi cung ứng và logistics</span>
-          </div>
-
           <div class="banner error has-num" role="alert">
             <span class="num">14</span>
             <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
             <div class="banner-body">
-              <span>Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.</span>
+              <span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span>
               <button class="secondary-button has-num" type="button"><span class="num">15</span>Thử lại</button>
             </div>
           </div>
         </main>
 
         <div class="composer-wrap">
-          <label class="field-label composer-label" id="q-label">Câu hỏi của bạn</label>
+          <label class="field-label composer-label" id="q-label-error-2">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <input class="text-input" type="text" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label">
-            <button class="primary-button" type="button" disabled>Gửi</button>
+            <input class="text-input" type="text" maxlength="500" value="Tìm giúp mình các sách về chuỗi cung ứng và logistics" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label-error-2">
+            <button class="primary-button" type="button">Gửi</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-state="error-3">
+      <div class="chat-layout">
+        <header class="screen-header">
+          <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
+            <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h1 class="screen-title has-num"><span class="num">2</span>Trợ lý tìm sách AI</h1>
+        </header>
+
+        <main class="chat-content">
+          <p class="hint-text has-num"><span class="num">3</span>Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
+        </main>
+
+        <div class="composer-wrap">
+          <label class="field-label composer-label" id="q-label-error-3">Câu hỏi của bạn</label>
+          <div class="message-composer">
+            <div class="composer-field field is-error">
+              <input class="text-input" type="text" maxlength="500" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label-error-3" aria-invalid="true" aria-describedby="question-error">
+            </div>
+            <button class="primary-button" type="button">Gửi</button>
+          </div>
+          <p class="inline-error composer-error has-num" id="question-error" role="alert"><span class="num">16</span><span class="bang">!</span>Bạn chưa nhập câu hỏi.</p>
         </div>
       </div>
     </section>
@@ -339,6 +360,20 @@
         });
         document.body.classList.toggle('numbered', numbered);
       }
+      document.querySelectorAll('.composer-wrap').forEach(function (composer) {
+        var input = composer.querySelector('input');
+        var button = composer.querySelector('.primary-button');
+        function validate() {
+          if (input.value.trim()) return;
+          location.hash = document.body.classList.contains('numbered') ? 'error-3-numbered' : 'error-3';
+          apply();
+          document.querySelector('[data-state="error-3"] input').focus();
+        }
+        button.addEventListener('click', validate);
+        input.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' && !event.isComposing) validate();
+        });
+      });
       window.addEventListener('hashchange', apply);
       apply();
     })();

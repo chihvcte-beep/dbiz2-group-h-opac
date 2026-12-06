@@ -7,17 +7,17 @@
 | Feature | F-02 Reviews & QR |
 | Primary actor | Reader |
 | Participants | Reader · Web App · Backend · Reader database |
-| Trigger | The reader selects Report on a review (usually from UC-05) |
+| Trigger | The reader asks to report a review (usually from UC-05) |
 | Preconditions | The review is on public display. The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08 |
 | Activity diagram | [AD-UC-14](../activity/ad-uc-14.md) |
 | Redrawn from | `User Review Reporting Flow-2026-10-12-035252.pdf` |
-| Version / status | v2.2 · Draft |
+| Version / status | v2.3 · Draft |
 
 ## 1. Diagram
 
 Blue sections are choices of the actor, grey sections run automatically, and `alt` / `opt` are system
-conditions. Reading rules: [sequence-index.md](sequence-index.md#drawing-rules).
+conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#53-drawing-rules).
 
 ```mermaid
 ---
@@ -31,7 +31,7 @@ sequenceDiagram
   participant W as Web App<br/>(User Interface)
   participant B as Backend<br/>(API)
   participant RDB as Reader database<br/>(reviews, reports)
-  R->>W: Select Report on a review (FR-02-09)
+  R->>W: Ask to report a review (FR-02-09)
   W->>B: Send the request (FR-04-08)
   B->>B: Check the reader's session (FR-04-08)
   opt No valid session
@@ -70,3 +70,4 @@ sequenceDiagram
 - Added the session check, the confirmation step and the duplicate report rule (FR-02-21).
 - v2.1 (23/11/2026): a reader cannot report their own review, also when the report was requested before sign-in (FR-02-24, D39, AD-UC-14 v1.4).
 - v2.2 (03/12/2026): a reader may report a review again after its author has edited it (FR-02-21, D86, AD-UC-14 v1.5).
+- v2.3 (06/12/2026): the first message uses the business wording of AD-UC-14 v1.6 `r1` ("Ask to report a review", D117).

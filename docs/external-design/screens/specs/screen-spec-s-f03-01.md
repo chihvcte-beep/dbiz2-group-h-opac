@@ -11,7 +11,8 @@
 | Mockup image | [s-f03-01.png](../img/s-f03-01/s-f03-01.png) |
 | Status | Draft |
 | Frame width | 360px (exported at 3x = 1080px) |
-| Wireframe source | [s-f03-01.html](../src/s-f03-01.html) (rebuilt 23/11/2026; the images are exported from it) |
+| Wireframe source | [s-f03-01.html](../src/s-f03-01.html) (rebuilt 23/11/2026; updated 06/12/2026; the images are exported from it) |
+| Wireframe notes | [s-f03-01-notes.md](../notes/s-f03-01-notes.md) (same element numbers as section 3) |
 | Wireframe author | Nhi |
 | Screen spec author | Linh |
 | UI conventions | v0.16 |
@@ -34,7 +35,7 @@
 |---|---|---|
 | Default | [s-f03-01.png](../img/s-f03-01/s-f03-01.png) | [s-f03-01-numbered.png](../img/s-f03-01/s-f03-01-numbered.png) |
 | Empty (no data) | [s-f03-01-empty.png](../img/s-f03-01/s-f03-01-empty.png) | [s-f03-01-empty-numbered.png](../img/s-f03-01/s-f03-01-empty-numbered.png) |
-| Loading | [s-f03-01-loading.png](../img/s-f03-01/s-f03-01-loading.png) | — |
+| Loading | [s-f03-01-loading.png](../img/s-f03-01/s-f03-01-loading.png) | [s-f03-01-loading-numbered.png](../img/s-f03-01/s-f03-01-loading-numbered.png) |
 | Error | [s-f03-01-error.png](../img/s-f03-01/s-f03-01-error.png) | [s-f03-01-error-numbered.png](../img/s-f03-01/s-f03-01-error-numbered.png) |
 | Success / confirmation (results) | [s-f03-01-success.png](../img/s-f03-01/s-f03-01-success.png) | [s-f03-01-success-numbered.png](../img/s-f03-01/s-f03-01-success-numbered.png) |
 | Next page | [s-f03-01-page-2.png](../img/s-f03-01/s-f03-01-page-2.png) | [s-f03-01-page-2-numbered.png](../img/s-f03-01/s-f03-01-page-2-numbered.png) |
@@ -43,30 +44,30 @@ Overview sheet of all states (reference only, not the main image): [s-f03-01-sta
 
 Use [ui-conventions.md](../../ui-conventions.md) v0.16 §6 for all design tokens. Reader frame: 360px, exported at 3x (1080px). Titles use Plus Jakarta Sans; other text uses Inter.
 
-**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f03-01-empty-numbered](../img/s-f03-01/s-f03-01-empty-numbered.png) · [s-f03-01-empty](../img/s-f03-01/s-f03-01-empty.png) · [s-f03-01-error-numbered](../img/s-f03-01/s-f03-01-error-numbered.png) · [s-f03-01-error](../img/s-f03-01/s-f03-01-error.png) · [s-f03-01-loading](../img/s-f03-01/s-f03-01-loading.png) · [s-f03-01-numbered](../img/s-f03-01/s-f03-01-numbered.png) · [s-f03-01-page-2-numbered](../img/s-f03-01/s-f03-01-page-2-numbered.png) · [s-f03-01-page-2](../img/s-f03-01/s-f03-01-page-2.png) · [s-f03-01-states](../img/s-f03-01/s-f03-01-states.png) · [s-f03-01-success-numbered](../img/s-f03-01/s-f03-01-success-numbered.png) · [s-f03-01-success](../img/s-f03-01/s-f03-01-success.png) · [s-f03-01](../img/s-f03-01/s-f03-01.png)
-
-The loading-numbered export is assigned to Nhi (C3); add its link after the file exists.
+**All images (exported from the HTML source, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f03-01-empty-numbered](../img/s-f03-01/s-f03-01-empty-numbered.png) · [s-f03-01-empty](../img/s-f03-01/s-f03-01-empty.png) · [s-f03-01-error-numbered](../img/s-f03-01/s-f03-01-error-numbered.png) · [s-f03-01-error](../img/s-f03-01/s-f03-01-error.png) · [s-f03-01-loading-numbered](../img/s-f03-01/s-f03-01-loading-numbered.png) · [s-f03-01-loading](../img/s-f03-01/s-f03-01-loading.png) · [s-f03-01-numbered](../img/s-f03-01/s-f03-01-numbered.png) · [s-f03-01-page-2-numbered](../img/s-f03-01/s-f03-01-page-2-numbered.png) · [s-f03-01-page-2](../img/s-f03-01/s-f03-01-page-2.png) · [s-f03-01-states](../img/s-f03-01/s-f03-01-states.png) · [s-f03-01-success-numbered](../img/s-f03-01/s-f03-01-success-numbered.png) · [s-f03-01-success](../img/s-f03-01/s-f03-01-success.png) · [s-f03-01](../img/s-f03-01/s-f03-01.png)
 
 ## 3. Element inventory
 
-**Numbering check:** #1–#4 show on the Default and results images, #5 on Empty, #6, #7 and #10 on the results image, #8 and #9 on Error (03/12/2026).
+**Numbering check:** #1–#3 show on the Default image, #1, #2, #4, #6, #7 and #10 on the results image, #5 on Empty, #8 and #9 on Error, #3 and #11 on Loading; #7 also on Next page. Numbers, names and types match the [wireframe notes](../notes/s-f03-01-notes.md) and the HTML (06/12/2026).
 
 | # | Element | Type | Content / data source | Required | Validation |
 |---|---|---|---|---|---|
 | 1 | Back navigation | Screen header | Returns to where the reader opened the filter: the existing OPAC catalogue / search results, or `S-F03-06` (D35). | Yes | Navigation only; preserve the originating destination. |
 | 2 | Screen title | Screen header | `Lọc theo hình thức`. | Yes | Static text; title is confirmed in [ui-conventions.md](../../ui-conventions.md) v0.16 §1. |
-| 3 | Access-format selector | Segmented control | Exactly three choices: `Trực tuyến`, `Bản giấy`, and `Cả hai`. `Cả hai` means books that have both a physical copy and an online version. | Yes | One option can be selected at a time. No option is selected on first entry; no results are shown until the reader chooses a format (D19). |
+| 3 | Access-format selector | Segmented control | Control label «Chọn hình thức truy cập» above it (D98). Exactly three choices: `Trực tuyến`, `Bản giấy`, and `Cả hai`. `Cả hai` means books that have both a physical copy and an online version. | Yes | One option can be selected at a time. No option is selected on first entry; no results are shown until the reader chooses a format (D19). |
 | 4 | Matching book results | Book row | Book catalogue (W0 Table 4) › book title, author, cover image (D67), and applicable access-format label(s). Each format label uses an icon + Vietnamese word (`Trực tuyến` and/or `Bản giấy`). A book that has both formats shows both Format labels, `Bản giấy` and `Trực tuyến` (D9). | No (shown when results exist) | Read-only catalogue data. Only display the format information returned for each book; do not infer availability or stock status. |
 | 5 | No-results message | Empty state | `Không tìm thấy sách. Hãy chọn hình thức khác.` ([ui-conventions.md](../../ui-conventions.md) §4, No results; Nhi's notes #7). | No (shown when no matches exist) | Not an input. Keep the selector available so the reader can choose another format. |
-| 6 | Online-book link | Text link | Opens the selected online book on the current OPAC. No new online reader or download function is part of this product. | No (shown for online book results) | Open the matching book's existing OPAC online-book page. |
-
+| 6 | Online-book link | Text link | «Mở trên OPAC» (D42, D62). Opens the selected online book on the current OPAC. No new online reader or download function is part of this product. | No (shown for online book results) | Open the matching book's existing OPAC online-book page. |
 | 7 | Page status | Page status | «Trang `<n>` / `<m>`» between «Trang trước» and «Trang sau» (D9) | No (shown with #10) | none |
 | 8 | Load error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | No (shown on a load failure) | Not an input. Keep the selected format and any data already shown. |
 | 9 | Try again | Secondary button | `Thử lại` | No (shown with the error Banner) | Retries loading results for the currently selected format. |
 | 10 | Pagination | Pagination | `Trang trước` / `Trang sau`, same pagination component as `S-F02-03`; 20 results per page (D9). | No (shown when results exceed one page) | Navigation only. `Trang trước` disabled on the first page, `Trang sau` disabled on the last page. |
-| 11 (Loading) | Loading results | Skeleton | Book-row-shaped placeholders (cover and text lines); MSG-05. | Conditional | Shown while retrieving results; no loading text by default. |
-| — (system) | Anonymous online-read log | Background system action; not a visible UI element | Online read log › book and read time only; no reader identity. | Yes (system action) | Create an anonymous record each time an online book is opened; do not include reader identity. |
-| — (system) | Signed-in reader history update | Background system action; not a visible UI element | Reader reading history › book entry. | Conditional (system action) | Add the book to reading history only if the reader is signed in with a library card; otherwise do not create a history entry. |
+| 11 | Loading results | Skeleton | Book-row-shaped placeholders: a 48×72px cover block and two text lines per row (MSG-05). | Conditional | Shown while retrieving results; no loading text by default. |
+
+Background system actions (not on screen, so not numbered and without a component type):
+
+- **Anonymous online-read log** (FR-03-13): each time an online book is opened, record the book and the read time only; no reader identity.
+- **Signed-in reader history update** (FR-03-02, Could since D111): add the book to reading history only if the reader is signed in with a library card; otherwise create no history entry.
 
 ## 4. States
 
@@ -112,7 +113,6 @@ The loading-numbered export is assigned to Nhi (C3); add its link after the file
 | SR-011 | The results list is paginated, 20 books per page, using the same pagination component as `S-F02-03` (`Trang trước` / `Trang sau`). | D9 |
 | SR-012 | Changing the access format always returns the results to page 1. | D14 |
 | SR-013 | A network or loading failure shows the shared `MSG-04` Banner with `Thử lại`; the selected format and the data already shown are kept. | FR-04-20; [ui-conventions.md](../../ui-conventions.md) §4 |
-
 | SR-014 | Display matching books in catalogue order; preserve that order across pages. | [D99](../../../project/decision-index.md#group-decisions-03122026) |
 
 ## 7. Linked requirements
@@ -122,7 +122,7 @@ The loading-numbered export is assigned to Nhi (C3); add its link after the file
 | FR-03-12 | Filters the whole synced catalogue by Online, Physical, or Both and displays each result's access-format label, 20 per page; another format returns to page 1 (D33). |
 | FR-03-23 | Displays a no-results state and lets the reader choose another format on the same screen. |
 | FR-03-13 | Records each opened online book and read time without reader identity. |
-| FR-03-02 | Adds an online-book opening to reading history only for a reader signed in with a library card. This is a background action, not a separate UI element. |
+| FR-03-02 | Adds an online-book opening to reading history only for a reader signed in with a library card. This is a background action, not a separate UI element. Priority Could (lowered from Should, D111); the screen does not change. |
 | FR-04-20 | Handles a network/load failure with `MSG-04` and `Thử lại`, keeping the selected format and the data already shown. |
 
 ## 8. Responsive and accessibility notes

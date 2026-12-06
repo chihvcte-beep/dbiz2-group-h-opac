@@ -1,23 +1,23 @@
 # Wireframe notes: M-F00-01 Sign in to continue?
 
-Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Ha
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v0.16 (numbers match the [screen spec S-F00-01 §3.1](../specs/screen-spec-s-f00-01.md#31-modal-m-f00-01), 06/12/2026) · Author: Ha
 
 ## Elements
 
 | # | Element | Component | Content / data source | FR |
 | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | Đăng nhập để tiếp tục? | FR-04-08 |
-| 2 | Message | Modal | MSG-01, MSG-02 or MSG-03 | FR-04-08, FR-03-18, FR-03-21 |
-| 3 | Sign in | Primary button | Đăng nhập | FR-04-08 |
-| 4 | Not now | Secondary button | Để sau | FR-04-08 |
+| 1 | Title | Modal | «Đăng nhập để tiếp tục?» | FR-04-08 |
+| 2 | Message | Modal | MSG-01, MSG-02 or MSG-03 (one per state, texts below) | FR-04-08, FR-03-18, FR-03-21 |
+| 3 | Sign in | Primary button | «Đăng nhập» | FR-04-08 |
+| 4 | Not now | Secondary button | «Để sau»; Esc does the same (D96). | FR-04-08 |
 
 ## States drawn
 
 | State | Image | What the user sees | FR |
 | --- | --- | --- | --- |
-| Default | [m-f00-01.png](../img/m-f00-01/m-f00-01.png), [m-f00-01-numbered.png](../img/m-f00-01/m-f00-01-numbered.png) | General (MSG-01): “Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.” | FR-04-08 |
-| Wording variant — chatbot | Same layout as Default | Chatbot (MSG-02): “Bạn cần đăng nhập bằng thẻ thư viện để trò chuyện với trợ lý tìm sách.” | FR-03-18 |
-| Wording variant — recommendations | Same layout as Default | Recommendations (MSG-03): “Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.” | FR-03-21 |
+| Default | [m-f00-01.png](../img/m-f00-01/m-f00-01.png), [m-f00-01-numbered.png](../img/m-f00-01/m-f00-01-numbered.png) | General (MSG-01): «Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.» | FR-04-08 |
+| Wording variant — chatbot | [m-f00-01-chatbot.png](../img/m-f00-01/m-f00-01-chatbot.png), [m-f00-01-chatbot-numbered.png](../img/m-f00-01/m-f00-01-chatbot-numbered.png) | Chatbot (MSG-02): «Bạn cần đăng nhập bằng thẻ thư viện để trò chuyện với trợ lý tìm sách.» | FR-03-18 |
+| Wording variant — recommendations | [m-f00-01-recommendations.png](../img/m-f00-01/m-f00-01-recommendations.png), [m-f00-01-recommendations-numbered.png](../img/m-f00-01/m-f00-01-recommendations-numbered.png) | Recommendations (MSG-03): «Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.» | FR-03-21 |
 | Empty | Not applicable: the modal only asks the reader to choose. | — | — |
 | Loading | Not applicable: the modal only asks the reader to choose. | — | — |
 | Error | Not applicable: the modal only asks the reader to choose. | — | — |
@@ -30,7 +30,7 @@ Actor: Reader · Frame: 360px · UI conventions: v0.8 · Author: Ha
 | Sign in | Open reader sign-in. After OTP acceptance resume the requested action at the origin (L8-01). | S-F00-01 |
 | Not now | Close and end the pending request. | S-F01-01, S-F02-01, S-F02-02, S-F03-02, S-F03-03, S-F03-06, S-F03-07 |
 
-The modal is the same on all seven entry screens listed above. The dimmed background in [m-f00-01.png](../img/m-f00-01/m-f00-01.png) illustrates S-F01-01 only.
+The modal is the same on all seven entry screens listed above: centred, 328px wide (Reader), with the same numbers #1–#4 in every state. The dimmed background in [m-f00-01.png](../img/m-f00-01/m-f00-01.png) illustrates S-F01-01 only.
 
 ## Open questions
 

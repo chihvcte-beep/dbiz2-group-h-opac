@@ -152,4 +152,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-02).
 | Every FR of UC-02 appears in the diagram | Pass (5 of 5 W1 rows whose source trace names UC-02) | AI assistant | 2026-11-04 |
 | Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks | AI assistant | 06/12/2026 |

@@ -13,8 +13,8 @@
 | Success end state | A signed-in session has started for the reader, and an audit entry with actor, action and time is written. |
 | Failure end state | No session: the reader chooses «Huỷ» on S-F00-01 or S-F00-02; or the card number is not found, or the card is expired, locked or has no declared email, and the reader does not try another; or the OTP is expired or already used; or 5 incorrect attempts were made; or the OTP email could not be sent; and the reader does not ask for a new OTP. |
 | FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22 |
-| Business rules applied | An OTP expires after 5 minutes and works only once (FR-04-04). A new OTP cancels the previous one (FR-04-04). After an incorrect code the reader sees how many attempts are left (FR-04-19). After 5 incorrect attempts the OTP is cancelled (FR-04-17). Every card rejection shows the same message MSG-17, which never says whether the card exists (FR-04-22, D79, D82). Every sign-in writes an audit entry (FR-04-01, FR-04-12). Reader accounts are read, never written (W0 Table 4). |
-| Version / status | v1.6 · Draft |
+| Business rules applied | An OTP expires after 5 minutes and works only once (FR-04-04). A new OTP cancels the previous one (FR-04-04). An OTP that is expired or already used is rejected before the code is compared, and that attempt is not counted as an incorrect one (D116). After an incorrect code the reader sees how many attempts are left (FR-04-19). After 5 incorrect attempts the OTP is cancelled (FR-04-17). Every card rejection shows the same message MSG-17, which never says whether the card exists (FR-04-22, D79, D82). Every sign-in writes an audit entry (FR-04-01, FR-04-12). Reader accounts are read, never written (W0 Table 4). |
+| Version / status | v1.7 · Draft |
 | Author | Owner A (F-04) |
 
 ## 1. Diagram
@@ -92,11 +92,11 @@ swimlane-beta TB
   d6 -->|"[Enter the code]"| r2 --> s6 --> d3
   d6 -->|"[Request a new OTP]"| m4
   d6 -->|"[Huỷ]"| stop4
-  d3 -->|"[Correct, not expired, not used]"| s7 --> s8 --> stop2
-  d3 -->|"[Incorrect]"| d4
+  d3 -->|"[Expired or already used]"| s11 --> m3
+  d3 -->|"[Correct, OTP still active]"| s7 --> s8 --> stop2
+  d3 -->|"[Incorrect, OTP still active]"| d4
   d4 -->|"[Yes]"| s9 --> s13 --> m2
   d4 -->|"[No]"| s10 --> m3
-  d3 -->|"[Expired or already used]"| s11 --> m3
   m3 --> d5
   d5 -->|"[Yes]"| m4
   m4 --> r3 --> s12 --> m1
@@ -118,6 +118,10 @@ Reading notes:
 - v1.6 (D79, D82): a card that is found but expired, locked or without a declared email is rejected at
   `d8` before any OTP is made (`s14`, FR-04-22). Both rejections show MSG-17, so the reader cannot tell
   whether the card exists (AD-UC-11 Q4); the merge `m5` leads both to `d7`.
+- v1.7 (D116): `d3` checks first whether the OTP is expired or already used; only an OTP that is still
+  active is compared with the submitted code. A wrong code on an expired OTP therefore takes
+  `[Expired or already used]` and is not counted as an incorrect attempt, so the three guards of `d3`
+  no longer overlap.
 - "Register" stays in the use case name, but no registration step is left: online accounts
   (FR-04-02, FR-04-03) are Won't, and library card accounts already exist in the Library Internal
   System (AD-UC-11 Q1).
@@ -164,10 +168,11 @@ Reading notes:
 | d7 [No: Huỷ] | 9999999 was rejected | the reader chooses «Huỷ» on S-F00-01 | the activity ends without a session; the reader is back on the starting screen (D64) |
 | d6 [Huỷ] | an OTP was sent | the reader chooses «Huỷ» on S-F00-02 | the activity ends without a session; the OTP stays unused and expires |
 | d1 [Yes] → d2 [No] | card 0012345 exists but its email server refuses the message | the reader submits 0012345 | a message says the code could not be sent and offers a new OTP |
-| d2 [Yes] → d3 [Correct, not expired, not used] | an OTP 482913 was sent 2 minutes ago | the reader submits 482913 | a signed-in session starts and an audit entry "reader 0012345, sign-in, time" is written |
-| d3 [Incorrect] → d4 [Yes] | the reader has made 1 incorrect attempt | they submit 111111 | a message says the code is incorrect and 3 attempts are left, and the reader can enter it again |
+| d2 [Yes] → d3 [Correct, OTP still active] | an OTP 482913 was sent 2 minutes ago | the reader submits 482913 | a signed-in session starts and an audit entry "reader 0012345, sign-in, time" is written |
+| d3 [Incorrect, OTP still active] → d4 [Yes] | the reader has made 1 incorrect attempt on an OTP sent 2 minutes ago | they submit 111111 | a message says the code is incorrect and 3 attempts are left, and the reader can enter it again |
 | d4 [No] | the reader has made 4 incorrect attempts | they submit a fifth incorrect code | the OTP is cancelled and the sign-in is rejected |
 | d3 [Expired or already used] | OTP 482913 was sent 6 minutes ago | the reader submits 482913 | the sign-in is rejected with an error message |
+| d3 [Expired or already used], wrong code (D116) | OTP 482913 was sent 6 minutes ago and the reader has made 1 incorrect attempt | the reader submits 111111 | the sign-in is rejected with the expired-or-used message, not the incorrect-code message; the attempt is not counted |
 | d6 [Request a new OTP] | the code was sent to the reader's email 2 minutes ago but has not arrived | the reader chooses «Gửi mã mới» without entering a code | the old OTP is cancelled and a new one is generated and emailed |
 | d5 [Yes] | the sign-in was rejected because the OTP expired | the reader asks for a new OTP | the old OTP is cancelled and a new one is generated and emailed |
 | d5 [No] | the sign-in was rejected | the reader does not ask for a new OTP | the activity ends without a session |
@@ -213,4 +218,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-11).
 | v1.4: `d6` and merge `m4` added; the new decision has guards on both flows | Pass (checked by script) | AI assistant | 2026-11-23 |
 | v1.5: merge `m0`, decision `d7` and final `stop4` added (D69); every new decision has guards on all flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.6: decision `d8`, action `s14` and merge `m5` added (D79, D82); `d8` has guards on both flows; `d7` has one incoming flow (from `m5`) | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `d3` [Incorrect] and [Expired or already used] could both hold for a wrong code on an expired OTP. Fixed per D116 in v1.7: expired or already used is checked first and not counted; the guard is now [Incorrect, OTP still active] | AI assistant | 06/12/2026 |
+| v1.7: `d3` guards no longer overlap (D116); test row for a wrong code on an expired OTP added | Pass (checked by reading) | AI assistant | 06/12/2026 |

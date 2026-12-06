@@ -1,11 +1,13 @@
 <!doctype html>
 <!--
-  ui-components.html — every component of ui-conventions.md v0.16 section 3, with its states.
+  ui-components.html — every component of ui-conventions.md v0.17 section 3, with its states.
   Open in Chrome from disk, then screenshot to ../img/ui-components.png
   (full page, window 1360px wide, device scale 1; the 1280px page is centred with 40px either side).
   Updated 04/12/2026 for v0.16: staff Screen header with «Đăng xuất», Text button, Section title, Multi-select chips,
   Status badge, Progress bar & label, Trend tag, Pagination, Selection counter, both Format labels,
   Toast success + informational, Label sheet A4 3 × 8 (70×37 mm).
+  Updated 06/12/2026 for v0.17: staff modal 540px (D97); Status badge «Đang đọc» with the clock icon, all four
+  badges, icons 20px; QR code sample drawn as an image (qr-sample.svg) so that it shows in the exported PNG.
   Reader components are drawn inside a 360px reader frame; staff components inside the staff frame.
   This page writes no colour, size or font of its own: the <style> below only arranges the
   showcase grid and uses ui-tokens.css variables.
@@ -38,6 +40,7 @@
     /* Label sheet preview: A4 portrait, 3 × 8 labels of 70×37 mm (proportions only) */
     .label-sheet.a4 { width: calc(var(--frame-width-reader) * 2.5); }
     .label-sheet.a4 .label { aspect-ratio: 70 / 37; }
+    .label-sheet .qr img { display: block; width: 100%; height: 100%; }
     .label-sheet.a4 .label-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
     .label-sheet.a4 .label-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
@@ -58,6 +61,8 @@
     <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-7"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
     <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
   </svg>
 
@@ -207,10 +212,12 @@
       </div></div>
 
     <!-- Status badge -->
-    <div class="comp"><div class="comp-name"><h2>Status badge</h2><code>.status-badge.reading|finished</code><span class="small muted">passive · icon + text · no focus/disabled</span></div>
+    <div class="comp"><div class="comp-name"><h2>Status badge</h2><code>.status-badge.reading|finished|pending|own</code><span class="small muted">passive · icon + text · icon 20px · no focus/disabled</span></div>
       <div class="states">
-        <div class="state"><span class="cap">reading</span><span class="status-badge reading"><svg class="icon"><use href="#i-book"/></svg>Đang đọc</span></div>
+        <div class="state"><span class="cap">reading</span><span class="status-badge reading"><svg class="icon"><use href="#i-clock"/></svg>Đang đọc</span></div>
         <div class="state"><span class="cap">finished</span><span class="status-badge finished"><svg class="icon"><use href="#i-check"/></svg>Đã đọc xong</span></div>
+        <div class="state"><span class="cap">pending (report, S-F02-04)</span><span class="status-badge pending"><svg class="icon"><use href="#i-clock"/></svg>Đang chờ</span></div>
+        <div class="state"><span class="cap">own review (S-F02-01, S-F02-02)</span><span class="status-badge own"><svg class="icon"><use href="#i-person"/></svg>Đánh giá của bạn</span></div>
       </div></div>
 
     <!-- Progress bar & label -->
@@ -242,15 +249,15 @@
     <div class="comp"><div class="comp-name"><h2>Trend tag</h2><code>.trend-tag</code><span class="small muted">«Xu hướng» always shown · passive · S-F03-07</span></div>
       <div class="states">
         <div class="state"><span class="cap">default</span><span class="trend-tag"><svg class="icon"><use href="#i-trend"/></svg>Xu hướng</span></div>
-        <div class="state"><span class="cap">in a Book row, under the Format label (FR-03-20)</span><div class="reader-box" data-frame="reader"><a class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Kinh tế Vĩ mô Thực tiễn</span><span class="book-author">Phạm Hoàng Nam</span><span class="format-label"><svg class="icon"><use href="#i-book"/></svg>Bản giấy</span><span class="trend-tag"><svg class="icon"><use href="#i-trend"/></svg>Xu hướng</span></div></a></div></div>
+        <div class="state"><span class="cap">in a Book row, under the Format label (FR-03-20)</span><div class="reader-box" data-frame="reader"><a class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Kinh tế Vĩ mô Thực tiễn</span><span class="book-author">Phạm Hoàng Nam</span><span class="format-label"><svg class="icon"><use href="#i-book"/></svg>Bản giấy</span><span class="trend-tag"><svg class="icon"><use href="#i-trend"/></svg>Xu hướng</span></div></a></div></div>
       </div></div>
 
     <!-- Book row -->
     <div class="comp"><div class="comp-name"><h2>Book row</h2><code>.book-row</code></div>
       <div class="states">
-        <div class="state"><span class="cap">default</span><div class="reader-box" data-frame="reader"><a class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Digital Marketing Basics</span><span class="book-author">Nguyễn Minh Anh</span><span class="format-label"><svg class="icon"><use href="#i-book"/></svg>Bản giấy</span></div></a></div></div>
-        <div class="state"><span class="cap">with shelf line + Remove (S-F03-03)</span><div class="reader-box" data-frame="reader"><div class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Digital Marketing Basics</span><span class="shelf-location-line small"><svg class="icon"><use href="#i-pin"/></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span><button class="text-button" style="align-self:flex-start">Bỏ khỏi danh sách</button></div></div></div></div>
-        <div class="state"><span class="cap">focus</span><div class="reader-box" data-frame="reader"><a class="book-row is-focus"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Digital Marketing Basics</span><span class="format-label"><svg class="icon"><use href="#i-online"/></svg>Trực tuyến</span></div></a></div></div>
+        <div class="state"><span class="cap">default</span><div class="reader-box" data-frame="reader"><a class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Digital Marketing Basics</span><span class="book-author">Nguyễn Minh Anh</span><span class="format-label"><svg class="icon"><use href="#i-book"/></svg>Bản giấy</span></div></a></div></div>
+        <div class="state"><span class="cap">with shelf line + Remove (S-F03-03)</span><div class="reader-box" data-frame="reader"><div class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Digital Marketing Basics</span><span class="shelf-location-line small"><svg class="icon"><use href="#i-pin"/></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span><button class="text-button" style="align-self:flex-start">Bỏ khỏi danh sách</button></div></div></div></div>
+        <div class="state"><span class="cap">focus</span><div class="reader-box" data-frame="reader"><a class="book-row is-focus"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Digital Marketing Basics</span><span class="format-label"><svg class="icon"><use href="#i-online"/></svg>Trực tuyến</span></div></a></div></div>
         <div class="state"><span class="cap">staff, with Checkbox (S-F02-03)</span><div class="book-row"><label class="checkbox"><input type="checkbox" checked></label><div class="book-meta"><span class="book-title">Digital Marketing Basics</span><span class="book-author">Tầng 2 · Phòng R-204 · Kệ S-12</span></div></div></div>
       </div></div>
 
@@ -360,8 +367,8 @@
             <div class="screen-body"><span class="shelf-location-line"><svg class="icon"><use href="#i-pin"/></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
             <div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true"><h2 class="modal-title">Đăng nhập để tiếp tục?</h2><p style="margin:0">Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.</p><div class="modal-actions"><button class="primary-button">Đăng nhập</button><button class="secondary-button">Để sau</button></div></div></div>
           </div></div>
-        <div class="state"><span class="cap">M-F02-04-01 (staff)</span>
-          <div class="modal" role="dialog" style="width:calc(var(--frame-width-reader) * 1.4)"><h2 class="modal-title">Gỡ đánh giá?</h2><p style="margin:0">Đánh giá sẽ không còn hiển thị công khai.</p><div class="modal-actions"><button class="destructive-button"><svg class="icon"><use href="#i-trash"/></svg>Gỡ đánh giá</button><button class="secondary-button">Huỷ</button></div></div></div>
+        <div class="state"><span class="cap">M-F02-04-01 (staff, 540px, D97)</span>
+          <div class="modal" role="dialog" style="width:calc(var(--frame-width-reader) * 1.5)"><h2 class="modal-title">Gỡ đánh giá?</h2><p style="margin:0">Đánh giá sẽ không còn hiển thị công khai.</p><div class="modal-actions"><button class="destructive-button"><svg class="icon"><use href="#i-trash"/></svg>Gỡ đánh giá</button><button class="secondary-button">Huỷ</button></div></div></div>
       </div></div>
 
     <!-- Toast -->
@@ -398,11 +405,11 @@
     <div class="comp"><div class="comp-name"><h2>Label sheet</h2><code>.label-sheet</code><span class="small muted">M-F02-03-01 · A4 portrait · 3 × 8 = 24 labels · 70×37 mm · one label per book title · 24 per A4 page</span></div>
       <div class="states">
         <div class="state"><span class="cap">preview, 5 titles ticked (title max 2 lines, cut with "…")</span><div class="label-sheet a4">
-          <div class="label"><span class="qr"></span><div class="label-text"><strong class="label-title">Digital Marketing Basics</strong><span>Tầng 2 · Phòng R-204 · Kệ S-12</span><span class="muted">Quét để xem thông tin và đánh giá</span></div></div>
-          <div class="label"><span class="qr"></span><div class="label-text"><strong class="label-title">Nguyên lý Kinh tế học Thực hành</strong><span>Tầng 2 · Phòng R-204 · Kệ S-14</span><span class="muted">Quét để xem thông tin và đánh giá</span></div></div>
-          <div class="label"><span class="qr"></span><div class="label-text"><strong class="label-title">Quản trị chiến lược doanh nghiệp trong thời đại chuyển đổi số và kinh tế tuần hoàn toàn cầu</strong><span>Tầng 3 · Phòng R-301 · Kệ S-03</span><span class="muted">Quét để xem thông tin và đánh giá</span></div></div>
-          <div class="label"><span class="qr"></span><div class="label-text"><strong class="label-title">Phân tích Báo cáo Tài chính</strong><span>Tầng 3 · Phòng R-302 · Kệ S-07</span><span class="muted">Quét để xem thông tin và đánh giá</span></div></div>
-          <div class="label"><span class="qr"></span><div class="label-text"><strong class="label-title">Kỹ năng Giao tiếp và Đàm phán</strong><span>Tầng 1 · Phòng R-105 · Kệ S-21</span><span class="muted">Quét để xem thông tin và đánh giá</span></div></div>
+          <div class="label"><span class="qr" role="img" aria-label="Mã QR"><img src="qr-sample.svg" alt=""></span><div class="label-text"><strong class="label-title">Digital Marketing Basics</strong><span>Tầng 2 · Phòng R-204 · Kệ S-12</span><span class="muted">Quét để xem thông tin và đánh giá</span></div></div>
+          <div class="label"><span class="qr" role="img" aria-label="Mã QR"><img src="qr-sample.svg" alt=""></span><div class="label-text"><strong class="label-title">Nguyên lý Kinh tế học Thực hành</strong><span>Tầng 2 · Phòng R-204 · Kệ S-14</span><span class="muted">Quét để xem thông tin và đánh giá</span></div></div>
+          <div class="label"><span class="qr" role="img" aria-label="Mã QR"><img src="qr-sample.svg" alt=""></span><div class="label-text"><strong class="label-title">Quản trị chiến lược doanh nghiệp trong thời đại chuyển đổi số và kinh tế tuần hoàn toàn cầu</strong><span>Tầng 3 · Phòng R-301 · Kệ S-03</span><span class="muted">Quét để xem thông tin và đánh giá</span></div></div>
+          <div class="label"><span class="qr" role="img" aria-label="Mã QR"><img src="qr-sample.svg" alt=""></span><div class="label-text"><strong class="label-title">Phân tích Báo cáo Tài chính</strong><span>Tầng 3 · Phòng R-302 · Kệ S-07</span><span class="muted">Quét để xem thông tin và đánh giá</span></div></div>
+          <div class="label"><span class="qr" role="img" aria-label="Mã QR"><img src="qr-sample.svg" alt=""></span><div class="label-text"><strong class="label-title">Kỹ năng Giao tiếp và Đàm phán</strong><span>Tầng 1 · Phòng R-105 · Kệ S-21</span><span class="muted">Quét để xem thông tin và đánh giá</span></div></div>
           <div class="label"></div>
           <div class="label"></div>
           <div class="label"></div>
@@ -424,7 +431,7 @@
           <div class="label"></div>
         </div></div>
         <div class="state"><span class="cap">modal actions: one Primary «In»; «Đã in xong» and «Đóng» Secondary (D17)</span><div style="display:flex;gap:var(--space-3)"><button class="secondary-button">Đóng</button><button class="secondary-button">Đã in xong</button><button class="primary-button">In</button></div></div>
-        <div class="state"><span class="cap">reprinted label: shared QR code, no shelf location (D40); more than 24 labels continue on further A4 pages (D41)</span><div class="label-sheet a4"><div class="label"><span class="qr"></span><div class="label-text"><strong class="label-title">Microeconomics in Practice</strong><span class="muted">Quét để xem thông tin và đánh giá</span></div></div></div></div>
+        <div class="state"><span class="cap">reprinted label: shared QR code, no shelf location (D40); more than 24 labels continue on further A4 pages (D41)</span><div class="label-sheet a4"><div class="label"><span class="qr" role="img" aria-label="Mã QR"><img src="qr-sample.svg" alt=""></span><div class="label-text"><strong class="label-title">Microeconomics in Practice</strong><span class="muted">Quét để xem thông tin và đánh giá</span></div></div></div></div>
       </div></div>
 
   </div>

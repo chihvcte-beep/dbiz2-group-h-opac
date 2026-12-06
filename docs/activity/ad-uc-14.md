@@ -8,13 +8,13 @@
 | Primary actor | Reader |
 | Lanes | Reader · Library Core System |
 | Inputs (L3-L5) | Context Diagram (Reader flow "Report reviews") · Use Case Diagram (UC-14, from View book reviews UC-05; includes Sign in UC-11) · Sequence: [SD-UC-14](../use-case/sd-uc-14.md) · W0 Table 1 (login required), Table 4 (Book review, ILF) · W1 rows FR-02-09, FR-02-21, FR-02-24, FR-04-08 (FR-02-10 is not part of UC-14: AD-UC-14 Q3) |
-| Trigger | The reader selects Report on a review (usually from UC-05) |
+| Trigger | The reader asks to report a review (usually from UC-05) |
 | Preconditions | The review is on public display. The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | Success end state | A report is saved against the selected review and the reader sees a confirmation. The review waits for staff in UC-13. |
 | Failure end state | The reader wrote this review (FR-02-24), has already reported it (FR-02-21), or chose not to sign in. No report is saved. |
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08; FR-04-01 through the call to UC-11 |
 | Business rules applied | A reader cannot report their own review, also when the report was requested before sign-in (FR-02-24; D39). One report per reader per review, until the author edits it: after an edit the same reader may report it once more (FR-02-21; D86). Reporting needs a signed-in reader (FR-04-08). A reported review stays public until staff remove it (FR-02-10, UC-13). |
-| Version / status | v1.5 · Draft |
+| Version / status | v1.6 · Draft |
 | Author | Owner C (F-02) |
 
 ## 1. Diagram
@@ -36,7 +36,7 @@ config:
 swimlane-beta TB
   subgraph RDR["Reader"]
     start@{ shape: sm-circ }
-    r1("Select Report on a review (FR-02-09)")
+    r1("Ask to report a review (FR-02-09)")
     d1{"Sign in now?"}
     c1[["Sign in (UC-11) (FR-04-01)"]]
     stopC@{ shape: fr-circ }
@@ -85,7 +85,7 @@ Reading notes:
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
-| r1 | Action (Reader) | Select Report on a review | FR-02-09 |
+| r1 | Action (Reader) | Ask to report a review | FR-02-09 |
 | s0 | Action | Check the reader's session | FR-04-08 |
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny the request | FR-04-08 |
@@ -125,7 +125,7 @@ Filled in during Lesson 8, from the Screen List.
 
 | Reader action | Screen ID |
 |---|---|
-| Select Report on a review (r1) | S-F02-01 |
+| Ask to report a review (r1) | S-F02-01 |
 | Sign in now? (d1) | S-F02-01 (modal M-F00-01 "Sign in to continue?") |
 | Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F02-01; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
 | Submit the report for the selected review (r2) | S-F02-01 (modal M-F02-01-02 "Report this review?") |
@@ -151,4 +151,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-14).
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.4 (D39): `d3`, `s5` and `stop4` added, each new action cites one FR | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | v1.5 (D86): `d2` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `r1` named a button ("Select Report"). Fixed per D117 in v1.6: reworded with a business verb, with the screen list and SD-UC-14 | AI assistant | 06/12/2026 |
+| v1.6 (D117): `r1` reworded with a business verb; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |

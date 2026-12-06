@@ -6,16 +6,17 @@
 | Screen name | Sign in: library card number |
 | Actor | Reader |
 | Priority | Must |
-| Feature | F-04 shared sign-in (S-F00 screen grouping) |
+| Feature | `F-04` (shared sign-in; screen IDs `S-F00-nn`) |
 | Activity diagrams | [AD-UC-11](../../../activity/ad-uc-11.md) |
 | Mockup image | [s-f00-01.png](../img/s-f00-01/s-f00-01.png) |
 | Status | Draft |
 | Frame width | 360px, export 3x = 1080px |
 | Wireframe source | [s-f00-01.html](../src/s-f00-01.html) · modal M-F00-01: [m-f00-01.html](../src/m-f00-01.html) |
+| Wireframe notes | [s-f00-01-notes.md](../notes/s-f00-01-notes.md), [m-f00-01-notes.md](../notes/m-f00-01-notes.md) (same element numbers as section 3) |
 | Author | Ha |
 | UI conventions | v0.16, 04/12/2026 |
 | Sequence diagram | [SD-UC-11](../../../use-case/sd-uc-11.md) |
-| Use case | UC-11, [use-case inventory](../../../use-case/use-case.md) |
+| Use case | UC-11, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
 ## 1. Purpose
 
@@ -51,15 +52,15 @@
 
 ## 3. Element inventory
 
-Numbers restart at 1 on each state image and follow visual reading order (top to bottom, left to right within a row). Match a number against the table for that same state. Repeated book rows reuse the first row’s component pattern; every distinct Row notice is numbered. The Password input includes its Hiện/Ẩn control, not a separate element.
+Numbers restart at 1 on each state image and follow visual reading order (top to bottom, left to right within a row). Match a number against the table for that same state; the same tables are in [s-f00-01-notes.md](../notes/s-f00-01-notes.md) and the circles in [s-f00-01.html](../src/s-f00-01.html).
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../img/brand/logo-nlv.png). | Yes | none |
-| 2 | Screen header | Screen header | Đăng nhập | Yes | none |
-| 3 | Library card number | Text input | Số thẻ thư viện | Yes | Exactly 7 digits; retain leading zero; no spaces. |
-| 4 | Primary button | Primary button | Gửi mã | Yes | none |
-| 5 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen (D1). | Yes | none |
+| 3 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press (D93). |
+| 4 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank (D93). | Yes | none |
+| 5 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 <details>
 <summary>loading — numbers on this state image</summary>
@@ -67,10 +68,10 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../img/brand/logo-nlv.png). | Yes | none |
-| 2 | Screen header | Screen header | Đăng nhập | Yes | none |
-| 3 | Library card number | Text input | Số thẻ thư viện | Yes | Exactly 7 digits; retain leading zero; no spaces. |
-| 4 | Primary button | Primary button | Đang gửi… | Yes | none |
-| 5 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen (D1). | Yes | none |
+| 3 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number; sample 0012345 kept, disabled while sending. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press (D93). |
+| 4 | Send code | Primary button | «Đang gửi…», disabled while the card lookup is sent (busy button, D92, D93). | Yes | none |
+| 5 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -80,11 +81,11 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../img/brand/logo-nlv.png). | Yes | none |
-| 2 | Screen header | Screen header | Đăng nhập | Yes | none |
-| 3 | Banner | Banner | Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé. | No | none |
-| 4 | Library card number | Text input | Số thẻ thư viện | Yes | Exactly 7 digits; retain leading zero; no spaces. |
-| 5 | Primary button | Primary button | Gửi mã | Yes | none |
-| 6 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen (D1). | Yes | none |
+| 3 | Card rejection | Banner | Error, MSG-17: «Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.» One text for every rejection: card not found, expired, locked or without a declared email (FR-04-01, FR-04-22; D79, D82). | No | none |
+| 4 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number; the rejected number stays in the field. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press (D93). |
+| 5 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank (D93). | Yes | none |
+| 6 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -94,11 +95,11 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../img/brand/logo-nlv.png). | Yes | none |
-| 2 | Screen header | Screen header | Đăng nhập | Yes | none |
-| 3 | Library card number | Text input | Số thẻ thư viện !Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé. | Yes | Exactly 7 digits; retain leading zero; no spaces. |
-| 4 | Inline error | Inline error | !Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé. | No | none |
-| 5 | Primary button | Primary button | Gửi mã | Yes | none |
-| 6 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen (D1). | Yes | none |
+| 3 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number; sample 12345, 2px error border. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press (D93). |
+| 4 | Card format error | Inline error | «Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé.» Shown on press when the field is blank or not seven digits. | No | none |
+| 5 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank (D93). | Yes | none |
+| 6 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -108,12 +109,12 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../img/brand/logo-nlv.png). | Yes | none |
-| 2 | Screen header | Screen header | Đăng nhập | Yes | none |
-| 3 | Banner | Banner | Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.Thử lại | No | none |
-| 4 | Secondary button | Secondary button | Thử lại | Yes | none |
-| 5 | Library card number | Text input | Số thẻ thư viện | Yes | Exactly 7 digits; retain leading zero; no spaces. |
-| 6 | Primary button | Primary button | Gửi mã | Yes | none |
-| 7 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen (D1). | Yes | none |
+| 3 | Sending failed | Banner | Error, MSG-20: «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.» (FR-04-20; D92). | No | none |
+| 4 | Try again | Secondary button | «Thử lại» inside #3; repeats the same send. | Yes | none |
+| 5 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number; the typed number is kept. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press (D93). |
+| 6 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank (D93). | Yes | none |
+| 7 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -121,20 +122,20 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Modal | Modal | Đăng nhập để tiếp tục? | Yes | none |
-| 2 | Modal | Modal | Bạn cần đăng nhập bằng thẻ thư viện để làm việc này. | Yes | none |
-| 3 | Primary button | Primary button | Đăng nhập | Yes | none |
-| 4 | Secondary button | Secondary button | Để sau | Yes | none |
+| 1 | Title | Modal | «Đăng nhập để tiếp tục?» | Yes | none |
+| 2 | Message | Modal | MSG-01: «Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.» | Yes | none |
+| 3 | Sign in | Primary button | «Đăng nhập» | Yes | none |
+| 4 | Not now | Secondary button | «Để sau» | Yes | none |
 
 <details>
 <summary>chatbot — numbers on this state image</summary>
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Modal | Modal | Đăng nhập để tiếp tục? | Yes | none |
-| 2 | Modal | Modal | Bạn cần đăng nhập bằng thẻ thư viện để trò chuyện với trợ lý tìm sách. | Yes | none |
-| 3 | Primary button | Primary button | Đăng nhập | Yes | none |
-| 4 | Secondary button | Secondary button | Để sau | Yes | none |
+| 1 | Title | Modal | «Đăng nhập để tiếp tục?» | Yes | none |
+| 2 | Message | Modal | MSG-02: «Bạn cần đăng nhập bằng thẻ thư viện để trò chuyện với trợ lý tìm sách.» | Yes | none |
+| 3 | Sign in | Primary button | «Đăng nhập» | Yes | none |
+| 4 | Not now | Secondary button | «Để sau» | Yes | none |
 
 </details>
 
@@ -143,14 +144,14 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Modal | Modal | Đăng nhập để tiếp tục? | Yes | none |
-| 2 | Modal | Modal | Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem. | Yes | none |
-| 3 | Primary button | Primary button | Đăng nhập | Yes | none |
-| 4 | Secondary button | Secondary button | Để sau | Yes | none |
+| 1 | Title | Modal | «Đăng nhập để tiếp tục?» | Yes | none |
+| 2 | Message | Modal | MSG-03: «Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.» | Yes | none |
+| 3 | Sign in | Primary button | «Đăng nhập» | Yes | none |
+| 4 | Not now | Secondary button | «Để sau» | Yes | none |
 
 </details>
 
-Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» / «Để sau» in all three variants. Exact bodies are in §4. Shared by S-F01-01, S-F02-01, S-F02-02, S-F03-02, S-F03-03, S-F03-06 and S-F03-07. Other specs may keep linking to this §3.1.
+Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» / «Để sau» in all three variants; the same table is in [m-f00-01-notes.md](../notes/m-f00-01-notes.md). The modal is centred, 328px wide; Esc closes it like «Để sau» (D96). Exact bodies are in §4. Shared by S-F01-01, S-F02-01, S-F02-02, S-F03-02, S-F03-03, S-F03-06 and S-F03-07. Other specs may keep linking to this §3.1.
 
 ## 4. States
 
@@ -158,9 +159,9 @@ Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» /
 | --- | --- |
 | default | Blank seven-digit card input; Gửi mã remains enabled. |
 | loading | Submitted card retained; disabled Primary Đang gửi…; no Skeleton. |
-| error | MSG-17 for every rejected card; never disclose account existence or rejection reason. |
+| error | MSG-17 for every rejected card: not found (FR-04-01), or found but expired, locked or without a declared email (FR-04-22). No OTP is sent; never disclose account existence or rejection reason (D79, D82). |
 | error-2 | Inline format error after submission of a blank or non-seven-digit value. Leading zeros are preserved. |
-| error-3 | MSG-20 and Thử lại; submitted card remains in its field. |
+| error-3 | MSG-20 and Thử lại when the card lookup could not be sent (network or server error); submitted card remains in its field (FR-04-20, D92). |
 | Empty | Not applicable: an input form, not a data list. |
 | Accepted | Open S-F00-02, or its email-delivery-error state; no separate success page. |
 
@@ -208,7 +209,7 @@ Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» /
 | FR-04-16 | Handoff to OTP email-delivery failure. |
 | FR-04-20 | Retain data and retry after network failure. |
 
-Trace: [UC-11](../../../use-case/use-case.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/fr-list.md).
+Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 Shared modal entry traces: [AD-UC-04](../../../activity/ad-uc-04.md) / [SD-UC-04](../../../use-case/sd-uc-04.md), [AD-UC-07](../../../activity/ad-uc-07.md) / [SD-UC-07](../../../use-case/sd-uc-07.md), [AD-UC-08](../../../activity/ad-uc-08.md) / [SD-UC-08](../../../use-case/sd-uc-08.md), [AD-UC-09](../../../activity/ad-uc-09.md) / [SD-UC-09](../../../use-case/sd-uc-09.md), [AD-UC-12](../../../activity/ad-uc-12.md) / [SD-UC-12](../../../use-case/sd-uc-12.md), [AD-UC-14](../../../activity/ad-uc-14.md) / [SD-UC-14](../../../use-case/sd-uc-14.md).
 

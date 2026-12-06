@@ -3,27 +3,27 @@
   Screen ID: S-F02-04 (+ modal M-F02-04-01 as state "modal")
   Screen name: Reported reviews
   Vietnamese title: Đánh giá bị báo cáo
-  Frame: staff (1280px, export 1x = 1280px)
-  ui-conventions version: v0.8
-  Author / date: Hoa · rebuilt as HTML source from Hoa's drawing (img/s-f02-04/s-f02-04-states.png,
-                 img/s-f02-04/s-f02-04-numbered.png, img/m-f02-04-01/m-f02-04-01-numbered.png) · 22/11/2026
+  Frame: staff (1280px, export 1x = 1280 × 900)
+  ui-conventions version: v0.16 (with D104)
+  Author / date: Hoa (drawing, states of 05/12/2026) · HTML aligned with the spec and notes on 06/12/2026
 
-  States (open in Chrome from disk):
-    s-f02-04.html            Default    -> img/s-f02-04/s-f02-04.png
-    s-f02-04.html#empty      Empty      -> img/s-f02-04/s-f02-04-empty.png
-    s-f02-04.html#loading    Loading    -> img/s-f02-04/s-f02-04-loading.png
-    s-f02-04.html#error      Error      -> img/s-f02-04/s-f02-04-error.png
-    s-f02-04.html#success    Success    -> img/s-f02-04/s-f02-04-success.png   (review removed)
-    s-f02-04.html#success-2  Success-2  -> img/s-f02-04/s-f02-04-success-2.png (report dismissed)
-    s-f02-04.html#modal      M-F02-04-01 over dimmed S-F02-04 -> img/m-f02-04-01/m-f02-04-01.png
-  Add "-numbered" to any state (e.g. #default-numbered, #modal-numbered) to show the element numbers.
-  Numbers: S-F02-04 #1-#12 = notes/s-f02-04-notes.md; modal #1-#3 = notes/m-f02-04-01-notes.md.
-  #12 «Đã sửa» after the posted date: Đánh giá #95 was edited by its author after it was reported; the card and the
-  detail show the current text and the reports stay open (D77, FR-02-03, FR-02-14).
-  #11 «Đăng xuất» (Secondary button, right of the header, every state and the modal background) added by
-  Group decision 22/11/2026 (Chi), D7: staff stay signed in until they choose «Đăng xuất» (-> S-F00-03, FR-04-21).
-  Colours, sizes and fonts come only from ui-tokens.css. Layout lengths that copy Hoa's drawing are
-  written as calc() of tokens.
+  States (URL hash; add "-numbered" to show the element numbers, e.g. #default-numbered, #modal-numbered):
+    #default    Default                         -> img/s-f02-04/s-f02-04.png
+    #empty      Empty                           -> img/s-f02-04/s-f02-04-empty.png
+    #loading    Loading                         -> img/s-f02-04/s-f02-04-loading.png
+    #error      Error (MSG-04)                  -> img/s-f02-04/s-f02-04-error.png
+    #success    Success (review removed)        -> img/s-f02-04/s-f02-04-success.png
+    #success-2  Success-2 (report dismissed)    -> img/s-f02-04/s-f02-04-success-2.png
+    #modal      M-F02-04-01 over dimmed S-F02-04 -> img/m-f02-04-01/m-f02-04-01.png
+  Numbers: S-F02-04 #1-#12 = specs/screen-spec-s-f02-04.md §3 and notes/s-f02-04-notes.md;
+           modal #1-#3 = spec §3.1 and notes/m-f02-04-01-notes.md.
+  #4 «Đã sửa» after the posted date: Đánh giá #95 was edited by its author after it was reported; the card and the
+  detail show the current text and the reports stay open (D77).
+  #2 «Đăng xuất» in the header of every state and behind the modal (D7, FR-04-21).
+  Queue cards are real buttons (keyboard), sorted oldest reported review first (D99).
+  Modal: 540px wide (staff, D97), centred horizontally, 32px below the top edge of the frame (D104);
+  «Huỷ» left, «Gỡ đánh giá» right; focus starts on «Huỷ», Esc closes like «Huỷ» (D96).
+  Colours, sizes and fonts come only from ui-tokens.css.
 -->
 <html lang="vi">
 <head>
@@ -32,19 +32,18 @@
   <title>S-F02-04 · Đánh giá bị báo cáo</title>
   <link rel="stylesheet" href="ui-tokens.css">
   <style>
-    /* Screen header: standard component (ui-conventions v0.14 §3); «Đăng xuất» on the right (D7) */
+    /* Screen header: «Đăng xuất» on the right (D7) */
     .screen-header .header-signout { margin-left: auto; }
 
-    /* ---- body: queue column + detail column ---- */
-    .page { padding: var(--space-4) var(--space-6) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+    /* ---- body: queue column + detail column, 32px staff screen padding ---- */
+    .page { padding: var(--screen-padding); display: flex; flex-direction: column; gap: var(--space-4); }
     .columns { display: grid; grid-template-columns: calc(var(--space-12) * 8 + var(--space-3)) 1fr; gap: var(--space-6); min-height: calc(var(--space-12) * 9 + var(--space-2)); }
-    .columns.is-loading { min-height: calc(var(--space-12) * 10); }
     .panel { background: var(--colour-card); border: var(--border-width) solid var(--colour-border-light); border-radius: var(--radius); }
     .queue { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); align-content: start; }
-    .queue-title { font-size: var(--font-size-button-staff); font-weight: var(--font-weight-heading); color: var(--colour-text); padding-left: var(--space-1); margin-bottom: var(--space-1); }
+    .queue-title { margin: 0; font-size: var(--font-size-button-staff); font-weight: var(--font-weight-heading); color: var(--colour-text); padding-left: var(--space-1); margin-bottom: var(--space-1); }
 
-    /* Review item, queue card variant (#2) */
-    .report-card { display: flex; flex-direction: column; gap: var(--border-width-strong); padding: calc(var(--space-3) + var(--border-width)); border: var(--border-width) solid var(--colour-border-light); border-radius: var(--radius); background: var(--colour-card); color: var(--colour-text); cursor: pointer; }
+    /* Review item, queue card variant (#3): a real button, one card per reported review (D73) */
+    .report-card { display: flex; flex-direction: column; gap: var(--border-width-strong); width: 100%; text-align: left; font: inherit; padding: calc(var(--space-3) + var(--border-width)); border: var(--border-width) solid var(--colour-border-light); border-radius: var(--radius); background: var(--colour-card); color: var(--colour-text); cursor: pointer; }
     .report-card.is-selected { padding: var(--space-3); border: var(--border-width-strong) solid var(--colour-brand-red); background: var(--colour-brand-red-soft); }
     .report-card .review-head { align-items: center; }
     .report-card .card-title { font-size: var(--font-size-button-staff); font-weight: var(--font-weight-heading); }
@@ -52,27 +51,26 @@
     .report-card .card-reviewer { font-size: var(--font-size-button-staff); color: var(--colour-text); }
     .report-card .card-snippet { margin-top: var(--space-1); font-size: var(--font-size-small); color: var(--colour-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .report-card .card-count { font-size: var(--font-size-small); color: var(--colour-text-muted); }
-    .report-card .card-title .icon { color: var(--colour-brand-red); vertical-align: -4px; margin-right: var(--space-1); }
+    .report-card .card-title .icon { color: var(--colour-brand-red); vertical-align: calc(var(--space-1) * -1); margin-right: var(--space-1); }
 
-    /* Review item, selected detail variant (#3) */
+    /* Review item, selected detail variant (#5) */
     .detail { padding: var(--space-4) var(--space-6); display: flex; flex-direction: column; }
     .detail .eyebrow { font-size: var(--font-size-small); color: var(--colour-text-muted); }
-    .detail .detail-title { font-size: var(--font-size-section-title); margin-top: var(--space-1); }
+    .detail .detail-title { margin: var(--space-1) 0 0; font-size: var(--font-size-section-title); }
     .detail .review-head { align-items: center; margin-top: var(--space-3); }
     .detail .reviewer { font-size: var(--font-size-button-staff); font-weight: var(--font-weight-heading); }
-    .detail .review-text { margin: var(--space-2) 0 0; font-size: var(--font-size-button-staff); color: var(--colour-text); }
+    .detail .review-text { margin: var(--space-2) 0 0; font-size: var(--font-size-button-staff); font-weight: var(--font-weight-semibold); color: var(--colour-text); }
     .detail hr { width: 100%; border: 0; border-top: var(--border-width) solid var(--colour-border-light); margin: var(--space-4) 0 var(--space-3); }
     .detail .info-title { font-size: var(--font-size-button-staff); font-weight: var(--font-weight-heading); color: var(--colour-text); }
     .detail .info-line { margin-top: var(--space-1); font-size: var(--font-size-button-staff); color: var(--colour-text-muted); }
     .actions { display: flex; gap: var(--space-8); margin-top: var(--space-5); }
 
-    /* Empty state (#6): standard component with icon, inside a white panel */
+    /* Empty state (#8): standard component with the flag icon, inside a white panel */
     .empty-panel { padding: var(--space-12) var(--space-4); }
 
-    /* Skeleton (#8) blocks, sizes copied from the drawing */
+    /* Skeleton (#10) blocks, same shape as the queue and the detail */
     .sk-col { padding: var(--space-6) calc(var(--space-4) + var(--space-1)); display: flex; flex-direction: column; }
     .sk-col.wide { padding: var(--space-6); }
-    .skeleton { border-radius: var(--radius); }
     .sk-bar { height: calc(var(--space-4) + var(--space-1)); width: calc(var(--space-12) * 4 + var(--space-1)); }
     .sk-card { height: calc(var(--space-12) * 2 + var(--space-3)); margin-top: var(--space-4); }
     .sk-card + .sk-card { margin-top: var(--space-3); }
@@ -80,85 +78,85 @@
     .sk-detail { height: calc(var(--space-12) * 3 + var(--space-2)); margin-top: var(--space-4); }
     .sk-button { height: calc(var(--size-control-staff) + var(--border-width-strong)); width: calc(var(--space-12) * 3 + var(--space-1)); margin-top: var(--space-6); }
 
-    /* Modal M-F02-04-01: standard Modal, centred, staff width 480px (ui-conventions v0.14 §3) */
-    .modal { max-width: calc(var(--space-12) * 10); }
-    .modal .modal-body { font-size: var(--font-size-button-staff); color: var(--colour-text-muted); }
+    /* Modal M-F02-04-01: staff width 540px from ui-tokens.css (D97); centred horizontally, 32px below the top edge (D104) */
+    .modal-backdrop { align-items: flex-start; justify-content: center; padding: var(--space-8) var(--screen-padding) var(--screen-padding); }
+    .modal .modal-body { margin: 0; font-size: var(--font-size-button-staff); color: var(--colour-text-muted); }
+    .banner-body .secondary-button { width: auto; }
 
-    /* ---- element-number circles, placed as in Hoa's numbered images ---- */
-    .num { width: var(--size-icon-small); height: var(--size-icon-small); line-height: var(--size-icon-small); top: calc(var(--space-1) + var(--border-width-strong)); left: var(--border-width-strong); }
-    .num.corner { left: calc(var(--space-1) + var(--border-width-strong)); }
-    .num.after { top: 50%; left: calc(100% + var(--border-width-strong)); transform: translateY(-50%); }
-    .num.before { top: 50%; left: auto; right: calc(100% + var(--border-width-strong)); transform: translateY(-50%); }
-    .num.edge { top: calc(var(--border-width) * -1); left: calc(var(--border-width-strong) * -1); }
+    /* ---- element-number circles (numbered images only) ---- */
+    .num.corner { top: var(--space-1); left: var(--space-1); }
+    .num.after { top: 50%; left: calc(100% + var(--space-1)); transform: translateY(-50%); }
+    .num.before { top: 50%; left: auto; right: calc(100% + var(--space-1)); transform: translateY(-50%); }
   </style>
 </head>
 <body data-frame="staff">
   <div class="frame">
+    <p id="queue-order" hidden>Báo cáo cũ nhất xếp trước.</p>
 
-    <!-- ========================= DEFAULT ========================= -->
+    <!-- ========================= DEFAULT (img/s-f02-04/s-f02-04.png) ========================= -->
     <section data-state="default">
       <header class="screen-header has-num"><span class="num corner">1</span>
         <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Đánh giá bị báo cáo</h1>
-        <button class="secondary-button header-signout has-num" type="button"><span class="num before">11</span>Đăng xuất</button>
+        <button class="secondary-button header-signout has-num" type="button"><span class="num before">2</span>Đăng xuất</button>
       </header>
       <main class="page">
         <div class="columns">
-          <section class="panel queue has-num" aria-label="Báo cáo đang chờ xử lý"><span class="num">2</span>
-            <h2 class="queue-title">Báo cáo đang chờ xử lý</h2>
-            <div class="report-card is-selected" aria-current="true">
-              <div class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #91</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></div>
+          <section class="panel queue has-num" aria-labelledby="queue-title-default" aria-describedby="queue-order"><span class="num">3</span>
+            <h2 class="queue-title" id="queue-title-default">Báo cáo đang chờ xử lý</h2>
+            <button class="report-card is-selected" type="button" aria-current="true">
+              <span class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #91</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
               <span class="card-meta">Principles of Economics · 15/11/2026</span>
               <span class="card-reviewer">Trần Minh Anh · <span class="card-count">3 báo cáo</span></span>
               <span class="card-snippet">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</span>
-            </div>
-            <div class="report-card">
-              <div class="review-head"><span class="card-title">Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></div>
-              <span class="card-meta">Principles of Economics · 16/11/2026 · <span class="has-num">Đã sửa<span class="num after">12</span></span></span>
+            </button>
+            <button class="report-card" type="button">
+              <span class="review-head"><span class="card-title">Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
+              <span class="card-meta">Principles of Economics · 16/11/2026 · <span class="has-num">Đã sửa<span class="num after">4</span></span></span>
               <span class="card-reviewer">Nguyễn Văn An · <span class="card-count">1 báo cáo</span></span>
               <span class="card-snippet">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp với người đọc khác.</span>
-            </div>
+            </button>
           </section>
-          <section class="panel detail has-num"><span class="num">3</span>
+          <section class="panel detail has-num" aria-labelledby="detail-title-default"><span class="num">5</span>
             <span class="eyebrow">Đánh giá đang chọn</span>
-            <h2 class="detail-title">Đánh giá #91</h2>
+            <h2 class="detail-title" id="detail-title-default">Đánh giá #91</h2>
             <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="small muted">15/11/2026</span></div>
             <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
             <hr>
             <span class="info-title">Thông tin báo cáo</span>
             <span class="info-line">Sách: Principles of Economics · Trạng thái: Đang chờ</span>
             <div class="actions">
-              <button class="primary-button has-num" type="button">Gỡ đánh giá<span class="num after">4</span></button>
-              <button class="secondary-button has-num" type="button">Bỏ qua báo cáo<span class="num after">5</span></button>
+              <button class="primary-button has-num" type="button"><span class="num">6</span>Gỡ đánh giá</button>
+              <button class="secondary-button has-num" type="button"><span class="num">7</span>Bỏ qua báo cáo</button>
             </div>
           </section>
         </div>
       </main>
     </section>
 
-    <!-- ========================= EMPTY ========================= -->
+    <!-- ========================= EMPTY (img/s-f02-04/s-f02-04-empty.png) - no open report (FR-02-19) ========================= -->
     <section data-state="empty">
       <header class="screen-header has-num"><span class="num corner">1</span>
         <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Đánh giá bị báo cáo</h1>
-        <button class="secondary-button header-signout has-num" type="button"><span class="num before">11</span>Đăng xuất</button>
+        <button class="secondary-button header-signout has-num" type="button"><span class="num before">2</span>Đăng xuất</button>
       </header>
       <main class="page">
-        <div class="panel empty-panel empty-state has-num"><span class="num">6</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
+        <div class="panel empty-panel empty-state has-num"><span class="num">8</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
           <p>Không có đánh giá bị báo cáo nào đang chờ xử lý.</p>
         </div>
       </main>
     </section>
 
-    <!-- ========================= LOADING ========================= -->
+    <!-- ========================= LOADING (img/s-f02-04/s-f02-04-loading.png) - MSG-05: Skeleton only ========================= -->
     <section data-state="loading">
       <header class="screen-header has-num"><span class="num corner">1</span>
         <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Đánh giá bị báo cáo</h1>
-        <button class="secondary-button header-signout has-num" type="button"><span class="num before">11</span>Đăng xuất</button>
+        <button class="secondary-button header-signout has-num" type="button"><span class="num before">2</span>Đăng xuất</button>
       </header>
       <main class="page" aria-busy="true">
-        <div class="columns is-loading has-num"><span class="num">8</span>
+        <div class="columns has-num"><span class="num">10</span>
           <div class="panel sk-col">
             <div class="skeleton sk-bar"></div>
             <div class="skeleton sk-card"></div>
@@ -173,126 +171,126 @@
       </main>
     </section>
 
-    <!-- ========================= ERROR (MSG-04) ========================= -->
+    <!-- ========================= ERROR (img/s-f02-04/s-f02-04-error.png) - MSG-04 with «Thử lại»; the queue already shown stays (FR-04-20) ========================= -->
     <section data-state="error">
       <header class="screen-header has-num"><span class="num corner">1</span>
         <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Đánh giá bị báo cáo</h1>
-        <button class="secondary-button header-signout has-num" type="button"><span class="num before">11</span>Đăng xuất</button>
+        <button class="secondary-button header-signout has-num" type="button"><span class="num before">2</span>Đăng xuất</button>
       </header>
       <main class="page">
-        <div class="banner error has-num" role="alert"><span class="num">7</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+        <div class="banner error has-num" role="alert"><span class="num">9</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
           <div class="banner-body">
             <span>Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.</span>
-            <button class="secondary-button has-num" type="button">Thử lại<span class="num after">10</span></button>
+            <button class="secondary-button has-num" type="button"><span class="num">12</span>Thử lại</button>
           </div>
         </div>
         <div class="columns">
-          <section class="panel queue has-num" aria-label="Báo cáo đang chờ xử lý"><span class="num">2</span>
-            <h2 class="queue-title">Báo cáo đang chờ xử lý</h2>
-            <div class="report-card is-selected" aria-current="true">
-              <div class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #91</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></div>
+          <section class="panel queue has-num" aria-labelledby="queue-title-error" aria-describedby="queue-order"><span class="num">3</span>
+            <h2 class="queue-title" id="queue-title-error">Báo cáo đang chờ xử lý</h2>
+            <button class="report-card is-selected" type="button" aria-current="true">
+              <span class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #91</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
               <span class="card-meta">Principles of Economics · 15/11/2026</span>
               <span class="card-reviewer">Trần Minh Anh · <span class="card-count">3 báo cáo</span></span>
               <span class="card-snippet">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</span>
-            </div>
-            <div class="report-card">
-              <div class="review-head"><span class="card-title">Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></div>
-              <span class="card-meta">Principles of Economics · 16/11/2026 · Đã sửa</span>
+            </button>
+            <button class="report-card" type="button">
+              <span class="review-head"><span class="card-title">Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
+              <span class="card-meta">Principles of Economics · 16/11/2026 · <span class="has-num">Đã sửa<span class="num after">4</span></span></span>
               <span class="card-reviewer">Nguyễn Văn An · <span class="card-count">1 báo cáo</span></span>
               <span class="card-snippet">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp với người đọc khác.</span>
-            </div>
+            </button>
           </section>
-          <section class="panel detail has-num"><span class="num">3</span>
+          <section class="panel detail has-num" aria-labelledby="detail-title-error"><span class="num">5</span>
             <span class="eyebrow">Đánh giá đang chọn</span>
-            <h2 class="detail-title">Đánh giá #91</h2>
+            <h2 class="detail-title" id="detail-title-error">Đánh giá #91</h2>
             <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="small muted">15/11/2026</span></div>
             <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
             <hr>
             <span class="info-title">Thông tin báo cáo</span>
             <span class="info-line">Sách: Principles of Economics · Trạng thái: Đang chờ</span>
             <div class="actions">
-              <button class="primary-button has-num" type="button">Gỡ đánh giá<span class="num after">4</span></button>
-              <button class="secondary-button has-num" type="button">Bỏ qua báo cáo<span class="num after">5</span></button>
+              <button class="primary-button has-num" type="button"><span class="num">6</span>Gỡ đánh giá</button>
+              <button class="secondary-button has-num" type="button"><span class="num">7</span>Bỏ qua báo cáo</button>
             </div>
           </section>
         </div>
       </main>
     </section>
 
-    <!-- ========================= SUCCESS (review removed) ========================= -->
+    <!-- ========================= SUCCESS (img/s-f02-04/s-f02-04-success.png) - review #91 removed; #95 selected next (FR-02-10) ========================= -->
     <section data-state="success">
       <header class="screen-header has-num"><span class="num corner">1</span>
         <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Đánh giá bị báo cáo</h1>
-        <button class="secondary-button header-signout has-num" type="button"><span class="num before">11</span>Đăng xuất</button>
+        <button class="secondary-button header-signout has-num" type="button"><span class="num before">2</span>Đăng xuất</button>
       </header>
       <main class="page">
         <div class="columns">
-          <section class="panel queue has-num" aria-label="Báo cáo đang chờ xử lý"><span class="num">2</span>
-            <h2 class="queue-title">Báo cáo đang chờ xử lý</h2>
-            <div class="report-card is-selected" aria-current="true">
-              <div class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></div>
-              <span class="card-meta">Principles of Economics · 16/11/2026 · Đã sửa</span>
+          <section class="panel queue has-num" aria-labelledby="queue-title-success" aria-describedby="queue-order"><span class="num">3</span>
+            <h2 class="queue-title" id="queue-title-success">Báo cáo đang chờ xử lý</h2>
+            <button class="report-card is-selected" type="button" aria-current="true">
+              <span class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
+              <span class="card-meta">Principles of Economics · 16/11/2026 · <span class="has-num">Đã sửa<span class="num after">4</span></span></span>
               <span class="card-reviewer">Nguyễn Văn An · <span class="card-count">1 báo cáo</span></span>
               <span class="card-snippet">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp với người đọc khác.</span>
-            </div>
+            </button>
           </section>
-          <section class="panel detail has-num"><span class="num">3</span>
+          <section class="panel detail has-num" aria-labelledby="detail-title-success"><span class="num">5</span>
             <span class="eyebrow">Đánh giá đang chọn</span>
-            <h2 class="detail-title">Đánh giá #95</h2>
+            <h2 class="detail-title" id="detail-title-success">Đánh giá #95</h2>
             <div class="review-head"><span class="reviewer">Nguyễn Văn An</span><span class="small muted">16/11/2026 · Đã sửa</span></div>
-            <p class="review-text">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp.</p>
+            <p class="review-text">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp với người đọc khác.</p>
             <hr>
             <span class="info-title">Thông tin báo cáo</span>
             <span class="info-line">Sách: Principles of Economics · Trạng thái: Đang chờ</span>
             <div class="actions">
-              <button class="primary-button has-num" type="button">Gỡ đánh giá<span class="num after">4</span></button>
-              <button class="secondary-button has-num" type="button">Bỏ qua báo cáo<span class="num after">5</span></button>
+              <button class="primary-button has-num" type="button"><span class="num">6</span>Gỡ đánh giá</button>
+              <button class="secondary-button has-num" type="button"><span class="num">7</span>Bỏ qua báo cáo</button>
             </div>
           </section>
         </div>
-        <div class="toast is-floating has-num" role="status"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã gỡ đánh giá.<span class="num after">9</span></div>
+        <div class="toast is-floating has-num" role="status"><span class="num">11</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã gỡ đánh giá.</div>
       </main>
     </section>
 
-    <!-- ========================= SUCCESS-2 (report dismissed) ========================= -->
+    <!-- ========================= SUCCESS-2 (img/s-f02-04/s-f02-04-success-2.png) - report on #91 dismissed, no modal (D94); #95 selected next (FR-02-20) ========================= -->
     <section data-state="success-2">
       <header class="screen-header has-num"><span class="num corner">1</span>
         <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Đánh giá bị báo cáo</h1>
-        <button class="secondary-button header-signout has-num" type="button"><span class="num before">11</span>Đăng xuất</button>
+        <button class="secondary-button header-signout has-num" type="button"><span class="num before">2</span>Đăng xuất</button>
       </header>
       <main class="page">
         <div class="columns">
-          <section class="panel queue has-num" aria-label="Báo cáo đang chờ xử lý"><span class="num">2</span>
-            <h2 class="queue-title">Báo cáo đang chờ xử lý</h2>
-            <div class="report-card is-selected" aria-current="true">
-              <div class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></div>
-              <span class="card-meta">Principles of Economics · 16/11/2026 · Đã sửa</span>
+          <section class="panel queue has-num" aria-labelledby="queue-title-success-2" aria-describedby="queue-order"><span class="num">3</span>
+            <h2 class="queue-title" id="queue-title-success-2">Báo cáo đang chờ xử lý</h2>
+            <button class="report-card is-selected" type="button" aria-current="true">
+              <span class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
+              <span class="card-meta">Principles of Economics · 16/11/2026 · <span class="has-num">Đã sửa<span class="num after">4</span></span></span>
               <span class="card-reviewer">Nguyễn Văn An · <span class="card-count">1 báo cáo</span></span>
               <span class="card-snippet">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp với người đọc khác.</span>
-            </div>
+            </button>
           </section>
-          <section class="panel detail has-num"><span class="num">3</span>
+          <section class="panel detail has-num" aria-labelledby="detail-title-success-2"><span class="num">5</span>
             <span class="eyebrow">Đánh giá đang chọn</span>
-            <h2 class="detail-title">Đánh giá #95</h2>
+            <h2 class="detail-title" id="detail-title-success-2">Đánh giá #95</h2>
             <div class="review-head"><span class="reviewer">Nguyễn Văn An</span><span class="small muted">16/11/2026 · Đã sửa</span></div>
-            <p class="review-text">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp.</p>
+            <p class="review-text">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp với người đọc khác.</p>
             <hr>
             <span class="info-title">Thông tin báo cáo</span>
             <span class="info-line">Sách: Principles of Economics · Trạng thái: Đang chờ</span>
             <div class="actions">
-              <button class="primary-button has-num" type="button">Gỡ đánh giá<span class="num after">4</span></button>
-              <button class="secondary-button has-num" type="button">Bỏ qua báo cáo<span class="num after">5</span></button>
+              <button class="primary-button has-num" type="button"><span class="num">6</span>Gỡ đánh giá</button>
+              <button class="secondary-button has-num" type="button"><span class="num">7</span>Bỏ qua báo cáo</button>
             </div>
           </section>
         </div>
-        <div class="toast is-floating has-num" role="status"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã bỏ qua báo cáo.<span class="num after">9</span></div>
+        <div class="toast is-floating has-num" role="status"><span class="num">11</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã bỏ qua báo cáo.</div>
       </main>
     </section>
 
-    <!-- ========================= MODAL M-F02-04-01 over dimmed default ========================= -->
+    <!-- ========================= MODAL M-F02-04-01 (img/m-f02-04-01/m-f02-04-01.png) over dimmed default ========================= -->
     <section data-state="modal">
       <header class="screen-header">
         <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -301,24 +299,24 @@
       </header>
       <main class="page">
         <div class="columns">
-          <section class="panel queue" aria-label="Báo cáo đang chờ xử lý">
-            <h2 class="queue-title">Báo cáo đang chờ xử lý</h2>
-            <div class="report-card is-selected" aria-current="true">
-              <div class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #91</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></div>
+          <section class="panel queue" aria-labelledby="queue-title-modal" aria-describedby="queue-order">
+            <h2 class="queue-title" id="queue-title-modal">Báo cáo đang chờ xử lý</h2>
+            <button class="report-card is-selected" type="button" aria-current="true">
+              <span class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #91</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
               <span class="card-meta">Principles of Economics · 15/11/2026</span>
               <span class="card-reviewer">Trần Minh Anh · <span class="card-count">3 báo cáo</span></span>
               <span class="card-snippet">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</span>
-            </div>
-            <div class="report-card">
-              <div class="review-head"><span class="card-title">Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></div>
+            </button>
+            <button class="report-card" type="button">
+              <span class="review-head"><span class="card-title">Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
               <span class="card-meta">Principles of Economics · 16/11/2026 · Đã sửa</span>
               <span class="card-reviewer">Nguyễn Văn An · <span class="card-count">1 báo cáo</span></span>
               <span class="card-snippet">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp với người đọc khác.</span>
-            </div>
+            </button>
           </section>
-          <section class="panel detail">
+          <section class="panel detail" aria-labelledby="detail-title-modal">
             <span class="eyebrow">Đánh giá đang chọn</span>
-            <h2 class="detail-title">Đánh giá #91</h2>
+            <h2 class="detail-title" id="detail-title-modal">Đánh giá #91</h2>
             <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="small muted">15/11/2026</span></div>
             <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
             <hr>
@@ -332,12 +330,13 @@
         </div>
       </main>
       <div class="modal-backdrop">
-        <div class="modal has-num" role="dialog" aria-modal="true" aria-labelledby="m-title"><span class="num edge">1</span>
+        <div class="modal has-num" role="dialog" aria-modal="true" aria-labelledby="m-title"><span class="num">1</span>
           <h2 class="modal-title" id="m-title">Gỡ đánh giá?</h2>
           <p class="modal-body">Đánh giá này sẽ không còn hiển thị công khai. Thao tác này sẽ được ghi nhận.</p>
+          <!-- staff modal actions run right to left (ui-tokens.css): the first button sits on the right -->
           <div class="modal-actions">
-            <button class="destructive-button has-num" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Gỡ đánh giá<span class="num after">2</span></button>
-            <button class="secondary-button has-num" type="button"><span class="num before">3</span>Huỷ</button>
+            <button class="destructive-button has-num" type="button"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Gỡ đánh giá</button>
+            <button class="secondary-button has-num" type="button" autofocus><span class="num">2</span>Huỷ</button>
           </div>
         </div>
       </div>
@@ -360,7 +359,14 @@
           s.classList.toggle('is-active', s.getAttribute('data-state') === state);
         });
         document.body.classList.toggle('numbered', numbered);
+        // D96: in the remove modal focus starts on «Huỷ»
+        var first = document.querySelector('[data-state].is-active .modal button[autofocus]');
+        if (first) first.focus();
       }
+      // Esc closes the modal like «Huỷ» (D96)
+      window.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && document.querySelector('[data-state].is-active .modal')) location.hash = 'default';
+      });
       window.addEventListener('hashchange', apply);
       apply();
     })();

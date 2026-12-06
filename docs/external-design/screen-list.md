@@ -1,37 +1,37 @@
 # Screen List: Group H Library Core System
 
-Group H Library Core System is an add-on to the library's existing OPAC, used by the Reader and by On-site Staff. Existing OPAC pages (catalogue and search results, Book Detail, main menu, personal area, online book page) are entry points and exits, not screens of this product; the product only adds new links to them. Version v1.1 · 2026-11-23 (v1.0 2026-11-08).
+Group H Library Core System is an add-on to the library's existing OPAC, used by the Reader and by On-site Staff. Existing OPAC pages (catalogue and search results, Book Detail, main menu, personal area, online book page) are entry points and exits, not screens of this product; the product only adds new links to them. Version v1.4 · 06/12/2026 (v1.3 06/12/2026, v1.2 06/12/2026, v1.1 23/11/2026, v1.0 08/11/2026).
 
 Screen ID pattern: `S-<feature>-<nn>`, for example `S-F01-02` is the second screen of feature F-01.
-Screens shared by every feature (sign in) use `S-F00-<nn>`.
+Screens shared by every feature (sign in) use `S-F00-<nn>`; they belong to feature F-04 (sign-in and access control).
 
 | Screen ID | Screen name | Actor | Feature | Shown when (purpose) | Entry points | Use cases / FRs served | Priority | Screen spec |
 |---|---|---|---|---|---|---|---|---|
-| S-F00-01 | Sign in: library card number | Reader | F-00 | A reader without a session wants a signed-in action, or chooses to sign in, and enters the library card number. | "Sign in" in modal M-F00-01 on any reader screen; "Sign in" link added to the existing OPAC main menu (D34) | UC-11 · FR-04-01, FR-04-08, FR-04-22 | Must | [screen-spec-s-f00-01.md](screens/specs/screen-spec-s-f00-01.md) |
-| S-F00-02 | Verify email OTP | Reader | F-00 | The card number was found; the reader enters the code sent by email or asks for a new one. After the code is accepted the reader goes back to the screen where sign-in started and the pending action continues by itself; «Huỷ» also goes back there, with the action still waiting and nothing lost (D1). | S-F00-01 [card number found] | UC-11 · FR-04-01, FR-04-04, FR-04-16, FR-04-17, FR-04-19 | Must | [screen-spec-s-f00-02.md](screens/specs/screen-spec-s-f00-02.md) |
-| S-F00-03 | Staff sign in | On-site Staff | F-00 | Staff open the staff page without a valid staff session and sign in with their internal library account; after sign-in the staff page S-F04-01 opens. A wrong account or an account without the staff role is rejected and staff may try again. Staff who choose «Đăng xuất» land here. | The staff page address, when staff have no valid staff session; «Đăng xuất» on S-F04-01, S-F02-03, S-F02-04 | UC-10, UC-13 · FR-04-07, FR-04-08, FR-04-18, FR-04-21 | Must | [screen-spec-s-f00-03.md](screens/specs/screen-spec-s-f00-03.md) |
-| S-F01-01 | Shelf location (with Save to my list) | Reader | F-01 | The reader asks where a book is: floor, room and shelf code, one line per physical copy. For a physical book the reader can also save it to the personal list or open its room on the map. | "Shelf location" on the existing OPAC Book Detail page; back from S-F01-02; back from S-F00-02 after sign-in (Save) | UC-01 · FR-01-01, FR-01-06, FR-01-07, FR-01-03; UC-12 · FR-03-06, FR-03-24 | Must | [screen-spec-s-f01-01.md](screens/specs/screen-spec-s-f01-01.md) |
-| S-F01-02 | Interactive digital library map | Reader | F-01 | The reader browses floors and reading rooms and selects a room, or sees the book's room highlighted with the shelf details kept visible. | "Library map" link on the existing OPAC main menu; "View on map" on S-F01-01 | UC-01, UC-02 · FR-01-02, FR-01-03, FR-01-09, FR-01-10, FR-01-11 | Must | [screen-spec-s-f01-02.md](screens/specs/screen-spec-s-f01-02.md) |
-| S-F02-01 | Book reviews | Reader | F-02 | The reader reads a book's reviews page by page, writes, edits or deletes own review, or reports a review. | "Reviews" on the existing OPAC Book Detail page; back from S-F00-02 after sign-in | UC-05 · FR-02-02, FR-02-13, FR-02-15; UC-04 · FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22; UC-14 · FR-02-09, FR-02-21, FR-02-24 | Must | [screen-spec-s-f02-01.md](screens/specs/screen-spec-s-f02-01.md) |
-| S-F02-02 | Book information and reviews (QR landing page) | Reader | F-02 | The reader scanned the QR label of a physical book and sees its information and reviews on a phone, with the same write, edit and delete panel as S-F02-01, and reviews 10 per page with "Load more reviews". A "View this book on the OPAC" link opens the book's existing OPAC Book Detail page; it is the only way out: there is no Back, because the page opens only by scanning the QR label (D5). When the QR code is linked to no book, the error state offers «Về OPAC» to the OPAC main menu instead (D37). | Phone camera opens the QR link (the only entry); back from S-F00-02 after sign-in (the same page) | UC-06 · FR-02-05, FR-02-16; UC-05 rule · FR-02-02, FR-02-15; UC-04 (called) · FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22; UC-05 rule · FR-02-13 | Must | [screen-spec-s-f02-02.md](screens/specs/screen-spec-s-f02-02.md) |
-| S-F02-03 | QR code label printing | On-site Staff | F-02 | Staff see the physical books of the synced catalogue that have never had a QR label printed (20 per page, ordered floor → room → shelf of each book's primary shelf location returned by the sync, the same as on S-F01-01), tick books on any page (ticks kept, "Đã chọn <n> sách"), choose Print labels, preview the label sheet (A4 portrait decal, 3 × 8 labels of 70×37 mm, one label per book title) and print it; only when staff then choose "Đã in xong" are the books on the sheet recorded as label-printed, the print audit entry written (D32) and the books removed from the list — after "Đóng" or a failed print they stay listed with their ticks kept, so staff can print again straight away (D3, D4, D12, D13, D18). A sheet continues on further A4 pages when more than 24 books are selected (D41). The filter «Đã in nhãn» lists labelled books so staff can reprint the shared QR code for other copies, with no shelf location (D40). | "Print QR labels" on S-F04-01 | UC-10 · FR-02-23, FR-02-08, FR-02-17, FR-02-18, FR-02-25, FR-04-21 | Must | [screen-spec-s-f02-03.md](screens/specs/screen-spec-s-f02-03.md) |
-| S-F02-04 | Reported reviews | On-site Staff | F-02 | Staff go through reported reviews one by one: read the review, then remove it or dismiss the report. | "Reported reviews" on S-F04-01 | UC-13 · FR-02-14, FR-02-10, FR-02-19, FR-02-20, FR-04-21 | Could | [screen-spec-s-f02-04.md](screens/specs/screen-spec-s-f02-04.md) |
-| S-F03-01 | Access-format filter and results | Reader | F-03 | The reader chooses Online, Physical or Both and sees matching books from the whole synced catalogue with their format labels (a book with both formats shows both labels), 20 per page with page buttons; choosing another format returns to page 1 (D9, D14); an online book opens on the current OPAC; Back returns to the OPAC results or, when opened from S-F03-06, to the chatbot (D35). | "Filter by access format" link on the existing OPAC catalogue / search results; "use the format filter" link in S-F03-06 when AI search is unavailable | UC-03 · FR-03-12, FR-03-23, FR-03-13 | Should | [screen-spec-s-f03-01.md](screens/specs/screen-spec-s-f03-01.md) |
-| S-F03-02 | Reading history and preferences | Reader | F-03 | A signed-in reader checks the reading history with status, updates a book's status and progress, or updates reading preferences. | "Reading history" link on the existing OPAC personal area; "Sở thích" (any time) or the "Set your preferences" prompt on S-F03-07; back from S-F00-02 after sign-in | UC-07 · FR-03-01, FR-03-04, FR-03-05, FR-03-22 | Should | [screen-spec-s-f03-02.md](screens/specs/screen-spec-s-f03-02.md) |
-| S-F03-03 | Saved books list | Reader | F-03 | A signed-in reader sees the saved physical books with the shelf location of each, and removes books from the list. | "Saved books" link on the existing OPAC personal area; back from S-F00-02 after sign-in | UC-12 · FR-03-07, FR-03-08, FR-03-25, FR-03-26, FR-01-07 | Should | [screen-spec-s-f03-03.md](screens/specs/screen-spec-s-f03-03.md) |
-| S-F03-06 | AI chatbot book search | Reader | F-03 | A signed-in reader asks the chatbot for books in their own words and gets replies with book result cards. | "Ask the library chatbot" link on the existing OPAC main menu | UC-08 · FR-03-09, FR-03-16, FR-03-17, FR-03-18 | Could | [screen-spec-s-f03-06.md](screens/specs/screen-spec-s-f03-06.md) |
-| S-F03-07 | Book recommendations | Reader | F-03 | A signed-in reader sees a list of recommended books: personalised, topped up with trending books, or popular books when there is no reader data yet. Books added from trending titles carry the Trend tag "Xu hướng"; "Sở thích" in the header is always available and opens S-F03-02 (D10a, D10b). | "Recommended for you" link on the existing OPAC main menu | UC-09 · FR-03-11, FR-03-19, FR-03-20, FR-03-21 | Could | [screen-spec-s-f03-07.md](screens/specs/screen-spec-s-f03-07.md) |
-| S-F04-01 | Staff page | On-site Staff | F-04 | The minimal staff page: staff choose a task, "Print QR labels" or "Reported reviews". "Đăng xuất" in the header ends the staff session and opens S-F00-03; the session has no time-out (D7). | Staff page address on library staff computers (with a valid staff session); S-F00-03 after staff sign-in; back from S-F02-03 and S-F02-04 | UC-10, UC-13 · FR-04-07, FR-04-08, FR-04-21, FR-04-23 | Must | [screen-spec-s-f04-01.md](screens/specs/screen-spec-s-f04-01.md) |
+| S-F00-01 | Sign in: library card number | Reader | F-04 | A reader without a session wants a signed-in action, or chooses to sign in, and enters the library card number. | "Sign in" in modal M-F00-01 on any reader screen; "Sign in" link added to the existing OPAC main menu (D34) | UC-11 · FR-04-01, FR-04-16, FR-04-22; UC-08 wording · FR-03-18; UC-09 wording · FR-03-21; shared · FR-04-08, FR-04-20 | Must | [screen-spec-s-f00-01.md](screens/specs/screen-spec-s-f00-01.md) |
+| S-F00-02 | Verify email OTP | Reader | F-04 | The card number was found; the reader enters the code sent by email or asks for a new one. After the code is accepted the reader goes back to the screen where sign-in started and the pending action continues by itself; «Huỷ» also goes back there, with the action still waiting and nothing lost (D1). | S-F00-01 [card number found] | UC-11 · FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19; shared · FR-04-20 | Must | [screen-spec-s-f00-02.md](screens/specs/screen-spec-s-f00-02.md) |
+| S-F00-03 | Staff sign in | On-site Staff | F-04 | Staff open the staff page without a valid staff session and sign in with their internal library account; after sign-in the staff page S-F04-01 opens. A wrong account or an account without the staff role is rejected and staff may try again. Staff who choose «Đăng xuất» land here. | The staff page address, when staff have no valid staff session; «Đăng xuất» on S-F04-01, S-F02-03, S-F02-04 | UC-10, UC-13 · FR-04-07, FR-04-12, FR-04-18, FR-04-21, FR-04-23; shared · FR-04-08, FR-04-20 | Must | [screen-spec-s-f00-03.md](screens/specs/screen-spec-s-f00-03.md) |
+| S-F01-01 | Shelf location (with Save to my list) | Reader | F-01 | The reader asks where a book is: floor, room and shelf code, one line per physical copy. For a physical book the reader can also save it to the personal list or open its room on the map. | "Shelf location" on the existing OPAC Book Detail page; back from S-F01-02; back from S-F00-02 after sign-in (Save) | UC-01 · FR-01-01, FR-01-03, FR-01-06, FR-01-07; UC-12 · FR-03-06, FR-03-24; shared · FR-04-08, FR-04-20 | Must | [screen-spec-s-f01-01.md](screens/specs/screen-spec-s-f01-01.md) |
+| S-F01-02 | Interactive digital library map | Reader | F-01 | The reader browses floors and reading rooms and selects a room, or sees the book's room highlighted with the shelf details kept visible. | "Library map" link on the existing OPAC main menu; "View on map" on S-F01-01 | UC-01, UC-02 · FR-01-02, FR-01-03, FR-01-09, FR-01-10, FR-01-11; shared · FR-04-20 | Must | [screen-spec-s-f01-02.md](screens/specs/screen-spec-s-f01-02.md) |
+| S-F02-01 | Book reviews | Reader | F-02 | The reader reads a book's reviews page by page, writes, edits or deletes own review, or reports a review. | "Reviews" on the existing OPAC Book Detail page; back from S-F00-02 after sign-in | UC-05 · FR-02-02, FR-02-13, FR-02-15; UC-04 · FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22; UC-14 · FR-02-09, FR-02-21, FR-02-24; shared · FR-04-08, FR-04-20 | Must | [screen-spec-s-f02-01.md](screens/specs/screen-spec-s-f02-01.md) |
+| S-F02-02 | Book information and reviews (QR landing page) | Reader | F-02 | The reader scanned the QR label of a physical book and sees its information and reviews on a phone, with the same write, edit and delete panel as S-F02-01, and reviews 10 per page with "Load more reviews". A "View this book on the OPAC" link opens the book's existing OPAC Book Detail page; it is the only way out: there is no Back, because the page opens only by scanning the QR label (D5). When the QR code is linked to no book, the error state offers «Về OPAC» to the OPAC main menu instead (D37). | Phone camera opens the QR link (the only entry); back from S-F00-02 after sign-in (the same page) | UC-06 · FR-02-05, FR-02-16; UC-05 rule · FR-02-02, FR-02-13, FR-02-15; UC-04 (called) · FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22; shared · FR-04-08, FR-04-20 | Must | [screen-spec-s-f02-02.md](screens/specs/screen-spec-s-f02-02.md) |
+| S-F02-03 | QR code label printing | On-site Staff | F-02 | Staff see the physical books of the synced catalogue that have never had a QR label printed (20 per page, ordered floor → room → shelf of each book's primary shelf location returned by the sync, the same as on S-F01-01), tick books on any page (ticks kept, "Đã chọn <n> sách"), choose Print labels, preview the label sheet (A4 portrait decal, 3 × 8 labels of 70×37 mm, one label per book title) and print it; only when staff then choose "Đã in xong" are the books on the sheet recorded as label-printed, the print audit entry written (D32) and the books removed from the list — after "Đóng" or a failed print they stay listed with their ticks kept, so staff can print again straight away (D3, D4, D12, D13, D18). A sheet continues on further A4 pages when more than 24 books are selected (D41). The filter «Đã in nhãn» lists labelled books so staff can reprint the shared QR code for other copies, with no shelf location (D40). | "Print QR labels" on S-F04-01 | UC-10 · FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-12, FR-04-21, FR-04-23; shared · FR-04-08, FR-04-20 | Must | [screen-spec-s-f02-03.md](screens/specs/screen-spec-s-f02-03.md) |
+| S-F02-04 | Reported reviews | On-site Staff | F-02 | Staff go through reported reviews one by one: read the review, then remove it or dismiss the report. | "Reported reviews" on S-F04-01 | UC-13 · FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-12, FR-04-21, FR-04-23; shared · FR-04-20 | Could | [screen-spec-s-f02-04.md](screens/specs/screen-spec-s-f02-04.md) |
+| S-F03-01 | Access-format filter and results | Reader | F-03 | The reader chooses Online, Physical or Both and sees matching books from the whole synced catalogue with their format labels (a book with both formats shows both labels), 20 per page with page buttons; choosing another format returns to page 1 (D9, D14); an online book opens on the current OPAC; Back returns to the OPAC results or, when opened from S-F03-06, to the chatbot (D35). | "Filter by access format" link on the existing OPAC catalogue / search results; "use the format filter" link in S-F03-06 when AI search is unavailable | UC-03 · FR-03-02, FR-03-12, FR-03-13, FR-03-23; shared · FR-04-20 | Should | [screen-spec-s-f03-01.md](screens/specs/screen-spec-s-f03-01.md) |
+| S-F03-02 | Reading history and preferences | Reader | F-03 | A signed-in reader checks the reading history with status, updates a book's status and progress, or updates reading preferences. | "Reading history" link on the existing OPAC personal area; "Sở thích" (any time) or the "Set your preferences" prompt on S-F03-07; back from S-F00-02 after sign-in | UC-07 · FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22; shared · FR-04-08, FR-04-20 | Should | [screen-spec-s-f03-02.md](screens/specs/screen-spec-s-f03-02.md) |
+| S-F03-03 | Saved books list | Reader | F-03 | A signed-in reader sees the saved physical books with the shelf location of each, and removes books from the list. | "Saved books" link on the existing OPAC personal area; back from S-F00-02 after sign-in | UC-12 · FR-03-06, FR-03-07, FR-03-08, FR-03-25, FR-03-26, FR-01-07; shared · FR-04-08, FR-04-20 | Should | [screen-spec-s-f03-03.md](screens/specs/screen-spec-s-f03-03.md) |
+| S-F03-06 | AI chatbot book search | Reader | F-03 | A signed-in reader asks the chatbot for books in their own words and gets replies with book result cards. | "Ask the library chatbot" link on the existing OPAC main menu | UC-08 · FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18; shared · FR-04-08, FR-04-20 | Could | [screen-spec-s-f03-06.md](screens/specs/screen-spec-s-f03-06.md) |
+| S-F03-07 | Book recommendations | Reader | F-03 | A signed-in reader sees a list of recommended books: personalised, topped up with trending books, or popular books when there is no reader data yet. Books added from trending titles carry the Trend tag "Xu hướng"; "Sở thích" in the header is always available and opens S-F03-02 (D10a, D10b). | "Recommended for you" link on the existing OPAC main menu | UC-09 · FR-03-11, FR-03-19, FR-03-20, FR-03-21; shared · FR-04-08, FR-04-20 | Could | [screen-spec-s-f03-07.md](screens/specs/screen-spec-s-f03-07.md) |
+| S-F04-01 | Staff page | On-site Staff | F-04 | The minimal staff page: staff choose a task, "Print QR labels" or "Reported reviews". "Đăng xuất" in the header ends the staff session and opens S-F00-03; the session has no time-out (D7). | Staff page address on library staff computers (with a valid staff session); S-F00-03 after staff sign-in; back from S-F02-03 and S-F02-04 | UC-10, UC-13 · FR-04-07, FR-02-08, FR-02-14, FR-04-21, FR-04-23; shared · FR-04-08, FR-04-20 | Must | [screen-spec-s-f04-01.md](screens/specs/screen-spec-s-f04-01.md) |
 
 Notes on the table:
 
 - Priority is the highest W4 priority among the FRs of the screen's own use cases. Rules borrowed from another use case (FR-04-08 sign-in check, FR-01-07 on S-F03-03) do not raise it (L8-14).
-- FR-04-08 (sign-in and staff access control) applies to every screen that needs a session. It is cited only on the sign-in screens, the staff page and the reader sign-in modal. The staff page opens only with a staff session, so staff sign in before any staff task (AD-UC-10, AD-UC-13). FR-04-23 (check the staff role again on every staff page opening and staff action, D84) is borrowed in the same way by S-F02-03 and S-F02-04 and cited on S-F04-01.
-- FR-04-20 (handle a network or loading error, message MSG-04 in [ui-conventions.md](ui-conventions.md)) applies to every screen that loads or saves data: S-F00-01, S-F00-02, S-F00-03, S-F01-01, S-F01-02, S-F02-01, S-F02-02, S-F02-03, S-F02-04, S-F03-01, S-F03-02, S-F03-03, S-F03-06, S-F03-07, S-F04-01. Like FR-04-08 it is a borrowed rule: it is listed in each Screen Spec but not repeated in the table above, and it does not raise a screen's priority.
-- FR-02-22 (post a review anonymously), FR-04-19 (OTP attempts left) and FR-04-20 come from [ui-conventions.md](ui-conventions.md); they are rows 132–137 of W1 (UI Q13).
+- The column "Use cases / FRs served" lists exactly the FRs of the FR table in the screen's spec (checked on 06/12/2026; the specs are the reference). FRs of another use case are named with that use case ("UC-08 wording", "UC-04 (called)").
+- "shared" marks the two rules that apply across screens: FR-04-08 (sign-in and staff access control) on every screen that needs a session, and FR-04-20 (network or loading error: MSG-04 when loading fails, MSG-20 when sending fails, D92; see [ui-conventions.md](ui-conventions.md)) on every screen that loads or saves data. They are listed where the spec lists them and never raise a screen's priority. The staff page opens only with a staff session, so staff sign in before any staff task (AD-UC-10, AD-UC-13). FR-04-23 (check the staff role again on every staff page opening and staff action, D84) is cited on S-F04-01, S-F02-03 and S-F02-04.
+- FR-02-22 (post a review anonymously), FR-04-19 (OTP attempts left) and FR-04-20 were added to W1 from questions raised while writing [ui-conventions.md](ui-conventions.md) (UI Q13); see [FR-02-22](../function-list/w1-function-list.md#fr-02-22), [FR-04-19](../function-list/w1-function-list.md#fr-04-19) and [FR-04-20](../function-list/w1-function-list.md#fr-04-20) in [w1-function-list.md](../function-list/w1-function-list.md).
 - FR-02-23 (list physical books awaiting a QR label) and FR-04-21 (sign out of the staff page; no staff time-out) are new FRs (D3, D7), together with a change to FR-02-08 (record the labels as printed when staff confirm "Đã in xong", D12; FR-02-23 orders by the primary shelf location, D13). FR-04-21 (Should) does not raise the priority of S-F00-03, S-F02-03, S-F02-04 or S-F04-01.
 - FR-02-24 (reject a report on the reader's own review, D39) and FR-02-25 (reprint QR labels, D40) are new FRs. FR-02-25 (Should) does not raise the priority of S-F02-03. FR-02-07 and FR-02-08 were changed by D40 and D41.
-- Could parts inside Must or Should screens, which disappear without removing the screen if they are cut: "View on map" on S-F01-01 (FR-01-03); Edit and Delete own review on S-F02-01 and S-F02-02 (FR-02-03, FR-02-04); Report on S-F02-01 (FR-02-09, FR-02-21, FR-02-24); preferences part of S-F03-02 (FR-03-05); "Reported reviews" on S-F04-01 (UC-13).
+- Could parts inside Must or Should screens, which disappear without removing the screen if they are cut: "View on map" on S-F01-01 (FR-01-03); Edit and Delete own review on S-F02-01 and S-F02-02 (FR-02-03, FR-02-04); the «Đăng ẩn danh» checkbox on S-F02-01 and S-F02-02 (FR-02-22, Could since D111); Report on S-F02-01 (FR-02-09, FR-02-21, FR-02-24); preferences part of S-F03-02 (FR-03-05); reading status and progress on S-F03-02 (FR-03-04, Could since D111); history entries for online books opened from S-F03-01, shown on S-F03-02 (FR-03-02, Could since D111); "Reported reviews" on S-F04-01 (UC-13). The screens keep these parts in the design; only the priority changed (D109, D111).
 
 ## Modals and overlays
 
@@ -57,7 +57,7 @@ Messages the system shows (errors, empty lists, no results, confirmations, denie
 | "5 incorrect attempts, code no longer valid" | Error state of S-F00-02 (FR-04-17; AD-UC-11 s10) |
 | "Code expired or already used" | Error state of S-F00-02 (FR-04-01; AD-UC-11 s11) |
 | Number of OTP attempts left, shown with "Incorrect code" | Part of the error state of S-F00-02 (FR-04-19) |
-| "Page could not load, check the connection and try again" (MSG-04) | Error state of every screen that loads or saves data; data already shown is kept and the user can try again (FR-04-20) |
+| "Page could not load, check the connection and try again" (MSG-04) and "Not sent yet, check the connection and press Thử lại" (MSG-20) | Error state of every screen that loads (MSG-04) or sends (MSG-20, D92) data; data already shown or typed is kept and the user can try again (FR-04-20) |
 | Signed in successfully | Not a page: the reader goes back to the screen where sign-in started and the pending action continues (FR-04-01; AD-UC-11 s7; D1) |
 | Staff signed out | Not a page: the staff sign-in S-F00-03 opens (FR-04-21; AD-UC-10 s14, AD-UC-13 s11) |
 | Wrong staff account or no staff role | Error state of S-F00-03 (FR-04-18; AD-UC-10 s9, AD-UC-13 s9); staff may try again (d1) |
@@ -65,11 +65,11 @@ Messages the system shows (errors, empty lists, no results, confirmations, denie
 | Request denied because there is no staff session | Not a message: the staff sign-in S-F00-03 opens instead of the staff page (FR-04-08; AD-UC-10 s1, AD-UC-13 s1) |
 | Staff role withdrawn during a staff session | Not a message: the action is not done, the staff session ends and S-F00-03 opens (FR-04-23; AD-UC-10 s1, AD-UC-13 s1; D84) |
 | "Available electronically, no shelf location" | Information state of S-F01-01 (FR-01-06; AD-UC-01 s2) |
-| "Shelf location unavailable, ask at the ground-floor information desk" | Error state of S-F01-01 (FR-01-07; AD-UC-01 s3; AD-UC-01 Q2) |
+| "Shelf location unavailable, ask at the ground-floor information desk" (MSG-06) | Warning state of S-F01-01 (FR-01-07; AD-UC-01 s3; AD-UC-01 Q2; D95) |
 | "Book saved" | Success state of S-F01-01 (FR-03-06; AD-UC-12 s3) |
-| "Book already saved" | Message state of S-F01-01 (FR-03-24; AD-UC-12 s2) |
-| "Map unavailable" (shelf details kept), including for another floor | Error state of S-F01-02 (FR-01-10; AD-UC-01 s6, AD-UC-02 s2, s7) |
-| "Room cannot be identified on the map" (shelf details kept) | Error state of S-F01-02 (FR-01-09; AD-UC-01 s7, AD-UC-02 s4) |
+| "Book already saved" | Success state "already saved" of S-F01-01 (FR-03-24; AD-UC-12 s2) |
+| "Map unavailable" (shelf details kept), including for another floor | Warning state of S-F01-02 when opened from a book (MSG-07, D95); opened from the OPAC menu it shows MSG-12 instead (FR-01-10; AD-UC-01 s6, AD-UC-02 s2, s7) |
+| "Room cannot be identified on the map" (shelf details kept, MSG-08) | Warning state of S-F01-02 (FR-01-09; AD-UC-01 s7, AD-UC-02 s4; D95) |
 | Book's room highlighted / selected room with name, code and floor | Content of S-F01-02 (FR-01-03, FR-01-11; AD-UC-01 s8, AD-UC-02 s3, s8) |
 | "No reviews to show" (book not found, MSG-16) and "No reviews yet" with an invitation (MSG-15) | Two Empty-state messages of S-F02-01; MSG-15 also on S-F02-02 (FR-02-15; AD-UC-05 s4, s8) |
 | Review text rejected, or not the reader's own review | Error state of S-F02-01 / S-F02-02 (FR-02-11; AD-UC-04 s7) |
@@ -89,8 +89,8 @@ Messages the system shows (errors, empty lists, no results, confirmations, denie
 | Status, progress or preference update rejected (saved data kept) | Error state of S-F03-02 (FR-03-22; AD-UC-07 s10) |
 | Updated history or preferences shown | Success state of S-F03-02 (FR-03-01, FR-03-05; AD-UC-07 s6, s9) |
 | "No books saved yet" | Empty state of S-F03-03 (FR-03-25; AD-UC-12 s5) |
-| "Shelf location unavailable, ask library staff" for one saved book | State of that row of S-F03-03 (FR-01-07; AD-UC-12 s6) |
-| "Book no longer in the catalogue" for one saved book (MSG-18, remove only) | State of that row of S-F03-03 (FR-03-26; AD-UC-12 s10; D78) |
+| "Shelf location unavailable, ask library staff" for one saved book (MSG-06) | Warning state of that row of S-F03-03, a Row notice (FR-01-07; AD-UC-12 s6) |
+| "Book no longer in the library catalogue" for one saved book (MSG-18, remove only) | "Not in catalogue" state of that row of S-F03-03 (FR-03-26; AD-UC-12 s10; D78) |
 | «Đã sửa» on a reported review edited by its author | Part of the queue card and detail of S-F02-04 (FR-02-14; AD-UC-13 s4; D77) |
 | Saved book removed, list refreshed | Success state of S-F03-03 (FR-03-08; AD-UC-12 s8) |
 | Chatbot "no results, try other terms or subjects" | Reply state of S-F03-06 (FR-03-16; AD-UC-08 s7) |
@@ -141,7 +141,7 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-02 | d4 | What does the reader do next? | S-F01-02 |
 | AD-UC-02 | r2 | Request to view another floor | S-F01-02 |
 | AD-UC-02 | r3 | Select a reading room on the map | S-F01-02 |
-| AD-UC-03 | r1 | Open the access-format filter | S-F03-01 (from the OPAC catalogue / search results link) |
+| AD-UC-03 | r1 | Ask to filter books by access format | S-F03-01 (from the OPAC catalogue / search results link) |
 | AD-UC-03 | r2 | Choose an access format: Online, Physical or Both | S-F03-01 |
 | AD-UC-03 | d2 | What does the reader do next? | S-F03-01 |
 | AD-UC-03 | r4 | Open another page of the results | S-F03-01 (Pagination) |
@@ -168,12 +168,14 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-05 | c2 | Write a review (UC-04) | S-F02-01 (review panel) |
 | AD-UC-05 | c3 | Edit own review (UC-04) | S-F02-01 |
 | AD-UC-05 | c4 | Delete own review (UC-04) | S-F02-01 → M-F02-01-01 |
+| AD-UC-05 | c5 | Sign in to edit or delete own review (UC-04) | S-F02-01 (Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn», D88) → M-F00-01 |
 | AD-UC-06 | r1 | Scan the QR code on a physical book | Entry: phone camera → S-F02-02 |
 | AD-UC-06 | d2 | What does the reader do next? | S-F02-02 |
 | AD-UC-06 | r2 | Ask for the next page of reviews | S-F02-02 ("Xem thêm đánh giá") |
 | AD-UC-06 | c1 | Write a review (UC-04) | S-F02-02 (review form) |
 | AD-UC-06 | c2 | Edit own review (UC-04) | S-F02-02 |
 | AD-UC-06 | c3 | Delete own review (UC-04) | S-F02-02 → M-F02-01-01 |
+| AD-UC-06 | c4 | Sign in to edit or delete own review (UC-04) | S-F02-02 (Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn», D88) → M-F00-01 |
 | AD-UC-07 | r1 | Open reading history and preferences | S-F03-02 (from the OPAC personal area link, or «Sở thích» on S-F03-07) |
 | AD-UC-07 | d1 | Sign in now? | M-F00-01 |
 | AD-UC-07 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F03-02 |
@@ -186,7 +188,7 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-08 | d4 | What does the reader do next? | S-F03-06 |
 | AD-UC-08 | c2 | View book shelf location (UC-01) | S-F03-06 → existing OPAC Book Detail → S-F01-01 |
 | AD-UC-08 | c3 | Filter books by access format (UC-03) | S-F03-06 → S-F03-01 |
-| AD-UC-08 | r2 | Open an online book from a result card on the OPAC | S-F03-06 → existing OPAC Book Detail (exit) |
+| AD-UC-08 | r2 | Open an online book from the reply on the OPAC | S-F03-06 → existing OPAC Book Detail (exit) |
 | AD-UC-09 | r1 | Open the recommendations section | S-F03-07 (from the OPAC main menu link) |
 | AD-UC-09 | d1 | Sign in now? | M-F00-01 |
 | AD-UC-09 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F03-07 |
@@ -202,25 +204,26 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-10 | a1 | Select physical books in the list | S-F02-03 (opened from S-F04-01) |
 | AD-UC-10 | d7 | Select books on another page? | S-F02-03 (Pagination) |
 | AD-UC-10 | a6 | Open another page of the list | S-F02-03 (Pagination) |
-| AD-UC-10 | a2 | Choose Print labels | S-F02-03 |
+| AD-UC-10 | a2 | Ask to print labels for the selected books («In nhãn») | S-F02-03 |
 | AD-UC-10 | a4 | Receive the printable QR label sheet | M-F02-03-01 |
 | AD-UC-10 | a5 | Print the QR code labels | M-F02-03-01 (Print button; browser print dialog) |
 | AD-UC-10 | d9 | Did the labels print correctly? | M-F02-03-01 |
 | AD-UC-10 | a8 | Confirm that the sheet was printed | M-F02-03-01 ("Đã in xong" button) |
-| AD-UC-10 | a9 | Close the preview without confirming | M-F02-03-01 ("Đóng" button) → S-F02-03 |
+| AD-UC-10 | a9 | Close the label sheet without confirming the print («Đóng») | M-F02-03-01 ("Đóng" button) → S-F02-03 |
 | AD-UC-10 | d11 | Print another sheet? | S-F02-03 |
 | AD-UC-10 | d12 | Select other books? | S-F02-03 (warning state) |
 | AD-UC-10 | d13 | Which books does the staff member want? | S-F02-03 (Segmented control «Chưa in nhãn» / «Đã in nhãn») |
-| AD-UC-10 | a11 | Choose the «Đã in nhãn» filter | S-F02-03 |
+| AD-UC-10 | a11 | Ask to see the books whose label is already printed («Đã in nhãn») | S-F02-03 |
 | AD-UC-10 | a12 | Select the books to reprint, on any page of the list | S-F02-03 |
-| AD-UC-10 | a13 | Choose Reprint labels («In lại nhãn») | S-F02-03 |
+| AD-UC-10 | a13 | Ask to reprint labels for the selected books («In lại nhãn») | S-F02-03 |
 | AD-UC-10 | a14 | Print the reprinted labels | M-F02-03-01 (Print button; browser print dialog) |
 | AD-UC-10 | d16 | Did the reprinted labels print correctly? | M-F02-03-01 |
 | AD-UC-10 | a15 | Confirm that the sheet was printed | M-F02-03-01 ("Đã in xong" button) |
-| AD-UC-10 | a16 | Close the preview without confirming | M-F02-03-01 ("Đóng" button) → S-F02-03 |
+| AD-UC-10 | a16 | Close the label sheet without confirming the print («Đóng») | M-F02-03-01 ("Đóng" button) → S-F02-03 |
 | AD-UC-10 | d8 | Sign out? | S-F04-01, S-F02-03, S-F02-04 (header "Đăng xuất") |
-| AD-UC-10 | a7 | Choose Sign out | S-F04-01, S-F02-03, S-F02-04 → S-F00-03 |
+| AD-UC-10 | a7 | Ask to end the staff session («Đăng xuất») | S-F04-01, S-F02-03, S-F02-04 → S-F00-03 |
 | AD-UC-11 | r1 | Submit the library card number | S-F00-01 |
+| AD-UC-11 | d7 | Try another card number? | S-F00-01 (error state MSG-17: type another number, or «Huỷ»; D69) |
 | AD-UC-11 | d6 | Enter the code or request a new OTP? | S-F00-02 |
 | AD-UC-11 | r2 | Submit the OTP received by email | S-F00-02 |
 | AD-UC-11 | d5 | Request a new OTP? | S-F00-02 |
@@ -228,28 +231,28 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-12 | d1 | Sign in now? | M-F00-01 |
 | AD-UC-12 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F01-01 / S-F03-03 |
 | AD-UC-12 | d2 | Which action? | S-F01-01 (Save) / S-F03-03 (view list); the list is first reached by the "Saved books" link on the OPAC personal area |
-| AD-UC-12 | r2 | Select Save on a physical book | S-F01-01 |
+| AD-UC-12 | r2 | Ask to save a physical book to the saved books list | S-F01-01 |
 | AD-UC-12 | r3 | Open the saved books list | S-F03-03 |
 | AD-UC-12 | d6 | Remove a saved book? | S-F03-03 |
-| AD-UC-12 | r4 | Select Remove on a saved book | S-F03-03 |
+| AD-UC-12 | r4 | Ask to remove a book from the saved books list | S-F03-03 |
 | AD-UC-13 | a0 | Open the staff page | S-F04-01 (signed in) or S-F00-03 (no staff session) |
 | AD-UC-13 | a2 | Sign in with the internal library account | S-F00-03 → S-F04-01 |
 | AD-UC-13 | d1 | Try again? | S-F00-03 (error state) |
 | AD-UC-13 | a1 | Open the reported reviews | S-F04-01 → S-F02-04 |
 | AD-UC-13 | a3 | Select a reported review | S-F02-04 |
 | AD-UC-13 | d3 | Does the review violate the rules? | S-F02-04 |
-| AD-UC-13 | a4 | Choose Remove on the review | S-F02-04 |
+| AD-UC-13 | a4 | Ask to remove the review | S-F02-04 |
 | AD-UC-13 | d4 | Confirm the removal? | M-F02-04-01 |
 | AD-UC-13 | a5 | Dismiss the report | S-F02-04 |
 | AD-UC-13 | d5 | Handle another reported review? | S-F02-04 |
 | AD-UC-13 | d7 | Sign out? | S-F02-04, S-F04-01 (header "Đăng xuất") |
-| AD-UC-13 | a6 | Choose Sign out | S-F02-04, S-F04-01 → S-F00-03 |
-| AD-UC-14 | r1 | Select Report on a review | S-F02-01 |
+| AD-UC-13 | a6 | Ask to end the staff session («Đăng xuất») | S-F02-04, S-F04-01 → S-F00-03 |
+| AD-UC-14 | r1 | Ask to report a review | S-F02-01 |
 | AD-UC-14 | d1 | Sign in now? | M-F00-01 |
 | AD-UC-14 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F02-01 |
 | AD-UC-14 | r2 | Submit the report for the selected review | M-F02-01-02 |
 
-Total: 117 actor-lane nodes in 14 activity diagrams (5 added on 2026-12-03: AD-UC-01 d6, c2 (D89); AD-UC-04 r8, d10, c2 (D88)). Before that: 112 (AD-UC-15 has no person lane), all on a listed screen or modal (recounted by script on 2026-11-23: 92 before that day's changes, the earlier figure 89 was a miscount; 10 added on 2026-11-23: AD-UC-01 c1, AD-UC-03 r4, AD-UC-04 r6, r7, AD-UC-05 c2, c3, c4, AD-UC-10 a10, d11, d12; 8 added for the reprint, D40: AD-UC-10 d13, a11, a12, a13, a14, d16, a15, a16; later on 23/11/2026: AD-UC-08 r2, AD-UC-09 r3 and AD-UC-11 d6 added, AD-UC-12 r1 removed, L8-21).
+Total: 120 actor-lane nodes in 14 activity diagrams (recounted by script on 2026-12-06: AD-UC-11 d7 (D69), in the diagram since AD-UC-11 v1.5, was missing from this table and is now mapped; AD-UC-05 c5 and AD-UC-06 c4, the sign-in link for an own review (D88), were added to the activity diagrams on 06/12/2026; the merge `mD` removed from AD-UC-06 was never a row). Before that: 117 (5 added on 2026-12-03: AD-UC-01 d6, c2 (D89); AD-UC-04 r8, d10, c2 (D88)). Before that: 112 (AD-UC-15 has no person lane), all on a listed screen or modal (recounted by script on 2026-11-23: 92 before that day's changes, the earlier figure 89 was a miscount; 10 added on 2026-11-23: AD-UC-01 c1, AD-UC-03 r4, AD-UC-04 r6, r7, AD-UC-05 c2, c3, c4, AD-UC-10 a10, d11, d12; 8 added for the reprint, D40: AD-UC-10 d13, a11, a12, a13, a14, d16, a15, a16; later on 23/11/2026: AD-UC-08 r2, AD-UC-09 r3 and AD-UC-11 d6 added, AD-UC-12 r1 removed, L8-21).
 
 ## Checks before you save
 
@@ -261,7 +264,16 @@ Total: 117 actor-lane nodes in 14 activity diagrams (5 added on 2026-12-03: AD-U
       (for example a time-triggered activity).
       Must UCs UC-01 (S-F01-01, S-F01-02), UC-02 (S-F01-02), UC-04 (S-F02-01, S-F02-02), UC-05 (S-F02-01), UC-06 (S-F02-02), UC-10 (S-F04-01, S-F02-03, S-F00-03) and UC-11 (S-F00-01, S-F00-02) all have screens. The time-triggered QR generation of UC-10 has a no-UI note. UC-15 (Must, FR-04-09) is started by time and has no user interface (AD-UC-15).
 - [x] Every actor action in the activity diagrams maps to a screen in this list.
-      117 of 117 Reader and On-site Staff lane nodes of AD-UC-01 to AD-UC-14 are mapped to a listed screen or modal (section above).
+      120 of 120 Reader and On-site Staff lane nodes of AD-UC-01 to AD-UC-14 are mapped to a listed screen or modal (section above).
 - [x] Every screen serves at least one FR. A screen that serves none is out of scope or a missing FR.
-      Every row cites at least one W1 FR of its own use case; the smallest is S-F04-01 (FR-04-07 "start a staff session and open the staff page", FR-04-08).
+      Every row cites at least one W1 FR of its own use case, and the FRs of every row equal the FR table of the screen's spec (06/12/2026).
 
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| v1.0 | 08/11/2026 | First version. |
+| v1.1 | 23/11/2026 | Version of 23/11/2026. Content of 03/12/2026 (D77–D89) was added later without a version change. |
+| v1.2 | 06/12/2026 | AD-UC-11 d7 mapped to S-F00-01, AD-UC-05 c5 to S-F02-01 and AD-UC-06 c4 to S-F02-02 (D88) (120 of 120 nodes); state names of S-F01-01, S-F01-02 and S-F03-03 follow their specs (Warning states, D95; "already saved"; "Not in catalogue"); column "Use cases / FRs served" made equal to the FR table of every screen spec, with FR-04-08 and FR-04-20 marked "shared"; FR-02-22, FR-03-02, FR-03-04 listed as Could parts (D111); MSG-20 named next to MSG-04; stale reference to W1 workbook rows removed. |
+| v1.3 | 06/12/2026 | Node texts in "Activity diagram actions mapped to screens" follow the reworded activity diagrams (D117 drawing rule: business verbs, screen labels only inside «»): AD-UC-03 r1, AD-UC-08 r2, AD-UC-10 a2, a7, a9, a11, a13, a16, AD-UC-12 r2, r4, AD-UC-13 a4, a6, AD-UC-14 r1. Node IDs, screens and the count of 120 nodes unchanged. |
+| v1.4 | 06/12/2026 | Feature of S-F00-01, S-F00-02 and S-F00-03 is F-04, as README §4 says (it was written F-00, which is not a feature of W0 Table 2); FR-04-23 added to the S-F00-03 row, as in its spec §7. |

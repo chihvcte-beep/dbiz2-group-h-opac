@@ -7,14 +7,14 @@
 | Feature | F-02 Reviews & QR |
 | Primary actor | On-site Staff |
 | Lanes | On-site Staff · Library Core System |
-| Inputs (L3-L5) | Context Diagram (On-site Staff flows "Reported reviews", "Remove review", "Staff sign-in"; Library Internal System flow "Staff accounts") · Use Case Diagram (UC-13) · Sequence: [SD-UC-13](../use-case/sd-uc-13.md) · W0 Table 1 (staff login), Table 4 (Book review, ILF) · W1 rows FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21 (D7) (FR-04-05 and FR-04-06 are not part of UC-13: AD-UC-13 Q3) |
+| Inputs (L3-L5) | Context Diagram (On-site Staff flows "Reported reviews", "Remove review", "Staff sign-in"; Library Internal System flow "Staff accounts") · Use Case Diagram (UC-13) · Sequence: [SD-UC-13](../use-case/sd-uc-13.md) · W0 Table 1 (staff login), Table 4 (Book review, ILF) · W1 rows FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21 (D7), FR-04-23 (D84) (FR-04-05 and FR-04-06 are not part of UC-13: AD-UC-13 Q3) |
 | Trigger | On-site Staff open the staff page to handle the reported reviews |
 | Preconditions | Staff have an internal library account (FR-04-07). Readers have reported reviews through UC-14. |
 | Success end state | Every reported review the staff handled is either removed from public display (with an audit entry) or kept public with its report dismissed; staff stop when they choose. |
 | Failure end state | No reported reviews are waiting (FR-02-19), or staff cannot sign in (wrong account or no staff role) and stop trying. |
 | FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Business rules applied | Removal needs a confirmation (FR-02-10). Every review removal and every successful staff sign-in writes an audit entry (FR-04-12; D30). A dismissed review stays public and leaves the reported list (FR-02-20). The list shows the current text of each review and «Đã sửa» when its author edited it after it was reported; staff judge the current text (FR-02-14, D77). Staff judge whether a review breaks the rules (`d3`) against exactly the three criteria shown to readers in the hint under the review field on S-F02-01 and S-F02-02 (MSG-14): no offensive language, no advertising, no personal information (D20); the system does not judge content. The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21, D7), or when a role check finds that the staff role has been withdrawn (FR-04-23, D84). |
-| Version / status | v1.8 · Draft |
+| Version / status | v1.9 · Draft |
 | Author | Owner C (F-02) |
 
 ## 1. Diagram
@@ -44,12 +44,12 @@ swimlane-beta TB
     a1("Open the reported reviews (FR-02-14)")
     a3("Select a reported review (FR-02-10)")
     d3{"Does the review violate the rules?"}
-    a4("Choose Remove on the review (FR-02-10)")
+    a4("Ask to remove the review (FR-02-10)")
     d4{"Confirm the removal?"}
     a5("Dismiss the report (FR-02-20)")
     d5{"Handle another reported review?"}
     d7{"Sign out?"}
-    a6("Choose Sign out (FR-04-21)")
+    a6("Ask to end the staff session («Đăng xuất») (FR-04-21)")
     stop1@{ shape: fr-circ }
     stop3@{ shape: fr-circ }
   end
@@ -149,7 +149,7 @@ Reading notes:
 | s4 | Action | Display the reported-reviews list with the current text and «Đã sửa» on edited reviews | FR-02-14 |
 | a3 | Action (Staff) | Select a reported review | FR-02-10 |
 | d3 | Decision (Staff) | Does the review violate the rules? | FR-02-10, FR-02-20 |
-| a4 | Action (Staff) | Choose Remove on the review | FR-02-10 |
+| a4 | Action (Staff) | Ask to remove the review | FR-02-10 |
 | d4 | Decision (Staff) | Confirm the removal? | FR-02-10 |
 | s5 | Action | Remove the review from public display | FR-02-10 |
 | s6 | Action | Write an audit entry for the review removal | FR-04-12 |
@@ -157,7 +157,7 @@ Reading notes:
 | s7 | Action | Keep the review public and remove it from the reported-reviews list | FR-02-20 |
 | d5 | Decision (Staff) | Handle another reported review? | FR-02-14 |
 | d7 | Decision (Staff) | Sign out? | FR-04-21 |
-| a6 | Action (Staff) | Choose Sign out | FR-04-21 |
+| a6 | Action (Staff) | Ask to end the staff session («Đăng xuất») | FR-04-21 |
 | s11 | Action | End the staff session and show the staff sign-in | FR-04-21 |
 
 ## 3. Branches and acceptance tests
@@ -199,11 +199,11 @@ Filled in during Lesson 8, from the Screen List.
 | See that the sign-in was rejected (s9) | S-F00-03 (error state) |
 | Staff page opens after sign-in (s10) | S-F00-03 → S-F04-01 |
 | Open the reported reviews (a1) | S-F04-01 ("Reported reviews") → S-F02-04 |
-| Select a reported review (a3), Does the review violate the rules? (d3), Choose Remove on the review (a4), Dismiss the report (a5), Handle another reported review? (d5) | S-F02-04 |
+| Select a reported review (a3), Does the review violate the rules? (d3), Ask to remove the review (a4), Dismiss the report (a5), Handle another reported review? (d5) | S-F02-04 |
 | Confirm the removal? (d4) | S-F02-04 (modal M-F02-04-01 "Remove this review?") |
 | See the list without the handled review (s5, s7) | S-F02-04 (list reloaded) |
 | See that no reported reviews are waiting (s3) | S-F02-04 (empty state) |
-| Sign out? (d7), Choose Sign out (a6), staff sign-in shown (s11) | «Đăng xuất» in the header of S-F02-04 or S-F04-01 → S-F00-03 |
+| Sign out? (d7), Ask to end the staff session (a6), staff sign-in shown (s11) | «Đăng xuất» in the header of S-F02-04 or S-F04-01 → S-F00-03 |
 
 ## 6. Open questions
 
@@ -228,4 +228,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-13).
 | v1.6 (D77): `s4` reworded, test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.7 (D84): `s0`, `s1` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.8 (D84): `d0` third guard [Internal system does not answer] → `s13` → `stop5` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a4`, `a6` named buttons ("Choose Remove", "Choose Sign out"). Fixed per D117 in v1.9: reworded with business verbs, with the screen list and SD-UC-13; also fixed: the header input list now names FR-04-23, cited by `s0` and `s13` | AI assistant | 06/12/2026 |
+| v1.9 (D117): `a4`, `a6` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |

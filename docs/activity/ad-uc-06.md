@@ -12,7 +12,7 @@
 | Preconditions | The book has a QR code (FR-02-07) and a printed label (UC-10). No sign-in is needed to view the page. |
 | Success end state | The information and review page of the book is open, the scan count of the QR code is one higher, and the reader has either acted on a review (UC-04) or not. |
 | Failure end state | The QR code is linked to no book: the reader sees that the book cannot be found, no scan count changes (FR-02-16), and the link «Về OPAC» leads to the OPAC main menu (D37). |
-| FRs covered | FR-02-05, FR-02-06, FR-02-16, FR-02-22; FR-02-02 (next page of reviews, rule of UC-05); FR-02-01, FR-02-03, FR-02-04 through the calls to UC-04 |
+| FRs covered | FR-02-05, FR-02-06, FR-02-16, FR-02-22; FR-02-02 (next page of reviews, rule of UC-05); FR-02-01, FR-02-03, FR-02-04 and FR-04-08 through the calls to UC-04 |
 | Business rules applied | Only physical books carry QR codes (W0 Table 3, FR-02-07). A QR code linked to no book never raises a scan count (FR-02-16); a book that is no longer in the synced catalogue counts as no book (D78). Reviews are shown 10 per page, as in UC-05; «Xem thêm đánh giá» is offered while more published reviews remain (FR-02-02; D6). |
 | Version / status | v1.4 · Draft |
 | Author | Owner C (F-02) |
@@ -37,12 +37,12 @@ swimlane-beta TB
   subgraph RDR["Reader"]
     start@{ shape: sm-circ }
     r1("Scan the QR code on a physical book (FR-02-05)")
-    mD{" "}
     d2{"What does the reader do next?"}
     r2("Ask for the next page of reviews (FR-02-02)")
     c1[["Write a review (UC-04) (FR-02-01)"]]
     c2[["Edit own review (UC-04) (FR-02-03)"]]
     c3[["Delete own review (UC-04) (FR-02-04)"]]
+    c4[["Sign in to edit or delete own review (UC-04) (FR-04-08)"]]
     m1{" "}
     stop2@{ shape: fr-circ }
   end
@@ -65,11 +65,12 @@ swimlane-beta TB
   d1 -->|"[Yes]"| f1
   f1 --> s3 --> j1
   f1 --> s4 --> j1
-  j1 --> mS --> s6 --> mD --> d2
+  j1 --> mS --> s6 --> d2
   d2 -->|"[Next page offered and wanted]"| r2 --> s5 --> mS
   d2 -->|"[Write a review]"| c1 --> m1
   d2 -->|"[Edit own review]"| c2 --> m1
   d2 -->|"[Delete own review]"| c3 --> m1
+  d2 -->|"[Sign in to edit or delete own review] (signed-out reader)"| c4 --> m1
   d2 -->|"[Finish]"| m1
   m1 --> stop2
 ```
@@ -80,9 +81,13 @@ Reading notes:
   order. The reader acts on the page only after both are done.
 - `c1`, `c2` and `c3` call UC-04 at the chosen action. Sign-in, text checks and confirmations are
   drawn once in AD-UC-04, not repeated here.
+- `c4` (D88): a signed-out reader sees no «Sửa» or «Xoá đánh giá» (D65); the Text link «Đăng nhập để sửa hoặc xoá
+  đánh giá của bạn» calls UC-04 at `r8`, and after sign-in the reader is back on S-F02-02. `[Edit own review]` and
+  `[Delete own review]` are offered only to the signed-in author, so they do not overlap with `[Sign in to edit or
+  delete own review]`.
 - The page shows reviews with the same rules as UC-05: one page at a time, removed reviews left out.
 - S-F02-02 has «Xem thêm đánh giá», as S-F02-01 (D6). `s4` opens the page with the first 10
-  published reviews; `r2` → `s5` shows the next 10 and comes back through the merges `mS` and `mD`. The
+  published reviews; `r2` → `s5` shows the next 10 and comes back through the merge `mS`. The
   guard "[Next page offered and wanted]" holds only while more published reviews remain (FR-02-02).
 - `s6` shows each review under the full name or «Bạn đọc ẩn danh» (FR-02-22). The choice itself is
   made in UC-04.
@@ -101,13 +106,14 @@ Reading notes:
 | s3 | Action | Increase the scan count of the QR code by one | FR-02-06 |
 | s4 | Action | Open the information and review page of the book | FR-02-05 |
 | j1 | Join | (both flows done) | FR-02-05, FR-02-06 |
-| d2 | Decision (Reader) | What does the reader do next? | FR-02-02, FR-02-01, FR-02-03, FR-02-04 |
+| d2 | Decision (Reader) | What does the reader do next? | FR-02-02, FR-02-01, FR-02-03, FR-02-04, FR-04-08 |
 | r2 | Action (Reader) | Ask for the next page of reviews | FR-02-02 |
 | s5 | Action | Show the next 10 published reviews | FR-02-02 |
 | s6 | Action | Show each reviewer as the full name or «Bạn đọc ẩn danh» | FR-02-22 |
 | c1 | Call (Reader) | Write a review (UC-04) | FR-02-01 |
 | c2 | Call (Reader) | Edit own review (UC-04) | FR-02-03 |
 | c3 | Call (Reader) | Delete own review (UC-04) | FR-02-04 |
+| c4 | Call (Reader) | Sign in to edit or delete own review (UC-04) | FR-04-08 |
 
 ## 3. Branches and acceptance tests
 
@@ -120,6 +126,7 @@ Reading notes:
 | d2 [Write a review] | the page of "Principles of Economics" is open | the reader chooses Write review | the flow continues in UC-04 at Write |
 | d2 [Edit own review] | the reader has review #88 on this book | the reader chooses Edit on #88 | the flow continues in UC-04 at Edit |
 | d2 [Delete own review] | the reader has review #88 on this book | the reader chooses Delete on #88 | the flow continues in UC-04 at Delete |
+| d2 [Sign in to edit or delete own review] | the reader is not signed in and wrote review #88 on this book | they choose «Đăng nhập để sửa hoặc xoá đánh giá của bạn» | the flow continues in UC-04 at `r8`; after sign-in S-F02-02 shows «Sửa» and «Xoá đánh giá» on #88 (D88) |
 | d2 [Next page offered and wanted] | "Principles of Economics" has 23 published reviews and the page shows the first 10 | the reader chooses «Xem thêm đánh giá» | reviews 11–20 are shown and «Xem thêm đánh giá» is still offered; after the next choice reviews 21–23 are shown and it is no longer offered |
 | d2 [Finish] | the page is open | the reader only reads and leaves | the activity ends; the scan is still counted |
 
@@ -127,7 +134,7 @@ Reading notes:
 
 | Object | States in this diagram | Note |
 |---|---|---|
-| QR code | Generated (read) | `s3` raises the scan count, a counter rather than a state |
+| QR code | Generated or Label printed (read) | A code can be scanned before staff confirm «Đã in xong»; `s3` raises the scan count, a counter rather than a state |
 
 ## 5. Screens touched
 
@@ -140,6 +147,7 @@ Filled in during Lesson 8, from the Screen List.
 | What does the reader do next? (d2), Write a review (UC-04) (c1), Edit own review (UC-04) (c2) | S-F02-02 (review panel, as in AD-UC-04) |
 | Ask for the next page of reviews (r2), see the next 10 reviews (s5) | S-F02-02 (Load more button «Xem thêm đánh giá») |
 | Delete own review (UC-04) (c3) | S-F02-02 (modal M-F02-01-01 "Delete your review?") |
+| Sign in to edit or delete own review (UC-04) (c4) | S-F02-02 (Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn», D88); see AD-UC-04 |
 
 ## 6. Open questions
 
@@ -161,4 +169,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-06).
 | v1.3: `s6` (FR-02-22) through merge `mS`; invalid-QR way out noted | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.4 (D78): business rule and test for a book no longer in the catalogue; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d2` had no path for a signed-out author (D88), call `c4` added; merge `mD` with one incoming flow removed; QR code state is Generated or Label printed | AI assistant | 06/12/2026 |

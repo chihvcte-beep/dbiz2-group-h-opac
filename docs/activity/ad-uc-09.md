@@ -145,7 +145,7 @@ Reading notes:
 |---|---|---|
 | Reading history entry | Reading, Finished (read) | |
 | Chatbot message | Saved (read) | |
-| QR code | Generated (read) | scan counts read by `s3` |
+| QR code | Generated or Label printed (read) | scan counts read by `s3` |
 
 ## 5. Screens touched
 
@@ -180,4 +180,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-09).
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.3: `r3` and `stop4` added for an online book; the new action cites one FR | Pass (checked by script) | AI assistant | 2026-11-23 |
 | v1.4 (D87): `s3`, `s4` reworded, note added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: QR code state is Generated or Label printed | AI assistant | 06/12/2026 |
