@@ -5,7 +5,7 @@
   Vietnamese title: Sách gợi ý cho bạn
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Trieu · 21/11/2026
+  Author / date: Trieu · 21/11/2026 · updated 06/12/2026: Hint text class for #4, Primary button width from ui-tokens.css
   Updated 22/11/2026 - Group decision 22/11/2026 (Chi):
     D10a  trending titles added to a short list carry the Trend tag «Xu hướng» (.trend-tag, FR-03-20)
     D10b  «Sở thích» Secondary button in the header in every signed-in state (incl. Cold-start)
@@ -13,6 +13,7 @@
   States (URL hash; add "-numbered" to show element numbers):
     #default  #cold-start  #topped-up  #loading  #error  #sign-in-required
   Element numbers follow screen-spec-s-f03-07.md section 3 (#1–#15).
+  Colours, sizes and fonts come only from ui-tokens.css.
 -->
 <html lang="vi">
 <head>
@@ -57,7 +58,7 @@
       <main class="screen-body">
         <div class="group has-num">
           <span class="num">4</span>
-          <span class="muted small">Gợi ý được cá nhân hoá dựa trên lịch sử đọc và chủ đề bạn quan tâm.</span>
+          <span class="hint-text">Gợi ý được cá nhân hoá dựa trên lịch sử đọc và chủ đề bạn quan tâm.</span>
         </div>
 
         <!-- Book 1 -->
@@ -196,7 +197,7 @@
 
       <main class="screen-body">
         <div class="group">
-          <span class="muted small">Gợi ý được cá nhân hoá dựa trên lịch sử đọc và chủ đề bạn quan tâm.</span>
+          <span class="hint-text">Gợi ý được cá nhân hoá dựa trên lịch sử đọc và chủ đề bạn quan tâm.</span>
         </div>
 
         <!-- 2 Personalised matches -->
@@ -266,7 +267,7 @@
       </header>
       <main class="screen-body">
         <div class="empty-state has-num"><span class="num">14</span><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p>Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.</p></div>
-        <button class="primary-button has-num" type="button" style="width:100%;"><span class="num">15</span>Đăng nhập</button>
+        <button class="primary-button has-num" type="button"><span class="num">15</span>Đăng nhập</button>
       </main>
     </section>
 

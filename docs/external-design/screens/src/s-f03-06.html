@@ -5,7 +5,12 @@
   Vietnamese title: Trợ lý tìm sách AI
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Trieu · 21/11/2026
+  Author / date: Trieu · 21/11/2026 · updated 06/12/2026: Hint text class, red field border in #error-3 (Inline error)
+  States (URL hash; add "-numbered" to show element numbers):
+    #default #empty #success (results) #loading #no-match #error (AI service unavailable, FR-03-17)
+    #error-2 (send failed, MSG-20, D74) #error-3 (empty question, Inline error, D93)
+  Element numbers follow screen-spec-s-f03-06.md section 3.
+  Colours, sizes and fonts come only from ui-tokens.css.
 -->
 <html lang="vi">
 <head>
@@ -57,7 +62,7 @@
         </header>
 
         <main class="chat-content">
-          <p class="muted small has-num"><span class="num">3</span>Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
+          <p class="hint-text has-num"><span class="num">3</span>Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
         </main>
 
         <div class="composer-wrap">
@@ -66,7 +71,7 @@
             <div class="composer-field">
               <input class="text-input" type="text" maxlength="500" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label-default">
             </div>
-            <button class="primary-button has-num" type="button">Gửi</button>
+            <button class="primary-button" type="button">Gửi</button>
           </div>
         </div>
       </div>
@@ -85,7 +90,7 @@
         </header>
 
         <main class="chat-content">
-          <p class="muted small has-num"><span class="num">3</span>Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
+          <p class="hint-text has-num"><span class="num">3</span>Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
         </main>
 
         <div class="composer-wrap">
@@ -322,16 +327,16 @@
         </header>
 
         <main class="chat-content">
-          <p class="muted small has-num"><span class="num">3</span>Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
+          <p class="hint-text has-num"><span class="num">3</span>Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.</p>
         </main>
 
         <div class="composer-wrap">
           <label class="field-label composer-label" id="q-label-error-3">Câu hỏi của bạn</label>
           <div class="message-composer">
-            <div class="composer-field">
+            <div class="composer-field field is-error">
               <input class="text-input" type="text" maxlength="500" placeholder="Nhập câu hỏi tìm sách…" aria-labelledby="q-label-error-3" aria-invalid="true" aria-describedby="question-error">
             </div>
-            <button class="primary-button has-num" type="button">Gửi</button>
+            <button class="primary-button" type="button">Gửi</button>
           </div>
           <p class="inline-error composer-error has-num" id="question-error" role="alert"><span class="num">16</span><span class="bang">!</span>Bạn chưa nhập câu hỏi.</p>
         </div>

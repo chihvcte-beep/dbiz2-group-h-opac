@@ -5,9 +5,9 @@
   Vietnamese title: Vị trí kệ sách
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Nhi (screen) · Updated 04/12/2026 per task-assignment-03-12 (D89, C1, C3)
+  Author / date: Nhi (screen) · Updated 04/12/2026 (D89) · 06/12/2026: MSG-06 is a warning Banner (D95), skeleton shaped like the content
   States (URL hash; add "-numbered" to show element numbers):
-    #default #loading #error #error-2 #success #success-2 #online-only
+    #default #loading #warning #error #success #success-2 #online-only
   Element numbers follow screen-spec-s-f01-01.md section 3.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -25,6 +25,13 @@
     .saved-card .book-row { border-bottom: 0; padding: 0; }
     .saved-card .secondary-button { align-self: flex-end; }
     .result-list .book-row:last-child { border-bottom: 0; }
+    /* Skeleton in the shape of the content (ui-conventions §3 Skeleton): title + author, two shelf-location lines with the pin, two buttons */
+    .sk-wrap { display: flex; flex-direction: column; gap: var(--space-6); }
+    .sk-title { height: var(--space-5); width: 80%; }
+    .sk-loc { display: flex; align-items: center; gap: var(--space-2); }
+    .sk-loc .line { flex: 1; }
+    .sk-icon { width: var(--size-icon-small); height: var(--size-icon-small); flex: none; }
+    .sk-button { height: var(--size-control); border-radius: var(--radius); }
   </style>
 </head>
 <body data-frame="reader">
@@ -48,25 +55,27 @@
         <h1 class="screen-title">Vị trí kệ sách</h1>
       </header>
       <main class="screen-body">
-        <div class="group has-num"><span class="num">12</span><div class="skeleton line"></div><div class="skeleton line short"></div></div>
-        <div class="card group"><div class="skeleton line"></div><div class="skeleton line short"></div></div>
-        <div class="skeleton line"></div>
+        <div class="sk-wrap has-num" aria-busy="true" aria-label="Đang tải"><span class="num">12</span>
+          <div class="group"><div class="skeleton sk-title"></div><div class="skeleton line short"></div></div>
+          <div class="card group"><div class="sk-loc"><div class="skeleton sk-icon"></div><div class="skeleton line"></div></div><div class="sk-loc"><div class="skeleton sk-icon"></div><div class="skeleton line short"></div></div></div>
+          <div class="actions"><div class="skeleton sk-button"></div><div class="skeleton sk-button"></div></div>
+        </div>
       </main>
     </section>
 
-    <section data-state="error">
+    <section data-state="warning">
       <header class="screen-header">
         <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Vị trí kệ sách</h1>
       </header>
       <main class="screen-body">
         <div class="group has-num"><span class="num">2</span><h2 class="section-title">Principles of Economics</h2><span class="muted">N. Gregory Mankiw</span></div>
-        <div class="banner error has-num" role="alert"><span class="num">4</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Chưa có vị trí kệ của sách này. Bạn hỏi quầy thông tin ở tầng trệt nhé.</span></div></div>
+        <div class="banner warning has-num" role="status"><span class="num">4</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div class="banner-body"><span>Chưa có vị trí kệ của sách này. Bạn hỏi quầy thông tin ở tầng trệt nhé.</span></div></div>
         <div class="actions"><button class="primary-button has-num" type="button"><span class="num">6</span>Lưu vào danh sách</button></div>
       </main>
     </section>
 
-    <section data-state="error-2">
+    <section data-state="error">
       <header class="screen-header">
         <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <h1 class="screen-title">Vị trí kệ sách</h1>

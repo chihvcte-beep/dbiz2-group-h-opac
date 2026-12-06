@@ -10,10 +10,11 @@
 | Priority | Could |
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Activity diagrams | `AD-UC-09` |
-| Wireframe source | [s-f03-07.html](../src/s-f03-07.html) |
+| Wireframe source | [s-f03-07.html](../src/s-f03-07.html) (updated 06/12/2026: Hint text class for #4) |
 | Mockup image | [s-f03-07.png](../img/s-f03-07/s-f03-07.png) |
 | Author | Trieu |
 | Status | Draft |
+| UI conventions | v0.16 |
 
 ---
 
@@ -43,7 +44,7 @@
 | Cold-start | [s-f03-07-cold-start.png](../img/s-f03-07/s-f03-07-cold-start.png) | [s-f03-07-cold-start-numbered.png](../img/s-f03-07/s-f03-07-cold-start-numbered.png) |
 | Topped-up | [s-f03-07-topped-up.png](../img/s-f03-07/s-f03-07-topped-up.png) | [s-f03-07-topped-up-numbered.png](../img/s-f03-07/s-f03-07-topped-up-numbered.png) |
 | Loading | [s-f03-07-loading.png](../img/s-f03-07/s-f03-07-loading.png) | [s-f03-07-loading-numbered.png](../img/s-f03-07/s-f03-07-loading-numbered.png) |
-| Load failed | [s-f03-07-error.png](../img/s-f03-07/s-f03-07-error.png) | [s-f03-07-error-numbered.png](../img/s-f03-07/s-f03-07-error-numbered.png) |
+| Error — load failed (`MSG-04`) | [s-f03-07-error.png](../img/s-f03-07/s-f03-07-error.png) | [s-f03-07-error-numbered.png](../img/s-f03-07/s-f03-07-error-numbered.png) |
 | Sign-in required | [s-f03-07-sign-in-required.png](../img/s-f03-07/s-f03-07-sign-in-required.png) | [s-f03-07-sign-in-required-numbered.png](../img/s-f03-07/s-f03-07-sign-in-required-numbered.png) |
 | States board | [s-f03-07-states.png](../img/s-f03-07/s-f03-07-states.png) | — |
 
@@ -58,16 +59,16 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
 | 1 | Back navigation | Screen header | Icon button `<` (Quay lại); returns to existing OPAC main menu | Yes | none |
 | 2 | Screen title | Screen header | Static text: “Sách gợi ý cho bạn” | Yes | none |
 | 3 | Preferences shortcut | Secondary button | Static text: “Sở thích”; 44px Secondary button at the right of the screen header, shown in every signed-in state (Default, Cold-start, Topped-up, Loading, Error); opens `S-F03-02` (D10b) | Yes | none |
-| 4 | Section subtitle | Hint text | Static text: “Gợi ý được cá nhân hoá dựa trên lịch sử đọc và chủ đề bạn quan tâm.” (displayed in Default and Topped-up states) | Yes | none |
+| 4 | Section subtitle | Hint text | Small muted static text: “Gợi ý được cá nhân hoá dựa trên lịch sử đọc và chủ đề bạn quan tâm.” (displayed in Default and Topped-up states) | Yes | none |
 | 5 | Recommended book row | Book row | Book catalogue › title, author, book cover image (D67); format label (“Bản giấy” / “Trực tuyến”) with icon. Whole row is tappable | Yes | none |
-| 6 | Cold-start notice banner | Banner | Static text: “Bạn chưa có lịch sử đọc hoặc sở thích. Dưới đây là các sách được bạn đọc quan tâm nhiều nhất qua mã QR.” | Yes | none |
+| 6 | Cold-start notice banner | Banner | Info Banner, static text: “Bạn chưa có lịch sử đọc hoặc sở thích. Dưới đây là các sách được bạn đọc quan tâm nhiều nhất qua mã QR.” | Yes | none |
 | 7 | Set preferences CTA | Text link | Static text: “Thiết lập sở thích đọc ngay”; styled as text link with a target at least 44px high inside the cold-start banner leading to `S-F03-02` | Yes | none |
 | 8 | Popular books section title | Section title | Static text: “Sách phổ biến” | Yes | none |
 | 9 | Popular book row | Book row | Most popular books still in the catalogue, ranked by QR scan count (FR-03-19, D61, D87); whole row is tappable | Yes | none |
 | 10 | Supplemented trending books | Book row | Trending books still in the catalogue (D87), in the same subject category from the last 30 days, integrated into list when personalized matches < 3; each row carries `#11` Trend tag | Yes | none |
 | 11 | Trending mark | Trend tag | Static text «Xu hướng» with trending icon, below the format label, only on books added from trending titles (`FR-03-20`); text always shown (D10a) | Yes | none |
-| 12 | Loading placeholder | Skeleton | Skeleton rows for 5 book rows preserving layout during recommendation computation | Yes | none |
-| 13 | Page-level load error | Banner | Static text: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” (`MSG-04`) with secondary button “Thử lại” | Yes | none |
+| 12 | Loading placeholder | Skeleton | Five Book-row-shaped placeholders (a 48×72px cover block and two text lines each) preserving layout during recommendation computation | Yes | none |
+| 13 | Page-level load error | Banner | Error Banner, static text: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” (`MSG-04`) with secondary button “Thử lại” | Yes | none |
 | 14 | Sign-in required message | Empty state | `MSG-03` body: “Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.” with lock icon; shown only in the Sign-in required state (D68) | Conditional | none |
 | 15 | Sign-in button | Primary button | Static text: “Đăng nhập”; opens `M-F00-01` again (D68) | Conditional | none |
 
@@ -80,11 +81,11 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
 | Default | Personalized recommendation list (displays up to 10 books; wireframe illustrates representative entries) with format labels. Entire book row is tappable. | Reader opens S-F03-07 with active session and >= 3 personalized matches (`FR-03-11`). |
 | Cold-start | Header with `#3` «Sở thích» button, info banner (#6) with guidance and “Thiết lập sở thích đọc ngay” text link (#7), followed by section "Sách phổ biến" ranking books by QR scan count. | Signed-in reader has no reading history, no subject preferences and no chatbot conversation (`FR-03-19`, D61). |
 | Topped-up | Personalized books followed by trending books (#10) from the same subject categories borrowed within the last 30 days; each trending book carries the Trend tag «Xu hướng» (#11). No recommendation-reason text on any row. | Number of personalized matches is fewer than 3, including 0 (`FR-03-20`, D61). With 0 matches the whole list is trending books. |
-| Loading | 5 skeleton book rows with animated shimmering effect (`aria-busy="true"`). | Screen initial load or recommendation computation in progress (`MSG-05`). |
-| Error | Page-level banner (`banner.error`) with text `MSG-04` and secondary button “Thử lại”. | Network failure or recommendation service unavailable (`FR-04-20`). |
+| Loading | Five Book-row-shaped Skeleton placeholders (#12; cover block and two text lines each, `aria-busy="true"`); no loading text. | Screen initial load or recommendation computation in progress (`MSG-05`). |
+| Error — load failed (`MSG-04`) | Error Banner (#13) with text `MSG-04` and Secondary button “Thử lại”. | Network failure or recommendation service unavailable (`FR-04-20`). |
 | Sign-in required | Header `#1`–`#2`, without «Sở thích» (#3); body shows `#14` and the Primary button `#15` «Đăng nhập». No book is shown. | The reader chose «Để sau» in `M-F00-01` (D68). |
-| Empty (no data) | *Not applicable* | Khi chưa có dữ liệu đọc cá nhân, hệ thống tự động hiển thị danh sách sách phổ biến nhất (`FR-03-19`), do đó màn hình không bao giờ bị trống. |
-| Success / confirmation | *Not applicable* | Màn hình hiển thị danh sách kết quả trực tiếp, không sử dụng thông báo Toast xác nhận riêng (`FR-03-11`). |
+| Empty (no data) | *Not applicable* | Without personal reading data the system shows the most popular books instead (Cold-start, `FR-03-19`), so the screen is never empty. |
+| Success / confirmation | *Not applicable* | The screen shows the result list directly; there is no confirmation Toast (`FR-03-11`). |
 
 ---
 
@@ -95,7 +96,7 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
 | 1 | Entry without session | Reader opens S-F03-07 without active session | Intercepts unauthenticated access; opens sign-in prompt modal | `M-F00-01` (variant `MSG-03`; see [screen-spec-s-f00-01.md](screen-spec-s-f00-01.md) §3.1) |
 | 2 | Back navigation (#1) | Tap `<` button | Exits recommendations screen; returns to main menu | Existing OPAC main menu (`exit`) |
 | 3 | «Sở thích» Secondary button (#3) | tap | Navigates to Reading history & preferences screen; available any time, in every signed-in state, not only when there is no reading data (D10b) | `S-F03-02` (`UC-07`) |
-| 4 | Thiết lập sở thích (#7) | Tap text link in cold-start banner | Navigates to `S-F03-02` to configure reading preferences; returning recalculates recommendations | `S-F03-02` (`UC-07`) |
+| 4 | Thiết lập sở thích đọc ngay (#7) | Tap text link in cold-start banner | Navigates to `S-F03-02` to configure reading preferences; returning recalculates recommendations | `S-F03-02` (`UC-07`) |
 | 5 | Book row (#5, #9, #10) | Tap anywhere on book row | Navigates to Book Detail on current OPAC, allowing reader to view full information or shelf location map (`UC-01`) | Existing OPAC Book Detail (`exit`, leading to `S-F01-01`) |
 | 6 | Thử lại (#13) | Tap “Thử lại” button on error banner | Retries computing and retrieving book recommendations | `stays` |
 | 7 | Đăng nhập (#15) | Tap button in the Sign-in required state | Opens the sign-in prompt again | `M-F00-01` (variant `MSG-03`) |
@@ -108,7 +109,7 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
 |---|---|---|
 | SR-F03-07-001 | Viewing personalized recommendations strictly requires reader authentication (`FR-03-21`). Unauthenticated entry triggers modal `M-F00-01` with message `MSG-03` (“Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.”). Successful login via `S-F00-01` → `S-F00-02` returns directly to `S-F03-07`. «Để sau» or «Huỷ» leaves the reader on `S-F03-07` in the Sign-in required state (D64, D68). | `FR-03-21`, `FR-04-08`, `AD-UC-09 d1, c1`, [ui-conventions.md](../../ui-conventions.md) §4 |
 | SR-F03-07-002 | The recommendation list displays a maximum of 10 books. | `AD-UC-09 Q3` |
-| SR-F03-07-003 | If personalized matches are fewer than 3 (including 0, D61), the system automatically supplements the list with trending books in the same subject category borrowed within the last 30 days until at least 3 books are displayed (up to 10 total). Every book in the list, personalised, popular or trending, is still in the catalogue; withdrawn books are never recommended. | `FR-03-20`, `AD-UC-09 Q2`, D87 |
+| SR-F03-07-003 | If personalized matches are fewer than 3 (including 0, D61), the system automatically supplements the list with trending books in the same subject category borrowed within the last 30 days until at least 3 books are displayed (up to 10 total). Every book in the list, personalised, popular or trending, is still in the library catalogue; a book no longer in the library catalogue is never recommended. | `FR-03-20`, `AD-UC-09 Q2`, D87 |
 | SR-F03-07-004 | In cold-start condition (reader has no reading history, no preferences and no chatbot conversation), the system presents popular books still in the catalogue, ranked by QR scan count, accompanied by a cold-start banner linking to `S-F03-02`. | `FR-03-19`, D61 |
 | SR-F03-07-005 | Every book row is tappable in its entirety and opens the existing OPAC Book Detail. There is no in-scope online reader or download mechanism on this screen. | `W0 Table 3`, [screen-transition.md](../../screen-transition.md) |
 | SR-F03-07-007 | All book rows must display an access format label with an SVG icon and text ("Bản giấy" / "Trực tuyến"). | [ui-conventions.md](../../ui-conventions.md) §5 |
@@ -140,10 +141,10 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
   - Cold-start notice banner uses info circle icon in addition to border/background tint.
   - Trend tag «Xu hướng» (`#11`) always shows its text with a trending icon; it does not rely on its info colour.
 - **Text contrast and minimum size:**
-  - Header font: Plus Jakarta Sans 20px (`--font-heading`).
-  - Book title: Inter 16px medium/bold, line height 1.4.
-  - Subtext and authors: Inter 14px muted (`--colour-text-muted`), meeting WCAG AA 4.5:1 contrast requirement.
-  - Touch targets: each row provides a minimum 48px height (`--size-control`) with full row clickable area.
+  - Screen title: `font/heading` (Plus Jakarta Sans) 20px; section title «Sách phổ biến» 18px.
+  - Book title and author: `font/body` (Inter) 16px, line height 1.5; the Hint text (#4) small 12px `colour/text-muted`, meeting WCAG AA 4.5:1 contrast.
+  - Touch targets: every row and button at least 44×44px (`size/control`), with the full row clickable; the «Sở thích» button is 44px high.
+  - Every control shows the 2px `colour/focus` ring with 2px offset ([ui-conventions.md](../../ui-conventions.md) §5).
 
 ---
 

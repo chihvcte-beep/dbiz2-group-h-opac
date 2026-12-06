@@ -10,10 +10,11 @@
 | Priority | Could |
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Activity diagrams | `AD-UC-08` |
-| Wireframe source | [s-f03-06.html](../src/s-f03-06.html) |
+| Wireframe source | [s-f03-06.html](../src/s-f03-06.html) (updated 06/12/2026: Hint text, red field border with the Inline error) |
 | Mockup image | [s-f03-06.png](../img/s-f03-06/s-f03-06.png) |
 | Author | Trieu |
 | Status | Draft |
+| UI conventions | v0.16 |
 
 ---
 
@@ -39,13 +40,13 @@
 | State | Image | Numbered image |
 |---|---|---|
 | Default | [s-f03-06.png](../img/s-f03-06/s-f03-06.png) | [s-f03-06-numbered.png](../img/s-f03-06/s-f03-06-numbered.png) |
-| Empty | [s-f03-06-empty.png](../img/s-f03-06/s-f03-06-empty.png) | — |
+| Empty | [s-f03-06-empty.png](../img/s-f03-06/s-f03-06-empty.png) | [s-f03-06-empty-numbered.png](../img/s-f03-06/s-f03-06-empty-numbered.png) |
 | Loading | [s-f03-06-loading.png](../img/s-f03-06/s-f03-06-loading.png) | [s-f03-06-loading-numbered.png](../img/s-f03-06/s-f03-06-loading-numbered.png) |
-| Results | [s-f03-06-success.png](../img/s-f03-06/s-f03-06-success.png) | [s-f03-06-success-numbered.png](../img/s-f03-06/s-f03-06-success-numbered.png) |
+| Success — results | [s-f03-06-success.png](../img/s-f03-06/s-f03-06-success.png) | [s-f03-06-success-numbered.png](../img/s-f03-06/s-f03-06-success-numbered.png) |
 | No match | [s-f03-06-no-match.png](../img/s-f03-06/s-f03-06-no-match.png) | [s-f03-06-no-match-numbered.png](../img/s-f03-06/s-f03-06-no-match-numbered.png) |
-| AI service unavailable | [s-f03-06-error.png](../img/s-f03-06/s-f03-06-error.png) | [s-f03-06-error-numbered.png](../img/s-f03-06/s-f03-06-error-numbered.png) |
-| Send failed (MSG-20) | [s-f03-06-error-2.png](../img/s-f03-06/s-f03-06-error-2.png) | [s-f03-06-error-2-numbered.png](../img/s-f03-06/s-f03-06-error-2-numbered.png) |
-| Invalid question | [s-f03-06-error-3.png](../img/s-f03-06/s-f03-06-error-3.png) | [s-f03-06-error-3-numbered.png](../img/s-f03-06/s-f03-06-error-3-numbered.png) |
+| Error — AI service unavailable | [s-f03-06-error.png](../img/s-f03-06/s-f03-06-error.png) | [s-f03-06-error-numbered.png](../img/s-f03-06/s-f03-06-error-numbered.png) |
+| Error — send failed (`MSG-20`) | [s-f03-06-error-2.png](../img/s-f03-06/s-f03-06-error-2.png) | [s-f03-06-error-2-numbered.png](../img/s-f03-06/s-f03-06-error-2-numbered.png) |
+| Error — empty question | [s-f03-06-error-3.png](../img/s-f03-06/s-f03-06-error-3.png) | [s-f03-06-error-3-numbered.png](../img/s-f03-06/s-f03-06-error-3-numbered.png) |
 | States board | [s-f03-06-states.png](../img/s-f03-06/s-f03-06-states.png) | — |
 
 Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventions](../../ui-conventions.md#8-images).
@@ -58,7 +59,7 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 |---|---|---|---|---|---|
 | 1 | Back navigation | Screen header | Icon button `<` (Quay lại); returns to existing OPAC main menu | Yes | none |
 | 2 | Screen title | Screen header | Static text: “Trợ lý tìm sách AI” | Yes | none |
-| 3 | Welcome hint | Hint text | “Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.” | Yes | none |
+| 3 | Welcome hint | Hint text | Small muted text: “Nhập câu hỏi bằng ngôn ngữ tự nhiên để tìm sách theo chủ đề, nội dung hoặc tác giả.” | Yes | none |
 | 4 | Reader message bubble | Chat bubble | Natural-language inquiry entered by reader; right-aligned, styled with `colour/info-bg` | Yes | none |
 | 5 | Chatbot reply bubble | Chat bubble | Conversational assistant response; left-aligned, styled with `colour/surface` | Yes | none |
 | 6 | Book result card | Book card | Embedded in assistant reply: title, author, format label (“Bản giấy” / “Trực tuyến”) with icon, and action text link | Yes | none |
@@ -66,12 +67,12 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 | 8 | Chat input field | Text input | Visible label “Câu hỏi của bạn” above the field; placeholder “Nhập câu hỏi tìm sách…” | Yes | Non-blank question, at most 500 characters (D93, D100) |
 | 9 | Send inquiry button | Primary button | Primary button labeled “Gửi”; submits query to AI Service; enabled for an empty draft and disabled while sending | Yes | none |
 | 10 | Typing / loading indicator | Chat bubble | Assistant bubble displaying “Đang tải…” (`MSG-05`) while querying AI service (up to 10s timeout) | Yes | none |
-| 11 | No matching books reply | Chat bubble | Assistant bubble explaining no catalogue titles matched: “Rất tiếc, thư viện chưa có cuốn sách nào khớp với yêu cầu của bạn. Bạn thử tìm với các chủ đề liên quan xem sao nhé!” | Yes | none |
+| 11 | No matching books reply | Chat bubble | Assistant bubble explaining that no catalogue titles matched and suggesting other subjects or keywords (`FR-03-16`); the AI service writes the text. Example in the mockup: “Không tìm thấy sách nào phù hợp với yêu cầu trên. Bạn hãy thử tìm với các chủ đề liên quan như Thủ công mỹ nghệ, Kỹ năng dã ngoại hoặc chọn từ khoá khác nhé.” | Conditional | none |
 | 12 | AI service error banner | Banner | Banner alert with text: “Tìm kiếm bằng AI đang tạm ngưng.” (`FR-03-17`) | Yes | none |
 | 13 | Format filter link | Text link | Static text: “Lọc theo hình thức” (D46) inside `#12`; opens `S-F03-01` | Yes | none |
 | 14 | Network error banner | Banner | `MSG-20`: “Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.” (`FR-04-20`, D74) | Conditional | none |
 | 15 | Retry action | Secondary button | Static text: “Thử lại” inside `#14`; resends the last inquiry | Conditional | none |
-| 16 | Empty question error | Inline error | «Bạn chưa nhập câu hỏi.» below the input | Conditional | none |
+| 16 | Empty question error | Inline error | «Bạn chưa nhập câu hỏi.» below the composer, with the “!” icon; the question field (#8) gets the 2px `colour/error-red` border (D93) | Conditional | none |
 
 ---
 
@@ -81,12 +82,12 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 |---|---|---|
 | Default | Clean conversational screen with screen header and message composer ready at the bottom. Previous session history loaded if authenticated. | Reader opens S-F03-06. |
 | Empty (no data) | Identical to Default: empty chat thread with input placeholder “Nhập câu hỏi tìm sách…” and enabled “Gửi” button. | First-time visitor or reader with no previous conversation history (`FR-03-09`). |
-| Invalid question | Inline error (#16) directly below the input. | Reader submits an empty or whitespace-only question. |
+| Error — empty question | The question field (#8) gets the 2px `colour/error-red` border and the Inline error (#16) appears directly below the composer; nothing is sent (D93). | Reader submits an empty or whitespace-only question. |
 | Loading | User's sent query bubble displayed on the right; assistant bubble below displays “Đang tải…” (`MSG-05`); message composer is disabled and the button reads «Đang gửi…». | Reader submits inquiry; AI Service query in progress (`AD-UC-08 Q1`). |
-| Success / Results | Assistant response summarizing findings, followed by 4 rich book cards (#6) with format labels and “Xem chi tiết sách” links; composer is re-enabled. | AI Service returns matching books from the synced catalogue (`FR-03-09`, `FR-03-10`). |
-| No-match | Assistant reply bubble (#11) explaining no books matched the inquiry, suggesting broader topics or alternative search keywords. | AI Service finds zero catalogue titles matching the inquiry (`FR-03-16`). |
-| Error | AI service error banner (#12) notifying that AI search is temporarily unavailable, with the text link «Lọc theo hình thức» (#13) to `S-F03-01`; the composer stays enabled with its normal placeholder. | The AI Service itself fails or does not answer within 10 s (`FR-03-17`, D74). |
-| Error-2 | Network error banner `MSG-20` (#14) with «Thử lại» (#15); the reader's question remains in the composer. | The network or server fails before the AI Service answers (`FR-04-20`, D74). |
+| Success — results | Assistant response summarizing findings, followed by 4 rich book cards (#6) with format labels and “Xem chi tiết sách” links; composer is re-enabled. | AI Service returns matching books from the synced catalogue (`FR-03-09`, `FR-03-10`). |
+| No match | Assistant reply bubble (#11) explaining no books matched the inquiry, suggesting broader topics or alternative search keywords. | AI Service finds zero catalogue titles matching the inquiry (`FR-03-16`). |
+| Error — AI service unavailable | AI service error banner (#12) notifying that AI search is temporarily unavailable, with the text link «Lọc theo hình thức» (#13) to `S-F03-01`; the composer stays enabled with its normal placeholder. | The AI Service itself fails or does not answer within 10 s (`FR-03-17`, D74). |
+| Error — send failed (`MSG-20`) | Network error banner `MSG-20` (#14) with «Thử lại» (#15); the reader's question remains in the composer. | The network or server fails before the AI Service answers (`FR-04-20`, D74). |
 
 ---
 
@@ -96,7 +97,7 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 |---|---|---|---|---|
 | 1 | Back navigation (#1) | Tap `<` button | Exits chatbot screen; returns to main menu | Existing OPAC main menu (`exit`) |
 | 2 | Chat input field (#8) | Type search query | Updates input value up to 500 characters | `stays` |
-| 3 | Gửi button (#9) [signed in] | Tap “Gửi” (or press Enter) with active session | Posts reader bubble (#4); clears input; shows Loading state (#10); queries AI Service; transitions to Success, No-match, Error or Error-2 | `stays` (`AD-UC-08 r1`) |
+| 3 | Gửi button (#9) [signed in] | Tap “Gửi” (or press Enter) with active session | Posts reader bubble (#4); clears input; shows Loading state (#10); queries AI Service; transitions to Success — results, No match, Error — AI service unavailable or Error — send failed | `stays` (`AD-UC-08 r1`) |
 | 4 | Gửi button (#9) [signed out] | Tap “Gửi” (or press Enter) without active session | Intercepts submission; opens sign-in prompt modal with `MSG-02`; preserves entered text. «Để sau» keeps the current screen and draft. The next valid send prompts again. After sign-in via `S-F00-01` → `S-F00-02`, returns to `S-F03-06` and sends inquiry | `M-F00-01` (variant `MSG-02`; see [screen-spec-s-f00-01.md](screen-spec-s-f00-01.md) §3.1) |
 | 5 | Xem chi tiết sách (#7) | Tap link on any book result card | Navigates to Book Detail on current OPAC, allowing reader to view full details or shelf location (`UC-01`) | Existing OPAC Book Detail (`exit`, leading to `S-F01-01`) |
 | 6 | Lọc theo hình thức (#13) | Tap fallback link in error banner | Navigates directly to Access-format filter screen | `S-F03-01` (`UC-03`) |
@@ -109,7 +110,7 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 | Rule ID | Rule | Source |
 |---|---|---|
 | SR-F03-06-001 | Sign-in authentication is requested ONLY after submitting the first inquiry message (`L8-05`, `FR-03-18`), never upon opening the screen. Unauthenticated visitors may freely read and type inquiries. Submitting without a session prompts modal `M-F00-01` with message `MSG-02` (“Bạn cần đăng nhập bằng thẻ thư viện để trò chuyện với trợ lý tìm sách.”). | `FR-03-18`, `L8-05`, `AD-UC-08 d1, c1`, [ui-conventions.md](../../ui-conventions.md) §4 |
-| SR-F03-06-002 | The maximum AI Service response timeout is strictly 10 seconds. If no reply is received within 10s, the system transitions to the Error state (`FR-03-17`). A network or server failure shows Error-2 (`MSG-20`) instead (D74). | `AD-UC-08 Q1` |
+| SR-F03-06-002 | The maximum AI Service response timeout is strictly 10 seconds. If no reply is received within 10s, the system shows Error — AI service unavailable (`FR-03-17`). A network or server failure shows Error — send failed (`MSG-20`) instead (D74). | `AD-UC-08 Q1` |
 | SR-F03-06-003 | AI service interruption notices are transient session events and must NOT be saved into the reader's persistent conversation history. | `AD-UC-08 Q2` |
 | SR-F03-06-004 | In release 1, readers cannot delete or clear their conversation history; inquiries and answers are permanently retained per reader account. | `AD-UC-08 Q3` |
 | SR-F03-06-005 | Every reader inquiry and assistant answer is persisted in the Library Core System linked to the reader's library card. | `FR-03-10` |
@@ -143,10 +144,12 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
   - Book format labels combine text ("Bản giấy", "Trực tuyến") with distinctive icons.
   - Error banner uses alert circle icon in addition to error color styling.
 - **Text contrast and minimum size:**
-  - Header font: Plus Jakarta Sans 20px (`--font-heading`).
-  - Chat text & body: Inter 16px (`--font-size-body`), line height 1.5.
+  - Screen title: `font/heading` (Plus Jakarta Sans) 20px.
+  - Chat text and body: `font/body` (Inter) 16px, line height 1.5; the welcome Hint text small 12px `colour/text-muted`.
   - Message input: font size 16px (prevents unwanted mobile browser auto-zoom).
-  - Primary button "Gửi": minimum 48px height (`--size-control`).
+  - Primary button "Gửi" and the question field: 48px high (`size/control`), every target at least 44×44px.
+  - Every control shows the 2px `colour/focus` ring with 2px offset ([ui-conventions.md](../../ui-conventions.md) §5).
+  - Empty question: the 2px `colour/error-red` field border is never the only sign; the Inline error adds the “!” icon and the text.
 
 ---
 

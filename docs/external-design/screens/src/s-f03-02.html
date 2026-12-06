@@ -5,7 +5,12 @@
   Vietnamese title: Lịch sử đọc và sở thích
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Trieu · 21/11/2026
+  Author / date: Trieu · 21/11/2026 · updated 06/12/2026: Status badge icon 20px (size/control icon), Load more button class, Count text and Hint text classes
+  States (URL hash; add "-numbered" to show element numbers):
+    #default #empty #sign-in-required #loading #error (invalid progress, Inline error) #error-2 (load failed, MSG-04)
+    #success #error-3 (save failed, MSG-20, D92) #multipage (longer history, «Xem thêm», D99)
+  Element numbers follow screen-spec-s-f03-02.md section 3.
+  Colours, sizes and fonts come only from ui-tokens.css.
 -->
 <html lang="vi">
 <head>
@@ -27,7 +32,7 @@
       background: var(--colour-brand-red);
       border-radius: var(--radius-pill);
     }
-    .status-badge .icon { width: var(--space-4); height: var(--space-4); }
+    /* Status badge icon: 20px, the default .icon size of ui-tokens.css (ui-conventions §3 Icons: 20px or 24px). */
     .history-card {
       background: var(--colour-card);
       border: var(--border-width) solid var(--colour-border-light);
@@ -69,9 +74,9 @@
         <div class="group">
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <h2 class="section-title has-num"><span class="num">3</span>Lịch sử đọc</h2>
-            <span class="muted small">3 cuốn</span>
+            <span class="count-text">3 cuốn</span>
           </div>
-          <span class="muted small">Ghi nhận tự động từ sách mượn tại thư viện hoặc đọc trực tuyến.</span>
+          <span class="hint-text">Ghi nhận tự động từ sách mượn tại thư viện hoặc đọc trực tuyến.</span>
         </div>
 
         <!-- Book 1: Reading, 20% with inline edit active -->
@@ -180,7 +185,7 @@
         <div class="card group has-num">
           <span class="num">12</span>
           <h2 class="section-title">Sở thích đọc sách</h2>
-          <span class="muted small">Chọn các chủ đề từ danh mục để hệ thống gợi ý sách phù hợp.</span>
+          <span class="hint-text">Chọn các chủ đề từ danh mục để hệ thống gợi ý sách phù hợp.</span>
 
           <div class="multi-select-chips has-num" role="group" aria-label="Chủ đề quan tâm">
             <span class="num">13</span>
@@ -217,7 +222,7 @@
 
         <div class="card group">
           <h2 class="section-title">Sở thích đọc sách</h2>
-          <span class="muted small">Bạn có thể chọn trước các chủ đề quan tâm để nhận gợi ý sách:</span>
+          <span class="hint-text">Bạn có thể chọn trước các chủ đề quan tâm để nhận gợi ý sách:</span>
           <div class="multi-select-chips" role="group" aria-label="Chủ đề quan tâm">
             <button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Kinh tế</button>
             <button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Marketing</button>
@@ -393,7 +398,7 @@
         <div class="group">
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <h2 class="section-title">Lịch sử đọc</h2>
-            <span class="muted small">3 cuốn</span>
+            <span class="count-text">3 cuốn</span>
           </div>
         </div>
 
@@ -499,16 +504,16 @@
         <button class="back has-num" aria-label="Quay lại">
           <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <h1 class="screen-title has-num">Lịch sử đọc và sở thích</h1>
+        <h1 class="screen-title">Lịch sử đọc và sở thích</h1>
       </header>
 
       <main class="screen-body">
         <div class="group">
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
-            <h2 class="section-title has-num">Lịch sử đọc</h2>
-            <span class="muted small">24 cuốn</span>
+            <h2 class="section-title">Lịch sử đọc</h2>
+            <span class="count-text">24 cuốn</span>
           </div>
-          <span class="muted small">Ghi nhận tự động từ sách mượn tại thư viện hoặc đọc trực tuyến.</span>
+          <span class="hint-text">Ghi nhận tự động từ sách mượn tại thư viện hoặc đọc trực tuyến.</span>
         </div>
 
         <!-- Book 3: Microeconomics Finished -->
@@ -536,13 +541,13 @@
           <button class="secondary-button" type="button" style="width:100%;">Cập nhật tiến độ</button>
         </div>
 
-        <button class="secondary-button load-more-button has-num" type="button"><span class="num">22</span>Xem thêm</button>
+        <button class="load-more-button has-num" type="button"><span class="num">22</span>Xem thêm</button>
 
         <!-- Preferences Section -->
         <div class="card group has-num">
 
           <h2 class="section-title">Sở thích đọc sách</h2>
-          <span class="muted small">Chọn các chủ đề từ danh mục để hệ thống gợi ý sách phù hợp.</span>
+          <span class="hint-text">Chọn các chủ đề từ danh mục để hệ thống gợi ý sách phù hợp.</span>
 
           <div class="multi-select-chips has-num" role="group" aria-label="Chủ đề quan tâm">
 
