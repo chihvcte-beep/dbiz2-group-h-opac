@@ -4,7 +4,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 
 | Field | Value |
 |---|---|
-| Version | v1.3 · 06/12/2026 (D60–D87, D110–D112; file renamed from fr-list.md) |
+| Version | v1.3 · 06/12/2026 (D60–D87, D110–D112, D116; file renamed from fr-list.md) |
 | Exported from | Sheets W1_FunctionList and W4_Prioritization of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen, read-only). Effective priorities and every priority change with its reason: [W4](w4-priorities.md). |
 | Counts | 84 FRs (L2) · 142 work items (L3) · Must 35, Should 16, Could 26, Won't 7 |
 | How to change | Edit the FR here, in the same commit add the decision row to [decision-index.md](../project/decision-index.md) that explains it, change W4 if the priority moved, and tell the cost owner to recompute W2, W5 and W6. Never reuse a removed FR ID. |
@@ -1494,7 +1494,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF a reader submits an incorrect OTP, THEN the system SHALL display that the code is incorrect and allow the reader to enter it again. IF 5 incorrect attempts are made for the same OTP, THEN the system SHALL invalidate that OTP and reject the sign-in. |
+| Criterion | IF a reader submits an incorrect OTP for an OTP that is not expired and not used, THEN the system SHALL display that the code is incorrect and allow the reader to enter it again. An expired or used OTP is rejected under FR-04-01 first and the attempt is not counted (D116). IF 5 incorrect attempts are made for the same OTP, THEN the system SHALL invalidate that OTP and reject the sign-in. |
 | Source trace | UC:UC-11; PCCV (activity diagram edge case) |
 | Depends on | FR-04-04 |
 | Priority | Must |
@@ -1530,7 +1530,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF a reader submits an incorrect OTP and fewer than 5 incorrect attempts have been made for that OTP, THEN the system SHALL display the number of attempts left. |
+| Criterion | IF a reader submits an incorrect OTP for an OTP that is not expired and not used, and fewer than 5 incorrect attempts have been made for that OTP, THEN the system SHALL display the number of attempts left. |
 | Source trace | UC:UC-11; Lesson 8 ui-conventions v0.6 (accepted by the team 19/11/2026) |
 | Depends on | FR-04-17 |
 | Priority | Should |
