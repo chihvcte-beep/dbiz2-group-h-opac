@@ -4,15 +4,18 @@
   Screen name: Book reviews
   Vietnamese title: Đánh giá sách
   Frame: reader (360px, export 3x = 1080px)
-  ui-conventions version: v0.16
-  Author / date: Hoa (drawing) · HTML source rebuilt from Hoa's approved images s-f02-01-states.png,
-                 m-f02-01-01-states.png, m-f02-01-02-states.png · 22/11/2026
+  ui-conventions version: v0.16 (with D104)
+  Author / date: Hoa (drawing, states of 05/12/2026) · HTML aligned with the spec and notes on 06/12/2026
 
   States (URL hash; add "-numbered" to show the element numbers):
-    #default  #unauthenticated  #editing  #empty  #empty-book  #loading  #error-empty  #error  #error-2  #error-3  #error-4  #error-5  #success
+    #default  #unauthenticated  #editing  #sending  #empty  #empty-book  #loading
+    #error  #error-2  #error-3  #error-4  #error-5  #success
     #m-f02-01-01  (modal "Xoá đánh giá?" over dimmed S-F02-01; also reused from S-F02-02)
     #m-f02-01-02  (modal "Báo cáo đánh giá?" over dimmed S-F02-01)
-  Element numbers follow notes/s-f02-01-notes.md (screen) and the modal notes (modal #1-#3).
+  Image of a state = img/s-f02-01/s-f02-01-<state>.png (default: s-f02-01.png); modals: img/m-f02-01-0x/m-f02-01-0x.png.
+  Element numbers follow specs/screen-spec-s-f02-01.md §3 and notes/s-f02-01-notes.md (screen #1-#17) and the
+  modal notes (modal #1-#3). Review text is cut after 4 lines with «Xem thêm» (D100).
+  Modals sit 32px below the top edge of the frame (D104).
   Only ui-tokens.css values are used: no colour, size or font is written in this file.
 -->
 <html lang="vi">
@@ -26,22 +29,23 @@
     .context-card .book-row { border-bottom: 0; padding: 0; align-items: center; }
     .editor-card { display: flex; flex-direction: column; gap: var(--space-2); }
     .editor-card .checkbox { align-self: flex-start; }
+    .editor-card .text-link { align-self: flex-start; }
+    .edit-actions { display: flex; flex-direction: column; gap: var(--space-2); }
+    .edit-actions .secondary-button { width: 100%; }
     .review-list { display: flex; flex-direction: column; }
     .reviewer-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
     .review-date { flex: none; font-size: var(--font-size-small); color: var(--colour-text-muted); }
-    .review-text { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+    /* Review text in a list: cut after 4 lines with "…" and the Text button «Xem thêm» (ui-conventions §2, D100) */
+    .review-text { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; }
     .review-text.is-expanded { display: block; overflow: visible; }
     .review-expand { align-self: flex-start; }
-    .own-badge { display: inline-flex; align-items: center; padding: 0 var(--space-2); border-radius: var(--space-1); background: var(--colour-surface); color: var(--colour-text-body); font-size: var(--font-size-small); font-weight: var(--font-weight-regular); line-height: var(--line-height-body); }
-    .empty-box { background: var(--colour-surface); border: var(--border-width) solid var(--colour-border-light); border-radius: var(--radius); padding: var(--space-4); }
-    .toast.is-block { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); width: 100%; }
-    .toast .toast-title { font-weight: var(--font-weight-semibold); }
-    .toast .toast-note { font-size: var(--font-size-small); }
     .skeleton-stack { display: flex; flex-direction: column; gap: var(--space-3); }
     .skeleton.sk-context { height: calc(var(--space-12) + var(--space-6)); border-radius: var(--radius); }
+    .skeleton.sk-book { height: calc(var(--space-12) * 3); border-radius: var(--radius); }
     .skeleton.sk-form { height: calc(var(--space-12) * 3 + var(--space-4)); border-radius: var(--radius); }
     .skeleton.sk-review { height: calc(var(--space-12) * 2 + var(--space-4)); border-radius: var(--radius); }
-    .modal-backdrop.is-anchored { align-items: center; justify-content: center; padding: var(--space-4); }
+    /* Modal: centred horizontally, 32px below the top edge of the frame (D104) */
+    .modal-backdrop { align-items: flex-start; justify-content: center; padding: var(--space-8) var(--screen-padding) var(--screen-padding); }
     .modal-body { margin: 0; color: var(--colour-text-muted); }
   </style>
 </head>
@@ -49,7 +53,7 @@
   <div class="frame">
 
     <!-- ========================================================
-         STATE: DEFAULT  (img/s-f02-01/s-f02-01.png)
+         STATE: DEFAULT  (img/s-f02-01/s-f02-01.png) - signed-in reader; 10 reviews, newest first; «Xem thêm đánh giá» while more remain (D6)
          ======================================================== -->
     <section data-state="default">
       <header class="screen-header">
@@ -62,19 +66,17 @@
         <div class="card context-card has-num"><span class="num">2</span>
           <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
         </div>
-
         <div class="card editor-card has-num"><span class="num">3</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
-            <label class="field-label" for="review-text">Nội dung đánh giá</label>
-            <textarea id="review-text" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
+            <label class="field-label" for="review-text-default">Nội dung đánh giá</label>
+            <textarea id="review-text-default" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
             <span class="counter">0/2.000</span>
             <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
           <label class="checkbox has-num"><span class="num">4</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
           <button class="primary-button has-num" type="button"><span class="num">6</span>Đăng đánh giá</button>
         </div>
-
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
@@ -82,61 +84,61 @@
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Sửa</button><button class="text-button danger">Xoá đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
             <div class="review-item has-num"><span class="num">8</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
               <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">10/11/2026</span></div>
               <p class="review-text">Nội dung có hệ thống, tuy nhiên một vài chương cần đọc chậm để nắm chắc kiến thức.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Phạm Quang Huy</span><span class="review-date">10/11/2026</span></div>
               <p class="review-text">Sách phù hợp cho người mới bắt đầu tìm hiểu kinh tế học.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Đỗ Ngọc Mai</span><span class="review-date">09/11/2026</span></div>
               <p class="review-text">Các biểu đồ minh hoạ hữu ích khi học những khái niệm cơ bản.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Nguyễn Hải Yến</span><span class="review-date">08/11/2026</span></div>
               <p class="review-text">Bố cục rõ ràng, dễ tra cứu từng chủ đề.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">06/11/2026</span></div>
               <p class="review-text">Tôi thích cách tác giả đưa ví dụ vào từng phần.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Vũ Đức Long</span><span class="review-date">04/11/2026</span></div>
               <p class="review-text">Một tài liệu tham khảo tốt cho môn học.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Hoàng Thu Trang</span><span class="review-date">02/11/2026</span></div>
               <p class="review-text">Một số nội dung hơi dài nhưng nhìn chung dễ hiểu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
           </div>
         </div>
@@ -144,211 +146,9 @@
       </main>
     </section>
 
-    <!-- STATE: BOOK NOT FOUND — MSG-16; no review composer -->
-    <section data-state="empty-book">
-      <header class="screen-header">
-        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
-          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <h1 class="screen-title">Đánh giá sách</h1>
-      </header>
-      <main class="screen-body">
-        <div class="empty-state has-num"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5V22"/></svg>
-          <p>Không tìm thấy sách này. Bạn kiểm tra lại thông tin hoặc quay về OPAC.</p>
-        </div>
-      </main>
-    </section>
-
-    <!-- STATE: OWN REVIEW REMOVED BY LIBRARY — MSG-19 -->
-    <section data-state="error-5">
-      <header class="screen-header">
-        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
-          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <h1 class="screen-title">Đánh giá sách</h1>
-      </header>
-      <main class="screen-body">
-        <div class="banner error" role="alert"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Đánh giá này đã bị thư viện gỡ nên bạn không sửa hoặc xoá được nữa.</span></div></div>
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
-        </div>
-
-        <div class="card editor-card has-num"><span class="num">3</span>
-          <h2 class="section-title">Viết đánh giá</h2>
-          <div class="field text-area-with-counter">
-            <label class="field-label" for="review-text">Nội dung đánh giá</label>
-            <textarea id="review-text" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
-            <span class="counter">0/2.000</span>
-            <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
-          </div>
-          <label class="checkbox has-num"><span class="num">4</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
-          <button class="primary-button has-num" type="button"><span class="num">6</span>Đăng đánh giá</button>
-        </div>
-
-        <div class="group">
-          <h2 class="section-title">Đánh giá từ bạn đọc</h2>
-          <div class="review-list">
-            <div class="review-item has-num"><span class="num">7</span>
-              <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              
-            </div>
-            <div class="review-item has-num"><span class="num">8</span>
-              <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
-              <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">10/11/2026</span></div>
-              <p class="review-text">Nội dung có hệ thống, tuy nhiên một vài chương cần đọc chậm để nắm chắc kiến thức.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Phạm Quang Huy</span><span class="review-date">10/11/2026</span></div>
-              <p class="review-text">Sách phù hợp cho người mới bắt đầu tìm hiểu kinh tế học.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Đỗ Ngọc Mai</span><span class="review-date">09/11/2026</span></div>
-              <p class="review-text">Các biểu đồ minh hoạ hữu ích khi học những khái niệm cơ bản.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Nguyễn Hải Yến</span><span class="review-date">08/11/2026</span></div>
-              <p class="review-text">Bố cục rõ ràng, dễ tra cứu từng chủ đề.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">06/11/2026</span></div>
-              <p class="review-text">Tôi thích cách tác giả đưa ví dụ vào từng phần.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Vũ Đức Long</span><span class="review-date">04/11/2026</span></div>
-              <p class="review-text">Một tài liệu tham khảo tốt cho môn học.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Hoàng Thu Trang</span><span class="review-date">02/11/2026</span></div>
-              <p class="review-text">Một số nội dung hơi dài nhưng nhìn chung dễ hiểu.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-          </div>
-        </div>
-        <button class="load-more-button has-num" type="button"><span class="num">9</span>Xem thêm đánh giá</button>
-      </main>
-    </section>
-
-    <!-- STATE: EDITING — prefilled review editor -->
-    <section data-state="editing">
-      <header class="screen-header">
-        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
-          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <h1 class="screen-title">Đánh giá sách</h1>
-      </header>
-      <main class="screen-body">
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
-        </div>
-
-        <div class="card editor-card has-num"><span class="num">3</span>
-          <h2 class="section-title">Viết đánh giá</h2>
-          <div class="field text-area-with-counter">
-            <label class="field-label" for="review-text">Nội dung đánh giá</label>
-            <textarea id="review-text-edit">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</textarea>
-            <span class="counter">0/2.000</span>
-            <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
-          </div>
-          <label class="checkbox has-num"><span class="num">4</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
-          <div class="button-row"><button class="primary-button" type="button">Lưu thay đổi</button><button class="secondary-button" type="button">Huỷ</button></div>
-        </div>
-
-        <div class="group">
-          <h2 class="section-title">Đánh giá từ bạn đọc</h2>
-          <div class="review-list">
-            <div class="review-item has-num"><span class="num">7</span>
-              <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              
-            </div>
-            <div class="review-item has-num"><span class="num">8</span>
-              <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
-              <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">10/11/2026</span></div>
-              <p class="review-text">Nội dung có hệ thống, tuy nhiên một vài chương cần đọc chậm để nắm chắc kiến thức.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Phạm Quang Huy</span><span class="review-date">10/11/2026</span></div>
-              <p class="review-text">Sách phù hợp cho người mới bắt đầu tìm hiểu kinh tế học.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Đỗ Ngọc Mai</span><span class="review-date">09/11/2026</span></div>
-              <p class="review-text">Các biểu đồ minh hoạ hữu ích khi học những khái niệm cơ bản.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Nguyễn Hải Yến</span><span class="review-date">08/11/2026</span></div>
-              <p class="review-text">Bố cục rõ ràng, dễ tra cứu từng chủ đề.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">06/11/2026</span></div>
-              <p class="review-text">Tôi thích cách tác giả đưa ví dụ vào từng phần.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Vũ Đức Long</span><span class="review-date">04/11/2026</span></div>
-              <p class="review-text">Một tài liệu tham khảo tốt cho môn học.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Hoàng Thu Trang</span><span class="review-date">02/11/2026</span></div>
-              <p class="review-text">Một số nội dung hơi dài nhưng nhìn chung dễ hiểu.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-          </div>
-        </div>
-        <button class="load-more-button has-num" type="button"><span class="num">9</span>Xem thêm đánh giá</button>
-      </main>
-    </section>
-
-    <!-- STATE: UNAUTHENTICATED — sign-in link replaces own-review actions -->
+    <!-- ========================================================
+         STATE: UNAUTHENTICATED - signed-out reader: every review looks like someone else's (D65); the Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn» sits under the review editor (D88; AD-UC-04 r8, d10, c2)
+         ======================================================== -->
     <section data-state="unauthenticated">
       <header class="screen-header">
         <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
@@ -360,82 +160,80 @@
         <div class="card context-card has-num"><span class="num">2</span>
           <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
         </div>
-
         <div class="card editor-card has-num"><span class="num">3</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
-            <label class="field-label" for="review-text">Nội dung đánh giá</label>
-            <textarea id="review-text" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
+            <label class="field-label" for="review-text-unauthenticated">Nội dung đánh giá</label>
+            <textarea id="review-text-unauthenticated" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
             <span class="counter">0/2.000</span>
             <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
           <label class="checkbox has-num"><span class="num">4</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
           <button class="primary-button has-num" type="button"><span class="num">6</span>Đăng đánh giá</button>
-          <a class="text-link" href="m-f00-01.html">Đăng nhập để sửa hoặc xoá đánh giá của bạn</a>
+          <a class="text-link has-num" href="m-f00-01.html"><span class="num">16</span>Đăng nhập để sửa hoặc xoá đánh giá của bạn</a>
         </div>
-
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
-            <div class="review-item has-num"><span class="num">7</span>
-              <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
+            <div class="review-item has-num"><span class="num">8</span>
+              <div class="review-head"><span class="reviewer">Nguyễn Văn An</span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num"><span class="num">8</span>
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
               <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">10/11/2026</span></div>
               <p class="review-text">Nội dung có hệ thống, tuy nhiên một vài chương cần đọc chậm để nắm chắc kiến thức.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Phạm Quang Huy</span><span class="review-date">10/11/2026</span></div>
               <p class="review-text">Sách phù hợp cho người mới bắt đầu tìm hiểu kinh tế học.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Đỗ Ngọc Mai</span><span class="review-date">09/11/2026</span></div>
               <p class="review-text">Các biểu đồ minh hoạ hữu ích khi học những khái niệm cơ bản.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Nguyễn Hải Yến</span><span class="review-date">08/11/2026</span></div>
               <p class="review-text">Bố cục rõ ràng, dễ tra cứu từng chủ đề.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">06/11/2026</span></div>
               <p class="review-text">Tôi thích cách tác giả đưa ví dụ vào từng phần.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Vũ Đức Long</span><span class="review-date">04/11/2026</span></div>
               <p class="review-text">Một tài liệu tham khảo tốt cho môn học.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Hoàng Thu Trang</span><span class="review-date">02/11/2026</span></div>
               <p class="review-text">Một số nội dung hơi dài nhưng nhìn chung dễ hiểu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
           </div>
         </div>
@@ -444,7 +242,125 @@
     </section>
 
     <!-- ========================================================
-         STATE: EMPTY  (img/s-f02-01/s-f02-01-empty.png) — book exists, no published reviews
+         STATE: EDITING - «Sửa» on the own review: the editor is pre-filled, «Lưu thay đổi» and «Huỷ» (FR-02-03)
+         ======================================================== -->
+    <section data-state="editing">
+      <header class="screen-header">
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="screen-title">Đánh giá sách</h1>
+      </header>
+      <main class="screen-body">
+        <div class="card context-card has-num"><span class="num">2</span>
+          <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
+        </div>
+        <div class="card editor-card has-num"><span class="num">3</span>
+          <h2 class="section-title">Viết đánh giá</h2>
+          <div class="field text-area-with-counter">
+            <label class="field-label" for="review-text-editing">Nội dung đánh giá</label>
+            <textarea id="review-text-editing" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</textarea>
+            <span class="counter">93/2.000</span>
+            <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
+          </div>
+          <label class="checkbox has-num"><span class="num">4</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <div class="edit-actions">
+            <button class="primary-button has-num" type="button"><span class="num">6</span>Lưu thay đổi</button>
+            <button class="secondary-button has-num" type="button"><span class="num">17</span>Huỷ</button>
+          </div>
+        </div>
+        <div class="group">
+          <h2 class="section-title">Đánh giá từ bạn đọc</h2>
+          <div class="review-list">
+            <div class="review-item has-num"><span class="num">7</span>
+              <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
+              <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+            </div>
+            <div class="review-item has-num"><span class="num">8</span>
+              <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
+            </div>
+            <div class="review-item">
+              <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
+              <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
+            </div>
+            <div class="review-item">
+              <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">10/11/2026</span></div>
+              <p class="review-text">Nội dung có hệ thống, tuy nhiên một vài chương cần đọc chậm để nắm chắc kiến thức.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
+            </div>
+          </div>
+        </div>
+        <button class="load-more-button has-num" type="button"><span class="num">9</span>Xem thêm đánh giá</button>
+      </main>
+    </section>
+
+    <!-- ========================================================
+         STATE: SENDING - busy button: «Đang gửi…» disabled while the review is sent; no Skeleton (ui-conventions §3, D93)
+         ======================================================== -->
+    <section data-state="sending">
+      <header class="screen-header">
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="screen-title">Đánh giá sách</h1>
+      </header>
+      <main class="screen-body">
+        <div class="card context-card has-num"><span class="num">2</span>
+          <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
+        </div>
+        <div class="card editor-card has-num"><span class="num">3</span>
+          <h2 class="section-title">Viết đánh giá</h2>
+          <div class="field text-area-with-counter">
+            <label class="field-label" for="review-text-sending">Nội dung đánh giá</label>
+            <textarea id="review-text-sending" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…" disabled>Phần kinh tế vĩ mô có nhiều biểu đồ dễ hiểu, phù hợp để tự học trước giờ lên lớp.</textarea>
+            <span class="counter">81/2.000</span>
+            <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
+          </div>
+          <label class="checkbox has-num"><span class="num">4</span><input type="checkbox" disabled><span>Đăng ẩn danh</span></label>
+          <button class="primary-button has-num" type="button" disabled aria-busy="true"><span class="num">6</span>Đang gửi…</button>
+        </div>
+        <div class="group">
+          <h2 class="section-title">Đánh giá từ bạn đọc</h2>
+          <div class="review-list">
+            <div class="review-item has-num"><span class="num">7</span>
+              <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
+              <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+              <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
+            </div>
+            <div class="review-item has-num"><span class="num">8</span>
+              <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
+            </div>
+            <div class="review-item">
+              <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
+              <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
+            </div>
+            <div class="review-item">
+              <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">10/11/2026</span></div>
+              <p class="review-text">Nội dung có hệ thống, tuy nhiên một vài chương cần đọc chậm để nắm chắc kiến thức.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
+            </div>
+          </div>
+        </div>
+        <button class="load-more-button has-num" type="button"><span class="num">9</span>Xem thêm đánh giá</button>
+      </main>
+    </section>
+
+    <!-- ========================================================
+         STATE: EMPTY  (img/s-f02-01/s-f02-01-empty.png) - book exists, no published review: MSG-15
          ======================================================== -->
     <section data-state="empty">
       <header class="screen-header">
@@ -478,7 +394,24 @@
     </section>
 
     <!-- ========================================================
-         STATE: LOADING  (img/s-f02-01/s-f02-01-loading.png) — MSG-05: skeleton only, no text
+         STATE: EMPTY-BOOK - the book is not in the catalogue: MSG-16, no book block, no review editor (FR-02-15)
+         ======================================================== -->
+    <section data-state="empty-book">
+      <header class="screen-header">
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="screen-title">Đánh giá sách</h1>
+      </header>
+      <main class="screen-body">
+        <div class="empty-state has-num"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5V22"/></svg>
+          <p>Không có đánh giá nào để hiển thị.</p>
+        </div>
+      </main>
+    </section>
+
+    <!-- ========================================================
+         STATE: LOADING - MSG-05: Skeleton only, no text (page load)
          ======================================================== -->
     <section data-state="loading">
       <header class="screen-header">
@@ -499,59 +432,8 @@
     </section>
 
     <!-- ========================================================
-         STATE: ERROR  (img/s-f02-01/s-f02-01-error.png) — over-limit review text, Inline error #12
+         STATE: ERROR  - review text over 2,000 characters: Inline error (FR-02-01, FR-02-11)
          ======================================================== -->
-    <!-- STATE: EMPTY REVIEW VALIDATION -->
-<section data-state="error-empty">
-      <header class="screen-header">
-        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
-          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <h1 class="screen-title">Đánh giá sách</h1>
-      </header>
-      <main class="screen-body">
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
-        </div>
-        <div class="card editor-card has-num"><span class="num">3</span>
-          <h2 class="section-title">Viết đánh giá</h2>
-          <div class="field text-area-with-counter is-error">
-            <label class="field-label" for="review-text-error">Nội dung đánh giá</label>
-            <textarea id="review-text-error" aria-invalid="true" aria-describedby="review-error-msg"></textarea>
-            <span class="counter is-over"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>0/2.000</span>
-            <div class="inline-error has-num" id="review-error-msg"><span class="num">12</span><span class="bang">!</span><span>Bạn chưa viết nội dung đánh giá. Hãy nhập ít nhất 1 ký tự.</span></div>
-            <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
-          </div>
-          <label class="checkbox has-num"><span class="num">4</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
-          <button class="primary-button has-num" type="button"><span class="num">6</span>Đăng đánh giá</button>
-        </div>
-        <div class="group">
-          <h2 class="section-title">Đánh giá từ bạn đọc</h2>
-          <div class="review-list">
-            <div class="review-item has-num"><span class="num">7</span>
-              <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Sửa</button><button class="text-button danger">Xoá đánh giá</button></div>
-            </div>
-            <div class="review-item has-num"><span class="num">8</span>
-              <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item has-num">
-              <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
-              <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-          </div>
-        </div>
-        <button class="load-more-button has-num" type="button"><span class="num">9</span>Xem thêm đánh giá</button>
-      </main>
-    </section>
-
     <section data-state="error">
       <header class="screen-header">
         <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
@@ -567,9 +449,9 @@
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter is-error">
             <label class="field-label" for="review-text-error">Nội dung đánh giá</label>
-            <textarea id="review-text-error" aria-invalid="true" aria-describedby="review-error-msg">Nội dung vượt quá 2.000 ký tự…</textarea>
+            <textarea id="review-text-error" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…" aria-invalid="true" aria-describedby="review-text-error-error">Nội dung vượt quá 2.000 ký tự…</textarea>
             <span class="counter is-over"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>2.045/2.000</span>
-            <div class="inline-error has-num" id="review-error-msg"><span class="num">12</span><span class="bang">!</span><span>Đánh giá dài quá 2.000 ký tự. Hãy rút gọn bớt.</span></div>
+            <div class="inline-error has-num" id="review-text-error-error"><span class="num">12</span><span class="bang">!</span><span>Đánh giá dài quá 2.000 ký tự. Hãy rút gọn bớt.</span></div>
             <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
           <label class="checkbox has-num"><span class="num">4</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
@@ -582,19 +464,19 @@
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Sửa</button><button class="text-button danger">Xoá đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
             <div class="review-item has-num"><span class="num">8</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
               <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
           </div>
         </div>
@@ -603,7 +485,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: ERROR-2  (img/s-f02-01/s-f02-01-error-2.png) — network error Banner #11 + "Thử lại" #15
+         STATE: ERROR-2 - sending failed: MSG-20 with «Thử lại»; the typed text stays (D92)
          ======================================================== -->
     <section data-state="error-2">
       <header class="screen-header">
@@ -626,9 +508,9 @@
         <div class="card editor-card has-num"><span class="num">3</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
-            <label class="field-label" for="review-text-e2">Nội dung đánh giá</label>
-            <textarea id="review-text-e2" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…">Nội dung đánh giá đang viết được giữ lại khi gửi thất bại.</textarea>
-            <span class="counter">0/2.000</span>
+            <label class="field-label" for="review-text-error-2">Nội dung đánh giá</label>
+            <textarea id="review-text-error-2" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…">Phần kinh tế vĩ mô có nhiều biểu đồ dễ hiểu, phù hợp để tự học trước giờ lên lớp.</textarea>
+            <span class="counter">81/2.000</span>
             <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
           <label class="checkbox has-num"><span class="num">4</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
@@ -641,19 +523,19 @@
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Sửa</button><button class="text-button danger">Xoá đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
             <div class="review-item has-num"><span class="num">8</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
               <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
           </div>
         </div>
@@ -662,7 +544,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: ERROR-3  (img/s-f02-01/s-f02-01-error-3.png) — duplicate report Banner #11
+         STATE: ERROR-3 - duplicate report: informational Toast «Bạn đã báo cáo đánh giá này.» (FR-02-21, D95)
          ======================================================== -->
     <section data-state="error-3">
       <header class="screen-header">
@@ -672,15 +554,14 @@
         <h1 class="screen-title">Đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="toast is-floating" role="status"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>Bạn đã báo cáo đánh giá này.</div>
         <div class="card context-card has-num"><span class="num">2</span>
           <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
         </div>
         <div class="card editor-card has-num"><span class="num">3</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
-            <label class="field-label" for="review-text-e3">Nội dung đánh giá</label>
-            <textarea id="review-text-e3" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
+            <label class="field-label" for="review-text-error-3">Nội dung đánh giá</label>
+            <textarea id="review-text-error-3" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
             <span class="counter">0/2.000</span>
             <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
@@ -694,28 +575,29 @@
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Sửa</button><button class="text-button danger">Xoá đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
             <div class="review-item has-num"><span class="num">8</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
               <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
           </div>
         </div>
         <button class="load-more-button has-num" type="button"><span class="num">9</span>Xem thêm đánh giá</button>
+        <div class="toast is-floating has-num" role="status"><span class="num">13</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>Bạn đã báo cáo đánh giá này.</div>
       </main>
     </section>
 
     <!-- ========================================================
-         STATE: ERROR-4  (img/s-f02-01/s-f02-01-error-4.png) — report on the reader's own review after sign-in, Banner #11 (FR-02-24, D39)
+         STATE: ERROR-4 - report on the reader's own review after sign-in is rejected (FR-02-24, D39)
          ======================================================== -->
     <section data-state="error-4">
       <header class="screen-header">
@@ -727,7 +609,9 @@
       <main class="screen-body">
         <div class="banner error has-num" role="alert"><span class="num">11</span>
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
-          <div class="banner-body"><span>Bạn không thể báo cáo đánh giá của chính mình.</span></div>
+          <div class="banner-body">
+            <span>Bạn không thể báo cáo đánh giá của chính mình.</span>
+          </div>
         </div>
         <div class="card context-card has-num"><span class="num">2</span>
           <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
@@ -735,8 +619,8 @@
         <div class="card editor-card has-num"><span class="num">3</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
-            <label class="field-label" for="review-text-e3">Nội dung đánh giá</label>
-            <textarea id="review-text-e3" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
+            <label class="field-label" for="review-text-error-4">Nội dung đánh giá</label>
+            <textarea id="review-text-error-4" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
             <span class="counter">0/2.000</span>
             <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
@@ -750,19 +634,19 @@
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Sửa</button><button class="text-button danger">Xoá đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
             <div class="review-item has-num"><span class="num">8</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
               <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
           </div>
         </div>
@@ -771,7 +655,65 @@
     </section>
 
     <!-- ========================================================
-         STATE: SUCCESS  (img/s-f02-01/s-f02-01-success.png) — Toast #13 + refreshed list
+         STATE: ERROR-5 - the own review was removed by the library: MSG-19; the refreshed list no longer shows it (D77, D90)
+         ======================================================== -->
+    <section data-state="error-5">
+      <header class="screen-header">
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="screen-title">Đánh giá sách</h1>
+      </header>
+      <main class="screen-body">
+        <div class="banner error has-num" role="alert"><span class="num">11</span>
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+          <div class="banner-body">
+            <span>Đánh giá này đã bị thư viện gỡ nên bạn không sửa hoặc xoá được nữa.</span>
+          </div>
+        </div>
+        <div class="card context-card has-num"><span class="num">2</span>
+          <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
+        </div>
+        <div class="card editor-card has-num"><span class="num">3</span>
+          <h2 class="section-title">Viết đánh giá</h2>
+          <div class="field text-area-with-counter">
+            <label class="field-label" for="review-text-error-5">Nội dung đánh giá</label>
+            <textarea id="review-text-error-5" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
+            <span class="counter">0/2.000</span>
+            <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
+          </div>
+          <label class="checkbox has-num"><span class="num">4</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <button class="primary-button has-num" type="button"><span class="num">6</span>Đăng đánh giá</button>
+        </div>
+        <div class="group">
+          <h2 class="section-title">Đánh giá từ bạn đọc</h2>
+          <div class="review-list">
+            <div class="review-item has-num"><span class="num">8</span>
+              <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
+            </div>
+            <div class="review-item">
+              <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
+              <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
+            </div>
+            <div class="review-item">
+              <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">10/11/2026</span></div>
+              <p class="review-text">Nội dung có hệ thống, tuy nhiên một vài chương cần đọc chậm để nắm chắc kiến thức.</p>
+              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
+            </div>
+          </div>
+        </div>
+        <button class="load-more-button has-num" type="button"><span class="num">9</span>Xem thêm đánh giá</button>
+      </main>
+    </section>
+
+    <!-- ========================================================
+         STATE: SUCCESS - Toast after a review action; the list is refreshed (FR-02-12, D91)
          ======================================================== -->
     <section data-state="success">
       <header class="screen-header">
@@ -787,8 +729,8 @@
         <div class="card editor-card has-num"><span class="num">3</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
-            <label class="field-label" for="review-text-ok">Nội dung đánh giá</label>
-            <textarea id="review-text-ok" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
+            <label class="field-label" for="review-text-success">Nội dung đánh giá</label>
+            <textarea id="review-text-success" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
             <span class="counter">0/2.000</span>
             <span class="field-hint has-num"><span class="num">5</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
@@ -802,61 +744,61 @@
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">21/11/2026</span></div>
               <p class="review-text">Bổ sung thêm nhận xét sau khi đọc kỹ phần kinh tế vĩ mô.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Sửa</button><button class="text-button danger">Xoá đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
             <div class="review-item">
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Sửa</button><button class="text-button danger">Xoá đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
             <div class="review-item has-num"><span class="num">8</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
               <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">10/11/2026</span></div>
               <p class="review-text">Nội dung có hệ thống, tuy nhiên một vài chương cần đọc chậm để nắm chắc kiến thức.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Phạm Quang Huy</span><span class="review-date">10/11/2026</span></div>
               <p class="review-text">Sách phù hợp cho người mới bắt đầu tìm hiểu kinh tế học.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Đỗ Ngọc Mai</span><span class="review-date">09/11/2026</span></div>
               <p class="review-text">Các biểu đồ minh hoạ hữu ích khi học những khái niệm cơ bản.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Nguyễn Hải Yến</span><span class="review-date">08/11/2026</span></div>
               <p class="review-text">Bố cục rõ ràng, dễ tra cứu từng chủ đề.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">06/11/2026</span></div>
               <p class="review-text">Tôi thích cách tác giả đưa ví dụ vào từng phần.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
-            <div class="review-item has-num">
+            <div class="review-item">
               <div class="review-head"><span class="reviewer">Vũ Đức Long</span><span class="review-date">04/11/2026</span></div>
               <p class="review-text">Một tài liệu tham khảo tốt cho môn học.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
           </div>
         </div>
@@ -866,8 +808,7 @@
     </section>
 
     <!-- ========================================================
-         MODAL M-F02-01-01 Delete your review?  (img/m-f02-01-01/m-f02-01-01.png)
-         Parent S-F02-01 dimmed; the reader's own review is visible behind.
+         STATE: MODAL M-F02-01-01 Delete your review? (img/m-f02-01-01/m-f02-01-01.png) - over the dimmed S-F02-01 (also opened from S-F02-02); 32px below the top edge (D104); focus starts on «Huỷ» (D96)
          ======================================================== -->
     <section data-state="m-f02-01-01">
       <header class="screen-header">
@@ -880,6 +821,17 @@
         <div class="card context-card">
           <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
         </div>
+        <div class="card editor-card">
+          <h2 class="section-title">Viết đánh giá</h2>
+          <div class="field text-area-with-counter">
+            <label class="field-label" for="review-text-m1">Nội dung đánh giá</label>
+            <textarea id="review-text-m1" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
+            <span class="counter">0/2.000</span>
+            <span class="field-hint">Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
+          </div>
+          <label class="checkbox"><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <button class="primary-button" type="button">Đăng đánh giá</button>
+        </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
@@ -887,36 +839,30 @@
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions" data-modal-anchor><button class="text-button">Sửa</button><button class="text-button danger">Xoá đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
             <div class="review-item">
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
             <div class="review-item">
               <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
               <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
-            </div>
-            <div class="review-item">
-              <div class="review-head"><span class="reviewer">Bạn đọc ẩn danh</span><span class="review-date">10/11/2026</span></div>
-              <p class="review-text">Nội dung có hệ thống, tuy nhiên một vài chương cần đọc chậm để nắm chắc kiến thức.</p>
-              <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
           </div>
         </div>
+        <button class="load-more-button" type="button">Xem thêm đánh giá</button>
       </main>
-      <div class="modal-backdrop is-anchored">
+      <div class="modal-backdrop">
         <div class="modal has-num" role="dialog" aria-modal="true" aria-labelledby="m1-title"><span class="num">1</span>
           <h2 class="modal-title" id="m1-title">Xoá đánh giá?</h2>
           <p class="modal-body">Bạn có chắc muốn xoá đánh giá này? Đánh giá sẽ không còn hiển thị công khai.</p>
           <div class="modal-actions">
-            <button class="destructive-button has-num" type="button"><span class="num">2</span>
-              <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Xoá đánh giá</button>
+            <button class="destructive-button has-num" type="button"><span class="num">2</span><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Xoá đánh giá</button>
             <button class="secondary-button has-num" type="button" autofocus><span class="num">3</span>Huỷ</button>
           </div>
         </div>
@@ -924,8 +870,7 @@
     </section>
 
     <!-- ========================================================
-         MODAL M-F02-01-02 Report this review?  (img/m-f02-01-02/m-f02-01-02.png)
-         Parent S-F02-01 dimmed; another reader's review is visible behind. No reason field.
+         STATE: MODAL M-F02-01-02 Report this review? (img/m-f02-01-02/m-f02-01-02.png) - over the dimmed S-F02-01; no reason field; 32px below the top edge (D104)
          ======================================================== -->
     <section data-state="m-f02-01-02">
       <header class="screen-header">
@@ -938,6 +883,17 @@
         <div class="card context-card">
           <div class="book-row"><img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span></div></div>
         </div>
+        <div class="card editor-card">
+          <h2 class="section-title">Viết đánh giá</h2>
+          <div class="field text-area-with-counter">
+            <label class="field-label" for="review-text-m2">Nội dung đánh giá</label>
+            <textarea id="review-text-m2" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…"></textarea>
+            <span class="counter">0/2.000</span>
+            <span class="field-hint">Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
+          </div>
+          <label class="checkbox"><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <button class="primary-button" type="button">Đăng đánh giá</button>
+        </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
@@ -945,24 +901,25 @@
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Sửa</button><button class="text-button danger">Xoá đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
             <div class="review-item">
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
-              <p class="review-text" data-modal-anchor="first-line">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
+              <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
             <div class="review-item">
               <div class="review-head"><span class="reviewer">Lê Thu Hà</span><span class="review-date">11/11/2026</span></div>
               <p class="review-text">Phần giải thích về cung và cầu khá dễ theo dõi. Ví dụ thực tế giúp tôi hiểu bài nhanh hơn.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
-              <div class="review-actions"><button class="text-button">Báo cáo đánh giá</button></div>
+              <div class="review-actions"><button class="text-button" type="button">Báo cáo đánh giá</button></div>
             </div>
           </div>
         </div>
+        <button class="load-more-button" type="button">Xem thêm đánh giá</button>
       </main>
-      <div class="modal-backdrop is-anchored">
+      <div class="modal-backdrop">
         <div class="modal has-num" role="dialog" aria-modal="true" aria-labelledby="m2-title"><span class="num">1</span>
           <h2 class="modal-title" id="m2-title">Báo cáo đánh giá?</h2>
           <p class="modal-body">Bạn muốn báo cáo đánh giá này với thư viện?</p>
@@ -981,16 +938,11 @@
       // Content height (used by the export script to size the screenshot).
       function measure() {
         var frame = document.querySelector('.frame');
-        var h = frame.scrollHeight;
-        var modal = document.querySelector('[data-state].is-active .modal');
-        if (modal) {
-          var bottom = modal.getBoundingClientRect().bottom - frame.getBoundingClientRect().top;
-          h = Math.max(h, Math.ceil(bottom + parseFloat(getComputedStyle(modal.parentNode).paddingLeft)));
-        }
-        document.documentElement.setAttribute('data-content-height', h);
+        document.documentElement.setAttribute('data-content-height', frame.scrollHeight);
       }
+      // «Xem thêm» shows only under a review text that is cut after 4 lines (D100).
       function setupReviewExpansion() {
-        document.querySelectorAll('[data-state] .review-text').forEach(function (node) {
+        document.querySelectorAll('[data-state].is-active .review-text').forEach(function (node) {
           var button = node.nextElementSibling;
           if (!button || !button.classList.contains('review-expand')) return;
           button.hidden = node.scrollHeight <= node.clientHeight + 1;
@@ -1011,17 +963,19 @@
         var found = false;
         sections.forEach(function (s) { if (s.getAttribute('data-state') === state) found = true; });
         if (!found) state = 'default';
-        sections.forEach(function (s) {
-          var on = s.getAttribute('data-state') === state;
-          s.classList.toggle('is-active', on);
-
-        });
+        sections.forEach(function (s) { s.classList.toggle('is-active', s.getAttribute('data-state') === state); });
         document.body.classList.toggle('numbered', numbered);
-        measure();
-        if (state === 'm-f02-01-01') { var cancelButton = document.querySelector('[data-state=\"m-f02-01-01\"] button[autofocus]'); if (cancelButton) cancelButton.focus(); }
         setupReviewExpansion();
+        measure();
+        // D96: in the delete modal focus starts on «Huỷ»
+        var first = document.querySelector('[data-state].is-active .modal button[autofocus]') ||
+                    document.querySelector('[data-state].is-active .modal button');
+        if (first) first.focus();
       }
-      window.addEventListener('keydown', function (event) { if (event.key === 'Escape' && /^m-f02-01-0[12]$/.test(location.hash.slice(1))) location.hash = 'default'; });
+      // Esc closes a modal like «Huỷ» (D96)
+      window.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && document.querySelector('[data-state].is-active .modal')) location.hash = 'default';
+      });
       window.addEventListener('hashchange', apply);
       apply();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
