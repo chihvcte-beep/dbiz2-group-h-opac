@@ -7,13 +7,14 @@
 | Vietnamese title | Lịch sử đọc và sở thích |
 | Frame width | 360px (export 3x = 1080px) |
 | Actor | Reader |
-| Priority | Should |
+| Priority | Should (its functions FR-03-02 and FR-03-04 are Could since D111, FR-03-05 is Could; the screen keeps them) |
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Activity diagrams | `AD-UC-07` |
-| Wireframe source | [s-f03-02.html](../src/s-f03-02.html) |
+| Wireframe source | [s-f03-02.html](../src/s-f03-02.html) (updated 06/12/2026: Status badge icon 20px, Load more button, Count text and Hint text) |
 | Mockup image | [s-f03-02.png](../img/s-f03-02/s-f03-02.png) |
 | Author | Trieu |
 | Status | Draft |
+| UI conventions | v0.16 |
 
 ---
 
@@ -40,9 +41,9 @@
 | Default | [s-f03-02.png](../img/s-f03-02/s-f03-02.png) | [s-f03-02-numbered.png](../img/s-f03-02/s-f03-02-numbered.png) |
 | Empty | [s-f03-02-empty.png](../img/s-f03-02/s-f03-02-empty.png) | [s-f03-02-empty-numbered.png](../img/s-f03-02/s-f03-02-empty-numbered.png) |
 | Loading | [s-f03-02-loading.png](../img/s-f03-02/s-f03-02-loading.png) | [s-f03-02-loading-numbered.png](../img/s-f03-02/s-f03-02-loading-numbered.png) |
-| Invalid progress | [s-f03-02-error.png](../img/s-f03-02/s-f03-02-error.png) | [s-f03-02-error-numbered.png](../img/s-f03-02/s-f03-02-error-numbered.png) |
-| Load failed (MSG-04) | [s-f03-02-error-2.png](../img/s-f03-02/s-f03-02-error-2.png) | [s-f03-02-error-2-numbered.png](../img/s-f03-02/s-f03-02-error-2-numbered.png) |
-| Save failed (MSG-20) | [s-f03-02-error-3.png](../img/s-f03-02/s-f03-02-error-3.png) | [s-f03-02-error-3-numbered.png](../img/s-f03-02/s-f03-02-error-3-numbered.png) |
+| Error — invalid progress | [s-f03-02-error.png](../img/s-f03-02/s-f03-02-error.png) | [s-f03-02-error-numbered.png](../img/s-f03-02/s-f03-02-error-numbered.png) |
+| Error — page load (`MSG-04`) | [s-f03-02-error-2.png](../img/s-f03-02/s-f03-02-error-2.png) | [s-f03-02-error-2-numbered.png](../img/s-f03-02/s-f03-02-error-2-numbered.png) |
+| Error — save failed (`MSG-20`) | [s-f03-02-error-3.png](../img/s-f03-02/s-f03-02-error-3.png) | [s-f03-02-error-3-numbered.png](../img/s-f03-02/s-f03-02-error-3-numbered.png) |
 | Longer history | [s-f03-02-multipage.png](../img/s-f03-02/s-f03-02-multipage.png) | [s-f03-02-multipage-numbered.png](../img/s-f03-02/s-f03-02-multipage-numbered.png) |
 | Sign-in required | [s-f03-02-sign-in-required.png](../img/s-f03-02/s-f03-02-sign-in-required.png) | [s-f03-02-sign-in-required-numbered.png](../img/s-f03-02/s-f03-02-sign-in-required-numbered.png) |
 | Success | [s-f03-02-success.png](../img/s-f03-02/s-f03-02-success.png) | [s-f03-02-success-numbered.png](../img/s-f03-02/s-f03-02-success-numbered.png) |
@@ -58,27 +59,27 @@ Exported from the [HTML mockup](../src/s-f03-02.html) using the [image conventio
 |---|---|---|---|---|---|
 | 1 | Back navigation | Screen header | Icon button `<` (Quay lại); returns to OPAC Personal Area or S-F03-07 | Yes | none |
 | 2 | Screen title | Screen header | Static text: “Lịch sử đọc và sở thích” | Yes | none |
-| 3 | History section title | Section title | Static text: “Lịch sử đọc” with count badge (e.g. “3 cuốn”) and subtext | Yes | none |
+| 3 | History section title | Section title | Static text: “Lịch sử đọc”, with the Count text «3 cuốn» after it and the Hint text «Ghi nhận tự động từ sách mượn tại thư viện hoặc đọc trực tuyến.» under it | Yes | none |
 | 4 | Reading history entry | Book row | Book catalogue › title, author, book cover image (D67); loan/read timestamp (e.g. “12/10/2026”), format label (“Bản giấy” / “Trực tuyến”) with icon, and reading status badge | Yes | none |
-| 5 | Reading status badge | Status badge | Reading history & preferences › reading status; exactly two states: “Đang đọc” (info style, clock icon) or “Đã đọc xong” (success style, check icon) | Yes | none |
+| 5 | Reading status badge | Status badge | Reading history & preferences › reading status; exactly two states: “Đang đọc” (info colours, clock icon) or “Đã đọc xong” (success colours, check icon); icon 20px | Yes | none |
 | 6 | Progress indicator | Progress bar & label | Reading history & preferences › reading progress; numeric percentage (0–100%) and visual progress bar fill | Yes | none |
 | 7 | Status selector | Select | Dropdown with exactly two options: “Đang đọc” (Reading) and “Đã đọc xong” (Finished) | Yes | Must be one of the two allowed values (`FR-03-04`) |
 | 8 | Progress input | Number input | Integer field with “%” suffix; pre-filled with current reading progress | Yes | Integer between 0 and 100 inclusive (`FR-03-04`, `FR-03-22`) |
 | 9 | Save progress button | Primary button | Static text: “Lưu thay đổi”; single primary button on screen; submits updated status & progress | Yes | none |
 | 10 | Cancel edit button | Secondary button | Static text: “Huỷ”; collapses inline edit panel without saving changes | Yes | none |
 | 11 | Update progress trigger | Secondary button | Static text: “Cập nhật tiến độ”; expands inline edit panel on the selected history card | Yes | none |
-| 12 | Preferences section title | Section title | Static text: “Sở thích đọc sách” with subtext “Chọn các chủ đề từ danh mục để hệ thống gợi ý sách phù hợp.” | Yes | none |
+| 12 | Preferences section title | Section title | Static text: “Sở thích đọc sách” with the Hint text “Chọn các chủ đề từ danh mục để hệ thống gợi ý sách phù hợp.” | Yes | none |
 | 13 | Subject selector | Multi-select chips | One chip per active catalogue subject: “Kinh tế”, “Marketing”, “Công nghệ thông tin”, “Kỹ năng mềm”, “Văn học”, “Khoa học”; each chip toggles on its own (selected = fill + check icon) (S-F03-02 Q5) | No | Must be valid active subjects in synced catalogue (`FR-03-05`) |
 | 14 | Save preferences button | Secondary button | Static text: “Lưu thay đổi”; validates and saves selected subjects | Yes | none |
 | 15 | Empty history message | Empty state | `MSG-13`: “Chưa có lịch sử đọc nào. Sách bạn mượn hoặc đọc trực tuyến sẽ tự động xuất hiện tại đây.” with clock icon ([ui-conventions.md](../../ui-conventions.md) §4; D24) | Yes | none |
-| 16 | Invalid progress error | Inline error | Red 2px border, “!” icon, and static text: “Tiến độ đọc phải từ 0% đến 100%. Dữ liệu đã lưu trước đó được giữ nguyên.” | Yes | none |
-| 17 | Page-level load error | Banner | Static text: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” (`MSG-04`) with secondary button “Thử lại” | Yes | none |
-| 18 | Success confirmation | Toast | Floating toast with text: “Đã cập nhật tiến độ đọc.” or “Đã lưu sở thích đọc.” | Yes | none |
-| 19 | Loading placeholder | Skeleton | Skeleton cards and lines for reading history entries and subject chips | Yes | none |
+| 16 | Invalid progress error | Inline error | 2px `colour/error-red` border on the progress field (#8), “!” icon, and static text: “Tiến độ đọc phải từ 0% đến 100%. Dữ liệu đã lưu trước đó được giữ nguyên.” | Yes | none |
+| 17 | Page-level load error | Banner | Error Banner, static text: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” (`MSG-04`) with secondary button “Thử lại” | Yes | none |
+| 18 | Success confirmation | Toast | Success Toast (check icon): “Đã cập nhật tiến độ đọc.” after #9, or “Đã lưu sở thích đọc.” after #14; the second text shares the one Toast image (D91) | Yes | none |
+| 19 | Loading placeholder | Skeleton | In the shape of the content: a title line, Book rows (48×72px cover block, two text lines, a thin progress line) and a preferences card with a chip-area block | Yes | none |
 | 20 | Sign-in required message | Empty state | `MSG-01` body: “Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.” with lock icon; shown only in the Sign-in required state (D68) | Conditional | none |
 | 21 | Sign-in button | Primary button | Static text: “Đăng nhập”; opens `M-F00-01` again (D68) | Conditional | none |
-| 22 | Show more history | Load more button | «Xem thêm» appends the next 20 rows | Conditional | none |
-| 23 | Save failure | Banner | MSG-20 with «Thử lại», which resends the same save using the retained draft | Conditional | none |
+| 22 | Show more history | Load more button | «Xem thêm» appends the next 20 rows (D99) | Conditional | none |
+| 23 | Save failure | Banner | Error Banner `MSG-20`: “Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.” with Secondary button «Thử lại», which resends the same save using the retained draft (D92) | Conditional | none |
 
 ---
 
@@ -89,12 +90,12 @@ Exported from the [HTML mockup](../src/s-f03-02.html) using the [image conventio
 | Default | Reading history list showing 3 books with format labels, status badges, progress bars, and update triggers. Below is the subject preferences section with subject chips. | Reader navigates to S-F03-02 with an active session and existing history data. |
 | Empty (no data) | Empty state with clock icon and `MSG-13` “Chưa có lịch sử đọc nào. Sách bạn mượn hoặc đọc trực tuyến sẽ tự động xuất hiện tại đây.” (D24); preferences section remains visible and editable. | Active reader session has zero loan transactions and zero online reading records (`FR-03-01*`). |
 | Loading | Skeleton cards and lines across history and preferences sections (`aria-busy="true"`). | Screen initial load or network retrieval in progress (`MSG-05`). |
-| Error (Inline) | 2px red border around progress input (#8), inline error with “!” (#16) appears directly under input; previous saved progress (e.g. 20%) is retained without data loss. Also handles invalid subject preferences (`AD-UC-07 d4 [No]`). | Reader submits a progress value outside 0–100% (e.g. 120%) or invalid subject choices (`FR-03-22`). |
+| Error — invalid progress | 2px `colour/error-red` border around progress input (#8), inline error with “!” (#16) appears directly under input; previous saved progress (e.g. 20%) is retained without data loss. Also handles invalid subject preferences (`AD-UC-07 d4 [No]`). | Reader submits a progress value outside 0–100% (e.g. 120%) or invalid subject choices (`FR-03-22`). |
 | Sign-in required | Header `#1`–`#2`; body shows `#20` and the Primary button `#21` «Đăng nhập». No history or preference is shown. | The reader chose «Để sau» in `M-F00-01` (D68). |
-| Error (Page load) | Page-level banner (`banner.error`) with text `MSG-04` and secondary button “Thử lại”. | Network failure or Library Core System unresponsive during initial page load (`FR-04-20`). |
+| Error — page load (`MSG-04`) | Error Banner (#17) with text `MSG-04` and Secondary button “Thử lại”. | Network failure or Library Core System unresponsive during initial page load (`FR-04-20`). |
 | Longer history | First 20 rows in most-recent-date order, then «Xem thêm» (#22) above preferences. The mockup depicts the end of the first batch. | More than 20 rows are available (D99). |
-| Error (Save failed) | MSG-20 banner (#23) at the top of the content with «Thử lại». Keeps the progress or preferences draft. | A save request fails (D92). |
-| Success / confirmation | Updated progress (e.g. 65%) or subject preferences reflected in UI. A saved history row shows «Vừa cập nhật» for one minute and then its date. A floating toast notification (`.toast.is-floating`) “Đã cập nhật tiến độ đọc.” appears for 4 seconds (ui-conventions §3 Toast). | Reader successfully submits valid status & progress or valid preferences. |
+| Error — save failed (`MSG-20`) | Error Banner `MSG-20` (#23) at the top of the content with «Thử lại». Keeps the progress or preferences draft. | A save request fails (D92). |
+| Success | Updated progress (e.g. 65%) or subject preferences reflected in UI. A saved history row shows «Vừa cập nhật» for one minute and then its date. A floating toast notification (`.toast.is-floating`) “Đã cập nhật tiến độ đọc.” appears for 4 seconds (ui-conventions §3 Toast). | Reader successfully submits valid status & progress or valid preferences. |
 
 ---
 
@@ -106,7 +107,7 @@ Exported from the [HTML mockup](../src/s-f03-02.html) using the [image conventio
 | 2 | Back navigation (#1) | Tap `<` button | Returns to referrer | Existing OPAC personal area (or `S-F03-07` if arrived from recommendations prompt) |
 | 3 | Cập nhật tiến độ (#11) | Tap button on history card | Expands inline edit panel (#7, #8, #9, #10) on that card; pre-fills current status and progress | `stays` |
 | 4 | Lưu thay đổi (#9) [valid] | Tap “Lưu thay đổi” with progress in 0–100% | Validates input; saves status and progress to Library Core System; collapses edit panel; updates card view; displays floating toast (#18) | `stays` |
-| 5 | Lưu thay đổi (#9) [invalid] | Tap “Lưu thay đổi” with progress < 0% or > 100% | Rejects update; retains existing saved progress in database; applies 2px red border to input and displays inline error (#16) | `stays` (`FR-03-22`) |
+| 5 | Lưu thay đổi (#9) [invalid] | Tap “Lưu thay đổi” with progress < 0% or > 100% | Rejects update; retains existing saved progress in database; applies the 2px `colour/error-red` border to the input (#8) and displays the Inline error (#16) | `stays` (`FR-03-22`) |
 | 6 | Huỷ (#10) | Tap “Huỷ” button | Discards unsaved form input; collapses inline edit panel; reverts to previous values | `stays` |
 | 7 | Subject chips (#13) | Tap a chip | Toggles the selected state of that subject | `stays` |
 | 8 | Lưu thay đổi (#14) | Tap “Lưu thay đổi” button | Validates subjects against synced catalogue; persists preferences; displays floating toast (#18) | `stays` (`FR-03-05`) |
@@ -137,9 +138,9 @@ Exported from the [HTML mockup](../src/s-f03-02.html) using the [image conventio
 | FR ID | What this screen does for it |
 |---|---|
 | FR-03-01 | Displays the reader's complete reading history with titles, authors, format, and timestamps. |
-| FR-03-02 | Displays reading history entries automatically generated when signed-in readers access online books. |
+| FR-03-02 | Displays reading history entries automatically generated when signed-in readers access online books. Priority **Could** (lowered from Should, D111); the screen keeps the function. |
 | FR-03-03 | Displays reading history entries automatically generated via daily loan records sync. |
-| FR-03-04 | Provides controls to update reading status (“Đang đọc” / “Đã đọc xong”) and reading progress percentage (0–100%). |
+| FR-03-04 | Provides controls to update reading status (“Đang đọc” / “Đã đọc xong”) and reading progress percentage (0–100%). Priority **Could** (lowered from Should, D111); the screen keeps the function (#5–#11, #16, #18). |
 | FR-03-05 | Allows the reader to select and save subject preferences from the active library catalogue. |
 | FR-03-22 | Rejects invalid reading progress (>100% or <0%), displays an inline error alert, and preserves previously saved data. |
 | FR-04-08 | Enforces active reader session verification prior to displaying reading history or preferences. |
@@ -153,13 +154,13 @@ Exported from the [HTML mockup](../src/s-f03-02.html) using the [image conventio
 - **Collapses or stacks on narrow screen:** Inline edit form stacks controls vertically (Select dropdown, then Number input, followed by button row with Primary "Lưu thay đổi" and Secondary "Huỷ"). Subject chips wrap onto as many lines as needed; each chip keeps the 44px minimum target.
 - **Information never carried by colour alone:**
   - Access format uses both icon (open book for physical, globe for online) and explicit Vietnamese text ("Bản giấy", "Trực tuyến").
-  - Reading status badge uses distinct border styling and text ("Đang đọc", "Đã đọc xong").
-  - Inline error uses exclamation mark icon `!` and 2px border alongside red text.
+  - Reading status badge uses an icon and text, never colour alone: clock icon + "Đang đọc", check icon + "Đã đọc xong"; the icon is 20px (`size/control` icon size, ui-conventions §3 Icons).
+  - Inline error uses the alert icon `!`, the 2px `colour/error-red` field border and `colour/error-red` text.
 - **Text contrast and minimum size:**
-  - Header font: Plus Jakarta Sans 20px (`--font-heading`).
-  - Body text: Inter 16px (`--font-size-body`), line height 1.5.
-  - Interactive touch targets: minimum 48px height (`--size-control`) with minimum 44px hit area.
-  - Form inputs provide clear `:focus-visible` outline (2px focus ring, [ui-conventions.md](../../ui-conventions.md) §5).
+  - Screen title: `font/heading` (Plus Jakarta Sans) 20px; section titles 18px.
+  - Body text: `font/body` (Inter) 16px, line height 1.5; Count text and Hint text small 12px `colour/text-muted`.
+  - Interactive touch targets: buttons and inputs 48px high (`size/control`), every target at least 44×44px.
+  - Every control shows the 2px `colour/focus` ring with 2px offset ([ui-conventions.md](../../ui-conventions.md) §5).
 
 ---
 

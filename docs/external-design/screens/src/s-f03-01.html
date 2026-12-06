@@ -5,7 +5,7 @@
   Vietnamese title: Lọc theo hình thức
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Linh (screen) · Updated by Nhi 04/12/2026 per task-assignment-03-12 (4.11, 4.12, 4.13, C1, C3)
+  Author / date: Linh (screen) · Updated by Nhi 04/12/2026 · 06/12/2026: skeleton cover uses .skeleton.block (48×72, Book cover size)
   States (URL hash; add "-numbered" to show element numbers):
     #default (no format selected, D19) #empty #loading #error #success (Bản giấy, page 1 of 3, a book with both formats shows both labels, D9) #page-2
   Element numbers follow screen-spec-s-f03-01.md section 3.
@@ -26,17 +26,6 @@
     .saved-card .secondary-button { align-self: flex-end; }
     .label-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .result-list .book-row:last-child { border-bottom: 0; }
-    .result-list .text-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-    }
-    .skeleton-cover {
-      width: 48px;
-      height: 68px;
-      border-radius: var(--radius-sm, 4px);
-      flex-shrink: 0;
-    }
     .skeleton-meta {
       display: flex;
       flex-direction: column;
@@ -85,9 +74,9 @@
         </div>
         <div class="result-list has-num">
           <span class="num">11</span>
-          <div class="book-row"><div class="skeleton skeleton-cover"></div><div class="skeleton-meta"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div>
-          <div class="book-row"><div class="skeleton skeleton-cover"></div><div class="skeleton-meta"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div>
-          <div class="book-row"><div class="skeleton skeleton-cover"></div><div class="skeleton-meta"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div>
+          <div class="book-row"><div class="skeleton block"></div><div class="skeleton-meta"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div>
+          <div class="book-row"><div class="skeleton block"></div><div class="skeleton-meta"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div>
+          <div class="book-row"><div class="skeleton block"></div><div class="skeleton-meta"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div>
         </div>
       </main>
     </section>
