@@ -62,8 +62,11 @@ Use [ui-conventions.md](../../ui-conventions.md) v0.16 §6 for all design tokens
 | 9 | Try again | Secondary button | `Thử lại` | No (shown with the error Banner) | Retries loading results for the currently selected format. |
 | 10 | Pagination | Pagination | `Trang trước` / `Trang sau`, same pagination component as `S-F02-03`; 20 results per page (D9). | No (shown when results exceed one page) | Navigation only. `Trang trước` disabled on the first page, `Trang sau` disabled on the last page. |
 | 11 | Loading results | Skeleton | Book-row-shaped placeholders: a 48×72px cover block and two text lines per row (MSG-05). | Conditional | Shown while retrieving results; no loading text by default. |
-| — (system) | Anonymous online-read log | Background system action; not a visible UI element | Online read log › book and read time only; no reader identity. | Yes (system action) | Create an anonymous record each time an online book is opened; do not include reader identity. |
-| — (system) | Signed-in reader history update | Background system action; not a visible UI element | Reader reading history › book entry. | Conditional (system action) | Add the book to reading history only if the reader is signed in with a library card; otherwise do not create a history entry. |
+
+Background system actions (not on screen, so not numbered and without a component type):
+
+- **Anonymous online-read log** (FR-03-13): each time an online book is opened, record the book and the read time only; no reader identity.
+- **Signed-in reader history update** (FR-03-02, Could since D111): add the book to reading history only if the reader is signed in with a library card; otherwise create no history entry.
 
 ## 4. States
 
