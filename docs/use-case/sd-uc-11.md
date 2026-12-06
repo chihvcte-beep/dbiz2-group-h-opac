@@ -60,7 +60,7 @@ sequenceDiagram
     W-->>R: Show the OTP entry with the full email address (FR-04-04)
     R->>W: Enter the OTP code (FR-04-01)
     W->>B: Verify the card number and OTP (FR-04-04)
-    alt OTP expired or already used (checked first; not counted as an incorrect attempt, D116)
+    alt OTP expired or already used (checked first, not counted as an incorrect attempt, D116)
       B-->>W: Reject the sign-in (FR-04-01)
       W-->>R: Show an error message (FR-04-01)
     else OTP still active, code correct
