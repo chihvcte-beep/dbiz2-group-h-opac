@@ -39,6 +39,8 @@ The project delivers a lightweight add-on to the existing OPAC that directly res
 - **Enable Operations:** On-site Staff access a minimal operational interface to batch-print 24-up A4 QR code label sheets (enabling reader QR scanning) and review reported text reviews (keeping reader discussions safe and constructive).
 - **Non-disruptive Integration:** The system integrates as a lightweight add-on, performing automated one-way daily synchronization from the Library Internal System (catalogue, shelf placements and layout, and loan records) without modifying the internal master databases. Library card and staff accounts are checked live at sign-in and never copied (D60).
 
+Release 1 holds the Must and Should functions of [W4](../function-list/w4-priorities.md). The Could functions (among them the AI chatbot, the recommendations, anonymous posting, manual progress tracking and the handling of reported reviews) are fully designed and are built only if hours remain (decisions D109 and D111 in the [decision index](decision-index.md)).
+
 Measures and stakeholder requirements agreed with the client are in [the CVCA](../context/cvca.md) and [w0-scope.md](../function-list/w0-scope.md); in money terms, they are in [W6 cash flow](../function-list/w6-cash-flow.md).
 
 ## Team and roles
@@ -47,7 +49,7 @@ Measures and stakeholder requirements agreed with the client are in [the CVCA](.
 |---|---|---|
 | Chi | Integrator and Project Manager | F-04 Platform, Access & Operations; repository integrity, merges, splitting the work, decision log, cross-document integration |
 | Triệu | Feature Owner | F-03 Discovery, Reading History & Recommendation (UC-07, UC-08, UC-09; screens S-F03-02, S-F03-06, S-F03-07) |
-| Linh | System Architecture | System architecture ([architecture.md](../architecture/architecture.md)), system requirements (SyR) |
+| Linh | System Architecture | System architecture ([architecture.md](../architecture/architecture.md)), system requirements (SyR); UI conventions ([ui-conventions.md](../external-design/ui-conventions.md), owner) |
 | Hà | Feature Owner | F-04 Platform, Access & Operations (UC-10, UC-11, UC-13 staff part; screens S-F00-01 to S-F00-03, S-F04-01; CVCA stakeholder requirements) |
 | Hoa | Feature Owner | F-02 Reviews & QR (UC-04, UC-05, UC-06, UC-13, UC-14; screens S-F02-01 to S-F02-04; Architecture Decision Records / ADRs) |
 | Nhi | Feature Owner | F-01 Book Location & Library Map, plus F-03 format filter & saved list (UC-01, UC-02, UC-03, UC-12; screens S-F01-01, S-F01-02, S-F03-01, S-F03-03; Business Rules in [w0-scope.md](../function-list/w0-scope.md)) |

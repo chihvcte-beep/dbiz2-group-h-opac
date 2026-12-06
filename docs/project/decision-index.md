@@ -709,6 +709,10 @@ above marked "default adopted").
 Inputs check (Block 1: what Lesson 3 and Lesson 4 gave us). Every finding is closed: 1, 2, 6 and 8 on 2026-11-04;
 3, 4, 5 and 7 on 23/11/2026 (finding 3 by D48).
 
+The AI critic prompt on each activity diagram (the last row of each verification log) and the exit ticket of
+[activity-index.md](../activity/activity-index.md) were removed from the task list by Chi on 23/11/2026; they are not
+done in DBIZ2.
+
 | ID | Question | Decision / answer | Date · basis | Applies to |
 |---|---|---|---|---|
 | Inputs check 1 | The AI Service appears as a lifeline "inside Library Core System" in the sequences AI Service Chatbot and Reader Interaction Flow, and was drawn as a box nested in the system lane in UC-08 and UC-09. It is not an outside party on the Context Diagram, and `swimlane-beta` does not draw nested lanes. | AI steps are drawn in the Library Core System lane with the prefix "AI Service:" (AD-UC-08, AD-UC-09). Done (Owner D). | 2026-11-04 · Owner D | AD-UC-08 `a1`; AD-UC-09 `a1` |
