@@ -60,7 +60,7 @@ swimlane-beta TB
     s4("Retrieve the saved books with their synced shelf locations (FR-03-07)")
     d4{"Is the list empty?"}
     s5("Display that no books have been saved yet (FR-03-25)")
-    d5{"Does any saved book have a missing<br/>or inconsistent shelf location?"}
+    d5{"Does any saved book still in the catalogue<br/>have a missing or inconsistent shelf location?"}
     s6("Show shelf location unavailable for those books<br/>and direct the reader to library staff (FR-01-07)")
     m3{" "}
     d8{"Is any saved book no longer<br/>in the catalogue?"}
@@ -68,7 +68,7 @@ swimlane-beta TB
     m4{" "}
     s7("Display the saved books with the<br/>shelf location of each book (FR-03-07)")
     s8("Delete the book from the reader's saved books list (FR-03-08)")
-    s9("Show the Toast «Đã lưu sách vào danh sách của bạn.» (FR-03-06)")
+    s9("Confirm the save: «Đã lưu sách vào danh sách của bạn.» (FR-03-06)")
     stop3@{ shape: fr-circ }
     stop4@{ shape: fr-circ }
     stop5@{ shape: fr-circ }
@@ -111,7 +111,9 @@ Reading notes:
   list opens without the reader choosing again (D1).
 - After a removal the list is loaded again through `m2`, so the reader always sees the current list
   with current shelf locations.
-- `m3` gathers the two shelf-location cases before the list is displayed.
+- `m3` gathers the two shelf-location cases before the list is displayed. `d5` looks only at books still in the
+  catalogue: a book no longer in it shows MSG-18 instead of a shelf location (`s10`, FR-03-26), never the
+  "shelf location unavailable" message as well.
 - v1.5 (D78): `d8` / `s10` handle a saved book the daily sync no longer finds in the catalogue; its
   entry is kept with its title, shows MSG-18 instead of a shelf location and can only be removed. `m4`
   gathers both cases before `s7`.
@@ -134,12 +136,12 @@ Reading notes:
 | d3 | Decision | Is the book already in the saved list? | FR-03-24 |
 | s2 | Action | Display that the book is already saved | FR-03-24 |
 | s3 | Action | Add the book to the reader's saved books list | FR-03-06 |
-| s9 | Action | Show the Toast «Đã lưu sách vào danh sách của bạn.» | FR-03-06 |
+| s9 | Action | Confirm the save: «Đã lưu sách vào danh sách của bạn.» | FR-03-06 |
 | r3 | Action (Reader) | Open the saved books list | FR-03-07 |
 | s4 | Action | Retrieve the saved books with their synced shelf locations | FR-03-07 |
 | d4 | Decision | Is the list empty? | FR-03-25 |
 | s5 | Action | Display that no books have been saved yet | FR-03-25 |
-| d5 | Decision | Does any saved book have a missing or inconsistent shelf location? | FR-01-07 |
+| d5 | Decision | Does any saved book still in the catalogue have a missing or inconsistent shelf location? | FR-01-07, FR-03-26 |
 | s6 | Action | Show shelf location unavailable for those books and direct the reader to library staff | FR-01-07 |
 | d8 | Decision | Is any saved book no longer in the catalogue? | FR-03-26 |
 | s10 | Action | Show those books with MSG-18 and only «Bỏ khỏi danh sách» | FR-03-26 |
@@ -208,4 +210,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-12).
 | Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.3: `r1` removed (L8-21); `start` goes to `m1` | Pass (checked by script) | AI assistant | 2026-11-23 |
 | v1.5: decision `d8`, action `s10`, merge `m4` added (D78); `d8` has guards on both flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 2 findings fixed, 1 logged: `d5` now looks only at books still in the catalogue (FR-03-26); `s9` no longer names the Toast component; `r2` / `r4` ("Select Save / Remove") kept, to stay in step with the screen list and SD-UC-12 | AI assistant | 06/12/2026 |

@@ -120,8 +120,8 @@ Reading notes:
 
 | Object | States in this diagram |
 |---|---|
-| Book catalogue, Book placement & library layout | Synced (read only; written by `s2` into the platform copy); a book is In the catalogue or No longer in the catalogue, and can go back to In the catalogue (written by `s8`, D78, D83) |
-| Reader loan records | Synced (read only; written by `s4` into the platform copy) |
+| Book catalogue, Book placement & library layout | none written in the Library Internal System (read only); `s2` refreshes the platform copy. A book is In the catalogue or No longer in the catalogue, and can go back to In the catalogue (written by `s8`, D78, D83) |
+| Reader loan records | none written in the Library Internal System (read only); `s4` refreshes the platform copy |
 | Audit entry | written by `s6` (sync run) and `s7` (sync error) |
 
 ## 5. Screens touched
@@ -146,4 +146,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-15).
 | v1.1: import moved after both requests succeed; `s5` writes to the sync log (D70) | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.2: action `s8` added between `s2` and `s4` (D78); it cites one FR | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.3 (D83): `s8` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: §4 no longer uses "Synced", which is not an object state | AI assistant | 06/12/2026 |

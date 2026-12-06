@@ -228,4 +228,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-13).
 | v1.6 (D77): `s4` reworded, test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.7 (D84): `s0`, `s1` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.8 (D84): `d0` third guard [Internal system does not answer] → `s13` → `stop5` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding logged: `a4`, `a6` name buttons ("Choose Remove", "Choose Sign out"); kept, to stay in step with the screen list and SD-UC-13 | AI assistant | 06/12/2026 |

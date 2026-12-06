@@ -151,4 +151,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-14).
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.4 (D39): `d3`, `s5` and `stop4` added, each new action cites one FR | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | v1.5 (D86): `d2` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding logged: `r1` names a button ("Select Report"); kept, to stay in step with the screen list and SD-UC-14 | AI assistant | 06/12/2026 |

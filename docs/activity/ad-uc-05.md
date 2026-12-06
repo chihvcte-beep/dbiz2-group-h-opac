@@ -12,7 +12,7 @@
 | Preconditions | None: no sign-in is needed to read reviews (W0 Table 1). |
 | Success end state | The reader has read the reviews one page at a time, without any removed review, and either finishes or goes on to report a review (UC-14) or to write, edit or delete own review (UC-04). |
 | Failure end state | The book is not found: the request ends without a review list and the reader sees that there are no reviews to show (FR-02-15). A book with no reviews yet shows a different message, that it has no reviews yet, with an invitation to write the first review (UC-04) (FR-02-15, MSG-15). |
-| FRs covered | FR-02-02, FR-02-13, FR-02-15; FR-02-09 through the call to UC-14; FR-02-01, FR-02-03, FR-02-04 through the calls to UC-04 |
+| FRs covered | FR-02-02, FR-02-13, FR-02-15; FR-02-09 through the call to UC-14; FR-02-01, FR-02-03, FR-02-04 and FR-04-08 through the calls to UC-04 |
 | Business rules applied | Removed reviews are never shown (FR-02-13). Reviews are shown one page at a time and the next page is offered only if more reviews exist (FR-02-02). |
 | Version / status | v1.2 · Draft |
 | Author | Owner C (F-02) |
@@ -43,6 +43,7 @@ swimlane-beta TB
     c2[["Write a review (UC-04) (FR-02-01)"]]
     c3[["Edit own review (UC-04) (FR-02-03)"]]
     c4[["Delete own review (UC-04) (FR-02-04)"]]
+    c5[["Sign in to edit or delete own review (UC-04) (FR-04-08)"]]
     m4{" "}
     stop2@{ shape: fr-circ }
     stop3@{ shape: fr-circ }
@@ -78,6 +79,7 @@ swimlane-beta TB
   d4 -->|"[Write a review]"| c2 --> m4
   d4 -->|"[Edit own review]"| c3 --> m4
   d4 -->|"[Delete own review]"| c4 --> m4
+  d4 -->|"[Sign in to edit or delete own review] (signed-out reader)"| c5 --> m4
   m4 --> stop4
   d4 -->|"[Finish]"| stop3
 ```
@@ -88,9 +90,14 @@ Reading notes:
   because S-F02-01 keeps the review editor there and invites the first review.
 - The paging loop comes back through `m1`. The guard `[Next page offered and wanted]` can only be
   true after `s7` has offered a next page, and `[Report a review]`, `[Edit own review]` and
-  `[Delete own review]` only when such a review is on the page, so the guards of `d4` do not overlap.
+  `[Delete own review]` only when such a review is on the page. `[Edit own review]` and `[Delete own review]`
+  are offered only to the signed-in author (D65), and `[Sign in to edit or delete own review]` only to a
+  signed-out reader (D88), so the guards of `d4` do not overlap.
 - `c1` is a call to UC-14; reporting is drawn in AD-UC-14. `c2`, `c3` and `c4` call UC-04 at the
   chosen action, as in AD-UC-06; they back the usage-flow arrow UC-05 to UC-04 (L8-17).
+- `c5` (D88): a signed-out reader sees no «Sửa» or «Xoá đánh giá» (D65), so the way to edit or delete an own
+  review is the Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn». It calls UC-04 at `r8`, where sign-in and
+  the return to the same page are drawn.
 
 ## 2. Node trace
 
@@ -108,12 +115,13 @@ Reading notes:
 | s6 | Action | Display the page of reviews | FR-02-02 |
 | d3 | Decision | Are there more pages after this one? | FR-02-02 |
 | s7 | Action | Offer the next page | FR-02-02 |
-| d4 | Decision (Reader) | What does the reader do next? | FR-02-02, FR-02-09, FR-02-01, FR-02-03, FR-02-04 |
+| d4 | Decision (Reader) | What does the reader do next? | FR-02-02, FR-02-09, FR-02-01, FR-02-03, FR-02-04, FR-04-08 |
 | r2 | Action (Reader) | Ask for the next page of reviews | FR-02-02 |
 | c1 | Call (Reader) | Report a review (UC-14) | FR-02-09 |
 | c2 | Call (Reader) | Write a review (UC-04) | FR-02-01 |
 | c3 | Call (Reader) | Edit own review (UC-04) | FR-02-03 |
 | c4 | Call (Reader) | Delete own review (UC-04) | FR-02-04 |
+| c5 | Call (Reader) | Sign in to edit or delete own review (UC-04) | FR-04-08 |
 
 ## 3. Branches and acceptance tests
 
@@ -128,6 +136,7 @@ Reading notes:
 | d4 [Write a review] | the book has no reviews yet | the reader writes the first review | the flow continues in UC-04 at Write |
 | d4 [Edit own review] | the reader has review #88 on this book | the reader chooses Edit on #88 | the flow continues in UC-04 at Edit |
 | d4 [Delete own review] | the reader has review #88 on this book | the reader chooses Delete on #88 | the flow continues in UC-04 at Delete |
+| d4 [Sign in to edit or delete own review] | the reader is not signed in and wrote review #88 on this book | they choose «Đăng nhập để sửa hoặc xoá đánh giá của bạn» | the flow continues in UC-04 at `r8`; after sign-in #88 shows «Sửa» and «Xoá đánh giá» (D88) |
 | d4 [Finish] | a page of reviews is shown | the reader leaves the page | the activity ends |
 
 ## 4. Object states used
@@ -146,6 +155,7 @@ Filled in during Lesson 8, from the Screen List.
 | What does the reader do next? (d4), Ask for the next page of reviews (r2) | S-F02-01 |
 | Report a review (UC-14) (c1) | S-F02-01 (Report on a review; see AD-UC-14) |
 | Write a review (c2), Edit own review (c3), Delete own review (c4) (UC-04) | S-F02-01 (review panel; delete confirms in M-F02-01-01) |
+| Sign in to edit or delete own review (UC-04) (c5) | S-F02-01 (Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn», D88); see AD-UC-04 |
 | See that there are no reviews to show (s4), or that the book has no reviews yet (s8) | S-F02-01 (empty state) |
 
 ## 6. Open questions
@@ -166,4 +176,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-05).
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.2: calls `c2`, `c3`, `c4` to UC-04 (L8-17), `s8`, merge `m4`, guards on all `d4` flows | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: `d4` had no path for a signed-out author (D88); call `c5` added | AI assistant | 06/12/2026 |
