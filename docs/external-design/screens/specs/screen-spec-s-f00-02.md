@@ -44,32 +44,32 @@
 
 ## 3. Element inventory
 
-Numbers restart at 1 on each state image and follow visual reading order (top to bottom, left to right within a row). Match a number against the table for that same state. Repeated book rows reuse the first row’s component pattern; every distinct Row notice is numbered. The Password input includes its Hiện/Ẩn control, not a separate element.
+Numbers restart at 1 on each state image and follow visual reading order (top to bottom, left to right within a row). Match a number against the table for that same state; the same tables are in [s-f00-02-notes.md](../notes/s-f00-02-notes.md) and the circles in [s-f00-02.html](../src/s-f00-02.html).
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Screen header | Screen header | Quay lại | Yes | none |
-| 2 | Screen header | Screen header | Nhập mã xác thực | Yes | none |
-| 3 | Hint text | Hint text | Mã đã được gửi tới bandoc@example.com. | Yes | none |
-| 4 | Hint text | Hint text | Mã có hiệu lực trong 5 phút. | Yes | none |
-| 5 | Email code | Code input | Mã xác thực | Yes | Exactly 6 digits on press; blank/format error inline. Server: 5 minutes, single use, invalidate after 5 wrong codes. |
-| 6 | Primary button | Primary button | Đăng nhập | Yes | none |
-| 7 | Secondary button | Secondary button | Gửi mã mới | Yes | none |
-| 8 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | Yes | none |
+| 2 | Title | Screen header | «Nhập mã xác thực» | Yes | none |
+| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked (D2, D15). | Yes | none |
+| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | Yes | none |
+| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard. | Yes | Exactly 6 digits, checked on press (D93); blank or malformed input shows the Inline error and uses no attempt. Server: 5 minutes, single use, invalidated after 5 wrong codes. |
+| 6 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank (D93). | Yes | none |
+| 7 | Send a new code | Secondary button | «Gửi mã mới» | Yes | none |
+| 8 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 <details>
 <summary>loading — numbers on this state image</summary>
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Screen header | Screen header | Quay lại | Yes | none |
-| 2 | Screen header | Screen header | Nhập mã xác thực | Yes | none |
-| 3 | Hint text | Hint text | Mã đã được gửi tới bandoc@example.com. | Yes | none |
-| 4 | Hint text | Hint text | Mã có hiệu lực trong 5 phút. | Yes | none |
-| 5 | Email code | Code input | Mã xác thực | Yes | Exactly 6 digits on press; blank/format error inline. Server: 5 minutes, single use, invalidate after 5 wrong codes. |
-| 6 | Primary button | Primary button | Đang gửi… | Yes | none |
-| 7 | Secondary button | Secondary button | Gửi mã mới | Yes | none |
-| 8 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | Yes | none |
+| 2 | Title | Screen header | «Nhập mã xác thực» | Yes | none |
+| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked (D2, D15). | Yes | none |
+| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | Yes | none |
+| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard; sample 482913 kept, disabled while sending. | Yes | Exactly 6 digits, checked on press (D93); blank or malformed input shows the Inline error and uses no attempt. Server: 5 minutes, single use, invalidated after 5 wrong codes. |
+| 6 | Sign in | Primary button | «Đang gửi…», disabled while the code is checked (busy button, no Skeleton; D92, D93). | Yes | none |
+| 7 | Send a new code | Secondary button | «Gửi mã mới» | Yes | none |
+| 8 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -78,15 +78,15 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Screen header | Screen header | Quay lại | Yes | none |
-| 2 | Screen header | Screen header | Nhập mã xác thực | Yes | none |
-| 3 | Hint text | Hint text | Mã đã được gửi tới bandoc@example.com. | Yes | none |
-| 4 | Hint text | Hint text | Mã có hiệu lực trong 5 phút. | Yes | none |
-| 5 | Email code | Code input | Mã xác thực !Mã chưa đúng. Bạn còn 3 lần thử. | Yes | Exactly 6 digits on press; blank/format error inline. Server: 5 minutes, single use, invalidate after 5 wrong codes. |
-| 6 | Inline error | Inline error | !Mã chưa đúng. Bạn còn 3 lần thử. | No | none |
-| 7 | Primary button | Primary button | Đăng nhập | Yes | none |
-| 8 | Secondary button | Secondary button | Gửi mã mới | Yes | none |
-| 9 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | Yes | none |
+| 2 | Title | Screen header | «Nhập mã xác thực» | Yes | none |
+| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked (D2, D15). | Yes | none |
+| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | Yes | none |
+| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard; sample 111111, 2px error border. | Yes | Exactly 6 digits, checked on press (D93); blank or malformed input shows the Inline error and uses no attempt. Server: 5 minutes, single use, invalidated after 5 wrong codes. |
+| 6 | Incorrect code | Inline error | «Mã chưa đúng. Bạn còn 3 lần thử.» The number of attempts left (4 to 1) follows the attempts made. | No | none |
+| 7 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank (D93). | Yes | none |
+| 8 | Send a new code | Secondary button | «Gửi mã mới» | Yes | none |
+| 9 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -95,14 +95,14 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Screen header | Screen header | Quay lại | Yes | none |
-| 2 | Screen header | Screen header | Nhập mã xác thực | Yes | none |
-| 3 | Banner | Banner | Bạn đã nhập sai 5 lần. Mã này không còn dùng được, hãy bấm Gửi mã mới. | No | none |
-| 4 | Hint text | Hint text | Mã đã được gửi tới bandoc@example.com. | Yes | none |
-| 5 | Email code | Code input | Mã xác thực | Yes | Exactly 6 digits on press; blank/format error inline. Server: 5 minutes, single use, invalidate after 5 wrong codes. |
-| 6 | Secondary button | Secondary button | Đăng nhập | Yes | none |
-| 7 | Primary button | Primary button | Gửi mã mới | Yes | none |
-| 8 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | Yes | none |
+| 2 | Title | Screen header | «Nhập mã xác thực» | Yes | none |
+| 3 | Recovery message | Banner | Error: «Bạn đã nhập sai 5 lần. Mã này không còn dùng được, hãy bấm Gửi mã mới.» | No | none |
+| 4 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked (D2, D15). | Yes | none |
+| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard, disabled. | Yes | Exactly 6 digits, checked on press (D93); blank or malformed input shows the Inline error and uses no attempt. Server: 5 minutes, single use, invalidated after 5 wrong codes. |
+| 6 | Sign in | Secondary button | «Đăng nhập», disabled: this code can no longer work (D93). | Yes | none |
+| 7 | Send a new code | Primary button | «Gửi mã mới» becomes the one Primary button because sign-in cannot work. | Yes | none |
+| 8 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -111,14 +111,14 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Screen header | Screen header | Quay lại | Yes | none |
-| 2 | Screen header | Screen header | Nhập mã xác thực | Yes | none |
-| 3 | Banner | Banner | Mã đã hết hạn hoặc đã được sử dụng. Hãy bấm Gửi mã mới. | No | none |
-| 4 | Hint text | Hint text | Mã đã được gửi tới bandoc@example.com. | Yes | none |
-| 5 | Email code | Code input | Mã xác thực | Yes | Exactly 6 digits on press; blank/format error inline. Server: 5 minutes, single use, invalidate after 5 wrong codes. |
-| 6 | Secondary button | Secondary button | Đăng nhập | Yes | none |
-| 7 | Primary button | Primary button | Gửi mã mới | Yes | none |
-| 8 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | Yes | none |
+| 2 | Title | Screen header | «Nhập mã xác thực» | Yes | none |
+| 3 | Recovery message | Banner | Error: «Mã đã hết hạn hoặc đã được sử dụng. Hãy bấm Gửi mã mới.» | No | none |
+| 4 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked (D2, D15). | Yes | none |
+| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard, disabled. | Yes | Exactly 6 digits, checked on press (D93); blank or malformed input shows the Inline error and uses no attempt. Server: 5 minutes, single use, invalidated after 5 wrong codes. |
+| 6 | Sign in | Secondary button | «Đăng nhập», disabled: this code can no longer work (D93). | Yes | none |
+| 7 | Send a new code | Primary button | «Gửi mã mới» becomes the one Primary button because sign-in cannot work. | Yes | none |
+| 8 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -127,13 +127,13 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Screen header | Screen header | Quay lại | Yes | none |
-| 2 | Screen header | Screen header | Nhập mã xác thực | Yes | none |
-| 3 | Banner | Banner | Không gửi được mã. Hãy bấm Gửi mã mới để thử lại. | No | none |
-| 4 | Email code | Code input | Mã xác thực | Yes | Exactly 6 digits on press; blank/format error inline. Server: 5 minutes, single use, invalidate after 5 wrong codes. |
-| 5 | Secondary button | Secondary button | Đăng nhập | Yes | none |
-| 6 | Primary button | Primary button | Gửi mã mới | Yes | none |
-| 7 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | Yes | none |
+| 2 | Title | Screen header | «Nhập mã xác thực» | Yes | none |
+| 3 | Recovery message | Banner | Error: «Không gửi được mã. Hãy bấm Gửi mã mới để thử lại.» No email line and no validity line: no code was sent (D31). | No | none |
+| 4 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard, disabled. | Yes | Exactly 6 digits, checked on press (D93); blank or malformed input shows the Inline error and uses no attempt. Server: 5 minutes, single use, invalidated after 5 wrong codes. |
+| 5 | Sign in | Secondary button | «Đăng nhập», disabled: this code can no longer work (D93). | Yes | none |
+| 6 | Send a new code | Primary button | «Gửi mã mới» becomes the one Primary button because sign-in cannot work. | Yes | none |
+| 7 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -142,16 +142,16 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Screen header | Screen header | Quay lại | Yes | none |
-| 2 | Screen header | Screen header | Nhập mã xác thực | Yes | none |
-| 3 | Banner | Banner | Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.Thử lại | No | none |
-| 4 | Secondary button | Secondary button | Thử lại | Yes | none |
-| 5 | Hint text | Hint text | Mã đã được gửi tới bandoc@example.com. | Yes | none |
-| 6 | Hint text | Hint text | Mã có hiệu lực trong 5 phút. | Yes | none |
-| 7 | Email code | Code input | Mã xác thực | Yes | Exactly 6 digits on press; blank/format error inline. Server: 5 minutes, single use, invalidate after 5 wrong codes. |
-| 8 | Primary button | Primary button | Đăng nhập | Yes | none |
-| 9 | Secondary button | Secondary button | Gửi mã mới | Yes | none |
-| 10 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | Yes | none |
+| 2 | Title | Screen header | «Nhập mã xác thực» | Yes | none |
+| 3 | Sending failed | Banner | Error, MSG-20: «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.» (D92). | No | none |
+| 4 | Try again | Secondary button | «Thử lại» inside the Banner; repeats the same send. | Yes | none |
+| 5 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked (D2, D15). | Yes | none |
+| 6 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | Yes | none |
+| 7 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard; the typed code 482913 is kept. | Yes | Exactly 6 digits, checked on press (D93); blank or malformed input shows the Inline error and uses no attempt. Server: 5 minutes, single use, invalidated after 5 wrong codes. |
+| 8 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank (D93). | Yes | none |
+| 9 | Send a new code | Secondary button | «Gửi mã mới» | Yes | none |
+| 10 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -160,15 +160,15 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Screen header | Screen header | Quay lại | Yes | none |
-| 2 | Screen header | Screen header | Nhập mã xác thực | Yes | none |
-| 3 | Hint text | Hint text | Mã đã được gửi tới bandoc@example.com. | Yes | none |
-| 4 | Hint text | Hint text | Mã có hiệu lực trong 5 phút. | Yes | none |
-| 5 | Email code | Code input | Mã xác thực | Yes | Exactly 6 digits on press; blank/format error inline. Server: 5 minutes, single use, invalidate after 5 wrong codes. |
-| 6 | Primary button | Primary button | Đăng nhập | Yes | none |
-| 7 | Secondary button | Secondary button | Gửi mã mới | Yes | none |
-| 8 | Secondary button | Secondary button | Huỷ | Yes | none |
-| 9 | Toast | Toast | Đã gửi mã mới. | No | none |
+| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | Yes | none |
+| 2 | Title | Screen header | «Nhập mã xác thực» | Yes | none |
+| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked (D2, D15). | Yes | none |
+| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | Yes | none |
+| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard; blank, ready for the new code. | Yes | Exactly 6 digits, checked on press (D93); blank or malformed input shows the Inline error and uses no attempt. Server: 5 minutes, single use, invalidated after 5 wrong codes. |
+| 6 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank (D93). | Yes | none |
+| 7 | Send a new code | Secondary button | «Gửi mã mới» | Yes | none |
+| 8 | Cancel | Secondary button | «Huỷ» | Yes | none |
+| 9 | New code sent | Toast | Success: «Đã gửi mã mới.» The old code no longer works. | No | none |
 
 </details>
 
@@ -177,15 +177,15 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Screen header | Screen header | Quay lại | Yes | none |
-| 2 | Screen header | Screen header | Nhập mã xác thực | Yes | none |
-| 3 | Hint text | Hint text | Mã đã được gửi tới bandoc@example.com. | Yes | none |
-| 4 | Hint text | Hint text | Mã có hiệu lực trong 5 phút. | Yes | none |
-| 5 | Email code | Code input | Mã xác thực !Mã xác thực gồm 6 chữ số. Bạn kiểm tra lại nhé. | Yes | Exactly 6 digits on press; blank/format error inline. Server: 5 minutes, single use, invalidate after 5 wrong codes. |
-| 6 | Inline error | Inline error | !Mã xác thực gồm 6 chữ số. Bạn kiểm tra lại nhé. | No | none |
-| 7 | Primary button | Primary button | Đăng nhập | Yes | none |
-| 8 | Secondary button | Secondary button | Gửi mã mới | Yes | none |
-| 9 | Secondary button | Secondary button | Huỷ | Yes | none |
+| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | Yes | none |
+| 2 | Title | Screen header | «Nhập mã xác thực» | Yes | none |
+| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked (D2, D15). | Yes | none |
+| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | Yes | none |
+| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard; sample 4829, 2px error border. | Yes | Exactly 6 digits, checked on press (D93); blank or malformed input shows the Inline error and uses no attempt. Server: 5 minutes, single use, invalidated after 5 wrong codes. |
+| 6 | Code format error | Inline error | «Mã xác thực gồm 6 chữ số. Bạn kiểm tra lại nhé.» Checked on the screen; no attempt is used (D93). | No | none |
+| 7 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank (D93). | Yes | none |
+| 8 | Send a new code | Secondary button | «Gửi mã mới» | Yes | none |
+| 9 | Cancel | Secondary button | «Huỷ» | Yes | none |
 
 </details>
 
@@ -199,7 +199,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | error-2 | Fifth wrong attempt: invalidate the code; disabled sign-in, Primary Gửi mã mới. |
 | error-3 | Expired after five minutes or already used; Primary Gửi mã mới. |
 | error-4 | Email delivery failed; no delivery/expiry hint is claimed; Primary Gửi mã mới (FR-04-16). |
-| error-5 | MSG-20 and Thử lại; the entered code and current challenge are retained. |
+| error-5 | MSG-20 and Thử lại when the code could not be sent for checking (network or server error); the entered code and current challenge are retained (FR-04-20, D92). |
 | error-6 | Blank or malformed code submitted: Inline error; sign-in stays the enabled Primary. Local validation does not consume a server verification attempt. |
 | success | Replacement code sent: Toast Đã gửi mã mới.; stay here and invalidate the old code. |
 | Empty | Not applicable: an input form, not a data list. |
@@ -214,7 +214,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | 3 | S-F00-02 › Sign in | Submit the code (AD-UC-11 r2). Return on acceptance. On rejection stay and show the matching branch. | Validate exactly six digits locally first; blank or malformed input shows an Inline error without consuming an incorrect-code attempt. Then verify the submitted OTP. Correct, unexpired, unused code starts a reader session, writes actor/action/time to the audit log, returns to the origin and continues the pending action automatically (D1). Otherwise show the applicable error state. | S-F01-01 / S-F02-01 / S-F02-02 / S-F03-02 / S-F03-03 / S-F03-06 / S-F03-07 / Existing OPAC entry page (exit) |
 | 4 | S-F00-02 › Send a new code | Request a new email code (AD-UC-11 d5, r3). The old one is invalidated. | Invalidate the old code and generate/email a new six-digit, five-minute, single-use code. Confirm success or show delivery failure. | stays |
 | 5 | S-F00-02 › Cancel | Return to the sign-in origin (L8-01). | Return to the origin screen with the pending action kept waiting: nothing entered or shown on the origin is lost. The action is not carried out without a session; when the reader repeats it, M-F00-01 asks again (D1). | S-F01-01 / S-F02-01 / S-F02-02 / S-F03-02 / S-F03-03 / S-F03-06 / S-F03-07 / Existing OPAC entry page (exit) |
-| 6 | S-F00-02 › Try again | Retry after a network failure. | Retry the failed request while retaining displayed data and entered values (FR-04-20). | stays |
+| 6 | S-F00-02 › Try again | Retry after MSG-20. | Retry the failed request while retaining displayed data and entered values (FR-04-20). | stays |
 
 ## 6. Screen-level rules
 
@@ -238,7 +238,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | FR-04-16 | Email delivery failure and recovery. |
 | FR-04-17 | Incorrect-code retry and invalidation on attempt five. |
 | FR-04-19 | Remaining attempts. |
-| FR-04-20 | Network failure and retry. |
+| FR-04-20 | MSG-20, retained code and «Thử lại» after a failed send. |
 | FR-04-12 | Sign-in audit entry. |
 
 Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
