@@ -7,7 +7,7 @@
 | Actor | On-site Staff |
 | Priority | Must |
 | Feature | `F-00` (shared sign-in; no separate feature name is specified in [screen-list.md](../../screen-list.md)) |
-| Activity diagrams | `AD-UC-10`, `AD-UC-13` |
+| Activity diagrams | [AD-UC-10](../../../activity/ad-uc-10.md), [AD-UC-13](../../../activity/ad-uc-13.md) |
 | Mockup image | [s-f00-03.png](../img/s-f00-03/s-f00-03.png) |
 | Status | Draft |
 | Frame width | 1280px |
@@ -18,7 +18,7 @@
 
 ## 1. Purpose
 
-**Shown when:** On-site Staff open the staff-page address without a valid staff session and need to sign in with their internal library account, or after they choose `Đăng xuất` on a staff screen (`S-F04-01`, `S-F02-03`, `S-F02-04`; FR-04-21).
+**Shown when:** On-site Staff open the staff-page address without a valid staff session and need to sign in with their internal library account, or after they choose `Đăng xuất` on a staff screen (`S-F04-01`, `S-F02-03`, `S-F02-04`; FR-04-21), or when a staff screen finds that the account or its staff role has been withdrawn: the session has ended and this screen opens in its Default state (FR-04-23, D84).
 
 **The user leaves this screen when:** The internal library account is accepted and the staff role is verified; a valid staff session starts and `S-F04-01` opens. If credentials are rejected or the request fails, the staff member remains on this screen and can retry.
 
@@ -34,7 +34,7 @@
 | Empty | Not applicable: this is a credential-entry form. |
 | Loading | [s-f00-03-loading.png](../img/s-f00-03/s-f00-03-loading.png); [s-f00-03-loading-numbered.png](../img/s-f00-03/s-f00-03-loading-numbered.png) |
 | Error — rejected credentials / missing staff role | [s-f00-03-error.png](../img/s-f00-03/s-f00-03-error.png); [s-f00-03-error-numbered.png](../img/s-f00-03/s-f00-03-error-numbered.png) |
-| Error — network failure | [s-f00-03-error-2.png](../img/s-f00-03/s-f00-03-error-2.png); [s-f00-03-error-2-numbered.png](../img/s-f00-03/s-f00-03-error-2-numbered.png) |
+| Error-2 — sending failed (MSG-20) | [s-f00-03-error-2.png](../img/s-f00-03/s-f00-03-error-2.png); [s-f00-03-error-2-numbered.png](../img/s-f00-03/s-f00-03-error-2-numbered.png) |
 | Success | `S-F04-01` (navigation outcome; no separate success screen) |
 
 Use [ui-conventions.md](../../ui-conventions.md) v0.16 §§3–6 for components, labels, messages, and design tokens. Staff frame: 1280px, exported at 1x.
@@ -43,27 +43,28 @@ Use [ui-conventions.md](../../ui-conventions.md) v0.16 §§3–6 for components,
 
 ## 3. Element inventory
 
-**Numbering check:** Reading-order numbering proposed for the revised mockup; reconcile with Ha’s final numbered exports before acceptance.
+One number per element, the same on every state image of [s-f00-03.html](../src/s-f00-03.html) and in [s-f00-03-notes.md](../notes/s-f00-03-notes.md); #7 and #8 appear only in the error states. The Password input (#4) and its `Hiện` / `Ẩn` Text button (#5) are numbered separately.
 
 | # | Element | Type | Content / data source | Required | Validation |
 |---|---|---|---|---|---|
-| 1 | Brand header | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, at the top of the Sign-in card, centred; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
+| 1 | Client logo | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, at the top of the Sign-in card, centred; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
 | 2 | Title | Sign-in card | `Đăng nhập nhân viên` | Yes | Static text, centred at the top of the Sign-in card; no Screen header bar on this screen (D29). |
 | 3 | Staff account | Text input | `Staff accounts` › staff account name; sample account shown in the wireframe: `staff.lan`. | Yes | Required. Authenticate against the internal library staff accounts; no additional client-side format rule is specified. |
 | 4 | Password | Password input | Internal library account password (masked). | Yes | Required. Verify against the internal library account; no additional client-side format rule is specified. |
-| 5 | Show password | Password input | Toggle text: `Hiện` / `Ẩn`. | No | Toggles password visibility only; must not alter the entered value. |
+| 5 | Show password | Text button | `Hiện` / `Ẩn` inside the Password input (#4). | No | Toggles password visibility only; must not alter the entered value. |
 | 6 | Sign in | Primary button | `Đăng nhập`. | Yes | Submits credentials; remains enabled when fields are blank and validates on press (D93). While sending, displays `Đang gửi…` and is disabled. |
-| 7 (state only) | Rejection / load error | Banner | Rejected credentials or missing staff role: `Không thể đăng nhập. Bạn kiểm tra thông tin tài khoản rồi thử lại.` Network failure: `MSG-20` — `Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.` | No | Show the generic rejection for both invalid credentials and missing staff role. Show `MSG-20` for a failed submission. |
-| 8 (state only) | Try again | Secondary button | `Thử lại`. | No | Retry after a network failure; retain the entered account and password. |
+| 7 (error states only) | Sign-in error | Banner | Error. State `error` (rejected credentials or missing staff role): `Không thể đăng nhập. Bạn kiểm tra thông tin tài khoản rồi thử lại.` State `error-2` (sending failed): `MSG-20` — `Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.` | No | Show the generic rejection for both invalid credentials and missing staff role. Show `MSG-20` for a failed submission. |
+| 8 (error-2 only) | Try again | Secondary button | `Thử lại` inside #7. | No | Repeats the same send; retain the entered account and password. |
 
 ## 4. States
 
 | State | What the user sees | Trigger |
 |---|---|---|
-| Default | One Sign-in card centred horizontally and vertically in the frame (D29): `Đăng nhập nhân viên`, the staff-account field, masked password field, `Hiện` / `Ẩn` password visibility control, and `Đăng nhập`. | Staff open the staff-page address without a valid staff session and the sign-in screen loads. |
+| Default | One Sign-in card centred horizontally and vertically in the frame (D29): logo, `Đăng nhập nhân viên`, the staff-account field, masked password field, `Hiện` / `Ẩn` password visibility control, and `Đăng nhập`. | Staff open the staff-page address without a valid staff session, choose `Đăng xuất` (FR-04-21), or a staff screen finds the staff role withdrawn (FR-04-23). |
 | Empty (no data) | Not applicable: this is a credential-entry form, not a data list. Blank fields belong to the Default state. | — |
 | Loading | The Primary button reads `Đang gửi…` and is disabled while credentials and staff role are checked; no Skeleton. | Staff submit `Đăng nhập`. |
-| Error | Rejected credentials or missing staff role use the same generic message: `Không thể đăng nhập. Bạn kiểm tra thông tin tài khoản rồi thử lại.` Network failure uses `MSG-20` and `Thử lại`; the entered account and password are retained. | Credential/role verification is rejected, or the submission fails. |
+| Error | Rejected credentials or missing staff role use the same generic message: `Không thể đăng nhập. Bạn kiểm tra thông tin tài khoản rồi thử lại.` The account name stays; the staff can try again. | Credential/role verification is rejected (FR-04-18). |
+| Error-2 | `MSG-20` and `Thử lại`; the entered account and password are retained. | The submission could not be sent (network or server error; FR-04-20, D92). |
 | Success / confirmation | No success toast or separate success screen. A valid staff session starts and `S-F04-01` opens. | Internal account is valid and has the staff role. |
 
 ## 5. Interactions and navigation
@@ -73,7 +74,7 @@ Use [ui-conventions.md](../../ui-conventions.md) v0.16 §§3–6 for components,
 | 1 | Staff account and Password | Enter internal library credentials. | Store the values for the sign-in attempt; keep the password masked unless the visibility toggle is enabled. | stays |
 | 2 | Show password | Toggle `Hiện` / `Ẩn`. | Show or mask the password without changing its value. | stays |
 | 3 | Sign in | Submit or retry with `Đăng nhập` (AD-UC-10 `a3`; AD-UC-13 `a2`, `d1`). | Check the internal account and staff role. If accepted, start a valid staff session and write an audit entry (actor, action, time); otherwise show the generic rejection message and write no audit entry (D30). | `S-F04-01` on success; stays on rejection |
-| 4 | Try again | Select `Thử lại` after a network failure. | Retry the failed request and retain the entered account and password. | stays |
+| 4 | Try again | Select `Thử lại` after `MSG-20`. | Retry the failed request and retain the entered account and password. | stays |
 
 The wireframe uses `staff.lan` and a non-empty sample password as synthetic preview data; this is not a production credential.
 
@@ -100,7 +101,8 @@ The wireframe uses `staff.lan` and a non-empty sample password as synthetic prev
 | FR-04-12 | A successful staff sign-in writes an audit entry (D30). |
 | FR-04-18 | Rejects invalid credentials or a missing staff role with one generic message and allows retry. |
 | FR-04-20 | Handles a failed submission with `MSG-20` and the `Thử lại` action. |
-| FR-04-21 | Destination of `Đăng xuất` on staff screens; the staff session started here stays valid until then (new FR, D7). |
+| FR-04-21 | Destination of `Đăng xuất` on staff screens; the staff session started here stays valid until then (D7). |
+| FR-04-23 | Destination when a staff screen finds the account or its staff role withdrawn: the session has ended and this screen opens (D84). |
 
 ## 8. Responsive and accessibility notes
 
@@ -123,7 +125,7 @@ None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f0
 - [x] The mockup paths follow the Screen ID naming convention.
 - [x] All mockup exports have been corrected to v0.16 tokens and verified at 1280px width. (re-exported from the HTML with ui-tokens.css at 1280px and checked, 03/12/2026)
 - [x] Default, Loading, rejection Error and network Error state images have been verified. (re-exported from the HTML with ui-tokens.css at 1280px and checked, 03/12/2026)
-- [x] Every element in Ha's notes appears in the element inventory, retaining the original `#` (with v0.16 component type correction for #4).
+- [x] Every element in Ha's notes appears in the element inventory with the same `#`, name and component type as the circles in the HTML (realigned 06/12/2026).
 - [x] Every input element has a validation rule.
 - [x] All five states are filled in or marked not applicable with a reason.
 - [x] Every navigation target is a Screen ID that exists in the Screen List, or `stays`.

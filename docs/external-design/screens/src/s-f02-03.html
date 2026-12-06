@@ -8,12 +8,15 @@
   ui-conventions version: v0.16
   Author / date: Ha (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi)
 
-  States: #default #empty #loading #error #error-2 #error-3 #warning #page-2 #success
-          #reprint #reprint-empty = filter «Đã in nhãn» (D40)
-          #modal-reprint = reprint sheet, no shelf location (D40); #modal-multipage = first A4 page of 25 labels (D41)
-          #modal = M-F02-03-01 over the dimmed list; #partial = its partial variant (two labels, one omitted).
+  States: #default #empty #loading #error #error-2 (no QR code, Row notices, D102) #error-3 (MSG-20) #load-error (MSG-04)
+          #warning #page-2 #success #partial-success #multipage-success
+          #reprint #reprint-empty #reprint-error #reprint-success = filter «Đã in nhãn» (D40)
+          M-F02-03-01: #modal over the dimmed list; #partial = two labels, one omitted; #modal-reprint = reprint sheet,
+          no shelf location (D40); #modal-multipage, #modal-multipage-page-2 = 25 labels on two A4 pages (D41).
+          Exported as m-f02-03-01.png, -partial, -reprint, -multipage, -multipage-page-2.
   Sample rows are in floor -> room -> shelf order (D3d, D13). A real page holds 20 rows (D3c); the frame shows four.
-  Numbers: local to each visible state, in reading order; see the corresponding notes.
+  Numbers: local to each visible state, in reading order, a floating Toast last; they match the per-state tables of
+  specs/screen-spec-s-f02-03.md §3 / §3.1, notes/s-f02-03-notes.md and notes/m-f02-03-01-notes.md.
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -69,9 +72,7 @@
 .modal-title.has-num, .modal-body.has-num { padding-top:var(--space-2); }
 .brand-header { padding-top:var(--space-4); }
 
-/* Screen-local Row notice until the shared tokens owner merges D102. */
-.row-notice { display:flex; align-items:center; gap:var(--space-2); color:var(--colour-warning-text); font-size:var(--font-size-small); font-weight:var(--font-weight-regular); }
-.row-notice .icon { width:var(--size-icon-small); height:var(--size-icon-small); flex:none; }
+/* Row notice (D102) comes from ui-tokens.css: .row-notice.warning. */
 .book-list { max-height:calc(var(--space-12) * 10); overflow-y:auto; padding:var(--space-4); }
 .book-list .shelf-location-line { font-size:var(--font-size-small); }
 .book-list .book-row { align-items:flex-start; }
@@ -407,7 +408,7 @@ document.addEventListener('change',e=>{
 <div class="book-row" data-sort="1|R-101|S-05|Essentials of Library Science">
 <label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><span aria-hidden="true" class="num">0</span><input aria-label="Chọn Essentials of Library Science" checked="" type="checkbox"/></label>
 <div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"></path><path d="M8 7h8"></path></svg><span></span></div>
-<div class="book-meta has-num" data-component="Book row"><span aria-hidden="true" class="num">0</span><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="row-notice has-num has-num" data-component="Row notice" data-content="Sách này chưa có mã QR nên chưa in được."><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 9v5M12 17v.5"></path></svg><span>Sách này chưa có mã QR nên chưa in được.</span></span></div>
+<div class="book-meta has-num" data-component="Book row"><span aria-hidden="true" class="num">0</span><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="row-notice warning has-num" data-component="Row notice" data-content="Sách này chưa có mã QR nên chưa in được."><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 9v5M12 17v.5"></path></svg><span>Sách này chưa có mã QR nên chưa in được.</span></span></div>
 </div><div class="book-row has-num" data-sort="1|R-101|S-05|Introduction to Public Policy">
 <label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Introduction to Public Policy"><input aria-label="Chọn Introduction to Public Policy" type="checkbox"/></label>
 <div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"></path><path d="M8 7h8"></path></svg><span></span></div>
@@ -415,7 +416,7 @@ document.addEventListener('change',e=>{
 </div><div class="book-row" data-sort="1|R-101|S-05|Modern Business Ethics">
 <label class="checkbox"><input aria-label="Chọn Modern Business Ethics" checked="" type="checkbox"/></label>
 <div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"></path><path d="M8 7h8"></path></svg><span></span></div>
-<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="row-notice has-num has-num" data-component="Row notice" data-content="Sách này chưa có mã QR nên chưa in được."><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 9v5M12 17v.5"></path></svg><span>Sách này chưa có mã QR nên chưa in được.</span></span></div>
+<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="row-notice warning has-num" data-component="Row notice" data-content="Sách này chưa có mã QR nên chưa in được."><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 9v5M12 17v.5"></path></svg><span>Sách này chưa có mã QR nên chưa in được.</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-05|Intermediate Microeconomics">
 <label class="checkbox"><input aria-label="Chọn Intermediate Microeconomics" type="checkbox"/></label>
 <div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg></div>
@@ -625,7 +626,7 @@ document.addEventListener('change',e=>{
 </div><div class="book-row" data-sort="1|R-101|S-05|Modern Business Ethics">
 <label class="checkbox"><input aria-label="Chọn Modern Business Ethics" checked="" type="checkbox"/></label>
 <div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"></path><path d="M8 7h8"></path></svg><span></span></div>
-<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="row-notice has-num has-num" data-component="Row notice" data-content="Sách này chưa có mã QR nên chưa in được."><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 9v5M12 17v.5"></path></svg><span>Sách này chưa có mã QR nên chưa in được.</span></span></div>
+<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="row-notice warning has-num" data-component="Row notice" data-content="Sách này chưa có mã QR nên chưa in được."><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 9v5M12 17v.5"></path></svg><span>Sách này chưa có mã QR nên chưa in được.</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-05|Intermediate Microeconomics">
 <label class="checkbox"><input aria-label="Chọn Intermediate Microeconomics" type="checkbox"/></label>
 <div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg></div>
@@ -774,7 +775,7 @@ document.addEventListener('change',e=>{
 </div><div class="book-row" data-sort="1|R-101|S-05|Modern Business Ethics">
 <label class="checkbox"><input aria-label="Chọn Modern Business Ethics" checked="" type="checkbox"/></label>
 <div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"></path><path d="M8 7h8"></path></svg><span></span></div>
-<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="row-notice has-num has-num" data-component="Row notice" data-content="Sách này chưa có mã QR nên chưa in được."><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 9v5M12 17v.5"></path></svg><span>Sách này chưa có mã QR nên chưa in được.</span></span></div>
+<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="row-notice warning has-num" data-component="Row notice" data-content="Sách này chưa có mã QR nên chưa in được."><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 9v5M12 17v.5"></path></svg><span>Sách này chưa có mã QR nên chưa in được.</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-05|Intermediate Microeconomics">
 <label class="checkbox"><input aria-label="Chọn Intermediate Microeconomics" type="checkbox"/></label>
 <div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg></div>
@@ -2016,7 +2017,7 @@ document.addEventListener('change',e=>{
 </div><div class="book-row" data-sort="1|R-101|S-05|Modern Business Ethics">
 <label class="checkbox"><input aria-label="Chọn Modern Business Ethics" checked="" type="checkbox"/></label>
 <div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"></path><path d="M8 7h8"></path></svg><span></span></div>
-<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="row-notice has-num has-num" data-component="Row notice" data-content="Sách này chưa có mã QR nên chưa in được."><span aria-hidden="true" class="num" style="">9</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 9v5M12 17v.5"></path></svg><span>Sách này chưa có mã QR nên chưa in được.</span></span></div>
+<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="row-notice warning has-num" data-component="Row notice" data-content="Sách này chưa có mã QR nên chưa in được."><span aria-hidden="true" class="num" style="">9</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 9v5M12 17v.5"></path></svg><span>Sách này chưa có mã QR nên chưa in được.</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-05|Intermediate Microeconomics">
 <label class="checkbox"><input aria-label="Chọn Intermediate Microeconomics" type="checkbox"/></label>
 <div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg></div>
@@ -2117,6 +2118,7 @@ document.addEventListener('change',e=>{
    root.querySelectorAll('.num').forEach(n=>n.style.visibility=scope.contains(n)?'':'hidden');
    const ns=[...scope.querySelectorAll('.num')].filter(n=>n.parentElement.getBoundingClientRect().height>0);
    ns.sort((a,b)=>a.parentElement.getBoundingClientRect().top-b.parentElement.getBoundingClientRect().top); const bands=[]; ns.forEach(n=>{const y=n.parentElement.getBoundingClientRect().top;const band=bands.at(-1);if(band&&y-band.y<24)band.items.push(n);else bands.push({y,items:[n]})});ns.length=0;bands.forEach(b=>{b.items.sort((a,z)=>a.parentElement.getBoundingClientRect().left-z.parentElement.getBoundingClientRect().left);ns.push(...b.items)});
+   const late=ns.filter(n=>n.parentElement.matches('.toast'));late.forEach(n=>ns.splice(ns.indexOf(n),1));ns.push(...late); // a floating Toast is numbered last
    ns.forEach((n,i)=>n.textContent=i+1);
  }
  function apply(){

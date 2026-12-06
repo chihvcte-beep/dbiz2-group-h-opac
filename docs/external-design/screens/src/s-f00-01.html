@@ -4,12 +4,14 @@
   Screen name: Sign in: library card number
   Vietnamese title: Đăng nhập
   Frame: reader (360px, export 3x = 1080px)
-  ui-conventions version: v0.9
-  Author / date: Ha (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi)
+  ui-conventions version: v0.16
+  Author / date: Ha (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi) · states aligned with the spec 06/12/2026
 
   No Back button: «Huỷ» returns to the starting screen and the pending action is kept (D1).
-  States: #default #loading #error (MSG-17: every card rejection, D79/D82) #error-2 (card format) #error-3 (network, MSG-04).
-  Numbers: #1-#8 = notes/s-f00-01-notes.md.
+  States: #default #loading (busy button «Đang gửi…») #error (MSG-17: every card rejection, D79/D82, FR-04-22)
+          #error-2 (card format) #error-3 (sending failed, MSG-20, D92).
+  Numbers: restart at 1 on each state, in reading order; they match the per-state tables of
+  specs/screen-spec-s-f00-01.md §3 and notes/s-f00-01-notes.md.
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -36,106 +38,94 @@
 <body data-frame="reader">
   <div class="frame">
 
-    <!-- ===================== DEFAULT ===================== -->
+    <!-- ===================== DEFAULT (#1-#5) ===================== -->
     <section data-state="default">
-      <div class="brand-header"><span class="has-num"><span class="num">9</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
-      <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">1</span></span></header>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          
-          <div class="field has-num"><span class="num">2</span>
+          <div class="field has-num"><span class="num">3</span>
             <label class="field-label" for="default-card">Số thẻ thư viện</label>
             <input class="text-input" id="default-card" type="text" inputmode="numeric" maxlength="7">
-            
           </div>
-          
           <div class="form-actions">
-            <button class="primary-button has-num" type="button"><span class="num">3</span>Gửi mã</button>
-            <button class="secondary-button has-num" type="button"><span class="num">4</span>Huỷ</button>
+            <button class="primary-button has-num" type="button"><span class="num">4</span>Gửi mã</button>
+            <button class="secondary-button has-num" type="button"><span class="num">5</span>Huỷ</button>
           </div>
         </form>
       </main>
     </section>
 
-    <!-- ===================== LOADING (MSG-05: skeleton, no text) ===================== -->
+    <!-- ===================== LOADING: busy button «Đang gửi…», no Skeleton (D92, D93) ===================== -->
     <section data-state="loading">
-      <div class="brand-header"><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></div>
-      <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">1</span></span></header>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false" aria-busy="true">
-          
-          <div class="field has-num"><span class="num">2</span>
+          <div class="field has-num"><span class="num">3</span>
             <label class="field-label" for="loading-card">Số thẻ thư viện</label>
             <input class="text-input" id="loading-card" type="text" inputmode="numeric" maxlength="7" value="0012345" disabled>
-            
           </div>
-          <div class="group has-num"><span class="num">7</span><div class="skeleton line"></div><div class="skeleton line short"></div></div>
           <div class="form-actions">
-            <button class="primary-button has-num is-disabled" type="button" disabled><span class="num">3</span>Gửi mã</button>
-            <button class="secondary-button has-num" type="button"><span class="num">4</span>Huỷ</button>
+            <button class="primary-button has-num" type="button" disabled aria-busy="true"><span class="num">4</span>Đang gửi…</button>
+            <button class="secondary-button has-num" type="button"><span class="num">5</span>Huỷ</button>
           </div>
         </form>
       </main>
     </section>
 
-    <!-- ===================== ERROR: any card rejection ===================== -->
+    <!-- ===================== ERROR: every card rejection, MSG-17 (FR-04-01, FR-04-22; D79, D82) ===================== -->
     <section data-state="error">
-      <div class="brand-header"><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></div>
-      <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">1</span></span></header>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">6</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.</span></div></div>
-          <div class="field has-num"><span class="num">2</span>
+          <div class="banner error has-num" role="alert"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.</span></div></div>
+          <div class="field has-num"><span class="num">4</span>
             <label class="field-label" for="error-card">Số thẻ thư viện</label>
             <input class="text-input" id="error-card" type="text" inputmode="numeric" maxlength="7" value="9999999">
-            
           </div>
-          
           <div class="form-actions">
-            <button class="primary-button has-num" type="button"><span class="num">3</span>Gửi mã</button>
-            <button class="secondary-button has-num" type="button"><span class="num">4</span>Huỷ</button>
+            <button class="primary-button has-num" type="button"><span class="num">5</span>Gửi mã</button>
+            <button class="secondary-button has-num" type="button"><span class="num">6</span>Huỷ</button>
           </div>
         </form>
       </main>
     </section>
 
-    <!-- ===================== ERROR 2: card format ===================== -->
+    <!-- ===================== ERROR 2: card format, Inline error ===================== -->
     <section data-state="error-2">
-      <div class="brand-header"><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></div>
-      <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">1</span></span></header>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          
-          <div class="field is-error has-num"><span class="num">2</span>
+          <div class="field is-error has-num"><span class="num">3</span>
             <label class="field-label" for="error-2-card">Số thẻ thư viện</label>
             <input class="text-input" id="error-2-card" type="text" inputmode="numeric" maxlength="7" value="12345">
-            <div class="inline-error has-num" role="alert"><span class="num">5</span><span class="bang" aria-hidden="true">!</span><span>Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé.</span></div>
+            <div class="inline-error has-num" role="alert"><span class="num">4</span><span class="bang" aria-hidden="true">!</span><span>Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé.</span></div>
           </div>
-          
           <div class="form-actions">
-            <button class="primary-button has-num" type="button"><span class="num">3</span>Gửi mã</button>
-            <button class="secondary-button has-num" type="button"><span class="num">4</span>Huỷ</button>
+            <button class="primary-button has-num" type="button"><span class="num">5</span>Gửi mã</button>
+            <button class="secondary-button has-num" type="button"><span class="num">6</span>Huỷ</button>
           </div>
         </form>
       </main>
     </section>
 
-    <!-- ===================== ERROR 3: network failure (MSG-04), card number kept ===================== -->
+    <!-- ===================== ERROR 3: sending failed, MSG-20 + «Thử lại»; card number kept (FR-04-20; D92) ===================== -->
     <section data-state="error-3">
-      <div class="brand-header"><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></div>
-      <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">1</span></span></header>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">6</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.</span><button class="secondary-button has-num" type="button"><span class="num">8</span>Thử lại</button></div></div>
-          <div class="field has-num"><span class="num">2</span>
+          <div class="banner error has-num" role="alert"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span><button class="secondary-button has-num" type="button"><span class="num">4</span>Thử lại</button></div></div>
+          <div class="field has-num"><span class="num">5</span>
             <label class="field-label" for="error-3-card">Số thẻ thư viện</label>
             <input class="text-input" id="error-3-card" type="text" inputmode="numeric" maxlength="7" value="0012345">
-            
           </div>
-          
           <div class="form-actions">
-            <button class="primary-button has-num" type="button"><span class="num">3</span>Gửi mã</button>
-            <button class="secondary-button has-num" type="button"><span class="num">4</span>Huỷ</button>
+            <button class="primary-button has-num" type="button"><span class="num">6</span>Gửi mã</button>
+            <button class="secondary-button has-num" type="button"><span class="num">7</span>Huỷ</button>
           </div>
         </form>
       </main>
