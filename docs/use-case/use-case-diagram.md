@@ -4,7 +4,7 @@ Who uses the system for what, and the full list of use cases with links to their
 
 | Field | Value |
 |---|---|
-| Version | v1.1 · 03/12/2026 |
+| Version | v1.2 · 06/12/2026 |
 | Redrawn from | [Use case diagram.pdf @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/Use%20case%20diagram.pdf) (original, kept in Git history) and W0 Table 1 of the frozen workbook |
 | Status | Draft, waiting for group review |
 | Changes from the PDF | Applied the changes agreed on 23/11/2026 (D48; check of 23/11/2026): UC-15 added, started by time; On-site Staff no longer linked to UC-11 (staff sign in with their internal account, FR-04-07); relation UC-14 → UC-06 removed; UC-04 and UC-14 now extend UC-05. UC-14 is named as in W0 Table 1. |
@@ -120,8 +120,8 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md` (D54).
 
 | Field | Value |
 |---|---|
-| Version | v2.3 · 23/11/2026 |
-| Sources | The 10 original diagrams of 12/10/2026 · [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) W0, W1 · AD-UC-01 … AD-UC-14 · [decision-index.md](../project/decision-index.md) |
+| Version | v2.4 · 06/12/2026 |
+| Sources | The 10 original diagrams of 12/10/2026 · [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) W0, W1 · AD-UC-01 … AD-UC-15 · [decision-index.md](../project/decision-index.md) |
 | Status | Draft, waiting for group review |
 
 ### 5.1 Diagrams
@@ -129,20 +129,20 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md` (D54).
 | Sequence diagram | Use case | Name | Redrawn from | Messages | FRs |
 |---|---|---|---|---|---|
 | [SD-UC-01](sd-uc-01.md) | UC-01 | View book shelf location | `User Interface Flow-2026-10-12-031728.png` | 19 | 6 |
-| [SD-UC-02](sd-uc-02.md) | UC-02 | Browse interactive digital library map | `User Interface Flow-2026-10-12-031728.png` | 22 | 6 |
+| [SD-UC-02](sd-uc-02.md) | UC-02 | Browse interactive digital library map | `User Interface Flow-2026-10-12-031728.png` | 22 | 5 |
 | [SD-UC-03](sd-uc-03.md) | UC-03 | Filter books by access format (online, physical or both) | `User Interface Flow-2026-10-12-032159.png` | 22 | 4 |
-| [SD-UC-04](sd-uc-04.md) | UC-04 | Write, edit and delete own book reviews | `User Review Interaction Flow-2026-10-12-032334.png` · `Book Review API Interaction-2026-10-12-032039.png` | 42 | 7 |
+| [SD-UC-04](sd-uc-04.md) | UC-04 | Write, edit and delete own book reviews | `User Review Interaction Flow-2026-10-12-032334.png` · `Book Review API Interaction-2026-10-12-032039.png` | 47 | 7 |
 | [SD-UC-05](sd-uc-05.md) | UC-05 | View book reviews | `User Review Interaction Flow-2026-10-12-032334.png` | 18 | 3 |
 | [SD-UC-06](sd-uc-06.md) | UC-06 | Access book information and reviews via QR code (physical books; reviews via UC-04) | `Book Review API Interaction-2026-10-12-032039.png` | 19 | 5 |
-| [SD-UC-07](sd-uc-07.md) | UC-07 | Update and view personal reading history and preferences | `Reader Interaction Flow-2026-10-12-031246.png` | 30 | 7 |
-| [SD-UC-08](sd-uc-08.md) | UC-08 | AI-based conversational book search | `AI Service Chatbot-2026-10-12-032513.png` | 18 | 6 |
+| [SD-UC-07](sd-uc-07.md) | UC-07 | Update and view personal reading history and preferences | `Reader Interaction Flow-2026-10-12-031246.png` | 32 | 7 |
+| [SD-UC-08](sd-uc-08.md) | UC-08 | AI-based conversational book search | `AI Service Chatbot-2026-10-12-032513.png` | 19 | 7 |
 | [SD-UC-09](sd-uc-09.md) | UC-09 | Automatic personalised book recommendations | `Reader Interaction Flow-2026-10-12-031246.png` | 20 | 5 |
-| [SD-UC-10](sd-uc-10.md) | UC-10 | Print QR code labels for physical books (QR codes are generated automatically) | `QR Code Label Printing-2026-10-12-033525.png` | 80 | 11 |
-| [SD-UC-11](sd-uc-11.md) | UC-11 | Register and sign in (library card with email OTP) | `Library Sign-In OTP Pipeline-2026-10-12-035036.pdf` | 30 | 6 |
-| [SD-UC-12](sd-uc-12.md) | UC-12 | Save physical books to a personal list for finding them later in the library, and remove them from the list | `Reader API Saved List-2026-10-12-033031.png` | 29 | 7 |
-| [SD-UC-13](sd-uc-13.md) | UC-13 | Remove reviews that violate rules | `User Review Reporting Flow-2026-10-12-035252.pdf` | 41 | 9 |
+| [SD-UC-10](sd-uc-10.md) | UC-10 | Print QR code labels for physical books (QR codes are generated automatically) | `QR Code Label Printing-2026-10-12-033525.png` | 85 | 12 |
+| [SD-UC-11](sd-uc-11.md) | UC-11 | Register and sign in (library card with email OTP) | `Library Sign-In OTP Pipeline-2026-10-12-035036.pdf` | 32 | 7 |
+| [SD-UC-12](sd-uc-12.md) | UC-12 | Save physical books to a personal list for finding them later in the library, and remove them from the list | `Reader API Saved List-2026-10-12-033031.png` | 30 | 8 |
+| [SD-UC-13](sd-uc-13.md) | UC-13 | Remove reviews that violate rules | `User Review Reporting Flow-2026-10-12-035252.pdf` | 46 | 10 |
 | [SD-UC-14](sd-uc-14.md) | UC-14 | Report a review that violates rules | `User Review Reporting Flow-2026-10-12-035252.pdf` | 21 | 4 |
-| [SD-UC-15](sd-uc-15.md) | UC-15 | Sync data from the library internal system | New on 23/11/2026 (D48) | 10 | 5 |
+| [SD-UC-15](sd-uc-15.md) | UC-15 | Sync data from the library internal system | New on 23/11/2026 (D48) | 11 | 5 |
 
 ### 5.2 Original files and their new diagrams
 
@@ -172,10 +172,13 @@ removed on 23/11/2026. They remain in Git history at commit `4e55347`.
 - **`alt` / `opt`:** only for system or interaction conditions (Inputs check 5).
 - **Blue section:** a choice of the actor, which is a decision in the activity diagram of the same number.
 - **Grey section:** a flow started automatically, by a daily sync or by another use case.
+- **Preconditions:** work done before the use case runs, such as the digital floor plan (FR-01-04), is written in
+  the Preconditions row and in a note, never as a message, as in the activity diagrams.
 - **`ref` note:** a call to another use case, drawn once in that use case's own file. The sign-in step is
   "Sign in (UC-11)".
 - **FR-04-20 (network or loading error):** applies to every call between Web App and Backend, so it is stated here
-  and not repeated in each diagram.
+  and not repeated in each diagram. Exception: where the activity diagram gives it its own branch, the sequence
+  diagram draws it too (SD-UC-08, MSG-20; D92).
 - **Staff session ended elsewhere (D36):** applies to every staff request: it changes nothing and the staff sign-in
   opens. It is stated here and not repeated in each diagram.
 - **FR-02-23, FR-04-21 and the new FR-02-08 text:** decided on 22/11/2026 and added to W1 on 23/11/2026.
@@ -191,6 +194,7 @@ removed on 23/11/2026. They remain in Git history at commit `4e55347`.
 | v2.1: SD-UC-03, 04, 05, 06, 08, 10, 11, 12 match the activity diagrams of 23/11/2026; all 14 render (Mermaid 12.3.0, Chrome) and every message carries one FR | Pass | 2026-11-23 |
 | v2.2: SD-UC-10 and SD-UC-14 match AD-UC-10 v1.7 and AD-UC-14 v1.4 (D39, D40, D41); every message carries one FR (script); all 14 render (Mermaid 12.3.0, Chrome) | Pass | 2026-11-23 |
 | v2.3: SD-UC-01, 08, 09, 10, 11, 12, 13 updated and SD-UC-15 added (D42, D48, L8-21); counts measured by script; all 15 render (Mermaid 12.3.0, Chrome) | Pass | 2026-11-23 |
+| v2.4: SD-UC-01, 07, 08, 11 match AD-UC-01 v1.3, AD-UC-07 v1.4, AD-UC-08 v1.5, AD-UC-11 v1.6 (D89, D24, D92, D69); SD-UC-02 keeps FR-01-04 as a precondition, as AD-UC-02; message and FR counts of all 15 measured by script (messages = arrows; FRs = distinct FRs at the end of message labels, equal to each file's "FRs covered" row) | Pass | 2026-12-06 |
 | Group review | Not yet done | |
 
 ## 6. Change log
@@ -199,3 +203,4 @@ removed on 23/11/2026. They remain in Git history at commit `4e55347`.
 |---|---|---|
 | v1.0 | 23/11/2026 | Redrawn in Mermaid from the PDF with the changes of D48 and the check of 23/11/2026 (UC-15 added; Staff no longer linked to UC-11; UC-14 → UC-06 removed; UC-04 and UC-14 extend UC-05). |
 | v1.1 | 03/12/2026 | The six include relations to UC-11 drawn and listed, as every activity diagram already cites them; group G1 renamed "Book access" (availability is not in scope). |
+| v1.2 | 06/12/2026 | Section 5 (sequence index, now part of this file) v2.4: SD-UC-01, 02, 07, 08, 11 caught up with the activity diagrams; message and FR counts of every sequence diagram corrected (SD-UC-02, 04, 07, 08, 10, 11, 12, 13, 15 had changed). |

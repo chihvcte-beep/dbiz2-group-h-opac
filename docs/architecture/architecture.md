@@ -4,7 +4,7 @@ The Library Core System is a web-based add-on to the National Library of Vietnam
 
 | Field | Value |
 |---|---|
-| Version | v1.6 · 03/12/2026 |
+| Version | v1.7 · 06/12/2026 |
 | Status | Draft — aligned with D55–D59 and D60–D76; the CVCA and the six ADR files are synchronised |
 | Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
 | Detailed requirements | [Function List](../function-list/w1-function-list.md); [Scope and data functions](../function-list/w0-scope.md) |
@@ -214,33 +214,34 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 | Reader sign-in | Library-card number + one-time 6-digit emailed code; valid for 5 minutes, one use, revoked after five wrong attempts | FR-04-01, FR-04-04, FR-04-17 |
 | Reader return flow | After successful sign-in return to the initiating screen and continue its pending action | [Decision index](../project/decision-index.md) D1 |
 | Staff sessions | No inactivity timeout; «Đăng xuất» terminates the session; a withdrawn staff role ends it at the next role check | [Decision index](../project/decision-index.md) D7, D84; FR-04-21, FR-04-23 |
-| Privacy | Anonymous online-read events contain book and time, not identity; retention/privacy notice remains open | FR-03-13; [decision-index.md](../project/decision-index.md#pending-tasks) |
+| Privacy | Anonymous online-read events contain book and time, not identity, so no privacy notice is needed; the product deletes no entries and the library applies its own record-keeping policy | FR-03-13; [Decision index](../project/decision-index.md#group-decisions-03122026) D81 |
 | Reader and Staff UI | Reader screens designed and supported at 360px; Staff at 1280px; smaller widths unsupported | D44, D45; [UI conventions](../external-design/ui-conventions.md) |
-| Network errors | Retain already displayed information, show MSG-04 and allow «Thử lại» | FR-04-20 |
+| Network errors | Retain already displayed or typed information, show MSG-04 (loading failed) or MSG-20 (sending failed) and allow «Thử lại» | FR-04-20; D92 |
 | Automated tests | Run unit/integration tests for changes | FR-04-14 (Must; D50) |
 | Deployment | Build and deploy merges to `main` only after tests pass | FR-04-13 |
 | Monitoring | No automatic tracking/alerts in release 1; library staff monitor issues manually | FR-04-15 Won't; D47 |
 
 ### 7.1 Risks and open design questions
 
-- **Staff session (D7):** no inactivity timeout is an agreed rule, not a new recommendation. An unattended authenticated workstation may permit unauthorised actions. Session storage, revocation implementation and any additional safeguards require team approval; this document does not introduce a timeout. The role check on every staff request (D84) limits the risk of a staff member whose role has been withdrawn.
-- **Daily sync (D48):** data can be stale between imports or after a failed import. The agreed last-good-data fallback preserves usability but does not guarantee current shelf locations. Acceptable staleness and whether to show freshness information require confirmation; no real-time sync or new screen requirement is introduced.
+- **Staff session (D7):** no inactivity timeout is an agreed rule, not a new recommendation. An unattended authenticated workstation may permit unauthorised actions. No staff-session protection is added beyond D7, D80 and D84; how the session is stored and ended is a DBIZ3 detail (D108). This document does not introduce a timeout. The role check on every staff request (D84) limits the risk of a staff member whose role has been withdrawn.
+- **Daily sync (D48):** data can be stale between imports or after a failed import. The agreed last-good-data fallback preserves usability but does not guarantee current shelf locations. Synced data may be up to 24 hours old and reader screens show no "updated at" time (D107); no real-time sync or new screen requirement is introduced.
 - **Authentication state:** OTP and session state are logically required by the existing rules. Their storage, protection and lifecycle implementation remain DBIZ3 choices; no new account master or costed data function is asserted.
 
 ## 8. Not decided here
 
-The following implementation choices are **not** established by the current analysis and must not be inferred from this diagram. The decisions are pending for DBIZ3 and should be recorded in [decision-index.md](../project/decision-index.md#pending-tasks) and, where appropriate, an ADR: programming language and framework, database products, hosting and CI/CD tools, AI model and hosting, email delivery mechanism without a separate external email-service component, and the technical method for reading Library Internal System data (export, file or interface).
+The following implementation choices are **not** established by the current analysis and must not be inferred from this diagram. D106 in the [Decision index](../project/decision-index.md) places them at the start of DBIZ3, where they are recorded as decisions and, where appropriate, ADRs: programming language and framework, database products, hosting and CI/CD tools, AI model and hosting, how the OTP is sent without a separate external email-service component ([ADR-002](adr/adr-002-reader-otp-without-external-email-service.md)), and the technical method for reading Library Internal System data, export, file or interface ([ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md)).
 
-The [28/11 architecture assignment](../project/task-assignment-28-11.md) requires stakeholder and feature traces for each active SyR, allocation for each function, and links to the ADR files. This document meets those architecture requirements against the currently available [CVCA](../context/cvca.md), [scope](../function-list/w0-scope.md) and six ADR files. The retired identifiers under D58 are not reused. Delivery FR-04-13 and FR-04-14 remain in section 7 without creating new SyRs for Web developers.
+The [28/11 architecture assignment](https://github.com/chihvcte-beep/dbiz2-group-h/blob/3d120cf/docs/project/task-assignment-28-11.md) (removed from the repository on 06/12/2026, kept in Git history) requires stakeholder and feature traces for each active SyR, allocation for each function, and links to the ADR files. This document meets those architecture requirements against the currently available [CVCA](../context/cvca.md), [scope](../function-list/w0-scope.md) and six ADR files. The retired identifiers under D58 are not reused. Delivery FR-04-13 and FR-04-14 remain in section 7 without creating new SyRs for Web developers.
 
 ## Change log
 
 | Version | When | Change | Why |
 |---|---|---|---|
 | v1.0 | 23/11/2026 | Logical architecture, components, data stores, external connections, security and operations | Initial design from sequence diagrams, context and FRs |
-| v1.1 | 26/11/2026 | Reorganized into SyR, functional design, three-layer physical design, decisions and change log; retained detailed architecture notes | Align with the teacher's [LabDesk format](https://github.com/chienact-code/dbiz2-labdesk-example/blob/main/docs/architecture/architecture.md) and [26/11 assignment](../project/task-assignment-26-11.md) |
+| v1.1 | 26/11/2026 | Reorganized into SyR, functional design, three-layer physical design, decisions and change log; retained detailed architecture notes | Align with the teacher's [LabDesk format](https://github.com/chienact-code/dbiz2-labdesk-example/blob/main/docs/architecture/architecture.md) and [26/11 assignment](https://github.com/chihvcte-beep/dbiz2-group-h/blob/3d120cf/docs/project/task-assignment-26-11.md) |
 | v1.2 | 26/11/2026 | Traced SyR to CVCA StR IDs; recorded StR-25 as a project-level constraint | Complete stakeholder-to-system requirements trace without adding scope |
 | v1.3 | 26/11/2026 | Refined SyR coverage, separated delivery from runtime, aligned function allocation and clarified authentication state and risks | Architecture review; no change to agreed scope or FR priorities |
-| v1.4 | 28/11/2026 | Added stakeholder/Feature mapping (D57), retired developer SyRs and delivery allocation (D58), marked external functions (D56), clarified links-only OPAC (D59), linked six ADRs including the one-web-app decision (D55) | Fulfil the [28/11 task assignment](../project/task-assignment-28-11.md) |
+| v1.4 | 28/11/2026 | Added stakeholder/Feature mapping (D57), retired developer SyRs and delivery allocation (D58), marked external functions (D56), clarified links-only OPAC (D59), linked six ADRs including the one-web-app decision (D55) | Fulfil the [28/11 task assignment](https://github.com/chihvcte-beep/dbiz2-group-h/blob/3d120cf/docs/project/task-assignment-28-11.md) |
 | v1.5 | 03/12/2026 | Status and §4 updated after the ADR files and the CVCA were synchronised; "TBD" storage now points to §8; session ends written for readers (D66) and staff (D7); accounts are checked live at sign-in (D60) | Full check against the teacher's repository, 03/12/2026 |
 | v1.6 | 03/12/2026 | Staff role checked again on every staff request; a withdrawn role ends the staff session (D84, FR-04-23) | Logic check of 03/12/2026 |
+| v1.7 | 06/12/2026 | Privacy row follows D81 (no privacy notice; the library keeps its own record-keeping policy); §7.1 follows D107 (data up to 24 hours old) and D108 (staff session); §8 points to D106 for technology choices; MSG-20 added to network errors (D92); links to the removed task-assignment files point to Git history | Audit of 06/12/2026 |

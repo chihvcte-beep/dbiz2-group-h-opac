@@ -1,6 +1,6 @@
 /* =========================================================================
    Group H Library Core System — design tokens and component styles
-   Source of truth: docs/external-design/ui-conventions.md v0.16, sections 3 and 6.
+   Source of truth: docs/external-design/ui-conventions.md v0.17, sections 3 and 6.
    Rule: a colour, size or font is written ONLY in the :root block below.
    Every component rule uses var(--…). Class names = component names of
    section 3 in kebab-case.
@@ -256,7 +256,7 @@ img.cover { object-fit: cover; background: var(--colour-surface); border: var(--
 .book-meta { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; min-width: 0; }
 .book-card { background: var(--colour-card); border: var(--border-width) solid var(--colour-border-light); border-radius: var(--radius); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); }
 .format-label { display: inline-flex; align-items: center; gap: var(--space-1); align-self: flex-start; padding: 0 var(--space-2); min-height: var(--space-6); border: var(--border-width) solid var(--colour-brand-red); border-radius: var(--radius-pill); background: var(--colour-brand-red-soft); color: var(--colour-brand-red); font-size: var(--font-size-small); font-weight: var(--font-weight-medium); }
-.format-label .icon { width: var(--space-4); height: var(--space-4); }
+.format-label .icon { width: var(--size-icon-small); height: var(--size-icon-small); }
 
 /* ===================== Multi-select chips (v0.8) =====================
    Several choices, each toggles on its own (FR-03-05). Selected = brand-red fill + check icon. */
@@ -274,11 +274,12 @@ img.cover { object-fit: cover; background: var(--colour-surface); border: var(--
 .status-badge.finished { border-color: var(--colour-success-border); background: var(--colour-success-bg); color: var(--colour-success-text); }
 .status-badge.pending { border-color: var(--colour-warning-border); background: var(--colour-warning-bg); color: var(--colour-warning-text); }
 .status-badge.own { border-color: var(--colour-info-border); background: var(--colour-info-bg); color: var(--colour-info-text); }
+.status-badge .icon { width: var(--size-icon-small); height: var(--size-icon-small); } /* 20px, never smaller (ui-conventions v0.17) */
 
 /* ===================== Trend tag (v0.9) =====================
    Marks a book added to a short recommendation list from trending titles (FR-03-20). Text «Xu hướng» always shown. */
 .trend-tag { display: inline-flex; align-items: center; gap: var(--space-1); align-self: flex-start; padding: 0 var(--space-2); min-height: var(--space-6); border: var(--border-width) solid var(--colour-info-border); border-radius: var(--radius-pill); background: var(--colour-info-bg); color: var(--colour-info-text); font-size: var(--font-size-small); font-weight: var(--font-weight-medium); }
-.trend-tag .icon { width: var(--space-4); height: var(--space-4); }
+.trend-tag .icon { width: var(--size-icon-small); height: var(--size-icon-small); }
 
 /* ===================== Selection counter (v0.9) =====================
    Passive text next to a bulk action, e.g. «Đã chọn 5 sách» beside «In nhãn» (S-F02-03). Counts ticks on all pages. */
