@@ -129,7 +129,7 @@ Reading notes:
 |---|---|---|
 | Book catalogue (EIF) | none written | Access formats are read only (W0 Table 4) |
 | Online book read log entry | Recorded (written by `s4`) | Holds book and time only, no reader identity |
-| Reading history entry | added by `s5` | Starts as Reading, 0 percent (AD-UC-07 Q1) |
+| Reading history entry | Reading (written by `s5`) | Starts at 0 percent (AD-UC-07 Q1) |
 
 ## 5. Screens touched
 
@@ -162,4 +162,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-03).
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
 | v1.4: paging `r4`, `s6` through merge `m2`, each new action cites one FR | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.4 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: §4 state of the reading history entry now uses the state word Reading | AI assistant | 06/12/2026 |

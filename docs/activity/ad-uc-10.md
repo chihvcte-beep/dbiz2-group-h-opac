@@ -365,4 +365,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-10).
 | v1.7 (D40, D41): filter `d13`, reprint path `a11`–`a16`, `s17`–`s21`, merges `mD` and `m5`, 24 labels per A4 page | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | v1.8 (D83, D84): `s0`, `s1` reworded, notes and tests added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.9 (D84, D101): `d0` third guard [Internal system does not answer] → `s22` → `stop6`; note on «Chọn cả trang» for `a1` / `a12` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding logged: `a2`, `a7`, `a11`, `a13` name buttons ("Choose Print labels"); kept, to stay in step with the screen list and SD-UC-10 | AI assistant | 06/12/2026 |

@@ -198,4 +198,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-08).
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.4: `r2` and `stop5` added for an online book; the new action cites one FR | Pass (checked by script) | AI assistant | 2026-11-23 |
 | v1.5 (D74, D92): decision `dN` and action `s8` added; `dN` has guards on both flows; `s8` joins `m2` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks | AI assistant | 06/12/2026 |

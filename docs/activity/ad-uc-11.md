@@ -213,4 +213,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-11).
 | v1.4: `d6` and merge `m4` added; the new decision has guards on both flows | Pass (checked by script) | AI assistant | 2026-11-23 |
 | v1.5: merge `m0`, decision `d7` and final `stop4` added (D69); every new decision has guards on all flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | v1.6: decision `d8`, action `s14` and merge `m5` added (D79, D82); `d8` has guards on both flows; `d7` has one incoming flow (from `m5`) | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding logged: `d3` [Incorrect] and [Expired or already used] can both hold for a wrong code on an expired OTP; order of checks to be decided | AI assistant | 06/12/2026 |

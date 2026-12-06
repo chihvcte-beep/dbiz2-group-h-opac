@@ -178,4 +178,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-01).
 | v1.2: call `c1` to UC-12, merge `m1`, guards on all `d3` flows | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.3 (D89): `s3` continues to `d6`, call `c2` to UC-12, guards on both `d6` flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks (guards, merges, forks, FR IDs, FR coverage, lanes, UI wording, object states) | AI assistant | 06/12/2026 |

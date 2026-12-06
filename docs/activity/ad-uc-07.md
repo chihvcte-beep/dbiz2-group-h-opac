@@ -7,12 +7,12 @@
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Primary actor | Reader; two parts start by themselves: a time event (daily sync finished successfully, D70) and an accept event (online book opened, from UC-03) |
 | Lanes | Reader · Library Core System |
-| Inputs (L3-L5) | Context Diagram (Reader flows "Reading history & preferences", "Reading history"; Library Internal System flow "Borrow/return records") · Use Case Diagram (UC-07, includes Sign in UC-11) · Sequence: [SD-UC-07](../use-case/sd-uc-07.md) · W0 Table 1 (login required), Table 3 (no automatic progress tracking), Table 4 (Reading history & preferences, ILF; Reader loan records, EIF) · W1 rows FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08 |
+| Inputs (L3-L5) | Context Diagram (Reader flows "Reading history & preferences", "Reading history"; Library Internal System flow "Borrow/return records") · Use Case Diagram (UC-07, includes Sign in UC-11) · Sequence: [SD-UC-07](../use-case/sd-uc-07.md) · W0 Table 1 (login required), Table 3 (no automatic progress tracking), Table 4 (Reading history & preferences, ILF; Reader loan records, EIF) · W1 rows FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08, FR-04-10 |
 | Trigger | (a) The reader opens their reading history and preferences. (b) Time event: the daily loan records sync has finished (FR-04-10). (c) Accept event: a signed-in reader opened an online book from the filter results (AD-UC-03). |
 | Preconditions | (a) The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). (b) Loan records of library card accounts are synced daily (FR-04-10). |
 | Success end state | (a) The reader has seen their reading history with reading status; every update that passed the check is saved and shown; the reader chooses Finish. (b) Every new borrow record has put its book into that reader's history. (c) The opened online book is in that reader's history. |
 | Failure end state | An update fails the check: it is rejected, the saved data stays unchanged and an error message is shown (FR-03-22). Or the reader chose not to sign in. |
-| FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08; FR-04-01 through the call to UC-11 |
+| FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08; FR-04-01 through the call to UC-11; FR-04-10 as the trigger of the time event `t1` (the sync itself is drawn in AD-UC-15) |
 | Business rules applied | Reading status is Reading or Finished; progress is between 0 and 100 percent (FR-03-04). A failed update keeps the saved data (FR-03-22). Progress is entered by hand in release 1 (W0 Table 3). History entries are added automatically for borrowed books of library card accounts (FR-03-03) and for online books opened by signed-in readers (FR-03-02). The loan records are read, never written (W0 Table 4). |
 | Version / status | v1.4 · Draft |
 | Author | Owner D (F-03) |
@@ -216,4 +216,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-07).
 | v1.3: entry from «Sở thích» on S-F03-07 added to section 5; diagram unchanged | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.4: decision `dH` and action `s14` (empty history, MSG-13, D24); guards on both `dH` flows; `s14` joins `m1` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run, findings resolved or logged | Not yet run by the team | | |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: the header FR list now names FR-04-10, the trigger of `t1` | AI assistant | 06/12/2026 |
