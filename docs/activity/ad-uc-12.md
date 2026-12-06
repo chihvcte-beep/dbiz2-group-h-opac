@@ -164,7 +164,7 @@ Reading notes:
 | d5 [Yes] | 1 of 3 saved books has no room code | the reader opens the list | that book shows "shelf location unavailable, ask library staff"; the other 2 show their shelf codes |
 | d8 [Yes] | "Quản trị học" was withdrawn by the library and is missing from last night's sync | the reader opens the list | it shows its title, «Sách này không còn trong danh mục của thư viện.» and only «Bỏ khỏi danh sách»; the other books are unchanged (D78) |
 | d6 [Yes] | the list holds 3 books | the reader selects Remove on one | the book is deleted and the list reloads with 2 books |
-| d6 [No] | the list is shown | the reader leaves the list without removing a book | the activity ends |
+| d6 [No: leave the list] | the list is shown | the reader leaves the list without removing a book | the activity ends |
 
 ## 4. Object states used
 
@@ -212,3 +212,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-12).
 | v1.5: decision `d8`, action `s10`, merge `m4` added (D78); `d8` has guards on both flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d5` now looks only at books still in the catalogue (FR-03-26); `s9` no longer names the Toast component; `r2` / `r4` ("Select Save / Remove") named buttons: fixed per D117 in v1.6, reworded with business verbs, with the screen list and SD-UC-12 | AI assistant | 06/12/2026 |
 | v1.6 (D117): `r2`, `r4` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |
+| Every guard has a §3 row with the same guard text (`d6 [No: leave the list]`) | Pass (checked by script) | AI assistant | 06/12/2026 |

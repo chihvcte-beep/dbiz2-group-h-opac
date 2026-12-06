@@ -12,6 +12,7 @@
 | Status | Draft |
 | Frame width | 1280px (Staff, export 1x) |
 | Wireframe source | [s-f04-01.html](../src/s-f04-01.html) |
+| Wireframe notes | [s-f04-01-notes.md](../notes/s-f04-01-notes.md) (same element numbers as section 3) |
 | Wireframe author | Ha |
 | Screen spec author | Linh |
 | UI conventions | v0.16 |

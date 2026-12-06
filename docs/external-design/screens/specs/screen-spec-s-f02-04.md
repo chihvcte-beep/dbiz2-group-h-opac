@@ -11,6 +11,7 @@
 | Mockup image | [s-f02-04.png](../img/s-f02-04/s-f02-04.png) |
 | Frame width | 1280px (exported 1x = 1280px) |
 | Wireframe source | [s-f02-04.html](../src/s-f02-04.html) |
+| Wireframe notes | [s-f02-04-notes.md](../notes/s-f02-04-notes.md), [m-f02-04-01-notes.md](../notes/m-f02-04-01-notes.md) (same element numbers as section 3) |
 | Author | Hoa |
 | Status | Draft |
 
@@ -41,11 +42,15 @@ Each image is exported from the HTML source: state `<state>` of [s-f02-04.html](
 | Success (review removed) | [s-f02-04-success.png](../img/s-f02-04/s-f02-04-success.png) · [s-f02-04-success-numbered.png](../img/s-f02-04/s-f02-04-success-numbered.png) |
 | Success-2 (report dismissed) | [s-f02-04-success-2.png](../img/s-f02-04/s-f02-04-success-2.png) · [s-f02-04-success-2-numbered.png](../img/s-f02-04/s-f02-04-success-2-numbered.png) |
 
+Overview sheet of all states (reference only, not the main image): [s-f02-04-states.png](../img/s-f02-04/s-f02-04-states.png).
+
 ### Modal M-F02-04-01 Remove this review?
 
 ![M-F02-04-01](../img/m-f02-04-01/m-f02-04-01.png)
 
 Numbered reference image: [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04-01-numbered.png) (element numbers `#1`–`#3` match Section 3.1). Rendered over `S-F02-04` (header with «Đăng xuất» still visible behind the overlay) dimmed by `colour/overlay`; 540px wide (staff, D97), centred horizontally, 32px below the top edge of the screen (D104).
+
+Overview sheet of the modal states (reference only): [m-f02-04-01-states.png](../img/m-f02-04-01/m-f02-04-01-states.png).
 
 
 ## 3. Element inventory

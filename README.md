@@ -42,6 +42,7 @@ README.md                    this file
 AGENTS.md                    rules for AI agents
 CLAUDE.md                    one line, @AGENTS.md, so Claude Code loads the rules
 .claude/settings.json        blocks AI reads of W2, W5, W6 and docs/archive/
+.github/CODEOWNERS           only the repository owner approves pull requests
 docs/
   project/                   Lessons 1-2   project-brief.md, decision-index.md, ai-log.md
   context/                   Lesson 3      cvca.md, context-diagram.md

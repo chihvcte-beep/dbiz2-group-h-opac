@@ -11,6 +11,7 @@
 | Mockup image | [s-f02-02.png](../img/s-f02-02/s-f02-02.png) |
 | Frame width | 360px (exported 3x = 1080px) |
 | Wireframe source | [s-f02-02.html](../src/s-f02-02.html) |
+| Wireframe notes | [s-f02-02-notes.md](../notes/s-f02-02-notes.md) (same element numbers as section 3) |
 | Author | Hoa |
 | Status | Draft |
 
@@ -45,6 +46,8 @@ Each image is exported from the HTML source: state `<state>` of [s-f02-02.html](
 | Error-3, field validation (`error-3`) | [s-f02-02-error-3.png](../img/s-f02-02/s-f02-02-error-3.png) · [s-f02-02-error-3-numbered.png](../img/s-f02-02/s-f02-02-error-3-numbered.png) |
 | Error-5, review removed by the library (`error-5`, MSG-19) | [s-f02-02-error-5.png](../img/s-f02-02/s-f02-02-error-5.png) · [s-f02-02-error-5-numbered.png](../img/s-f02-02/s-f02-02-error-5-numbered.png) |
 | Success (`success`) | [s-f02-02-success.png](../img/s-f02-02/s-f02-02-success.png) · [s-f02-02-success-numbered.png](../img/s-f02-02/s-f02-02-success-numbered.png) |
+
+Overview sheet of all states (reference only, not the main image): [s-f02-02-states.png](../img/s-f02-02/s-f02-02-states.png).
 
 The delete confirmation is the shared modal `M-F02-01-01`, drawn over `S-F02-01` ([m-f02-01-01.png](../img/m-f02-01-01/m-f02-01-01.png), see [screen-spec-s-f02-01.md](screen-spec-s-f02-01.md) §3.1); it is not drawn again here.
 

@@ -11,6 +11,7 @@
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Activity diagrams | `AD-UC-08` |
 | Wireframe source | [s-f03-06.html](../src/s-f03-06.html) (updated 06/12/2026: Hint text, red field border with the Inline error) |
+| Wireframe notes | [s-f03-06-notes.md](../notes/s-f03-06-notes.md) (same element numbers as section 3) |
 | Mockup image | [s-f03-06.png](../img/s-f03-06/s-f03-06.png) |
 | Author | Trieu |
 | Status | Draft |

@@ -12,6 +12,7 @@
 | Status | Draft |
 | Frame width | 360px (export at 3x = 1080px) |
 | Wireframe source | [s-f03-03.html](../src/s-f03-03.html) (updated 04/12/2026; 06/12/2026: numbers in reading order, Load more button, states `warning` and `not-in-catalogue`) |
+| Wireframe notes | [s-f03-03-notes.md](../notes/s-f03-03-notes.md) (same element numbers as section 3) |
 | Wireframe author | Nhi |
 | Screen spec author | Nhi |
 | UI conventions | v0.16 |

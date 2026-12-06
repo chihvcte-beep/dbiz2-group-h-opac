@@ -335,7 +335,7 @@ Filled in during Lesson 8, from the Screen List.
 | See the books left out because they have no QR code (s3) | S-F02-03 (warning state) |
 | Receive the printable QR label sheet (a4), Print the QR code labels (a5) | S-F02-03 (modal M-F02-03-01 "QR label sheet preview"; its «In» Primary button opens the browser print dialog, D17) |
 | Did the labels print correctly? (d9), Confirm that the sheet was printed (a8), Close the label sheet without confirming the print (a9) | M-F02-03-01 («Đã in xong» Secondary button, D17; «Đóng» Secondary button → back to S-F02-03 with the ticks kept, D18) |
-| Which books? (d13), Ask to see the books whose label is already printed (a11), Select the books to reprint (a12), Ask to reprint labels for the selected books (a13) | S-F02-03 (Segmented control #15 «Đã in nhãn», Checkbox, Pagination, «In lại nhãn») |
+| Which books? (d13), Ask to see the books whose label is already printed (a11), Select the books to reprint (a12), Ask to reprint labels for the selected books (a13) | S-F02-03 (Segmented control #4 «Đã in nhãn», Checkbox, Pagination, «In lại nhãn») |
 | See that no book has a printed label yet (s18) | S-F02-03 (Empty state of «Đã in nhãn») |
 | Print the reprinted labels (a14), Did they print correctly? (d16), Confirm (a15), Close (a16) | M-F02-03-01 (reprint variant) |
 | Sign out? (d8), Ask to end the staff session (a7), staff sign-in shown (s14) | «Đăng xuất» in the header of S-F04-01, S-F02-03 or S-F02-04 → S-F00-03 |
@@ -367,3 +367,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-10).
 | v1.9 (D84, D101): `d0` third guard [Internal system does not answer] → `s22` → `stop6`; note on «Chọn cả trang» for `a1` / `a12` | Pass (checked by reading) | AI assistant | 2026-12-03 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a2`, `a7`, `a11`, `a13` named buttons ("Choose Print labels"). Fixed per D117 in v1.10: reworded with business verbs, screen labels only inside «», and the screen list and SD-UC-10 changed with them; also fixed: the header input list now names FR-04-23, cited by `s0` and `s22` | AI assistant | 06/12/2026 |
 | v1.10 (D117): `a2`, `a7`, `a9`, `a11`, `a13`, `a16` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |
+| §5 element numbers match the S-F02-03 spec: the label-status Segmented control is #4 (was written #15) | Pass (checked against the rendered numbered states) | AI assistant | 06/12/2026 |

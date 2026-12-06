@@ -12,6 +12,7 @@
 | Status | Draft |
 | Frame width | 360px (exported at 3x = 1080px) |
 | Wireframe source | [s-f03-01.html](../src/s-f03-01.html) (rebuilt 23/11/2026; updated 06/12/2026; the images are exported from it) |
+| Wireframe notes | [s-f03-01-notes.md](../notes/s-f03-01-notes.md) (same element numbers as section 3) |
 | Wireframe author | Nhi |
 | Screen spec author | Linh |
 | UI conventions | v0.16 |

@@ -11,6 +11,7 @@
 | Mockup image | [s-f02-01.png](../img/s-f02-01/s-f02-01.png) |
 | Frame width | 360px (exported 3x = 1080px) |
 | Wireframe source | [s-f02-01.html](../src/s-f02-01.html) |
+| Wireframe notes | [s-f02-01-notes.md](../notes/s-f02-01-notes.md), [m-f02-01-01-notes.md](../notes/m-f02-01-01-notes.md), [m-f02-01-02-notes.md](../notes/m-f02-01-02-notes.md) (same element numbers as section 3) |
 | Author | Hoa |
 | Status | Draft |
 
@@ -48,17 +49,23 @@ Each image is exported from the HTML source: state `<state>` of [s-f02-01.html](
 | Error-5, review removed by the library (`error-5`, MSG-19) | [s-f02-01-error-5.png](../img/s-f02-01/s-f02-01-error-5.png) · [s-f02-01-error-5-numbered.png](../img/s-f02-01/s-f02-01-error-5-numbered.png) |
 | Success (`success`) | [s-f02-01-success.png](../img/s-f02-01/s-f02-01-success.png) · [s-f02-01-success-numbered.png](../img/s-f02-01/s-f02-01-success-numbered.png) |
 
+Overview sheet of all states (reference only, not the main image): [s-f02-01-states.png](../img/s-f02-01/s-f02-01-states.png).
+
 ### Modal M-F02-01-01 Delete your review?
 
 ![M-F02-01-01](../img/m-f02-01-01/m-f02-01-01.png)
 
 Numbered reference image: [m-f02-01-01-numbered.png](../img/m-f02-01-01/m-f02-01-01-numbered.png) (state `m-f02-01-01` of [s-f02-01.html](../src/s-f02-01.html)). Rendered over `S-F02-01` (and reused over `S-F02-02`) dimmed by `colour/overlay`, centred horizontally and 32px below the top edge of the screen (D104).
 
+Overview sheet of the modal states (reference only): [m-f02-01-01-states.png](../img/m-f02-01-01/m-f02-01-01-states.png).
+
 ### Modal M-F02-01-02 Report this review?
 
 ![M-F02-01-02](../img/m-f02-01-02/m-f02-01-02.png)
 
 Numbered reference image: [m-f02-01-02-numbered.png](../img/m-f02-01-02/m-f02-01-02-numbered.png) (state `m-f02-01-02` of [s-f02-01.html](../src/s-f02-01.html)). Rendered over `S-F02-01` dimmed by `colour/overlay`, centred horizontally and 32px below the top edge of the screen (D104).
+
+Overview sheet of the modal states (reference only): [m-f02-01-02-states.png](../img/m-f02-01-02/m-f02-01-02-states.png).
 
 ## 3. Element inventory
 

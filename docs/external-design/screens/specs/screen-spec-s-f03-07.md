@@ -11,6 +11,7 @@
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Activity diagrams | `AD-UC-09` |
 | Wireframe source | [s-f03-07.html](../src/s-f03-07.html) (updated 06/12/2026: Hint text class for #4) |
+| Wireframe notes | [s-f03-07-notes.md](../notes/s-f03-07-notes.md) (same element numbers as section 3) |
 | Mockup image | [s-f03-07.png](../img/s-f03-07/s-f03-07.png) |
 | Author | Trieu |
 | Status | Draft |
