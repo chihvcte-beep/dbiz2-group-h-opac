@@ -14,7 +14,7 @@
 | Failure end state | No book matches: the reader is told no books were found and may choose another format. |
 | FRs covered | FR-03-12, FR-03-23, FR-03-13, FR-03-02; FR-01-01 through the call to UC-01 |
 | Business rules applied | Three choices only: Online, Physical or Both (FR-03-12). An empty result invites another choice instead of ending the search (FR-03-23). Every online-book read is logged without any reader identity (FR-03-13). Only a signed-in library card reader gets a history entry (FR-03-02). The book itself opens on the current OPAC; this platform builds no viewer or download (W0 Table 3). Results are shown 20 per page; choosing another access format returns to page 1 (FR-03-12; D9, D14, D33). |
-| Version / status | v1.4 · Draft |
+| Version / status | v1.5 · Draft |
 | Author | Owner D (F-03) |
 
 ## 1. Diagram
@@ -36,7 +36,7 @@ config:
 swimlane-beta TB
   subgraph RDR["Reader"]
     start@{ shape: sm-circ }
-    r1("Open the access-format filter (FR-03-12)")
+    r1("Ask to filter books by access format (FR-03-12)")
     m1{" "}
     r2("Choose an access format:<br/>Online, Physical or Both (FR-03-12)")
     d2{"What does the reader do next?"}
@@ -94,7 +94,7 @@ Reading notes:
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
-| r1 | Action (Reader) | Open the access-format filter | FR-03-12 |
+| r1 | Action (Reader) | Ask to filter books by access format | FR-03-12 |
 | r2 | Action (Reader) | Choose an access format: Online, Physical or Both | FR-03-12 |
 | s1 | Action | Retrieve the books in the selected access format | FR-03-12 |
 | d1 | Decision | Are there matching books? | FR-03-23 |
@@ -137,7 +137,7 @@ Filled in during Lesson 8, from the Screen List.
 
 | Reader action | Screen ID |
 |---|---|
-| Open the access-format filter (r1) | S-F03-01 (from a link on the existing OPAC search results) |
+| Ask to filter books by access format (r1) | S-F03-01 (from a link on the existing OPAC search results) |
 | Choose an access format: Online, Physical or Both (r2), What does the reader do next? (d2) | S-F03-01 |
 | Open another page of the results (r4), see that page (s6) | S-F03-01 (Pagination) |
 | See that no books were found (s3) | S-F03-01 (empty state) |
@@ -163,3 +163,4 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-03).
 | v1.4: paging `r4`, `s6` through merge `m2`, each new action cites one FR | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
 | Renders after v1.4 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: §4 state of the reading history entry now uses the state word Reading | AI assistant | 06/12/2026 |
+| v1.5 (D117 scan): `r1` no longer names the filter component; node ID and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |

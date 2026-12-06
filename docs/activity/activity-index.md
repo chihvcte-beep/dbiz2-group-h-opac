@@ -61,6 +61,22 @@ Object state lists collected from all diagrams (copy into the data model in DBIZ
 | QR code | Generated, Label printed |
 | Chatbot message | Saved |
 
+## Drawing rules
+
+Rules for the text of every activity diagram (D117, chosen by Chi on 06/12/2026; see
+[decision-index.md](../project/decision-index.md)):
+
+1. Action and decision text uses business verbs: what the actor or the system does or asks for, for example
+   "Ask to print labels for the selected books", "Ask to end the staff session", "Ask to report a review". It never
+   describes a click on a control ("Choose Print labels", "Select Save", "Choose Sign out").
+2. An on-screen label may appear only inside «», in Vietnamese exactly as on the screen, for example
+   "Confirm that the sheet was printed («Đã in xong»)".
+3. Screen IDs (S-…, M-…) and component names (button, Toast, filter, link, card, modal, preview …) never appear in
+   node text or in guards. Section 5 "Screens touched" of each activity diagram is the only place that maps nodes to
+   screens and components.
+4. A reworded node keeps its node ID. The screen list ([screen-list.md](../external-design/screen-list.md)) and the
+   sequence diagrams that quote the node change in the same commit.
+
 ## Exit ticket (one per team)
 
 **Draft by Claude, to be confirmed by Chi** (06/12/2026). The decisions cited are in

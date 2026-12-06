@@ -12,7 +12,7 @@
 | FRs covered | FR-03-02, FR-03-12, FR-03-13, FR-03-23 |
 | Activity diagram | [AD-UC-03](../activity/ad-uc-03.md) |
 | Redrawn from | `User Interface Flow-2026-10-12-032159.png` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.2 · Draft |
 
 ## 1. Diagram
 
@@ -33,7 +33,7 @@ sequenceDiagram
   participant BDB as Book database<br/>(catalogue, synced daily - FR-04-09)
   participant RDB as Reader database<br/>(online read log, reading history)
   Note over R,RDB: No sign-in required
-  R->>W: Open the access-format filter (FR-03-12)
+  R->>W: Ask to filter books by access format (FR-03-12)
   W-->>R: Show the filter with no format selected, no results yet (FR-03-12)
   R->>W: Choose Online, Physical or Both (FR-03-12)
   W->>B: Query books by access format (FR-03-12)
@@ -75,3 +75,4 @@ sequenceDiagram
 - Added the no-result case (FR-03-23) and opening an online book (FR-03-13, FR-03-02), as in AD-UC-03.
 - The filter opens with no format selected (D19).
 - v2.1 (23/11/2026): added paging, 20 books per page, and the return to page 1 when the format changes (FR-03-12; D9, D14, D33).
+- v2.2 (06/12/2026): the first message uses the business wording of AD-UC-03 v1.5 `r1` (D117).

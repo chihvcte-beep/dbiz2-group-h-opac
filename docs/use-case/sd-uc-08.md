@@ -12,7 +12,7 @@
 | FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20 |
 | Activity diagram | [AD-UC-08](../activity/ad-uc-08.md) |
 | Redrawn from | `AI Service Chatbot-2026-10-12-032513.png` |
-| Version / status | v2.3 · Draft |
+| Version / status | v2.4 · Draft |
 
 ## 1. Diagram
 
@@ -54,7 +54,7 @@ sequenceDiagram
       B->>RDB: Save the reply in the conversation history (FR-03-10)
       alt Matching books found
         B-->>W: Return the reply with book results (FR-03-09)
-        W-->>R: Display the reply with book result cards (FR-03-09)
+        W-->>R: Display the reply with the matching books (FR-03-09)
       else No matching books
         B-->>W: Return the no-results reply (FR-03-16)
         W-->>R: Display no results and suggest other terms or subjects (FR-03-16)
@@ -62,7 +62,7 @@ sequenceDiagram
     else AI Service unresponsive, timed out or in error
       AI--xB: No reply, or an error (FR-03-17)
       B-->>W: Return that AI search is unavailable (FR-03-17)
-      W-->>R: Display AI search unavailable and advise the format filter (FR-03-17)
+      W-->>R: Display AI search unavailable and advise filtering books by access format (FR-03-17)
       Note over B,RDB: The reader message stays saved. No reply is saved.
     end
   end
@@ -78,3 +78,4 @@ sequenceDiagram
 - v2.3 (06/12/2026): a message that cannot reach the Backend keeps the typed question and shows MSG-20 with
   «Thử lại» (FR-04-20), as `dN` / `s8` in AD-UC-08 v1.5 (D74, D92). FR-04-20 is drawn here, not only stated in the
   drawing rules, because the activity diagram gives it its own branch.
+- v2.4 (06/12/2026): two reply messages use the business wording of AD-UC-08 v1.6 `s4`, `s6` (D117).

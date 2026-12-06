@@ -14,7 +14,7 @@
 | Failure end state | The book is already saved (FR-03-24), or the list is empty (FR-03-25), or the reader chose not to sign in. |
 | FRs covered | FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-03-26, FR-01-07, FR-04-08; FR-04-01 through the call to UC-11 |
 | Business rules applied | Only physical books can be saved (UC-12 name, FR-03-06). A book appears in the list only once (FR-03-24). A missing or inconsistent shelf location is shown as unavailable, with the same rule as UC-01 (FR-01-07). A saved book that is no longer in the catalogue stays in the list with its title, MSG-18 and only «Bỏ khỏi danh sách» (FR-03-26, D78). A save or an open-list request made before sign-in is kept and continues by itself after sign-in (D1). |
-| Version / status | v1.5 · Draft |
+| Version / status | v1.6 · Draft |
 | Author | Owner D (F-03) |
 
 ## 1. Diagram
@@ -40,10 +40,10 @@ swimlane-beta TB
     c1[["Sign in (UC-11) (FR-04-01)"]]
     stopC@{ shape: fr-circ }
     d2{"Which action?"}
-    r2("Select Save on a physical book (FR-03-06)")
+    r2("Ask to save a physical book<br/>to the saved books list (FR-03-06)")
     r3("Open the saved books list (FR-03-07)")
     d6{"Remove a saved book?"}
-    r4("Select Remove on a saved book (FR-03-08)")
+    r4("Ask to remove a book<br/>from the saved books list (FR-03-08)")
     stop1@{ shape: fr-circ }
     stop2@{ shape: fr-circ }
   end
@@ -132,7 +132,7 @@ Reading notes:
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F01-01 / S-F03-03, the action is not done and is not asked again (D64) | FR-04-01 |
 | d2 | Decision (Reader) | Which action? | FR-03-06, FR-03-07 |
 | d7 | Decision | Which action was requested? | FR-03-06, FR-03-07 |
-| r2 | Action (Reader) | Select Save on a physical book | FR-03-06 |
+| r2 | Action (Reader) | Ask to save a physical book to the saved books list | FR-03-06 |
 | d3 | Decision | Is the book already in the saved list? | FR-03-24 |
 | s2 | Action | Display that the book is already saved | FR-03-24 |
 | s3 | Action | Add the book to the reader's saved books list | FR-03-06 |
@@ -147,7 +147,7 @@ Reading notes:
 | s10 | Action | Show those books with MSG-18 and only «Bỏ khỏi danh sách» | FR-03-26 |
 | s7 | Action | Display the saved books with the shelf location of each book | FR-03-07 |
 | d6 | Decision (Reader) | Remove a saved book? | FR-03-08 |
-| r4 | Action (Reader) | Select Remove on a saved book | FR-03-08 |
+| r4 | Action (Reader) | Ask to remove a book from the saved books list | FR-03-08 |
 | s8 | Action | Delete the book from the reader's saved books list | FR-03-08 |
 
 ## 3. Branches and acceptance tests
@@ -182,9 +182,9 @@ Filled in during Lesson 8, from the Screen List.
 | Which action? (d2) | S-F01-01 ("Save to my list") or the "Saved books" link in the existing OPAC personal area → S-F03-03 |
 | Sign in now? (d1) | S-F01-01 / S-F03-03 (modal M-F00-01 "Sign in to continue?") |
 | Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F01-01 / S-F03-03; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
-| Select Save on a physical book (r2) | S-F01-01 |
+| Ask to save a physical book to the saved books list (r2) | S-F01-01 |
 | See the save Toast (s9), or that the book is already saved (s2) | S-F01-01 (success state / already-saved state) |
-| Open the saved books list (r3), Remove a saved book? (d6), Select Remove on a saved book (r4) | S-F03-03 |
+| Open the saved books list (r3), Remove a saved book? (d6), Ask to remove a book from the saved books list (r4) | S-F03-03 («Bỏ khỏi danh sách») |
 | See the saved books with their shelf locations (s7), "shelf location unavailable" for some books (s6) | S-F03-03 |
 | See a saved book that is no longer in the catalogue (s10) | S-F03-03 (state "No longer in the catalogue", MSG-18) |
 | See that no books have been saved yet (s5) | S-F03-03 (empty state) |
@@ -210,4 +210,5 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-12).
 | Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
 | v1.3: `r1` removed (L8-21); `start` goes to `m1` | Pass (checked by script) | AI assistant | 2026-11-23 |
 | v1.5: decision `d8`, action `s10`, merge `m4` added (D78); `d8` has guards on both flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 2 findings fixed, 1 logged: `d5` now looks only at books still in the catalogue (FR-03-26); `s9` no longer names the Toast component; `r2` / `r4` ("Select Save / Remove") kept, to stay in step with the screen list and SD-UC-12 | AI assistant | 06/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d5` now looks only at books still in the catalogue (FR-03-26); `s9` no longer names the Toast component; `r2` / `r4` ("Select Save / Remove") named buttons: fixed per D117 in v1.6, reworded with business verbs, with the screen list and SD-UC-12 | AI assistant | 06/12/2026 |
+| v1.6 (D117): `r2`, `r4` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |

@@ -1,6 +1,6 @@
 # Screen List: Group H Library Core System
 
-Group H Library Core System is an add-on to the library's existing OPAC, used by the Reader and by On-site Staff. Existing OPAC pages (catalogue and search results, Book Detail, main menu, personal area, online book page) are entry points and exits, not screens of this product; the product only adds new links to them. Version v1.2 · 06/12/2026 (v1.1 23/11/2026, v1.0 08/11/2026).
+Group H Library Core System is an add-on to the library's existing OPAC, used by the Reader and by On-site Staff. Existing OPAC pages (catalogue and search results, Book Detail, main menu, personal area, online book page) are entry points and exits, not screens of this product; the product only adds new links to them. Version v1.3 · 06/12/2026 (v1.2 06/12/2026, v1.1 23/11/2026, v1.0 08/11/2026).
 
 Screen ID pattern: `S-<feature>-<nn>`, for example `S-F01-02` is the second screen of feature F-01.
 Screens shared by every feature (sign in) use `S-F00-<nn>`.
@@ -141,7 +141,7 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-02 | d4 | What does the reader do next? | S-F01-02 |
 | AD-UC-02 | r2 | Request to view another floor | S-F01-02 |
 | AD-UC-02 | r3 | Select a reading room on the map | S-F01-02 |
-| AD-UC-03 | r1 | Open the access-format filter | S-F03-01 (from the OPAC catalogue / search results link) |
+| AD-UC-03 | r1 | Ask to filter books by access format | S-F03-01 (from the OPAC catalogue / search results link) |
 | AD-UC-03 | r2 | Choose an access format: Online, Physical or Both | S-F03-01 |
 | AD-UC-03 | d2 | What does the reader do next? | S-F03-01 |
 | AD-UC-03 | r4 | Open another page of the results | S-F03-01 (Pagination) |
@@ -188,7 +188,7 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-08 | d4 | What does the reader do next? | S-F03-06 |
 | AD-UC-08 | c2 | View book shelf location (UC-01) | S-F03-06 → existing OPAC Book Detail → S-F01-01 |
 | AD-UC-08 | c3 | Filter books by access format (UC-03) | S-F03-06 → S-F03-01 |
-| AD-UC-08 | r2 | Open an online book from a result card on the OPAC | S-F03-06 → existing OPAC Book Detail (exit) |
+| AD-UC-08 | r2 | Open an online book from the reply on the OPAC | S-F03-06 → existing OPAC Book Detail (exit) |
 | AD-UC-09 | r1 | Open the recommendations section | S-F03-07 (from the OPAC main menu link) |
 | AD-UC-09 | d1 | Sign in now? | M-F00-01 |
 | AD-UC-09 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F03-07 |
@@ -204,24 +204,24 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-10 | a1 | Select physical books in the list | S-F02-03 (opened from S-F04-01) |
 | AD-UC-10 | d7 | Select books on another page? | S-F02-03 (Pagination) |
 | AD-UC-10 | a6 | Open another page of the list | S-F02-03 (Pagination) |
-| AD-UC-10 | a2 | Choose Print labels | S-F02-03 |
+| AD-UC-10 | a2 | Ask to print labels for the selected books («In nhãn») | S-F02-03 |
 | AD-UC-10 | a4 | Receive the printable QR label sheet | M-F02-03-01 |
 | AD-UC-10 | a5 | Print the QR code labels | M-F02-03-01 (Print button; browser print dialog) |
 | AD-UC-10 | d9 | Did the labels print correctly? | M-F02-03-01 |
 | AD-UC-10 | a8 | Confirm that the sheet was printed | M-F02-03-01 ("Đã in xong" button) |
-| AD-UC-10 | a9 | Close the preview without confirming | M-F02-03-01 ("Đóng" button) → S-F02-03 |
+| AD-UC-10 | a9 | Close the label sheet without confirming the print («Đóng») | M-F02-03-01 ("Đóng" button) → S-F02-03 |
 | AD-UC-10 | d11 | Print another sheet? | S-F02-03 |
 | AD-UC-10 | d12 | Select other books? | S-F02-03 (warning state) |
 | AD-UC-10 | d13 | Which books does the staff member want? | S-F02-03 (Segmented control «Chưa in nhãn» / «Đã in nhãn») |
-| AD-UC-10 | a11 | Choose the «Đã in nhãn» filter | S-F02-03 |
+| AD-UC-10 | a11 | Ask to see the books whose label is already printed («Đã in nhãn») | S-F02-03 |
 | AD-UC-10 | a12 | Select the books to reprint, on any page of the list | S-F02-03 |
-| AD-UC-10 | a13 | Choose Reprint labels («In lại nhãn») | S-F02-03 |
+| AD-UC-10 | a13 | Ask to reprint labels for the selected books («In lại nhãn») | S-F02-03 |
 | AD-UC-10 | a14 | Print the reprinted labels | M-F02-03-01 (Print button; browser print dialog) |
 | AD-UC-10 | d16 | Did the reprinted labels print correctly? | M-F02-03-01 |
 | AD-UC-10 | a15 | Confirm that the sheet was printed | M-F02-03-01 ("Đã in xong" button) |
-| AD-UC-10 | a16 | Close the preview without confirming | M-F02-03-01 ("Đóng" button) → S-F02-03 |
+| AD-UC-10 | a16 | Close the label sheet without confirming the print («Đóng») | M-F02-03-01 ("Đóng" button) → S-F02-03 |
 | AD-UC-10 | d8 | Sign out? | S-F04-01, S-F02-03, S-F02-04 (header "Đăng xuất") |
-| AD-UC-10 | a7 | Choose Sign out | S-F04-01, S-F02-03, S-F02-04 → S-F00-03 |
+| AD-UC-10 | a7 | Ask to end the staff session («Đăng xuất») | S-F04-01, S-F02-03, S-F02-04 → S-F00-03 |
 | AD-UC-11 | r1 | Submit the library card number | S-F00-01 |
 | AD-UC-11 | d7 | Try another card number? | S-F00-01 (error state MSG-17: type another number, or «Huỷ»; D69) |
 | AD-UC-11 | d6 | Enter the code or request a new OTP? | S-F00-02 |
@@ -231,23 +231,23 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-12 | d1 | Sign in now? | M-F00-01 |
 | AD-UC-12 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F01-01 / S-F03-03 |
 | AD-UC-12 | d2 | Which action? | S-F01-01 (Save) / S-F03-03 (view list); the list is first reached by the "Saved books" link on the OPAC personal area |
-| AD-UC-12 | r2 | Select Save on a physical book | S-F01-01 |
+| AD-UC-12 | r2 | Ask to save a physical book to the saved books list | S-F01-01 |
 | AD-UC-12 | r3 | Open the saved books list | S-F03-03 |
 | AD-UC-12 | d6 | Remove a saved book? | S-F03-03 |
-| AD-UC-12 | r4 | Select Remove on a saved book | S-F03-03 |
+| AD-UC-12 | r4 | Ask to remove a book from the saved books list | S-F03-03 |
 | AD-UC-13 | a0 | Open the staff page | S-F04-01 (signed in) or S-F00-03 (no staff session) |
 | AD-UC-13 | a2 | Sign in with the internal library account | S-F00-03 → S-F04-01 |
 | AD-UC-13 | d1 | Try again? | S-F00-03 (error state) |
 | AD-UC-13 | a1 | Open the reported reviews | S-F04-01 → S-F02-04 |
 | AD-UC-13 | a3 | Select a reported review | S-F02-04 |
 | AD-UC-13 | d3 | Does the review violate the rules? | S-F02-04 |
-| AD-UC-13 | a4 | Choose Remove on the review | S-F02-04 |
+| AD-UC-13 | a4 | Ask to remove the review | S-F02-04 |
 | AD-UC-13 | d4 | Confirm the removal? | M-F02-04-01 |
 | AD-UC-13 | a5 | Dismiss the report | S-F02-04 |
 | AD-UC-13 | d5 | Handle another reported review? | S-F02-04 |
 | AD-UC-13 | d7 | Sign out? | S-F02-04, S-F04-01 (header "Đăng xuất") |
-| AD-UC-13 | a6 | Choose Sign out | S-F02-04, S-F04-01 → S-F00-03 |
-| AD-UC-14 | r1 | Select Report on a review | S-F02-01 |
+| AD-UC-13 | a6 | Ask to end the staff session («Đăng xuất») | S-F02-04, S-F04-01 → S-F00-03 |
+| AD-UC-14 | r1 | Ask to report a review | S-F02-01 |
 | AD-UC-14 | d1 | Sign in now? | M-F00-01 |
 | AD-UC-14 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F02-01 |
 | AD-UC-14 | r2 | Submit the report for the selected review | M-F02-01-02 |
@@ -275,3 +275,4 @@ Total: 120 actor-lane nodes in 14 activity diagrams (recounted by script on 2026
 | v1.0 | 08/11/2026 | First version. |
 | v1.1 | 23/11/2026 | Version of 23/11/2026. Content of 03/12/2026 (D77–D89) was added later without a version change. |
 | v1.2 | 06/12/2026 | AD-UC-11 d7 mapped to S-F00-01, AD-UC-05 c5 to S-F02-01 and AD-UC-06 c4 to S-F02-02 (D88) (120 of 120 nodes); state names of S-F01-01, S-F01-02 and S-F03-03 follow their specs (Warning states, D95; "already saved"; "Not in catalogue"); column "Use cases / FRs served" made equal to the FR table of every screen spec, with FR-04-08 and FR-04-20 marked "shared"; FR-02-22, FR-03-02, FR-03-04 listed as Could parts (D111); MSG-20 named next to MSG-04; stale reference to W1 workbook rows removed. |
+| v1.3 | 06/12/2026 | Node texts in "Activity diagram actions mapped to screens" follow the reworded activity diagrams (D117 drawing rule: business verbs, screen labels only inside «»): AD-UC-03 r1, AD-UC-08 r2, AD-UC-10 a2, a7, a9, a11, a13, a16, AD-UC-12 r2, r4, AD-UC-13 a4, a6, AD-UC-14 r1. Node IDs, screens and the count of 120 nodes unchanged. |

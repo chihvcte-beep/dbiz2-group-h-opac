@@ -12,7 +12,7 @@
 | FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22 |
 | Activity diagram | [AD-UC-11](../activity/ad-uc-11.md) |
 | Redrawn from | `Library Sign-In OTP Pipeline-2026-10-12-035036.pdf` |
-| Version / status | v2.4 · Draft |
+| Version / status | v2.5 · Draft |
 
 ## 1. Diagram
 
@@ -60,22 +60,22 @@ sequenceDiagram
     W-->>R: Show the OTP entry with the full email address (FR-04-04)
     R->>W: Enter the OTP code (FR-04-01)
     W->>B: Verify the card number and OTP (FR-04-04)
-    alt OTP correct, not expired, not used
+    alt OTP expired or already used (checked first; not counted as an incorrect attempt, D116)
+      B-->>W: Reject the sign-in (FR-04-01)
+      W-->>R: Show an error message (FR-04-01)
+    else OTP still active, code correct
       B->>B: Start a signed-in session (FR-04-01)
       B->>B: Write audit entry (actor, action, time) (FR-04-12)
       B-->>W: Return the signed-in session (FR-04-01)
       W-->>R: Show signed-in state and continue the pending action (FR-04-01)
-    else OTP incorrect, fewer than 5 attempts
+    else OTP still active, code incorrect, fewer than 5 attempts
       B-->>W: Return incorrect code and attempts left (FR-04-17)
       W-->>R: Display that the code is incorrect, the reader may enter it again (FR-04-17)
       W-->>R: Display the number of attempts left (FR-04-19)
-    else OTP incorrect, 5th attempt
+    else OTP still active, code incorrect, 5th attempt
       B->>B: Invalidate the OTP (FR-04-17)
       B-->>W: Reject the sign-in (FR-04-17)
       W-->>R: Show an error message (FR-04-17)
-    else OTP expired or already used
-      B-->>W: Reject the sign-in (FR-04-01)
-      W-->>R: Show an error message (FR-04-01)
     end
   end
   rect rgba(120, 160, 220, 0.12)
@@ -97,3 +97,6 @@ sequenceDiagram
 - v2.3 (03/12/2026): a card that is expired, locked or has no declared email is rejected before an OTP is made; every card rejection shows MSG-17 (FR-04-22; D79, D82; AD-UC-11 v1.6).
 - v2.4 (06/12/2026): after a card rejection the reader may enter another card number or leave with «Huỷ»; the
   card-number steps are drawn as a loop, as `d7` and the merge `m0` in AD-UC-11 v1.5 (D69).
+- v2.5 (06/12/2026): the Backend checks first whether the OTP is expired or already used, and that attempt is not
+  counted as an incorrect one; only an OTP that is still active is compared with the code. The `alt` now starts with
+  that branch, so its conditions no longer overlap (D116; `d3` in AD-UC-11 v1.7).

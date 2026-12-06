@@ -197,7 +197,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | loading | Entered code retained; disabled Primary Đang gửi…; no Skeleton. Applies to verification; resending also uses a busy send button, never a Skeleton. |
 | error | Wrong code with fewer than five failed attempts; sample shows three attempts left (FR-04-19). |
 | error-2 | Fifth wrong attempt: invalidate the code; disabled sign-in, Primary Gửi mã mới. |
-| error-3 | Expired after five minutes or already used; Primary Gửi mã mới. |
+| error-3 | Expired after five minutes or already used; Primary Gửi mã mới. Checked before the code itself: any code submitted for an expired or used OTP, wrong or right, shows this state and uses no incorrect-code attempt (D116). |
 | error-4 | Email delivery failed; no delivery/expiry hint is claimed; Primary Gửi mã mới (FR-04-16). |
 | error-5 | MSG-20 and Thử lại when the code could not be sent for checking (network or server error); the entered code and current challenge are retained (FR-04-20, D92). |
 | error-6 | Blank or malformed code submitted: Inline error; sign-in stays the enabled Primary. Local validation does not consume a server verification attempt. |
@@ -211,7 +211,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- |
 | 1 | S-F00-02 › Back | Return to card entry. | Return to the linked preceding screen. | S-F00-01 |
 | 2 | S-F00-02 › Email code | Enter the six-digit code received by email. | Accept numeric entry; do not verify before explicit submission. | stays |
-| 3 | S-F00-02 › Sign in | Submit the code (AD-UC-11 r2). Return on acceptance. On rejection stay and show the matching branch. | Validate exactly six digits locally first; blank or malformed input shows an Inline error without consuming an incorrect-code attempt. Then verify the submitted OTP. Correct, unexpired, unused code starts a reader session, writes actor/action/time to the audit log, returns to the origin and continues the pending action automatically (D1). Otherwise show the applicable error state. | S-F01-01 / S-F02-01 / S-F02-02 / S-F03-02 / S-F03-03 / S-F03-06 / S-F03-07 / Existing OPAC entry page (exit) |
+| 3 | S-F00-02 › Sign in | Submit the code (AD-UC-11 r2). Return on acceptance. On rejection stay and show the matching branch. | Validate exactly six digits locally first; blank or malformed input shows an Inline error without consuming an incorrect-code attempt. Then verify the submitted OTP: an expired or already used OTP is rejected first (error-3) and uses no incorrect-code attempt (D116); only an OTP that is still active is compared with the code. A correct code for an active OTP starts a reader session, writes actor/action/time to the audit log, returns to the origin and continues the pending action automatically (D1). Otherwise show the applicable error state. | S-F01-01 / S-F02-01 / S-F02-02 / S-F03-02 / S-F03-03 / S-F03-06 / S-F03-07 / Existing OPAC entry page (exit) |
 | 4 | S-F00-02 › Send a new code | Request a new email code (AD-UC-11 d5, r3). The old one is invalidated. | Invalidate the old code and generate/email a new six-digit, five-minute, single-use code. Confirm success or show delivery failure. | stays |
 | 5 | S-F00-02 › Cancel | Return to the sign-in origin (L8-01). | Return to the origin screen with the pending action kept waiting: nothing entered or shown on the origin is lost. The action is not carried out without a session; when the reader repeats it, M-F00-01 asks again (D1). | S-F01-01 / S-F02-01 / S-F02-02 / S-F03-02 / S-F03-03 / S-F03-06 / S-F03-07 / Existing OPAC entry page (exit) |
 | 6 | S-F00-02 › Try again | Retry after MSG-20. | Retry the failed request while retaining displayed data and entered values (FR-04-20). | stays |
@@ -220,7 +220,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | Rule ID | Rule | Source |
 | --- | --- | --- |
-| SR-001 | Verify a six-digit code with a five-minute expiry and single use. | FR-04-01, FR-04-04 |
+| SR-001 | Verify a six-digit code with a five-minute expiry and single use. Check expiry and single use first: a code for an expired or used OTP is rejected with error-3 and is not counted as an incorrect attempt (D116). | FR-04-01, FR-04-04; D116 |
 | SR-002 | Allow retry while fewer than five incorrect attempts have occurred. Show remaining attempts 4 to 1. | FR-04-17, FR-04-19 |
 | SR-003 | The fifth incorrect attempt invalidates the code. Use Send a new code for recovery. | FR-04-17 |
 | SR-004 | A new code invalidates the previous one. Keep the reader here after a successful resend. | FR-04-04 |

@@ -12,7 +12,7 @@
 | FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Activity diagram | [AD-UC-10](../activity/ad-uc-10.md) |
 | Redrawn from | `QR Code Label Printing-2026-10-12-033525.png` |
-| Version / status | v2.5 · Draft |
+| Version / status | v2.6 · Draft |
 
 ## 1. Diagram
 
@@ -83,7 +83,7 @@ sequenceDiagram
       W-->>S: Show that page, keeping the ticks (FR-02-23)
     end
     S->>W: Select physical books (FR-02-08)
-    S->>W: Choose Print labels (FR-02-08)
+    S->>W: Ask to print labels for the selected books «In nhãn» (FR-02-08)
     alt No book selected
       W-->>S: Ask to select at least one physical book (FR-02-17)
     else At least one book selected
@@ -117,7 +117,7 @@ sequenceDiagram
             Note over S,B: Staff choice: print another sheet from the reloaded list, or stop (AD-UC-10 d11)
           end
         else Print failed or staff close the preview
-          S->>W: Close the preview «Đóng» (FR-02-08)
+          S->>W: Close the label sheet without confirming the print «Đóng» (FR-02-08)
           W-->>S: Return to the list with ticks kept, nothing recorded (FR-02-08)
         end
       end
@@ -125,7 +125,7 @@ sequenceDiagram
   end
   rect rgba(120, 160, 220, 0.12)
     Note over S,B: Staff choice: the «Đã in nhãn» filter, to reprint labels for other copies (AD-UC-10 d13, D40)
-    S->>W: Choose the «Đã in nhãn» filter (FR-02-25)
+    S->>W: Ask to see the books whose label is already printed «Đã in nhãn» (FR-02-25)
     W->>B: Get the books that already have a printed label (FR-02-25)
     B->>BDB: Read labelled books, 20 per page, by floor, room, shelf (FR-02-25)
     BDB-->>B: Return the page of books (FR-02-25)
@@ -134,7 +134,7 @@ sequenceDiagram
       W-->>S: Display that no book has a printed label yet (FR-02-25)
     else At least one labelled book
       W-->>S: Show the labelled books (FR-02-25)
-      S->>W: Select books and choose «In lại nhãn» (FR-02-25)
+      S->>W: Select books and ask to reprint their labels «In lại nhãn» (FR-02-25)
       alt No book selected
         W-->>S: Ask to select at least one book (FR-02-17)
       else At least one book selected
@@ -151,7 +151,7 @@ sequenceDiagram
           B-->>W: Confirm (FR-02-25)
           W-->>S: Keep the books in the labelled list (FR-02-25)
         else Print failed or staff close the preview
-          S->>W: Close the preview «Đóng» (FR-02-25)
+          S->>W: Close the label sheet without confirming the print «Đóng» (FR-02-25)
           W-->>S: Return to the list with ticks kept, nothing recorded (FR-02-25)
         end
       end
@@ -159,7 +159,7 @@ sequenceDiagram
   end
   rect rgba(120, 160, 220, 0.12)
     Note over S,B: Staff choice, available on every staff screen (D7)
-    S->>W: Choose «Đăng xuất» (FR-04-21)
+    S->>W: Ask to end the staff session «Đăng xuất» (FR-04-21)
     W->>B: Close the staff session (FR-04-21)
     B-->>W: Confirm the session is closed (FR-04-21)
     W-->>S: Show the staff sign-in (FR-04-21)
@@ -185,3 +185,5 @@ sequenceDiagram
 - v2.3 (23/11/2026): the sheet is shown in the preview and printed with the browser print dialog, not as a PDF file.
 - v2.4 (03/12/2026): the staff role is checked again in the internal system on every opening and before every staff action, and a withdrawn role ends the session (FR-04-23, D84); a book back in the catalogue keeps its QR code (D83).
 - v2.5 (03/12/2026): when the internal system does not answer the role check, the session is kept, the action is not done and MSG-04 shows (FR-04-23, D84; AD-UC-10 v1.9 `s22`).
+- v2.6 (06/12/2026): the staff messages for printing, reprinting, closing the sheet and signing out use the business
+  wording of AD-UC-10 v1.10 `a2`, `a7`, `a9`, `a11`, `a13`, `a16` (D117).

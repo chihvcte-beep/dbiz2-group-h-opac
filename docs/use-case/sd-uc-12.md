@@ -12,7 +12,7 @@
 | FRs covered | FR-01-07, FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-03-26, FR-04-08 |
 | Activity diagram | [AD-UC-12](../activity/ad-uc-12.md) |
 | Redrawn from | `Reader API Saved List-2026-10-12-033031.png` |
-| Version / status | v2.3 · Draft |
+| Version / status | v2.4 · Draft |
 
 ## 1. Diagram
 
@@ -34,7 +34,7 @@ sequenceDiagram
   participant BDB as Book database<br/>(catalogue, placement,<br/>synced daily - FR-04-09)
   rect rgba(120, 160, 220, 0.12)
     Note over R,W: Reader's choice, one of two (AD-UC-12 d2)
-    R->>W: Save: select Save on a physical book (FR-03-06)
+    R->>W: Save: ask to save a physical book to the saved books list (FR-03-06)
     R->>W: View: open the saved books list (FR-03-07)
   end
   W->>B: Send the chosen action (FR-04-08)
@@ -75,7 +75,7 @@ sequenceDiagram
       end
       rect rgba(120, 160, 220, 0.12)
         Note over R,B: Reader's choice: remove a saved book (AD-UC-12 d6)
-        R->>W: Select Remove on a saved book (FR-03-08)
+        R->>W: Ask to remove a book from the saved books list «Bỏ khỏi danh sách» (FR-03-08)
         W->>B: Remove the book from the saved list (FR-03-08)
         B->>RDB: Delete the book from the saved list (FR-03-08)
         RDB-->>B: Confirm (FR-03-08)
@@ -93,3 +93,4 @@ sequenceDiagram
 - v2.1 (23/11/2026): the reader chooses the action before the session check, so it continues by itself after sign-in (D1, AD-UC-12 v1.2).
 - v2.2 (23/11/2026): the first step "Request a saved-books action" is removed, as in AD-UC-12 v1.3 (L8-21).
 - v2.3 (03/12/2026): a saved book that is no longer in the catalogue shows MSG-18 and can only be removed (FR-03-26, D78, AD-UC-12 v1.5).
+- v2.4 (06/12/2026): the reader messages for saving and removing a book use the business wording of AD-UC-12 v1.6 `r2`, `r4` (D117).
