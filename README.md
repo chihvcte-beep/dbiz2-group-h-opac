@@ -55,7 +55,9 @@ docs/
   activity/                  Lesson 7      activity-index.md, ad-uc-<nn>.md
   external-design/           Lesson 8      usage-flow.md, screen-list.md, screen-transition.md
     ui/                      Lesson 8      shared UI of every screen: ui-conventions.md, ui-tokens.css,
-                                           ui-template.html, ui-components.html, ui-components.png
+                                           ui-template.html, ui-components.html, ui-components.png,
+                                           mockup-assets.js (puts the logo and covers into the
+                                           exported mockups)
       assets/                Lesson 8      logo-nlv.png (client logo), covers/ (book covers),
                                            qr-sample.svg
     screens/

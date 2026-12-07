@@ -24,6 +24,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S-F02-02 · Thông tin và đánh giá sách</title>
   <link rel="stylesheet" href="../../ui/ui-tokens.css">
+  <script src="../../ui/mockup-assets.js"></script>
   <style>
     /* Layout helpers for this screen. Values come only from ui-tokens.css. */
     .context-card { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -63,13 +64,13 @@
          STATE: DEFAULT  (img/s-f02-02/s-f02-02.png) - signed-in reader; 10 reviews, newest first; «Xem thêm đánh giá» while more remain
          ======================================================== -->
     <section data-state="default">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
         <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="../../ui/assets/covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
@@ -151,13 +152,13 @@
          STATE: UNAUTHENTICATED - signed-out reader: every review looks like someone else's; the Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn» sits under the review editor (AD-UC-04 r8, d10, c2)
          ======================================================== -->
     <section data-state="unauthenticated">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
         <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="../../ui/assets/covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
@@ -239,13 +240,13 @@
          STATE: EDITING - «Sửa» on the own review: the editor is pre-filled, «Lưu thay đổi» and «Huỷ» (FR-02-03)
          ======================================================== -->
     <section data-state="editing">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
         <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="../../ui/assets/covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
@@ -299,13 +300,13 @@
          STATE: SENDING - busy button: «Đang gửi…» disabled while the review is sent; no Skeleton (ui-conventions §3)
          ======================================================== -->
     <section data-state="sending">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
         <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="../../ui/assets/covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
@@ -357,13 +358,13 @@
          STATE: EMPTY  (img/s-f02-02/s-f02-02-empty.png) - book exists, no published review: MSG-15
          ======================================================== -->
     <section data-state="empty">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
         <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="../../ui/assets/covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
@@ -394,7 +395,7 @@
          STATE: LOADING - MSG-05: Skeleton only, no text (page load)
          ======================================================== -->
     <section data-state="loading">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
@@ -413,7 +414,7 @@
          STATE: ERROR  - invalid QR code: no book is linked (FR-02-16); Banner with «Về OPAC» to the OPAC main menu
          ======================================================== -->
     <section data-state="error">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
@@ -432,7 +433,7 @@
          STATE: ERROR-2 - sending the review failed: MSG-20 with «Thử lại»; the typed text stays
          ======================================================== -->
     <section data-state="error-2">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
@@ -445,7 +446,7 @@
           </div>
         </div>
         <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="../../ui/assets/covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
@@ -492,13 +493,13 @@
          STATE: ERROR-3 - review text over 2,000 characters: Inline error (FR-02-01, FR-02-11)
          ======================================================== -->
     <section data-state="error-3">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
         <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="../../ui/assets/covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
@@ -546,7 +547,7 @@
          STATE: ERROR-5 - the own review was removed by the library: MSG-19; the refreshed list no longer shows it
          ======================================================== -->
     <section data-state="error-5">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
@@ -558,7 +559,7 @@
           </div>
         </div>
         <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="../../ui/assets/covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
@@ -604,13 +605,13 @@
          STATE: SUCCESS - Toast after a review action; the list is refreshed (FR-02-12)
          ======================================================== -->
     <section data-state="success">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
+      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header has-num"><span class="num">1</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
         <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><img class="cover" src="../../ui/assets/covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>

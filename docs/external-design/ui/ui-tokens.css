@@ -380,6 +380,13 @@ img.cover { object-fit: cover; background: var(--colour-surface); border: var(--
 .screen-header .brand-logo { margin-right: var(--space-3); }
 .sign-in-card .brand-logo { align-self: center; }
 
+/* ===================== Asset frame (ui-conventions §8: the HTML shows a frame; mockup-assets.js puts the image in) ===================== */
+.asset-frame { display: block; border: var(--border-width) solid var(--colour-border); background-color: var(--colour-surface);
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - var(--border-width) / 2), var(--colour-border) calc(50% - var(--border-width) / 2), var(--colour-border) calc(50% + var(--border-width) / 2), transparent calc(50% + var(--border-width) / 2)),
+    linear-gradient(to bottom right, transparent calc(50% - var(--border-width) / 2), var(--colour-border) calc(50% - var(--border-width) / 2), var(--colour-border) calc(50% + var(--border-width) / 2), transparent calc(50% + var(--border-width) / 2)); }
+.brand-logo.asset-frame { flex: none; aspect-ratio: 908 / 208; } /* the box of assets/logo-nlv.png (908 × 208px) at the logo height */
+
 /* ===================== Template mechanics (state + numbered) ===================== */
 [data-state] { display: none; }
 [data-state].is-active { display: block; }
