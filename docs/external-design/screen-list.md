@@ -1,6 +1,6 @@
 # Screen List: Group H Library Core System
 
-Group H Library Core System is an add-on to the library's existing OPAC, used by the Reader and by On-site Staff. Existing OPAC pages (catalogue and search results, Book Detail, main menu, personal area, online book page) are entry points and exits, not screens of this product; the product only adds new links to them. Version v1.4 · 06/12/2026 (v1.3 06/12/2026, v1.2 06/12/2026, v1.1 23/11/2026, v1.0 08/11/2026).
+Group H Library Core System is an add-on to the library's existing OPAC, used by the Reader and by On-site Staff. Existing OPAC pages (catalogue and search results, Book Detail, main menu, personal area, online book page) are entry points and exits, not screens of this product; the product only adds new links to them. Version v1.5 · 07/12/2026 (v1.4 06/12/2026, v1.3 06/12/2026, v1.2 06/12/2026, v1.1 23/11/2026, v1.0 08/11/2026).
 
 Screen ID pattern: `S-<feature>-<nn>`, for example `S-F01-02` is the second screen of feature F-01.
 Screens shared by every feature (sign in) use `S-F00-<nn>`; they belong to feature F-04 (sign-in and access control).
@@ -127,7 +127,7 @@ Messages the system shows (errors, empty lists, no results, confirmations, denie
 
 ## Activity diagram actions mapped to screens
 
-Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: actions, calls to other use cases and actor decisions. Merge nodes (`m*`), start and final nodes are not actions and are left out. The Library Internal System lane in AD-UC-11 (i1) is an outside system and has no screen.
+Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: actions, calls to other use cases and actor decisions. Merge nodes (`m*`), start and final nodes are not actions and are left out. The Library Internal System lane (i1) and the Email Service lane (e1, e2) in AD-UC-11 are outside systems and have no screen.
 
 | AD | Node | Actor action | Screen / modal |
 |---|---|---|---|
@@ -277,6 +277,7 @@ Total: 120 actor-lane nodes in 14 activity diagrams (recounted by script on 06/1
 | v1.2 | 06/12/2026 | AD-UC-11 d7 mapped to S-F00-01, AD-UC-05 c5 to S-F02-01 and AD-UC-06 c4 to S-F02-02 (120 of 120 nodes); state names of S-F01-01, S-F01-02 and S-F03-03 follow their specs (Warning states; "already saved"; "Not in catalogue"); column "Use cases / FRs served" made equal to the FR table of every screen spec, with FR-04-08 and FR-04-20 marked "shared"; FR-02-22, FR-03-02, FR-03-04 listed as Could parts; MSG-20 named next to MSG-04; stale reference to W1 workbook rows removed. |
 | v1.3 | 06/12/2026 | Node texts in "Activity diagram actions mapped to screens" follow the reworded activity diagrams (drawing rule: business verbs, screen labels only inside «»): AD-UC-03 r1, AD-UC-08 r2, AD-UC-10 a2, a7, a9, a11, a13, a16, AD-UC-12 r2, r4, AD-UC-13 a4, a6, AD-UC-14 r1. Node IDs, screens and the count of 120 nodes unchanged. |
 | v1.4 | 06/12/2026 | Feature of S-F00-01, S-F00-02 and S-F00-03 is F-04, as README §4 says (it was written F-00, which is not a feature of W0 Table 2); FR-04-23 added to the S-F00-03 row, as in its spec §7. |
+| v1.5 | 07/12/2026 | The Email Service lane of AD-UC-11 (e1, e2) is named with the Library Internal System lane as an outside system without a screen ([ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md)). Screens and the count of 120 nodes unchanged. |
 
 ## Decisions
 

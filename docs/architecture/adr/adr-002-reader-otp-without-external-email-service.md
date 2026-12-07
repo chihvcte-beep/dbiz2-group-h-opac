@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Superseded by [ADR-007](adr-007-email-service-sends-reader-otp.md) |
 | Date | 26/11/2026 |
 
 ## Context

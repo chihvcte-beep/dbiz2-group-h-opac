@@ -4,7 +4,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 
 | Field | Value |
 |---|---|
-| Version | v1.3 · 06/12/2026 (file renamed from fr-list.md) |
+| Version | v1.4 · 07/12/2026 (source traces of FR-04-04 and FR-04-16 name the Email Service; no criterion changed); v1.3 · 06/12/2026 (file renamed from fr-list.md) |
 | Exported from | Sheets W1_FunctionList and W4_Prioritization of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen, read-only). Effective priorities and every priority change with its reason: [W4](w4-priorities.md). |
 | Counts | 84 FRs (L2) · 142 work items (L3) · Must 35, Should 16, Could 26, Won't 7 |
 | How to change | Edit the FR here, in the same commit add the row to the [Decisions](#decisions) section of this file that explains it, change W4 if the priority moved, and tell the cost owner to recompute W2, W5 and W6. Never reuse a removed FR ID. |
@@ -1269,7 +1269,7 @@ Work items (L3):
 | Field | Value |
 |---|---|
 | Criterion | WHEN the system sends an OTP for a library card that was found, the system SHALL email a one-time 6-digit code to the email declared on that card, and the code SHALL expire after 5 minutes and SHALL be usable only once. WHEN the reader requests a new OTP, the system SHALL invalidate the previous code and send a new one. |
-| Source trace | UC:UC-11 |
+| Source trace | UC:UC-11; DFD L0: OTP email to send, send result, email with the OTP (Email Service) |
 | Depends on | – |
 | Priority | Must |
 | Hidden work | Yes |
@@ -1477,7 +1477,7 @@ Work items (L3):
 | Field | Value |
 |---|---|
 | Criterion | IF the OTP email cannot be sent to the email declared on the card, THEN the system SHALL display that the code could not be sent and SHALL allow the reader to request a new OTP. |
-| Source trace | UC:UC-11; PCCV (activity diagram edge case) |
+| Source trace | UC:UC-11; PCCV (activity diagram edge case); DFD L0: send result (Email Service) |
 | Depends on | FR-04-04 |
 | Priority | Must |
 | Hidden work | No |

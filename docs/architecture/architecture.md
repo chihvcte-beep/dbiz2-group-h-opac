@@ -4,7 +4,7 @@ The Library Core System is a web-based add-on to the National Library of Vietnam
 
 | Field | Value |
 |---|---|
-| Version | v1.8 · 07/12/2026 |
+| Version | v1.9 · 07/12/2026 |
 | Status | Reviewed — the CVCA and the ADR files are synchronised |
 | Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
 | Detailed requirements | [Function List](../function-list/w1-function-list.md); [Scope and data functions](../function-list/w0-scope.md) |
@@ -95,7 +95,7 @@ flowchart TB
 
   OPAC["Existing OPAC pages (links only)"]
   LIS["Library Internal System (external): catalogue, locations, loans and accounts"]
-  EMAIL["Reader email inbox (external destination)"]
+  EMAIL["Email Service (external): sends the reader OTP emails"]
 
   READER --> WEB
   STAFF --> WEB
@@ -116,10 +116,12 @@ flowchart TB
   AUTH --> STATE
   AUTH -.-> LIS
   SYNC -.-> LIS
-  AUTH -.-> EMAIL
+  AUTH -.->|OTP email to send| EMAIL
+  EMAIL -.->|send result| AUTH
+  EMAIL -.->|email with the OTP| READER
 ```
 
-Solid arrows show internal interactions and reader navigation to existing OPAC pages; dotted arrows are reserved for communications with the external Library Internal System and reader email inbox. The existing OPAC pages are **links only**, not an external system: no data is exchanged with OPAC, as shown in the [Context Diagram](../context/context-diagram.md#3-rules-the-boundary-sets) and [ADR-010](adr/adr-010-opac-linked-not-integrated.md). The Library Internal System is read-only from this product; the OTP email reaches the reader without a separately selected external email-service component. The scheduler invokes the daily import and QR-generation functions without a person initiating them (UC-15 and UC-10).
+Solid arrows show internal interactions and reader navigation to existing OPAC pages; dotted arrows are reserved for communications with the external Library Internal System and the external Email Service. The existing OPAC pages are **links only**, not an external system: no data is exchanged with OPAC, as shown in the [Context Diagram](../context/context-diagram.md#3-rules-the-boundary-sets) and [ADR-010](adr/adr-010-opac-linked-not-integrated.md). The Library Internal System is read-only from this product. The OTP email, first and new, is handed to the outside Email Service, which delivers it to the reader's inbox and returns the send result ([ADR-007](adr/adr-007-email-service-sends-reader-otp.md)); its provider is chosen in DBIZ3 (§8). The scheduler invokes the daily import and QR-generation functions without a person initiating them (UC-15 and UC-10).
 
 ### 3.1 Runtime function allocation
 
@@ -149,16 +151,17 @@ All Lesson 8 screens belong to the Presentation layer. The data groups follow [w
 
 ## 4. Decisions
 
-The records below link to the actual files in [adr/](adr/). Status `Accepted` reflects the group decisions confirmed by Chi: ADR-001 to ADR-006 on 28/11/2026 (the copies uploaded on 29/11 replaced them on 03/12/2026), ADR-008 to ADR-011 written on 07/12/2026 from decisions taken between 28/11/2026 and 06/12/2026. The ADR files carry the same status, and the CVCA marks StR-22 and StR-23 as retired.
+The records below link to the actual files in [adr/](adr/). Status `Accepted` reflects the group decisions confirmed by Chi: ADR-001 to ADR-006 on 28/11/2026 (the copies uploaded on 29/11 replaced them on 03/12/2026), ADR-008 to ADR-011 written on 07/12/2026 from decisions taken between 28/11/2026 and 06/12/2026, and ADR-007 decided on 07/12/2026, which supersedes ADR-002. The ADR files carry the same status, and the CVCA marks StR-22 and StR-23 as retired.
 
 | ADR | Decision | Status |
 |---|---|---|
 | [ADR-001](adr/adr-001-one-web-app.md) | One web app for Readers and On-site Staff | Accepted |
-| [ADR-002](adr/adr-002-reader-otp-without-external-email-service.md) | Reader OTP without a separate external email service | Accepted |
+| [ADR-002](adr/adr-002-reader-otp-without-external-email-service.md) | Reader OTP without a separate external email service | Superseded by [ADR-007](adr/adr-007-email-service-sends-reader-otp.md) |
 | [ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md) | Staff session ends on explicit sign-out | Accepted |
 | [ADR-004](adr/adr-004-shared-qr-code-per-book-title.md) | Shared QR code per book title; reprints omit shelf location | Accepted |
 | [ADR-005](adr/adr-005-reader-and-staff-screen-widths.md) | Reader screens 360px; Staff screens 1280px | Accepted |
 | [ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md) | Read-only library integration and daily sync | Accepted |
+| [ADR-007](adr/adr-007-email-service-sends-reader-otp.md) | Reader OTP sent through an outside Email Service | Accepted |
 | [ADR-008](adr/adr-008-reader-session-ends-when-browser-closes.md) | Reader session ends when the browser closes | Accepted |
 | [ADR-009](adr/adr-009-technology-choices-deferred-to-dbiz3.md) | Technology choices deferred to the start of DBIZ3 | Accepted |
 | [ADR-010](adr/adr-010-opac-linked-not-integrated.md) | Existing OPAC linked, not integrated | Accepted |
@@ -179,7 +182,7 @@ The records below link to the actual files in [adr/](adr/). Status `Accepted` re
 
 | Flow | Path | Reference |
 |---|---|---|
-| Reader sign-in | Reader screen → authentication → internal account lookup → OTP email → OTP validation → session | [SD-UC-11](../use-case/sd-uc-11.md) |
+| Reader sign-in | Reader screen → authentication → internal account lookup → OTP email through the Email Service → OTP validation → session | [SD-UC-11](../use-case/sd-uc-11.md) |
 | Staff sign-in | Staff screen → account and role check → staff session → staff page | [SD-UC-10](../use-case/sd-uc-10.md), [SD-UC-13](../use-case/sd-uc-13.md) |
 | QR book access | Phone camera → QR landing page → book record and scan count → reviews | [SD-UC-06](../use-case/sd-uc-06.md) |
 | QR label print/reprint | Scheduled QR creation → staff selection → label preview → print/reprint confirmation → audit | [SD-UC-10](../use-case/sd-uc-10.md) |
@@ -208,7 +211,7 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 |---|---|---|
 | Library Internal System | Read catalogue, location, layout, loans and account/role information; **no write-back** | Daily sync keeps last successful data and retries up to three times (FR-04-11); access errors show the applicable failure state |
 | [Existing OPAC pages (links only)](../context/context-diagram.md#3-rules-the-boundary-sets) | Readers follow entry and exit links to OPAC pages and online books; **no data is exchanged** | Not an external system or data integration ([ADR-010](adr/adr-010-opac-linked-not-integrated.md)); online-book selection events are recorded by this product itself (FR-03-02, FR-03-13) |
-| Reader email inbox | Receives OTP generated and sent by this product | Code-send failure handled by the reader sign-in flow (FR-04-16) |
+| Email Service | Receives each OTP email from this product (the reader's email address and the code, for the first OTP and every new one), delivers it to the reader's inbox and returns the send result, accepted or failed; the product sends no other email ([ADR-007](adr/adr-007-email-service-sends-reader-otp.md)); provider chosen in DBIZ3 ([ADR-009](adr/adr-009-technology-choices-deferred-to-dbiz3.md)) | A failed send shows that the code could not be sent and lets the reader request a new OTP (FR-04-16) |
 
 ## 7. Security, accessibility and operations
 
@@ -250,10 +253,12 @@ Each active SyR has stakeholder and feature traces, each function has an allocat
 | v1.6 | 03/12/2026 | Staff role checked again on every staff request; a withdrawn role ends the staff session (FR-04-23) | Logic check of 03/12/2026 |
 | v1.7 | 06/12/2026 | Privacy row: no privacy notice, the library keeps its own record-keeping policy; §7.1: data up to 24 hours old, and the staff session; §8 points to the deferred technology choices; MSG-20 added to network errors; links to the removed task-assignment files removed | Audit of 06/12/2026 |
 | v1.8 | 07/12/2026 | Decision citations removed; ADR-008 to ADR-011 added to §4 and cited in §6–§8; §9 Decisions added | Decisions moved into the files that own them (Chi, 07/12/2026) |
+| v1.9 | 07/12/2026 | The outside Email Service replaces the reader email inbox in §3 (diagram and text) and in the outside-system table of §6; the reader sign-in flow in §5 passes through it; ADR-007 added to §4 and ADR-002 marked superseded; DEC-03 supersedes DEC-01 | [ADR-007](adr/adr-007-email-service-sends-reader-otp.md), decided by Chi on 07/12/2026 |
 
 ## 9. Decisions
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | "Internal" and "external" in the architecture: mark functions by who runs them, or data by who owns it? | By function at run time, as in the teacher's physical design ("Business, external"): a function that must call a system outside this product while it runs (Library Internal System, the reader's email inbox) is external; every other function is internal. Sign-in, the daily sync and the OTP email are external. Data ownership stays as ILF / EIF in W0 Table 4. Decided by Chi. | 28/11/2026 | §2–§3 of this file; [w0-scope.md Table 4](../function-list/w0-scope.md#table-4-data-functions) |
+| DEC-01 | "Internal" and "external" in the architecture: mark functions by who runs them, or data by who owns it? | By function at run time, as in the teacher's physical design ("Business, external"): a function that must call a system outside this product while it runs (Library Internal System, the reader's email inbox) is external; every other function is internal. Sign-in, the daily sync and the OTP email are external. Data ownership stays as ILF / EIF in W0 Table 4. Decided by Chi. Superseded by DEC-03. | 28/11/2026 | §2–§3 of this file; [w0-scope.md Table 4](../function-list/w0-scope.md#table-4-data-functions) |
 | DEC-02 | The SyR table gave only StR IDs; readers could not see the stakeholder or the feature behind each SyR. | The From column names the stakeholder next to each StR (for example "StR-01 (Readers)") and a Feature column (F-01 … F-04) is added. The chain StR → SyR → UC → F → FR is written in the README, as in the teacher's README. Decided by Chi. | 28/11/2026 | §1 of this file; [README.md](../../README.md) section 4 |
+| DEC-03 | With the outside Email Service ([ADR-007](adr/adr-007-email-service-sends-reader-otp.md)), DEC-01 names the reader's email inbox as the outside system the OTP email calls. Which outside systems make a function external? | The rule of DEC-01 is kept: a function that must call a system outside this product while it runs is external. The outside systems called at run time are the Library Internal System and the Email Service, which delivers the OTP email to the reader's inbox; the inbox itself is not called by the product. Sign-in, the daily sync and the OTP email stay external. Data ownership stays as ILF / EIF in W0 Table 4. Decided by Chi. | 07/12/2026 | §2–§3 and §6 of this file; [w0-scope.md Table 4](../function-list/w0-scope.md#table-4-data-functions) |

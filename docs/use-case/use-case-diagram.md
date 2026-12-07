@@ -4,20 +4,22 @@ Who uses the system for what, and the full list of use cases with links to their
 
 | Field | Value |
 |---|---|
-| Version | v1.2 · 06/12/2026 |
+| Version | v1.3 · 07/12/2026 |
 | Status | Reviewed |
 | Changes from the original diagram | Applied the changes agreed on 23/11/2026 (check of 23/11/2026): UC-15 added, started by time; On-site Staff no longer linked to UC-11 (staff sign in with their internal account, FR-04-07); relation UC-14 → UC-06 removed; UC-04 and UC-14 now extend UC-05. UC-14 is named as in W0 Table 1. |
 
 ## 1. Diagram
 
 Rounded boxes are use cases, grouped by area as in the original. Dotted arrows are `include` and `extend`
-relations; an `extend` arrow points from the optional use case to the one it extends.
+relations; an `extend` arrow points from the optional use case to the one it extends. The Email Service is a
+secondary actor: UC-11 uses it to send the OTP email; it starts no use case.
 
 ```mermaid
 flowchart LR
   R(("Reader"))
   S(("On-site<br/>Staff"))
   T(("Time<br/>(daily)"))
+  E(("Email<br/>Service"))
 
   subgraph SYS["Library Core System"]
     direction TB
@@ -62,6 +64,7 @@ flowchart LR
   R --- UC01 & UC02 & UC12 & UC08 & UC09 & UC07 & UC11
   S --- UC10 & UC13
   T --- UC15
+  UC11 --- E
 
   UC06 -.->|include| UC05
   UC04 -.->|extend| UC06
@@ -77,6 +80,7 @@ flowchart LR
 | Reader | Anyone using the library's OPAC. Some use cases need a library card. | Library card number and a one-time code sent to the card's email (UC-11) |
 | On-site Staff | Library staff in the reading rooms | Their internal library account (FR-04-07), not UC-11 |
 | Time | The daily schedule that starts the sync; the data comes from the Library Internal System | Not a person |
+| Email Service | Secondary actor of UC-11: the outside service that delivers the sign-in OTP, and every new OTP, to the reader's inbox and returns the send result ([ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md)); provider chosen in DBIZ3 | Not a person; does not sign in |
 
 ## 3. Use case inventory (W0 Table 1)
 
@@ -119,7 +123,7 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 
 | Field | Value |
 |---|---|
-| Version | v2.4 · 06/12/2026 |
+| Version | v2.5 · 07/12/2026 |
 | Sources | The 10 original diagrams of 12/10/2026 · [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) W0, W1 · AD-UC-01 … AD-UC-15 |
 | Status | Reviewed |
 
@@ -137,7 +141,7 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 | [SD-UC-08](sd-uc-08.md) | UC-08 | AI-based conversational book search | 19 | 7 |
 | [SD-UC-09](sd-uc-09.md) | UC-09 | Automatic personalised book recommendations | 20 | 5 |
 | [SD-UC-10](sd-uc-10.md) | UC-10 | Print QR code labels for physical books (QR codes are generated automatically) | 85 | 12 |
-| [SD-UC-11](sd-uc-11.md) | UC-11 | Register and sign in (library card with email OTP) | 32 | 7 |
+| [SD-UC-11](sd-uc-11.md) | UC-11 | Register and sign in (library card with email OTP) | 40 | 7 |
 | [SD-UC-12](sd-uc-12.md) | UC-12 | Save physical books to a personal list for finding them later in the library, and remove them from the list | 30 | 8 |
 | [SD-UC-13](sd-uc-13.md) | UC-13 | Remove reviews that violate rules | 46 | 10 |
 | [SD-UC-14](sd-uc-14.md) | UC-14 | Report a review that violates rules | 21 | 4 |
@@ -146,8 +150,8 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 ### 5.2 Drawing rules
 
 - **File name:** `sd-uc-xx.md`, where `xx` is the use case number. One use case has one diagram.
-- **Participant names:** Reader, On-site Staff, Web App, Backend, AI Service, Reader database, Book database and
-  Library Internal System, spelled the same in every file.
+- **Participant names:** Reader, On-site Staff, Web App, Backend, AI Service, Reader database, Book database,
+  Library Internal System and Email Service, spelled the same in every file.
 - **Message label:** the text, then exactly one FR at the end, for example `Save the review (FR-02-01)`.
 - **`alt` / `opt`:** only for system or interaction conditions.
 - **Blue section:** a choice of the actor, which is a decision in the activity diagram of the same number.
@@ -176,6 +180,7 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 | v2.3: SD-UC-01, 08, 09, 10, 11, 12, 13 updated and SD-UC-15 added; counts measured by script; all 15 render (Mermaid 12.3.0, Chrome) | Pass | 23/11/2026 |
 | v2.4: SD-UC-01, 07, 08, 11 match AD-UC-01 v1.3, AD-UC-07 v1.4, AD-UC-08 v1.5, AD-UC-11 v1.6; SD-UC-02 keeps FR-01-04 as a precondition, as AD-UC-02; message and FR counts of all 15 measured by script (messages = arrows; FRs = distinct FRs at the end of message labels, equal to each file's "FRs covered" row) | Pass | 06/12/2026 |
 | Group review | Done | 07/12/2026 |
+| v2.5: SD-UC-11 has the participant Email Service and matches AD-UC-11 v1.8 (send result of the first and of a new OTP, «Huỷ» on the code screen); its messages and FRs counted by script (40 messages, 7 FRs), every message carries one FR at the end of its label; renders (Mermaid 11.17.2, headless Chrome) | Pass | 07/12/2026 |
 
 ## 6. Change log
 
@@ -183,6 +188,7 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 |---|---|---|
 | v1.1 | 03/12/2026 | The six include relations to UC-11 drawn and listed, as every activity diagram already cites them; group G1 renamed "Book access" (availability is not in scope). |
 | v1.2 | 06/12/2026 | Section 5 (sequence index, now part of this file) v2.4: SD-UC-01, 02, 07, 08, 11 caught up with the activity diagrams; message and FR counts of every sequence diagram corrected (SD-UC-02, 04, 07, 08, 10, 11, 12, 13, 15 had changed). |
+| v1.3 | 07/12/2026 | Secondary actor Email Service added and linked to UC-11, with its row in the actor table ([ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md)); section 5 v2.5: Email Service added to the participant names, SD-UC-11 now has 40 messages. |
 
 ## 7. Decisions
 
