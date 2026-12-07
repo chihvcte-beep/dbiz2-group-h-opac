@@ -16,7 +16,7 @@
 ## 1. Diagram
 
 Blue sections are choices of the actor, grey sections run automatically, and `alt` / `opt` are system
-conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#53-drawing-rules).
+conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#52-drawing-rules).
 
 ```mermaid
 ---

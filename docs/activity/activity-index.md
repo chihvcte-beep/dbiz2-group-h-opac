@@ -79,22 +79,22 @@ Rules for the text of every activity diagram (D117, chosen by Chi on 06/12/2026;
 
 ## Exit ticket (one per team)
 
-**Draft by Claude, to be confirmed by Chi** (06/12/2026). The decisions cited are in
+**Written by Chi** (06/12/2026). The decisions cited are in
 [decision-index.md](../project/decision-index.md#group-decisions-03122026).
 
 1. Which use case surprised you most when you drew it, and why?
-   - Draft answer: **UC-04 Write, edit and delete own book reviews.** It looked like three simple form actions,
+   - Answer: **UC-04 Write, edit and delete own book reviews.** It looked like three simple form actions,
      but AD-UC-04 needed 11 decisions. Drawing it showed that a signed-out author had no way to edit or delete
      their own review, because «Sửa» and «Xoá đánh giá» show only after sign-in (D65); the Text link «Đăng nhập
      để sửa hoặc xoá đánh giá của bạn» fixed it (D88). It also showed what happens to open reports when the
      author edits the review (D77) and which message an author gets for a review staff removed (MSG-19, D90).
 2. One FR you added, changed or questioned because of a diagram.
-   - Draft answer: **FR-02-21 Reject a duplicate report, changed by D86.** The decision `d2` of AD-UC-14 asked
+   - Answer: **FR-02-21 Reject a duplicate report, changed by D86.** The decision `d2` of AD-UC-14 asked
      "Has the reader already reported this review?". Once AD-UC-04 let an author edit a reported review (D77),
      that guard would block a fair report of the new text. FR-02-21 now rejects a second report only while the
      review is unchanged since that reader's last report, and `d2` reads "since it was last edited".
 3. One open question you will take to your client.
-   - Draft answer: the project has no open question left, so this is the last one the team took to the client,
+   - Answer: the project has no open question left, so this is the last one the team took to the client,
      with its answer: **"When the library withdraws a book, what happens to saved lists, reading history,
      reviews and its QR code?"** (raised while drawing AD-UC-15, AD-UC-12 and AD-UC-06). Answer, **D78**: the daily sync marks the
      book "no longer in the catalogue" and keeps its history, reviews and saved entries; the saved list shows

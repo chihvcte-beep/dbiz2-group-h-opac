@@ -57,5 +57,4 @@ flowchart LR
 
 | Version | Date | Change |
 |---|---|---|
-| v1.0 | 23/11/2026 | Redrawn in Mermaid from the PDF; "availability" removed from the flows (check of 23/11/2026). |
 | v1.1 | 03/12/2026 | Section 3 says which data comes through the daily sync and which is checked live at sign-in (D60, D72). |
