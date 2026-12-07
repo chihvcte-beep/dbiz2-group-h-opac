@@ -1,6 +1,6 @@
 # Wireframe notes: S-F02-01 Book reviews
 
-Actor: Reader · Frame: 360px · UI conventions: v1.5 · Author: Hoa
+Actor: Reader · Frame: 360px · UI conventions: v1.6 · Author: Hoa
 
 HTML source: [s-f02-01.html](../src/s-f02-01.html) (also holds the modals M-F02-01-01 and M-F02-01-02). Spec:
 [screen-spec-s-f02-01.md](../specs/screen-spec-s-f02-01.md).
@@ -11,8 +11,8 @@ HTML source: [s-f02-01.html](../src/s-f02-01.html) (also holds the modals M-F02-
 | 1 | Back and screen title | Screen header | Back to existing OPAC Book Detail; title “Đánh giá sách” | — |
 | 2 | Book context | Book row | Book catalogue › title, author plus book cover image, no Format label: “Principles of Economics” · N. Gregory Mankiw | FR-02-02 |
 | 3 | Review editor | Text area with counter | Book review › review text; plain text, 1–2,000 characters, checked on press; counter n/2.000; in edit mode pre-fills the existing review text and shows #17 «Huỷ» | FR-02-01, FR-02-03, FR-02-11 |
-| 4 | Anonymous posting | Checkbox | Reader accounts › full registered name; unchecked by default, checked displays “Bạn đọc ẩn danh” (Could) | FR-02-22 |
-| 5 | Review hint | Hint text | Hint line under the review field, small muted text: “Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.” (MSG-14); not a link | BR-12 |
+| 4 | Review hint | Hint text | Hint line under the review field, small muted text: “Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.” (MSG-14); not a link | BR-12 |
+| 5 | Anonymous posting | Checkbox | Reader accounts › full registered name; unchecked by default, checked displays “Bạn đọc ẩn danh” (Could) | FR-02-22 |
 | 6 | Submit review | Primary button | “Đăng đánh giá” / “Lưu thay đổi” when editing; «Đang gửi…» and disabled while sending (busy button) | FR-02-01, FR-02-03 |
 | 7 | Own review | Review item | Book review › review text (cut after 4 lines with «Xem thêm»), reviewer, posted date, Status badge «Đánh giá của bạn» (no review ID code on UI); text buttons “Sửa”, “Xoá đánh giá”, signed-in author only | FR-02-03, FR-02-04, FR-02-13 |
 | 8 | Other readers’ reviews | Review item | Book review › review text (cut after 4 lines with «Xem thêm»), reviewer, posted date (no review ID code on UI); text button “Báo cáo đánh giá” on S-F02-01 only | FR-02-02, FR-02-13, FR-02-09, FR-02-21 |

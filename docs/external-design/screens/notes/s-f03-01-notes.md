@@ -1,6 +1,6 @@
 # Wireframe notes: S-F03-01 Access-format filter and results
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.5 (numbers, names and component types match the screen spec, 06/12/2026) · Author: Nhi
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.6 (numbers, names and component types match the screen spec, 06/12/2026) · Author: Nhi
 
 ## Elements
 
@@ -35,7 +35,7 @@ Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.5 
 |---|---|---|
 | Back button | Reader taps Back | Existing OPAC catalogue / search results (exit destination), or `S-F03-06` when opened from the chatbot. |
 | Access-format selector | Reader chooses “Trực tuyến”, “Bản giấy” or “Cả hai” | System retrieves matching books from the whole synced catalogue; results update on S-F03-01. |
-| Choose another format | Reader changes the selected format after an empty state or results | Stay on S-F03-01; retrieve and display the new matching results from page 1. |
+| Choose another format | Reader changes the selected format after an empty state or results | Stay on S-F03-01; retrieve and display the new matching results from page 1. A request of the previous format still loading, also one started by “Thử lại”, is ignored. |
 | Physical book row | Reader opens a physical book result | Existing OPAC Book Detail (exit destination); the current project does not create another book-detail screen here. |
 | Online book row | Reader opens an online book result | Current OPAC online-book page (existing destination; no new viewer or download function is built here). |
 | Online book opened | System records the book and time without reader identity | Background action s4 · FR-03-13 (Could, only when built). |

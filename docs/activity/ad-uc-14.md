@@ -14,7 +14,7 @@
 | Failure end state | The reader wrote this review (FR-02-24), has already reported it (FR-02-21), chose not to sign in, or cancelled the report at the confirmation («Huỷ»). No report is saved. |
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08; FR-04-01 through the call to UC-11; FR-04-24 (return to the starting screen and continue) after the call |
 | Business rules applied | A reader cannot report their own review, also when the report was requested before sign-in (FR-02-24). One report per reader per review, until the author edits it: after an edit the same reader may report it once more (FR-02-21). Reporting needs a signed-in reader (FR-04-08). A reported review stays public until staff remove it (FR-02-10, UC-13). |
-| Version / status | v1.9 · Reviewed |
+| Version / status | v1.10 · Reviewed |
 | Author | Hoa |
 
 ## 1. Diagram
@@ -149,7 +149,7 @@ Filled in during Lesson 8, from the Screen List.
 | Confirm the report? (d4), Submit the report for the selected review (r2), Cancel the report (r3) | S-F02-01 (modal M-F02-01-02 "Report this review?"; «Huỷ» closes it and goes back to S-F02-01) |
 | See the confirmation (s4) | S-F02-01 (success state) |
 | See that the review has already been reported (s2) | S-F02-01 (already-reported state) |
-| See that a reader cannot report their own review (s5) | S-F02-01 (Error-3 Banner) |
+| See that a reader cannot report their own review (s5) | S-F02-01 (Error-4 Banner) |
 
 ## 6. Open questions
 
@@ -175,6 +175,7 @@ None.
 | Renders after v1.7 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
 | v1.8: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
 | v1.9: reading note on the release-1 path without the Could checks `d3` (FR-02-24) and `d2` (FR-02-21); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
+| v1.10: screen list row `s5` points to the Error-4 Banner of S-F02-01 (it pointed to Error-3, the already-reported Toast); no node or flow changed | Pass (checked by reading against screen-spec-s-f02-01.md section 4) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

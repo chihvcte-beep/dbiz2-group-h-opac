@@ -5,7 +5,7 @@
   Vietnamese title: Thông tin và đánh giá sách
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v1.2
-  Author / date: Hoa (drawing, states of 05/12/2026) · HTML aligned with the spec and notes on 06/12/2026
+  Author / date: Hoa (drawing, states of 05/12/2026) · HTML aligned with the spec and notes on 06/12/2026 · 07/12/2026: element numbers in reading order (Brand header #1, Review hint #6 above Anonymous posting #7)
 
   States (URL hash; add "-numbered" to show the element numbers):
     #default  #unauthenticated  #editing  #sending  #empty  #loading
@@ -14,8 +14,8 @@
   Element numbers follow specs/screen-spec-s-f02-02.md §3 and notes/s-f02-02-notes.md (#1-#20).
   Same review panel as S-F02-01, without «Báo cáo đánh giá». Delete confirmation reuses M-F02-01-01 from
   S-F02-01 (#m-f02-01-01 there); the modal markup is not duplicated here.
-  No Back button; «Xem thêm đánh giá» Load more button #10; invalid QR code: Banner #17 with the Text link
-  «Về OPAC» #16 to the OPAC main menu. Review text is cut after 4 lines with «Xem thêm».
+  No Back button; «Xem thêm đánh giá» Load more button #11; invalid QR code: Banner #18 with the Text link
+  «Về OPAC» #17 to the OPAC main menu. Review text is cut after 4 lines with «Xem thêm».
   Only ui-tokens.css values are used: no colour, size or font is written in this file.
 -->
 <html lang="vi">
@@ -64,20 +64,20 @@
          STATE: DEFAULT  (img/s-f02-02/s-f02-02.png) - signed-in reader; 10 reviews, newest first; «Xem thêm đánh giá» while more remain
          ======================================================== -->
     <section data-state="default">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+        <div class="card context-card has-num"><span class="num">3</span>
+          <div class="book-row"><span class="cover asset-frame" aria-hidden="true" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
           </div>
-          <a class="text-link link-strong has-num"><span class="num">3</span>Xem sách trên OPAC</a>
+          <a class="text-link link-strong has-num"><span class="num">4</span>Xem sách trên OPAC</a>
         </div>
-        <div class="card editor-card has-num"><span class="num">4</span>
+        <div class="card editor-card has-num"><span class="num">5</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
             <label class="field-label" for="review-text-default">Nội dung đánh giá</label>
@@ -85,19 +85,19 @@
             <span class="counter">0/2.000</span>
             <span class="field-hint has-num"><span class="num">6</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
-          <label class="checkbox has-num"><span class="num">5</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
-          <button class="primary-button has-num" type="button"><span class="num">7</span>Đăng đánh giá</button>
+          <label class="checkbox has-num"><span class="num">7</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <button class="primary-button has-num" type="button"><span class="num">8</span>Đăng đánh giá</button>
         </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
-            <div class="review-item has-num"><span class="num">8</span>
+            <div class="review-item has-num"><span class="num">9</span>
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
               <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
-            <div class="review-item has-num"><span class="num">9</span>
+            <div class="review-item has-num"><span class="num">10</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
@@ -144,7 +144,7 @@
             </div>
           </div>
         </div>
-        <button class="load-more-button has-num" type="button"><span class="num">10</span>Xem thêm đánh giá</button>
+        <button class="load-more-button has-num" type="button"><span class="num">11</span>Xem thêm đánh giá</button>
       </main>
     </section>
 
@@ -152,20 +152,20 @@
          STATE: UNAUTHENTICATED - signed-out reader: every review looks like someone else's; the Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn» sits under the review editor (AD-UC-04 r8, d10, c2)
          ======================================================== -->
     <section data-state="unauthenticated">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+        <div class="card context-card has-num"><span class="num">3</span>
+          <div class="book-row"><span class="cover asset-frame" aria-hidden="true" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
           </div>
-          <a class="text-link link-strong has-num"><span class="num">3</span>Xem sách trên OPAC</a>
+          <a class="text-link link-strong has-num"><span class="num">4</span>Xem sách trên OPAC</a>
         </div>
-        <div class="card editor-card has-num"><span class="num">4</span>
+        <div class="card editor-card has-num"><span class="num">5</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
             <label class="field-label" for="review-text-unauthenticated">Nội dung đánh giá</label>
@@ -173,14 +173,14 @@
             <span class="counter">0/2.000</span>
             <span class="field-hint has-num"><span class="num">6</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
-          <label class="checkbox has-num"><span class="num">5</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
-          <button class="primary-button has-num" type="button"><span class="num">7</span>Đăng đánh giá</button>
+          <label class="checkbox has-num"><span class="num">7</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <button class="primary-button has-num" type="button"><span class="num">8</span>Đăng đánh giá</button>
           <a class="text-link has-num" href="m-f00-01.html"><span class="num">19</span>Đăng nhập để sửa hoặc xoá đánh giá của bạn</a>
         </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
-            <div class="review-item has-num"><span class="num">9</span>
+            <div class="review-item has-num"><span class="num">10</span>
               <div class="review-head"><span class="reviewer">Nguyễn Văn An</span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
@@ -232,7 +232,7 @@
             </div>
           </div>
         </div>
-        <button class="load-more-button has-num" type="button"><span class="num">10</span>Xem thêm đánh giá</button>
+        <button class="load-more-button has-num" type="button"><span class="num">11</span>Xem thêm đánh giá</button>
       </main>
     </section>
 
@@ -240,20 +240,20 @@
          STATE: EDITING - «Sửa» on the own review: the editor is pre-filled, «Lưu thay đổi» and «Huỷ» (FR-02-03)
          ======================================================== -->
     <section data-state="editing">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+        <div class="card context-card has-num"><span class="num">3</span>
+          <div class="book-row"><span class="cover asset-frame" aria-hidden="true" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
           </div>
-          <a class="text-link link-strong has-num"><span class="num">3</span>Xem sách trên OPAC</a>
+          <a class="text-link link-strong has-num"><span class="num">4</span>Xem sách trên OPAC</a>
         </div>
-        <div class="card editor-card has-num"><span class="num">4</span>
+        <div class="card editor-card has-num"><span class="num">5</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
             <label class="field-label" for="review-text-editing">Nội dung đánh giá</label>
@@ -261,21 +261,21 @@
             <span class="counter">93/2.000</span>
             <span class="field-hint has-num"><span class="num">6</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
-          <label class="checkbox has-num"><span class="num">5</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <label class="checkbox has-num"><span class="num">7</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
           <div class="edit-actions">
-            <button class="primary-button has-num" type="button"><span class="num">7</span>Lưu thay đổi</button>
+            <button class="primary-button has-num" type="button"><span class="num">8</span>Lưu thay đổi</button>
             <button class="secondary-button has-num" type="button"><span class="num">20</span>Huỷ</button>
           </div>
         </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
-            <div class="review-item has-num"><span class="num">8</span>
+            <div class="review-item has-num"><span class="num">9</span>
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
             </div>
-            <div class="review-item has-num"><span class="num">9</span>
+            <div class="review-item has-num"><span class="num">10</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
@@ -292,7 +292,7 @@
             </div>
           </div>
         </div>
-        <button class="load-more-button has-num" type="button"><span class="num">10</span>Xem thêm đánh giá</button>
+        <button class="load-more-button has-num" type="button"><span class="num">11</span>Xem thêm đánh giá</button>
       </main>
     </section>
 
@@ -300,20 +300,20 @@
          STATE: SENDING - busy button: «Đang gửi…» disabled while the review is sent; no Skeleton (ui-conventions §3)
          ======================================================== -->
     <section data-state="sending">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+        <div class="card context-card has-num"><span class="num">3</span>
+          <div class="book-row"><span class="cover asset-frame" aria-hidden="true" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
           </div>
-          <a class="text-link link-strong has-num"><span class="num">3</span>Xem sách trên OPAC</a>
+          <a class="text-link link-strong has-num"><span class="num">4</span>Xem sách trên OPAC</a>
         </div>
-        <div class="card editor-card has-num"><span class="num">4</span>
+        <div class="card editor-card has-num"><span class="num">5</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
             <label class="field-label" for="review-text-sending">Nội dung đánh giá</label>
@@ -321,19 +321,19 @@
             <span class="counter">81/2.000</span>
             <span class="field-hint has-num"><span class="num">6</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
-          <label class="checkbox has-num"><span class="num">5</span><input type="checkbox" disabled><span>Đăng ẩn danh</span></label>
-          <button class="primary-button has-num" type="button" disabled aria-busy="true"><span class="num">7</span>Đang gửi…</button>
+          <label class="checkbox has-num"><span class="num">7</span><input type="checkbox" disabled><span>Đăng ẩn danh</span></label>
+          <button class="primary-button has-num" type="button" disabled aria-busy="true"><span class="num">8</span>Đang gửi…</button>
         </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
-            <div class="review-item has-num"><span class="num">8</span>
+            <div class="review-item has-num"><span class="num">9</span>
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
               <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
-            <div class="review-item has-num"><span class="num">9</span>
+            <div class="review-item has-num"><span class="num">10</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
@@ -350,7 +350,7 @@
             </div>
           </div>
         </div>
-        <button class="load-more-button has-num" type="button"><span class="num">10</span>Xem thêm đánh giá</button>
+        <button class="load-more-button has-num" type="button"><span class="num">11</span>Xem thêm đánh giá</button>
       </main>
     </section>
 
@@ -358,20 +358,20 @@
          STATE: EMPTY  (img/s-f02-02/s-f02-02-empty.png) - book exists, no published review: MSG-15
          ======================================================== -->
     <section data-state="empty">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+        <div class="card context-card has-num"><span class="num">3</span>
+          <div class="book-row"><span class="cover asset-frame" aria-hidden="true" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
           </div>
-          <a class="text-link link-strong has-num"><span class="num">3</span>Xem sách trên OPAC</a>
+          <a class="text-link link-strong has-num"><span class="num">4</span>Xem sách trên OPAC</a>
         </div>
-        <div class="card editor-card has-num"><span class="num">4</span>
+        <div class="card editor-card has-num"><span class="num">5</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
             <label class="field-label" for="review-text-empty">Nội dung đánh giá</label>
@@ -379,12 +379,12 @@
             <span class="counter">0/2.000</span>
             <span class="field-hint has-num"><span class="num">6</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
-          <label class="checkbox has-num"><span class="num">5</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
-          <button class="primary-button has-num" type="button"><span class="num">7</span>Đăng đánh giá</button>
+          <label class="checkbox has-num"><span class="num">7</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <button class="primary-button has-num" type="button"><span class="num">8</span>Đăng đánh giá</button>
         </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
-          <div class="empty-state has-num"><span class="num">11</span><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+          <div class="empty-state has-num"><span class="num">12</span><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
             <p>Chưa có đánh giá nào. Hãy là người đầu tiên viết đánh giá cho cuốn sách này.</p>
           </div>
         </div>
@@ -395,12 +395,12 @@
          STATE: LOADING - MSG-05: Skeleton only, no text (page load)
          ======================================================== -->
     <section data-state="loading">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body" aria-busy="true">
-        <div class="skeleton-stack has-num"><span class="num">13</span>
+        <div class="skeleton-stack has-num"><span class="num">14</span>
           <div class="skeleton sk-book"></div>
           <div class="skeleton sk-form"></div>
           <div class="skeleton sk-review"></div>
@@ -414,16 +414,16 @@
          STATE: ERROR  - invalid QR code: no book is linked (FR-02-16); Banner with «Về OPAC» to the OPAC main menu
          ======================================================== -->
     <section data-state="error">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="banner error has-num" role="alert"><span class="num">17</span>
+        <div class="banner error has-num" role="alert"><span class="num">18</span>
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
           <div class="banner-body">
             <span>Không tìm thấy sách. Mã QR không gắn với sách nào. Bạn quét lại mã trên sách hoặc tìm sách trên OPAC nhé.</span>
-            <a class="text-link link-strong has-num"><span class="num">16</span>Về OPAC</a>
+            <a class="text-link link-strong has-num"><span class="num">17</span>Về OPAC</a>
           </div>
         </div>
       </main>
@@ -433,27 +433,27 @@
          STATE: ERROR-2 - sending the review failed: MSG-20 with «Thử lại»; the typed text stays
          ======================================================== -->
     <section data-state="error-2">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="banner error has-num" role="alert"><span class="num">17</span>
+        <div class="banner error has-num" role="alert"><span class="num">18</span>
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
           <div class="banner-body">
             <span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span>
-            <button class="secondary-button has-num" type="button"><span class="num">15</span>Thử lại</button>
+            <button class="secondary-button has-num" type="button"><span class="num">16</span>Thử lại</button>
           </div>
         </div>
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+        <div class="card context-card has-num"><span class="num">3</span>
+          <div class="book-row"><span class="cover asset-frame" aria-hidden="true" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
           </div>
-          <a class="text-link link-strong has-num"><span class="num">3</span>Xem sách trên OPAC</a>
+          <a class="text-link link-strong has-num"><span class="num">4</span>Xem sách trên OPAC</a>
         </div>
-        <div class="card editor-card has-num"><span class="num">4</span>
+        <div class="card editor-card has-num"><span class="num">5</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
             <label class="field-label" for="review-text-error-2">Nội dung đánh giá</label>
@@ -461,19 +461,19 @@
             <span class="counter">81/2.000</span>
             <span class="field-hint has-num"><span class="num">6</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
-          <label class="checkbox has-num"><span class="num">5</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
-          <button class="primary-button has-num" type="button"><span class="num">7</span>Đăng đánh giá</button>
+          <label class="checkbox has-num"><span class="num">7</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <button class="primary-button has-num" type="button"><span class="num">8</span>Đăng đánh giá</button>
         </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
-            <div class="review-item has-num"><span class="num">8</span>
+            <div class="review-item has-num"><span class="num">9</span>
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
               <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
-            <div class="review-item has-num"><span class="num">9</span>
+            <div class="review-item has-num"><span class="num">10</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
@@ -485,7 +485,7 @@
             </div>
           </div>
         </div>
-        <button class="load-more-button has-num" type="button"><span class="num">10</span>Xem thêm đánh giá</button>
+        <button class="load-more-button has-num" type="button"><span class="num">11</span>Xem thêm đánh giá</button>
       </main>
     </section>
 
@@ -493,41 +493,41 @@
          STATE: ERROR-3 - review text over 2,000 characters: Inline error (FR-02-01, FR-02-11)
          ======================================================== -->
     <section data-state="error-3">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+        <div class="card context-card has-num"><span class="num">3</span>
+          <div class="book-row"><span class="cover asset-frame" aria-hidden="true" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
           </div>
-          <a class="text-link link-strong has-num"><span class="num">3</span>Xem sách trên OPAC</a>
+          <a class="text-link link-strong has-num"><span class="num">4</span>Xem sách trên OPAC</a>
         </div>
-        <div class="card editor-card has-num"><span class="num">4</span>
+        <div class="card editor-card has-num"><span class="num">5</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter is-error">
             <label class="field-label" for="review-text-error-3">Nội dung đánh giá</label>
             <textarea id="review-text-error-3" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách…" aria-invalid="true" aria-describedby="review-text-error-3-error">Nội dung vượt quá 2.000 ký tự…</textarea>
             <span class="counter is-over"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>2.045/2.000</span>
-            <div class="inline-error has-num" id="review-text-error-3-error"><span class="num">14</span><span class="bang">!</span><span>Đánh giá dài quá 2.000 ký tự. Hãy rút gọn bớt.</span></div>
+            <div class="inline-error has-num" id="review-text-error-3-error"><span class="num">15</span><span class="bang">!</span><span>Đánh giá dài quá 2.000 ký tự. Hãy rút gọn bớt.</span></div>
             <span class="field-hint has-num"><span class="num">6</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
-          <label class="checkbox has-num"><span class="num">5</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
-          <button class="primary-button has-num" type="button"><span class="num">7</span>Đăng đánh giá</button>
+          <label class="checkbox has-num"><span class="num">7</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <button class="primary-button has-num" type="button"><span class="num">8</span>Đăng đánh giá</button>
         </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
-            <div class="review-item has-num"><span class="num">8</span>
+            <div class="review-item has-num"><span class="num">9</span>
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các khái niệm kinh tế học rõ ràng, có ví dụ dễ hiểu và phù hợp để ôn tập.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
               <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
-            <div class="review-item has-num"><span class="num">9</span>
+            <div class="review-item has-num"><span class="num">10</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
@@ -539,7 +539,7 @@
             </div>
           </div>
         </div>
-        <button class="load-more-button has-num" type="button"><span class="num">10</span>Xem thêm đánh giá</button>
+        <button class="load-more-button has-num" type="button"><span class="num">11</span>Xem thêm đánh giá</button>
       </main>
     </section>
 
@@ -547,26 +547,26 @@
          STATE: ERROR-5 - the own review was removed by the library: MSG-19; the refreshed list no longer shows it
          ======================================================== -->
     <section data-state="error-5">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="banner error has-num" role="alert"><span class="num">17</span>
+        <div class="banner error has-num" role="alert"><span class="num">18</span>
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
           <div class="banner-body">
             <span>Đánh giá này đã bị thư viện gỡ nên bạn không sửa hoặc xoá được nữa.</span>
           </div>
         </div>
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+        <div class="card context-card has-num"><span class="num">3</span>
+          <div class="book-row"><span class="cover asset-frame" aria-hidden="true" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
           </div>
-          <a class="text-link link-strong has-num"><span class="num">3</span>Xem sách trên OPAC</a>
+          <a class="text-link link-strong has-num"><span class="num">4</span>Xem sách trên OPAC</a>
         </div>
-        <div class="card editor-card has-num"><span class="num">4</span>
+        <div class="card editor-card has-num"><span class="num">5</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
             <label class="field-label" for="review-text-error-5">Nội dung đánh giá</label>
@@ -574,13 +574,13 @@
             <span class="counter">0/2.000</span>
             <span class="field-hint has-num"><span class="num">6</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
-          <label class="checkbox has-num"><span class="num">5</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
-          <button class="primary-button has-num" type="button"><span class="num">7</span>Đăng đánh giá</button>
+          <label class="checkbox has-num"><span class="num">7</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <button class="primary-button has-num" type="button"><span class="num">8</span>Đăng đánh giá</button>
         </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
-            <div class="review-item has-num"><span class="num">9</span>
+            <div class="review-item has-num"><span class="num">10</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
@@ -597,7 +597,7 @@
             </div>
           </div>
         </div>
-        <button class="load-more-button has-num" type="button"><span class="num">10</span>Xem thêm đánh giá</button>
+        <button class="load-more-button has-num" type="button"><span class="num">11</span>Xem thêm đánh giá</button>
       </main>
     </section>
 
@@ -605,20 +605,20 @@
          STATE: SUCCESS - Toast after a review action; the list is refreshed (FR-02-12)
          ======================================================== -->
     <section data-state="success">
-      <div class="brand-header"><span class="has-num"><span class="num">18</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
-      <header class="screen-header has-num"><span class="num">1</span>
+      <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
+      <header class="screen-header has-num"><span class="num">2</span>
         <h1 class="screen-title">Thông tin và đánh giá sách</h1>
       </header>
       <main class="screen-body">
-        <div class="card context-card has-num"><span class="num">2</span>
-          <div class="book-row"><span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
+        <div class="card context-card has-num"><span class="num">3</span>
+          <div class="book-row"><span class="cover asset-frame" aria-hidden="true" data-asset="cover:principles-of-economics"></span><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="small muted">Chủ đề: Kinh tế học</span></div></div>
           <div class="summary">
             <span class="summary-title">Tóm tắt</span>
             <p class="summary-text">Cuốn sách giới thiệu các nguyên lý kinh tế học cơ bản, từ cung cầu đến hoạt động của nền kinh tế.</p>
           </div>
-          <a class="text-link link-strong has-num"><span class="num">3</span>Xem sách trên OPAC</a>
+          <a class="text-link link-strong has-num"><span class="num">4</span>Xem sách trên OPAC</a>
         </div>
-        <div class="card editor-card has-num"><span class="num">4</span>
+        <div class="card editor-card has-num"><span class="num">5</span>
           <h2 class="section-title">Viết đánh giá</h2>
           <div class="field text-area-with-counter">
             <label class="field-label" for="review-text-success">Nội dung đánh giá</label>
@@ -626,13 +626,13 @@
             <span class="counter">0/2.000</span>
             <span class="field-hint has-num"><span class="num">6</span>Đánh giá không được chứa từ ngữ xúc phạm, quảng cáo hoặc thông tin cá nhân.</span>
           </div>
-          <label class="checkbox has-num"><span class="num">5</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
-          <button class="primary-button has-num" type="button"><span class="num">7</span>Đăng đánh giá</button>
+          <label class="checkbox has-num"><span class="num">7</span><input type="checkbox"><span>Đăng ẩn danh</span></label>
+          <button class="primary-button has-num" type="button"><span class="num">8</span>Đăng đánh giá</button>
         </div>
         <div class="group">
           <h2 class="section-title">Đánh giá từ bạn đọc</h2>
           <div class="review-list">
-            <div class="review-item has-num"><span class="num">8</span>
+            <div class="review-item has-num"><span class="num">9</span>
               <div class="review-head"><span class="reviewer-line"><span class="reviewer">Nguyễn Văn An</span><span class="status-badge own"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đánh giá của bạn</span></span><span class="review-date">21/11/2026</span></div>
               <p class="review-text">Bổ sung thêm nhận xét sau khi đọc kỹ phần kinh tế vĩ mô.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
@@ -644,7 +644,7 @@
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
               <div class="review-actions"><button class="text-button" type="button">Sửa</button><button class="text-button danger" type="button">Xoá đánh giá</button></div>
             </div>
-            <div class="review-item has-num"><span class="num">9</span>
+            <div class="review-item has-num"><span class="num">10</span>
               <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="review-date">12/11/2026</span></div>
               <p class="review-text">Cuốn sách trình bày các nguyên lý kinh tế học theo một trình tự khá rõ ràng. Tôi đặc biệt thích những ví dụ thực tế về cung, cầu và cách thị trường vận hành. Tuy nhiên, một vài chương có nhiều thuật ngữ mới nên người đọc cần dành thời gian đọc kỹ, ghi chú và đối chiếu với các ví dụ để hiểu sâu hơn. Đây là tài liệu hữu ích cho người mới bắt đầu.</p>
               <button class="text-button review-expand" type="button" aria-expanded="false">Xem thêm</button>
@@ -686,8 +686,8 @@
             </div>
           </div>
         </div>
-        <button class="load-more-button has-num" type="button"><span class="num">10</span>Xem thêm đánh giá</button>
-        <div class="toast is-floating has-num" role="status"><span class="num">12</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã đăng đánh giá.</div>
+        <button class="load-more-button has-num" type="button"><span class="num">11</span>Xem thêm đánh giá</button>
+        <div class="toast is-floating has-num" role="status"><span class="num">13</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã đăng đánh giá.</div>
       </main>
     </section>
 

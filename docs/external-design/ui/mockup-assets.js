@@ -2,7 +2,8 @@
   Mockup assets. The screen HTML files are wireframes: the client logo and the book covers are grey frames
   (.asset-frame in ui-tokens.css) that name their image in data-asset ("logo", "cover:<file name>").
   Opened with ?mockup=1 in the URL, or when mockupAssets.show() is called, this script puts the real image
-  from ui/assets/ in place of each frame, with the same class and the frame's accessible name as alt text.
+  from ui/assets/ in place of each frame, with the same class and the frame's accessible name as alt text
+  (empty for a cover hidden with aria-hidden because its book title is shown beside it).
   The PNG export opens every screen with ?mockup=1 and waits for mockupAssets.ready.
 */
 (function () {

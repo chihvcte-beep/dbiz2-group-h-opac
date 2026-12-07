@@ -14,7 +14,7 @@
 | Wireframe source | [s-f02-03.html](../src/s-f02-03.html) · modal M-F02-03-01: states `#modal`, `#partial`, `#modal-reprint`, `#modal-multipage`, `#modal-multipage-page-2`, `#modal-sending`, `#modal-error`, `#modal-error-2` of the same file |
 | Wireframe notes | [s-f02-03-notes.md](../notes/s-f02-03-notes.md), [m-f02-03-01-notes.md](../notes/m-f02-03-01-notes.md) (same element numbers as section 3) |
 | Author | Hà |
-| UI conventions | v1.5, 07/12/2026 |
+| UI conventions | v1.6, 07/12/2026 |
 | Sequence diagram | [SD-UC-10](../../../use-case/sd-uc-10.md) |
 | Use case | UC-10, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
@@ -114,7 +114,7 @@ One number per element, the same on every modal state image and in [m-f02-03-01-
 | 8 | Message | Banner | Inside the preview, above the sheet. `partial`: warning «1 sách chưa có mã QR nên chưa in được.»; the title is named by its Row notice on S-F02-03. `modal-error`: error MSG-20 «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.»; nothing is recorded. `modal-error-2`: error MSG-04 «Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.»; the Library Internal System did not answer the staff-role check at «Đã in xong», the session is kept and nothing is recorded. | No | none |
 | 9 | Try again | Secondary button | «Thử lại» inside #8, in `modal-error` and `modal-error-2` only; checks the staff role again and repeats «Đã in xong». | No | none |
 
-Staff preview is 32px from the top, with internal scrolling and visible actions; it is wider than the 540px staff modal because it shows an A4 page ([UI conventions v1.5 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
+Staff preview is 32px from the top, with internal scrolling and visible actions; it is wider than the 540px staff modal because it shows an A4 page ([UI conventions v1.6 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
 
 ## 4. States
 
@@ -180,7 +180,7 @@ Staff preview is 32px from the top, with internal scrolling and visible actions;
 | SR-001 | Check valid staff session and role when opening the screen and again before producing the sheet. Without them open S-F00-03. | FR-04-08; AD-UC-10 d0 |
 | SR-002 | Print labels with no selection produces no sheet and shows “Hãy chọn ít nhất 1 sách bản giấy.” | FR-02-17 |
 | SR-003 | List the title of every selected book without a QR code and omit it. If none are eligible, produce no sheet. | FR-02-18; AD-UC-10 d3, d4 |
-| SR-004 | With three selected books and one missing QR code, the preview contains two labels and names the omitted book. | AD-UC-10 acceptance test d3 [No] → d4 [Yes] |
+| SR-004 | With three selected books and one missing QR code, the preview contains two labels and a warning Banner with the omitted count only; the omitted title is named by its Row notice on S-F02-03 (SR-017). | AD-UC-10 acceptance test d3 [No] → d4 [Yes] |
 | SR-005 | Produce the printable sheet before the preview is shown. Producing the sheet does not record any book as label-printed and writes no audit entry. The audit entry (actor, action, time) is written when staff choose «Đã in xong» (see SR-012). | FR-02-08, FR-04-12; AD-UC-10 s4, s13, s5 |
 | SR-006 | List only the physical books in the synced catalogue that have never had a QR label printed, 20 per page, ordered by floor, then room code, then shelf code (the walking order along the shelves). For a title whose copies sit on several shelves, use the book's primary shelf location returned by the sync — the same location shown on S-F01-01. Books new since the last sync stay listed until their label is recorded as printed. | FR-02-23 |
 | SR-007 | Sheet: A4 portrait decal sheet, 3 columns × 8 rows = 24 labels of 70×37 mm. One label per book title, not per copy. Each label: QR code on the left; on the right the title (max 2 lines, cut with “…”), «Tầng n · Phòng code · Kệ code» (the book's primary shelf location returned by the sync) and the small line “Quét để xem thông tin và đánh giá”. | FR-02-08 |
@@ -213,7 +213,7 @@ Staff preview is 32px from the top, with internal scrolling and visible actions;
 | FR-04-12 | Print audit entry, written when staff choose «Đã in xong». |
 | FR-04-20 | MSG-04 when the list cannot load (`load-error`) and MSG-20 when «In nhãn» or «Đã in xong» could not be sent (`error-3`, `modal-error`), each with «Thử lại»; the ticks, the list and the sheet are kept. |
 
-Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.5](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
+Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.6](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 ## 8. Responsive and accessibility notes
 

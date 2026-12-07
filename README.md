@@ -221,7 +221,7 @@ The package is complete in structure. A few things are left open on purpose; an 
   ([ADR-006](docs/architecture/adr/adr-006-read-only-library-integration-and-daily-sync.md)).
 - **Release 1 is Must + Should ([W4](docs/function-list/w4-priorities.md#decisions)).** Could functions are fully
   designed and are built only if hours remain, in the order UC-07, UC-08, UC-09. Reporting and removing reviews (UC-13, UC-14) are in release 1.
-- **Every document is Reviewed by Chi.** [ui-conventions.md](docs/external-design/ui/ui-conventions.md) is at v1.5.
+- **Every document is Reviewed by Chi.** [ui-conventions.md](docs/external-design/ui/ui-conventions.md) is at v1.6.
 - **Benefit estimates** in W6 are to be checked with the library after one semester of use.
 - Every open question in the AD files, specs and notes is answered in the "Decisions" section of the file that owns
   the fact; none is open.

@@ -15,7 +15,7 @@
 | Wireframe notes | [s-f01-01-notes.md](../notes/s-f01-01-notes.md) (same element numbers as section 3) |
 | Wireframe author | Nhi |
 | Screen spec author | Nhi |
-| UI conventions | v1.5 |
+| UI conventions | v1.6 |
 
 ## 1. Purpose
 
@@ -52,7 +52,7 @@ The Default image of S-F01-01 (one screen, cropped), the numbered wireframe and 
 
 Overview sheet of all states (reference only, not the main image): [s-f01-01-states.png](../img/s-f01-01/s-f01-01-states.png).
 
-Use UI Conventions v1.5 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
+Use UI Conventions v1.6 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
 **All images (exported from the HTML source, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f01-01-error-numbered](../img/s-f01-01/s-f01-01-error-numbered.png) · [s-f01-01-error](../img/s-f01-01/s-f01-01-error.png) · [s-f01-01-error-2-numbered](../img/s-f01-01/s-f01-01-error-2-numbered.png) · [s-f01-01-error-2](../img/s-f01-01/s-f01-01-error-2.png) · [s-f01-01-loading-numbered](../img/s-f01-01/s-f01-01-loading-numbered.png) · [s-f01-01-loading](../img/s-f01-01/s-f01-01-loading.png) · [s-f01-01-numbered](../img/s-f01-01/s-f01-01-numbered.png) · [s-f01-01-online-only-numbered](../img/s-f01-01/s-f01-01-online-only-numbered.png) · [s-f01-01-online-only](../img/s-f01-01/s-f01-01-online-only.png) · [s-f01-01-states](../img/s-f01-01/s-f01-01-states.png) · [s-f01-01-success-2-numbered](../img/s-f01-01/s-f01-01-success-2-numbered.png) · [s-f01-01-success-2](../img/s-f01-01/s-f01-01-success-2.png) · [s-f01-01-success-numbered](../img/s-f01-01/s-f01-01-success-numbered.png) · [s-f01-01-success](../img/s-f01-01/s-f01-01-success.png) · [s-f01-01-warning-2-numbered](../img/s-f01-01/s-f01-01-warning-2-numbered.png) · [s-f01-01-warning-2](../img/s-f01-01/s-f01-01-warning-2.png) · [s-f01-01-warning-numbered](../img/s-f01-01/s-f01-01-warning-numbered.png) · [s-f01-01-warning](../img/s-f01-01/s-f01-01-warning.png) · [s-f01-01](../img/s-f01-01/s-f01-01.png)
 
 ## 3. Element inventory
@@ -110,13 +110,13 @@ Numbering follows `S-F01-01` wireframe notes. State-only retry behaviour is list
 |---|---|---|
 | SR-001 | Display the selected book's title and author and its shelf location, with one location line per physical copy whose codes are complete and consistent. The primary shelf location returned by the sync is listed first; it is the location used on the QR label and for the S-F02-03 order. | `FR-01-01`; `AD-UC-01`; Nhi wireframe notes |
 | SR-002 | If the book is online-only, show the online-only information and do not show shelf location, Save or View on map. | `FR-01-06`; `AD-UC-01` |
-| SR-003 | If no physical copy of the book has a complete shelf location (missing or inconsistent codes), show the exact `MSG-06` wording as a Banner (`#4`), keep the book title and **«Lưu vào danh sách»** visible, and do not show **«Xem trên bản đồ»**. | `FR-01-07`; `AD-UC-01` v1.3; UI Conventions v1.5 |
+| SR-003 | If no physical copy of the book has a complete shelf location (missing or inconsistent codes), show the exact `MSG-06` wording as a Banner (`#4`), keep the book title and **«Lưu vào danh sách»** visible, and do not show **«Xem trên bản đồ»**. | `FR-01-07`; `AD-UC-01` v1.3; UI Conventions v1.6 |
 | SR-004 | Save (`Lưu vào danh sách`) is available for all physical books, even when shelf location is not yet available. | `FR-03-06`; `AD-UC-12`; Nhi wireframe notes |
 | SR-005 | A Reader without a valid session must use `M-F00-01` before the signed-in Save action can continue. | `FR-04-08`; `AD-UC-12`; Screen List |
 | SR-006 | Check for an existing saved entry before adding a book; do not create a duplicate. | `FR-03-24`; `AD-UC-12` |
 | SR-007 | `Xem trên bản đồ` is a Could-scope action and is shown only when at least one physical copy has a complete shelf location; it is hidden when no copy has one. It opens the map at the primary shelf location, or at the first copy with a complete location when the primary one is incomplete. | `FR-01-03`; `AD-UC-01` v1.3; Screen List; Nhi wireframe notes |
 | SR-008 | Do not add a link from this screen to the saved-books list. | Nhi wireframe notes |
-| SR-009 | A network/load failure uses shared `MSG-04` and `Thử lại`. A save that cannot be sent uses shared `MSG-20` and `Thử lại`, which repeats the same save; the book information and shelf location stay on the screen. | `FR-04-20`; UI Conventions v1.5 |
+| SR-009 | A network/load failure uses shared `MSG-04` and `Thử lại`. A save that cannot be sent uses shared `MSG-20` and `Thử lại`, which repeats the same save; the book information and shelf location stay on the screen. | `FR-04-20`; UI Conventions v1.6 |
 | SR-010 | Do not display copy availability, borrowing status or a list of copies available to borrow. | W0 scope; Nhi wireframe notes |
 | SR-011 | When some copies have a complete shelf location and others do not, show the complete lines and, for each other copy, the exact `MSG-06` wording as a warning Row notice (`#13`) in place of its line; never hide the complete lines. | `FR-01-01`; `FR-01-07`; `AD-UC-01` v1.4 |
 
@@ -136,7 +136,7 @@ Numbering follows `S-F01-01` wireframe notes. State-only retry behaviour is list
 ## 8. Responsive and accessibility notes
 
 - Reader frame: 360px; export at 3x (1080px). Smallest supported width: 360px.
-- Use UI Conventions v1.5 design tokens and typography; do not introduce arbitrary colours.
+- Use UI Conventions v1.6 design tokens and typography; do not introduce arbitrary colours.
 - Shelf-location lines include a map-pin icon and readable floor, room and shelf codes.
 - Keep the full shelf code on one line where possible; do not rely on colour alone to communicate location or state.
 - Interactive targets must be at least 44×44px, with a visible 2px focus ring.
