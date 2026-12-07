@@ -14,7 +14,7 @@
 | Failure end state | The reader is not signed in and chooses not to sign in: no recommendations are shown. |
 | FRs covered | FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08; FR-04-01, FR-01-01 and FR-03-05 through the calls to UC-11, UC-01 and UC-07; FR-04-24 (return to the starting screen and continue) after the call |
 | Business rules applied | Personalised recommendations need a library card account (FR-03-21). With no reading history, preferences or chatbot conversations, popular books by QR scan count are shown and the reader is asked to set preferences (FR-03-19). Fewer than three matching titles are topped up with trending books of the same subjects (FR-03-20); trending books come from the synced loan records, so the top-up adds books only if the Could FR-04-10 is built. Every list holds only books that are still in the catalogue (FR-03-11, FR-03-19, FR-03-20). |
-| Version / status | v1.6 · Reviewed |
+| Version / status | v1.7 · Reviewed |
 | Author | Triệu |
 
 ## 1. Diagram
@@ -83,9 +83,9 @@ swimlane-beta TB
   d5 -->|"[Yes]"| s5 --> r2 --> m2
   d5 -->|"[No]"| s6 --> m2
   m2 --> d4
-  d4 -->|"[Open a physical book]"| c2 --> stop3
+  d4 -->|"[List holds a book: open a physical book]"| c2 --> stop3
   d4 -->|"[Set reading preferences]"| c3 --> m0
-  d4 -->|"[Open an online book]"| r3 --> stop4
+  d4 -->|"[List holds a book: open an online book]"| r3 --> stop4
   d4 -->|"[Finish]"| stop2
 ```
 
@@ -109,6 +109,8 @@ Reading notes:
   books. `d5` checks that the built list holds at least one book; when no personalised, trending or popular
   book is found, `s6` says that no book can be recommended yet (S-F03-07 Empty state). `m2` joins both before
   the reader's next choice `d4`.
+- v1.7 (07/12/2026): the two book branches of `d4` are guarded by "List holds a book", so after `s6` (no book)
+  the reader can only set reading preferences or finish. Nodes and flows are unchanged; only the two guards changed.
 
 ## 2. Node trace
 
@@ -148,9 +150,10 @@ Reading notes:
 | d3 [No] | the reader's data gives only 2 matching titles, both in Economics | they open recommendations | the 2 titles are shown, topped up with the most borrowed Economics books of the last 30 days |
 | d3 [No] → d5 [Yes] (short list) | the reader's data gives 1 matching title in Economics and no Economics book was borrowed in the last 30 days | they open recommendations | the 1 title is shown alone, with no extra message |
 | d5 [No] | a new signed-in reader has no data and no book has a QR scan yet | they open recommendations | no list is shown; a message says no book can be recommended yet and points to «Sở thích» |
-| d4 [Open a physical book] | the recommended list is shown | the reader opens a recommended physical book | the book opens on the existing OPAC Book Detail and UC-01 starts (shelf location) |
+| d4 [List holds a book: open a physical book] | the recommended list is shown | the reader opens a recommended physical book | the book opens on the existing OPAC Book Detail and UC-01 starts (shelf location) |
+| d5 [No] → d4 | no book can be recommended yet | the reader looks at S-F03-07 | no book can be opened; only «Sở thích» (set reading preferences) and leaving the section are offered |
 | d4 [Set reading preferences] | a new reader sees popular books and the prompt to set preferences | they set "Economics" as a preference and come back | the session is checked again and the list is rebuilt with Economics titles |
-| d4 [Open an online book] | the list shows "Chiến lược Marketing Đột phá" as an online book | the reader opens it | the book opens on the existing OPAC Book Detail; the activity ends |
+| d4 [List holds a book: open an online book] | the list shows "Chiến lược Marketing Đột phá" as an online book | the reader opens it | the book opens on the existing OPAC Book Detail; the activity ends |
 | d4 [Finish] | the recommended list is shown | the reader leaves the section | the activity ends |
 
 ## 4. Object states used
@@ -198,6 +201,7 @@ None.
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: QR code state is Generated or Label printed | Chi | 06/12/2026 |
 | v1.5: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
 | v1.6: decision `d5` (guards on both flows), action `s6` (one FR) and merge `m2` added; `d4` has one incoming flow, from `m2` | Pass (checked by script and by reading) | Chi | 07/12/2026 |
+| v1.7: the book branches of `d4` are guarded by "List holds a book"; no node or flow added or removed | Pass (checked by reading; render not re-checked) | Claude | 07/12/2026 |
 
 ## 8. Decisions
 

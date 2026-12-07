@@ -169,6 +169,16 @@
         if (field) field.value = typed;
       });
     })();
+    // Enter in the code or card field works as pressing the form's Primary button (ui-conventions section 5).
+    (function () {
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || !e.target.matches('.text-input, .code-input')) return;
+        var form = e.target.closest('form');
+        var button = form && form.querySelector('.primary-button');
+        e.preventDefault();
+        if (button && !button.disabled) button.click();
+      });
+    })();
   </script>
 </body>
 </html>

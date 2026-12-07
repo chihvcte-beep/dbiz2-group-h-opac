@@ -14,7 +14,7 @@
 | Wireframe source | [s-f00-01.html](../src/s-f00-01.html) · modal M-F00-01: [m-f00-01.html](../src/m-f00-01.html) |
 | Wireframe notes | [s-f00-01-notes.md](../notes/s-f00-01-notes.md), [m-f00-01-notes.md](../notes/m-f00-01-notes.md) (same element numbers as section 3) |
 | Author | Hà |
-| UI conventions | v1.4, 07/12/2026 |
+| UI conventions | v1.5, 07/12/2026 |
 | Sequence diagram | [SD-UC-11](../../../use-case/sd-uc-11.md) |
 | Use case | UC-11, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
@@ -136,7 +136,7 @@ Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» /
 | FR-04-24 | Keeps the origin and the pending action through sign-in and «Huỷ». |
 | FR-04-25 | A sixth code within 60 minutes is refused; S-F00-02 opens in `error-7`. |
 
-Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.4](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
+Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.5](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 Shared modal entry traces: [AD-UC-04](../../../activity/ad-uc-04.md) / [SD-UC-04](../../../use-case/sd-uc-04.md), [AD-UC-07](../../../activity/ad-uc-07.md) / [SD-UC-07](../../../use-case/sd-uc-07.md), [AD-UC-08](../../../activity/ad-uc-08.md) / [SD-UC-08](../../../use-case/sd-uc-08.md), [AD-UC-09](../../../activity/ad-uc-09.md) / [SD-UC-09](../../../use-case/sd-uc-09.md), [AD-UC-12](../../../activity/ad-uc-12.md) / [SD-UC-12](../../../use-case/sd-uc-12.md), [AD-UC-14](../../../activity/ad-uc-14.md) / [SD-UC-14](../../../use-case/sd-uc-14.md).
 

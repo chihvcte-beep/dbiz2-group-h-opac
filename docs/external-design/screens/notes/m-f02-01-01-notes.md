@@ -1,6 +1,6 @@
 # Wireframe notes: M-F02-01-01 Delete your review?
 
-Actor: Reader · Frame: 360px · UI conventions: v1.4 · Author: Hoa
+Actor: Reader · Frame: 360px · UI conventions: v1.5 · Author: Hoa
 
 HTML source: state `m-f02-01-01` of [s-f02-01.html](../src/s-f02-01.html). Spec: [screen-spec-s-f02-01.md](../specs/screen-spec-s-f02-01.md) §3.1.
 
