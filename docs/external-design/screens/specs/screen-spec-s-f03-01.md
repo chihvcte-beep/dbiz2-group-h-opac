@@ -57,7 +57,7 @@ Use [ui-conventions.md](../../ui/ui-conventions.md) v1.2 §6 for all design toke
 | 3 | Access-format selector | Segmented control | Control label «Chọn hình thức truy cập» above it. Exactly three choices: `Trực tuyến`, `Bản giấy`, and `Cả hai`. `Cả hai` means books that have both a physical copy and an online version. | Yes | One option can be selected at a time. No option is selected on first entry; no results are shown until the reader chooses a format. |
 | 4 | Matching book results | Book row | Book catalogue (W0 Table 4) › book title, author, cover image, and applicable access-format label(s). Each format label uses an icon + Vietnamese word (`Trực tuyến` and/or `Bản giấy`). A book that has both formats shows both Format labels, `Bản giấy` and `Trực tuyến`. | No (shown when results exist) | Read-only catalogue data. Only display the format information returned for each book; do not infer availability or stock status. |
 | 5 | No-results message | Empty state | `Không tìm thấy sách. Hãy chọn hình thức khác.` ([ui-conventions.md](../../ui/ui-conventions.md) §4, No results; Nhi's notes #7). | No (shown when no matches exist) | Not an input. Keep the selector available so the reader can choose another format. |
-| 6 | Online-book link | Text link | «Mở trên OPAC». Opens the selected online book on the current OPAC. No new online reader or download function is part of this product. | No (shown for online book results) | Open the matching book's existing OPAC online-book page. |
+| 6 | Online-book link | Text link | «Mở trên OPAC». Opens the selected online book on the current OPAC. No new online reader or download function is part of this product. | No (shown for online book results) | Open the matching book's existing OPAC online-book page with the link returned in the results (`FR-03-12`); works whether or not the read log (`FR-03-13`, Could) is built. |
 | 7 | Page status | Page status | «Trang `<n>` / `<m>`» between «Trang trước» and «Trang sau» | No (shown with #10) | none |
 | 8 | Load error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | No (shown on a load failure) | Not an input. Keep the selected format and any data already shown. |
 | 9 | Try again | Secondary button | `Thử lại` | No (shown with the error Banner) | Retries loading results for the currently selected format. |
@@ -66,7 +66,7 @@ Use [ui-conventions.md](../../ui/ui-conventions.md) v1.2 §6 for all design toke
 
 Background system actions (not on screen, so not numbered and without a component type):
 
-- **Anonymous online-read log** (FR-03-13): each time an online book is opened, record the book and the read time only; no reader identity.
+- **Anonymous online-read log** (FR-03-13, Could; only when built): each time an online book is opened, record the book and the read time only; no reader identity.
 - **Signed-in reader history update** (FR-03-02, Could): add the book to reading history only if the reader is signed in with a library card; otherwise create no history entry.
 
 ## 4. States
@@ -87,7 +87,7 @@ Background system actions (not on screen, so not numbered and without a componen
 | 1 | Entry | Open the access-format filter from the existing OPAC catalogue/search results, or follow the format-filter link from `S-F03-06` when AI search is unavailable. | Load the filter screen and make the three access-format choices available. | `S-F03-01` |
 | 2 | Access-format selector | Choose `Trực tuyến`, `Bản giấy`, or `Cả hai`. | Retrieve matching books from the whole synced catalogue, not only the current OPAC search-result subset; display matching results from page 1 (also when the reader was on a later page of the previous format), or the no-results state. | stays |
 | 3 | Matching book results — physical book | Open a physical book result. | Hand off to the selected book's existing OPAC Book Detail page. | Existing OPAC Book Detail (exit) |
-| 4 | Online-book link | Open an online book result. | Open the selected online book on the current OPAC. Trigger the anonymous online-read log. | Existing OPAC online-book page (exit) |
+| 4 | Online-book link | Open an online book result. | Open the selected online book on the current OPAC. When FR-03-13 (Could) is built, also trigger the anonymous online-read log; opening the OPAC never waits for it. | Existing OPAC online-book page (exit) |
 | 5 | Anonymous online-read log | System records the online-book opening. | Record the book and read time only; do not include reader identity. | stays (background action) |
 | 6 | Signed-in reader history update | System checks whether the reader is signed in with a library card after an online book is opened. | If signed in, add the book to reading history; otherwise do not create a history entry. | stays (background action) |
 | 7 | No-results state / Access-format selector | Choose another format after seeing no results. | Retrieve results for the newly selected format and update the same screen, starting at page 1. | stays |
@@ -105,8 +105,8 @@ Background system actions (not on screen, so not numbered and without a componen
 | SR-003 | Retrieve matches from the whole synced catalogue, not only the current OPAC search results. | FR-03-12 |
 | SR-004 | Each result displays the applicable access-format label using an icon and a Vietnamese word; colour must not be the only signal. A book with both formats shows both Format labels, `Bản giấy` and `Trực tuyến`. | FR-03-12; [ui-conventions.md](../../ui/ui-conventions.md) §§2, 3, 5 |
 | SR-005 | If no books match, display the no-results state and allow another format to be selected without leaving this screen. | FR-03-23; AD-UC-03 `d1`, `s3`, `d2` |
-| SR-006 | Opening an online book hands off to the current OPAC; this product does not build an online-book viewer or download function. | FR-03-13; W0 Table 3; AD-UC-03 |
-| SR-007 | Every online-book opening creates an anonymous read-log record containing the book and time only; no reader identity is stored in that log. | FR-03-13; AD-UC-03 `s4` |
+| SR-006 | Opening an online book hands off to the current OPAC; this product does not build an online-book viewer or download function. | FR-03-12; W0 Table 3; AD-UC-03 |
+| SR-007 | When FR-03-13 (Could) is built, every online-book opening creates an anonymous read-log record containing the book and time only; no reader identity is stored in that log. | FR-03-13; AD-UC-03 `s4` |
 | SR-008 | Add an online-book opening to reading history only when the reader is signed in with a library card. | FR-03-02; AD-UC-03 `d3`, `s5` |
 | SR-009 | When the screen first opens, no access format is selected and no results are shown until the reader chooses a format. | S-F03-01 wireframe notes |
 | SR-010 | Do not add keyword search, collection-status filtering, an online reader, or PDF download controls. | W0 Table 3 |
@@ -119,9 +119,9 @@ Background system actions (not on screen, so not numbered and without a componen
 
 | FR ID | What this screen does for it |
 |---|---|
-| FR-03-12 | Filters the whole synced catalogue by Online, Physical, or Both and displays each result's access-format label, 20 per page; another format returns to page 1. |
+| FR-03-12 | Filters the whole synced catalogue by Online, Physical, or Both and displays each result's access-format label, 20 per page; another format returns to page 1. Gives each online book the «Mở trên OPAC» link. |
 | FR-03-23 | Displays a no-results state and lets the reader choose another format on the same screen. |
-| FR-03-13 | Records each opened online book and read time without reader identity. |
+| FR-03-13 | Records each opened online book and read time without reader identity. Priority Could: background action only; the link works without it. |
 | FR-03-02 | Adds an online-book opening to reading history only for a reader signed in with a library card. This is a background action, not a separate UI element. Priority Could (lowered from Should); the screen does not change. |
 | FR-04-20 | Handles a network/load failure with `MSG-04` and `Thử lại`, keeping the selected format and the data already shown. |
 

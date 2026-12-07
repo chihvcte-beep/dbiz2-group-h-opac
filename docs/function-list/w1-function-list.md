@@ -121,7 +121,7 @@ Readers see the exact shelf location of each book and browse a digital map of fl
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a reader opens a book detail page and requests the shelf location, the system SHALL retrieve the format and physical location data of the book, and SHALL display the floor, room and shelf code only if the book has a physical copy and its floor, room and shelf codes are complete and consistent. |
+| Criterion | WHEN a reader opens a book detail page and requests the shelf location, the system SHALL retrieve the format and physical location data of the book, and SHALL display the floor, room and shelf code of each physical copy whose floor, room and shelf codes are complete and consistent, one line per copy, the primary shelf location first. |
 | Source trace | UC:UC-01; DFD L0: Book placement & library layout (EIF) |
 | Depends on | FR-04-09 |
 | Priority | Must |
@@ -157,7 +157,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a reader requests the map of the room that holds a book, the system SHALL retrieve the floor plan of the book’s floor and display the library map with that room highlighted, and SHALL keep the shelf details visible. |
+| Criterion | WHEN a reader requests the map of the room that holds a book, the system SHALL retrieve the floor plan of the book’s floor and display the library map with that room highlighted, and SHALL keep the shelf details visible. The book's floor and room are those of the primary shelf location, or of the first copy with a complete location when the primary one is incomplete. |
 | Source trace | UC:UC-01; UC:UC-02 |
 | Depends on | FR-01-01; FR-01-02 |
 | Priority | Could (was Should, see [W4](w4-priorities.md#priority-changes)) |
@@ -226,7 +226,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | IF the floor, room or shelf code of a book is missing or inconsistent, THEN the system SHALL display that the shelf location is unavailable and direct the reader to library staff. |
+| Criterion | IF the floor, room or shelf code of a physical copy of a book is missing or inconsistent, THEN the system SHALL display that the shelf location is unavailable and direct the reader to library staff: in place of that copy's line when another copy has a complete location, or in place of all shelf details when no copy has one. |
 | Source trace | UC:UC-01; UC:UC-12; PCCV (activity diagram edge case) |
 | Depends on | FR-01-01 |
 | Priority | Must |
@@ -873,7 +873,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a signed-in reader selects Remove on a saved book, the system SHALL delete the book from that reader's saved books list and refresh and display the updated list. |
+| Criterion | WHEN a signed-in reader selects Remove on a saved book, the system SHALL delete the book from that reader's saved books list and refresh and display the updated list. IF the book is no longer in the list when the removal arrives (a repeated removal after a lost answer), THEN the system SHALL treat the removal as done. |
 | Source trace | UC:UC-12 (extension: remove from list, team decision); DFD L0: Saved books list (ILF) |
 | Depends on | FR-03-07 |
 | Priority | Should (was Could, see [W4](w4-priorities.md#priority-changes)) |
@@ -945,7 +945,7 @@ Work items (L3):
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a reader selects an access format (Online, Physical, or Both), the system SHALL filter and retrieve matching books and display the results with their corresponding access-format labels, 20 per page with page navigation. WHEN the reader selects another access format, the system SHALL return the results to page 1. |
+| Criterion | WHEN a reader selects an access format (Online, Physical, or Both), the system SHALL filter and retrieve matching books and display the results with their corresponding access-format labels, 20 per page with page navigation. Each online book in the results SHALL carry a link that opens the book on the current OPAC. WHEN the reader selects another access format, the system SHALL return the results to page 1. |
 | Source trace | UC:UC-03; W0 Table 3 (filter is added by this platform; OPAC advanced filter has no format option) |
 | Depends on | FR-04-09 |
 | Priority | Should |
@@ -1670,4 +1670,7 @@ Work items (L3):
 | DEC-13 | FR-04-10 (loan sync) became Could, but FR-04-11 (Should) still depended on it, so a Should function waited for a Could one. | FR-04-11 depends on FR-04-09 in release 1; it covers the loan sync too only when FR-04-10 is built. Its criterion and size do not change: in release 1 it handles the failures of the catalogue, shelf and layout sync. Proposed by Claude, chosen by Chi. | 07/12/2026 | [FR-04-11](#fr-04-11); [FR-04-10](#fr-04-10) |
 | DEC-14 | DEC-12 set the limit of FR-04-25 at 5 OTPs per card, a number proposed by Claude with no source. Are 5 OTPs within 60 minutes right? | Yes: at most 5 OTPs per library card within 60 minutes, both figures confirmed with the library. The criterion of FR-04-25 does not change, and neither do MSG-21, AD-UC-11, SD-UC-11 or S-F00-02. Reported by Chi. | 07/12/2026 | [FR-04-25](#fr-04-25); [w0-scope.md](w0-scope.md#business-rules) BR-02 |
 | DEC-15 | The criterion of FR-04-01 sent an OTP for every card that was found, while FR-04-22 (card that cannot be used) and FR-04-25 (OTP limit) send none; FR-04-01 and FR-04-22 depended on each other; an expired or used OTP showed "an error message" with no stated text. | FR-04-01 sends an OTP only for a card that is found, can be used (FR-04-22) and has not reached the OTP limit (FR-04-25). An expired or used OTP is not counted as an incorrect attempt and shows the message of state error-3 of S-F00-02, as AD-UC-11 `d3` and SD-UC-11 already draw it. FR-04-01 no longer depends on FR-04-22; FR-04-22 still depends on FR-04-01. Size and priority unchanged. Proposed by Claude, chosen by Chi. | 07/12/2026 | [FR-04-01](#fr-04-01); [FR-04-22](#fr-04-22); [FR-04-25](#fr-04-25) |
+| DEC-16 | The link «Mở trên OPAC» on S-F03-01 was traced only to FR-03-13 (Could), so in release 1 no built function opened an online book on the OPAC. | The link belongs to FR-03-12: each online book in the results carries the link that opens it on the current OPAC. FR-03-13 (anonymous read log) and FR-03-02 (history entry) only add records when they are built; the reader opens the book on the OPAC either way. Size of FR-03-12 unchanged; the cost owner checks W2, W5 and W6. Decided by Chi. | 07/12/2026 | [FR-03-12](#fr-03-12); [sd-uc-03.md](../use-case/sd-uc-03.md); [ad-uc-03.md](../activity/ad-uc-03.md); [screen-spec-s-f03-01.md](../external-design/screens/specs/screen-spec-s-f03-01.md) |
+| DEC-17 | A book with two physical copies, one with a complete shelf location and one without: is the complete location still shown, and which location does the map use? | The check is made per copy. Each copy with a complete location gets its line; a copy without one shows MSG-06 in place of its line; MSG-06 replaces all shelf details only when no copy has a complete location. The map uses the primary shelf location, or the first copy with a complete location when the primary one is incomplete. Sizes unchanged; the cost owner checks W2, W5 and W6. Decided by Chi. | 07/12/2026 | [FR-01-01](#fr-01-01); [FR-01-07](#fr-01-07); [FR-01-03](#fr-01-03); [ad-uc-01.md](../activity/ad-uc-01.md); [sd-uc-01.md](../use-case/sd-uc-01.md); [screen-spec-s-f01-01.md](../external-design/screens/specs/screen-spec-s-f01-01.md) |
+| DEC-18 | A removal of a saved book can succeed while its answer is lost; «Thử lại» then repeats a removal of a book that is no longer in the list. | The repeated removal counts as done: the reader sees the removal Toast and the list read again. Size of FR-03-08 unchanged; the cost owner checks W2, W5 and W6. Decided by Chi. | 07/12/2026 | [FR-03-08](#fr-03-08); [sd-uc-12.md](../use-case/sd-uc-12.md); [screen-spec-s-f03-03.md](../external-design/screens/specs/screen-spec-s-f03-03.md) |
 | DEC-19 | FR-03-20 tops up a short list with the books most borrowed in the last 30 days, which are known only from the synced loan records of FR-04-10 (Could); W1 named only FR-03-11 as its dependency. | FR-03-20 depends on FR-03-11 and FR-04-10. Without FR-04-10 there is no loan data, so no book is added and the list shows only the books found (S-F03-07 shows 1 or 2 books, or its Empty state). Criterion, size and priority do not change. Proposed by Claude, chosen by Chi. | 07/12/2026 | FR-03-20; [ad-uc-09.md](../activity/ad-uc-09.md) `s4`; [screen-spec-s-f03-07.md](../external-design/screens/specs/screen-spec-s-f03-07.md) |

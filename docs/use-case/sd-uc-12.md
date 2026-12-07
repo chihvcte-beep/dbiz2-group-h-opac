@@ -11,7 +11,7 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | FRs covered | FR-01-07, FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-03-26, FR-04-08 |
 | Activity diagram | [AD-UC-12](../activity/ad-uc-12.md) |
-| Version / status | v2.5 · Reviewed |
+| Version / status | v2.7 · Reviewed |
 
 ## 1. Diagram
 
@@ -68,7 +68,7 @@ sequenceDiagram
         BDB-->>B: Return shelf locations, and which books are no longer in the catalogue (FR-03-07)
         B-->>W: Return saved books with shelf locations (FR-03-07)
         W-->>R: Display saved books with shelf locations (FR-03-07)
-        opt A shelf location is missing or inconsistent
+        opt A book still in the catalogue has a missing or inconsistent shelf location (AD-UC-12 d5)
           W-->>R: Show location unavailable and direct the reader to staff (FR-01-07)
         end
         opt A saved book is no longer in the catalogue
@@ -79,7 +79,8 @@ sequenceDiagram
           R->>W: Ask to remove a book from the saved books list «Bỏ khỏi danh sách» (FR-03-08)
           W->>B: Remove the book from the saved list (FR-03-08)
           B->>RDB: Delete the book from the saved list (FR-03-08)
-          RDB-->>B: Confirm (FR-03-08)
+          RDB-->>B: Confirm, also when the book was no longer in the list (FR-03-08)
+          Note over R,B: If the answer is lost, «Thử lại» sends the same removal again. A book no longer in the list counts as removed: the Toast is shown and the next pass reads the list again (FR-03-08). Network errors (FR-04-20) are not drawn, as in every other diagram.
         end
       end
     end
@@ -98,3 +99,7 @@ sequenceDiagram
   the empty-list `alt` and the removal are inside a `loop`, as `s8` → `m2` → `s4` → `d4` in AD-UC-12. The two
   messages that returned and displayed "the refreshed list" are replaced by the next pass, which reads and displays
   the list with current shelf locations. The sign-in note names both exits, «Để sau» and «Huỷ» in UC-11.
+- v2.6 (07/12/2026): the missing-shelf-location `opt` looks only at books still in the catalogue, as `d5` in
+  AD-UC-12: a book no longer in the catalogue shows MSG-18 only, never MSG-06 as well.
+- v2.7 (07/12/2026): a removal sent again after a lost answer finds the book no longer in the list and counts as done
+  (FR-03-08): the Toast is shown and the list is read again. Network errors themselves are not drawn.

@@ -10,11 +10,11 @@
 | Inputs (L3-L5) | Context Diagram (Reader flows "Filters queries", "Reading format"; Library Internal System flow "book catalogue") · Use Case Diagram (UC-03) · Sequence: [SD-UC-03](../use-case/sd-uc-03.md) · W0 Table 3 (FR-03-14 and FR-03-15 cut; no viewer or download on this platform), Table 4 (Online book read log, ILF; Reading history & preferences, ILF) · W1 rows FR-03-12, FR-03-23, FR-03-13, FR-03-02 |
 | Trigger | The reader opens the access-format filter |
 | Preconditions | No sign-in is needed (W0 Table 1). The catalogue, with the access format of each book, has been synced (FR-04-09). |
-| Success end state | The reader sees the books in the chosen access format, each with its access-format label. Every online book the reader opened from the results is recorded in the anonymous read log and, for a signed-in reader, in their reading history. |
+| Success end state | The reader sees the books in the chosen access format, each with its access-format label, and can open any online book of the results on the current OPAC. When FR-03-13 and FR-03-02 (Could) are built, every online book the reader opened from the results is recorded in the anonymous read log and, for a signed-in reader, in their reading history. |
 | Failure end state | No book matches: the reader is told no books were found and may choose another format. |
 | FRs covered | FR-03-12, FR-03-23, FR-03-13, FR-03-02; FR-01-01 through the call to UC-01 |
 | Business rules applied | Three choices only: Online, Physical or Both (FR-03-12). An empty result invites another choice instead of ending the search (FR-03-23). Every online-book read is logged without any reader identity (FR-03-13). Only a signed-in library card reader gets a history entry (FR-03-02). The book itself opens on the current OPAC; this platform builds no viewer or download (W0 Table 3). Results are shown 20 per page; choosing another access format returns to page 1 (FR-03-12). |
-| Version / status | v1.6 · Reviewed |
+| Version / status | v1.7 · Reviewed |
 | Author | Nhi |
 
 ## 1. Diagram
@@ -40,7 +40,7 @@ swimlane-beta TB
     m1{" "}
     r2("Choose an access format:<br/>Online, Physical or Both (FR-03-12)")
     d2{"What does the reader do next?"}
-    r3("Open an online book from the results (FR-03-13)")
+    r3("Open an online book from the results<br/>on the current OPAC (FR-03-12)")
     r4("Open another page of the results (FR-03-12)")
     c1[["View book shelf location (UC-01) (FR-01-01)"]]
     stop1@{ shape: fr-circ }
@@ -91,6 +91,10 @@ Reading notes:
 - v1.6 (07/12/2026) adds `s7`: after `r1` the system first shows the filter with no format selected and no
   results, as message 2 of SD-UC-03. Choosing another format goes back through `m1`, after `s7`, so the
   filter is not shown empty again.
+- `s4`, `d3` and `s5` use FR-03-13 and FR-03-02, which are Could. If they are not built, `r3` goes straight
+  back to `m2`: the reader still opens the online book on the OPAC through the link of the results (FR-03-12).
+- v1.7 (07/12/2026): `r3` traces to FR-03-12, which owns the link to the OPAC; the acceptance tests state the total
+  and the page size.
 
 ## 2. Node trace
 
@@ -106,7 +110,7 @@ Reading notes:
 | d2 | Decision (Reader) | What does the reader do next? | FR-03-12, FR-03-23, FR-03-13, FR-01-01 |
 | r4 | Action (Reader) | Open another page of the results | FR-03-12 |
 | s6 | Action | Show that page of the results | FR-03-12 |
-| r3 | Action (Reader) | Open an online book from the results | FR-03-13 |
+| r3 | Action (Reader) | Open an online book from the results on the current OPAC | FR-03-12 |
 | c1 | Call (Reader) | View book shelf location (UC-01) | FR-01-01 |
 | s4 | Action | Record the book and the time of the read without any reader identity | FR-03-13 |
 | d3 | Decision | Is the reader signed in with a library card? | FR-03-02 |
@@ -116,13 +120,13 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d1 [Yes] | the catalogue holds 120 physical books and 45 online books | the reader chooses Online | 45 books are listed, each labelled "Online" |
+| d1 [Yes] | the catalogue holds 120 physical books and 45 online books | the reader chooses Online | the page shows 45 results in total; page 1 lists books 1 to 20, each labelled "Online" |
 | d1 [No] | the catalogue holds no book with both a physical copy and an online version | the reader chooses Both | the page says no books were found |
 | d2 [Choose another access format] | "no books were found" is shown for Both | the reader chooses Physical | the physical books are listed with the label "Physical" |
-| d2 [Open another page] | the Physical results hold 45 books and page 1 is shown | the reader chooses «Trang sau» | books 21 to 40 are shown |
+| d2 [Open another page] | the Physical results hold 120 books and page 1 is shown | the reader chooses «Trang sau» | books 21 to 40 are shown |
 | d2 [Choose another access format] (from page 2) | page 2 of the Physical results is shown | the reader chooses Online | the Online results are shown from page 1 |
-| d2 [Open an online book] → d3 [Yes] | reader 0012345 is signed in and the Online results are shown | they open "Digital Marketing Basics" | the read log gets one row (book, time, no reader identity) and the book is added to reader 0012345's reading history |
-| d3 [No] | the reader is not signed in and the Online results are shown | they open "Digital Marketing Basics" | the read log gets one row (book, time, no reader identity); no history entry is made |
+| d2 [Open an online book] → d3 [Yes] | reader 0012345 is signed in and the Online results are shown | they open "Digital Marketing Basics" | the book opens on the current OPAC; the read log gets one row (book, time, no reader identity) and the book is added to reader 0012345's reading history |
+| d3 [No] | the reader is not signed in and the Online results are shown | they open "Digital Marketing Basics" | the book opens on the current OPAC; the read log gets one row (book, time, no reader identity); no history entry is made |
 | d2 [Open a physical book] | the Physical results are shown | the reader opens "Principles of Economics" | the book opens on the existing OPAC Book Detail and UC-01 starts (shelf location) |
 | d2 [Finish] | a result list is shown | the reader stops filtering | the activity ends; the list stays on screen |
 
@@ -170,6 +174,7 @@ None.
 | v1.5 (action-text scan): `r1` no longer names the filter component; node ID and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
 | v1.6: new action `s7` between `r1` and `m1` cites one FR (FR-03-12); no other node ID changed; matches SD-UC-03 message 2 | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 | Renders after v1.6 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
+| v1.7: `r3` cites one FR (FR-03-12); node IDs and flows unchanged; acceptance tests give total and page 1; matches SD-UC-03 v2.3 | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 
