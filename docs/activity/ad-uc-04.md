@@ -266,6 +266,6 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | May a reader write more than one review for the same book? | Yes; FR-02-01 sets no limit. | 04/11/2026 | `s3` |
-| DEC-02 | Is an edited review marked "edited" with a date? | No marker for readers in release 1. Only staff see the mark «Đã sửa», on the reported-reviews card of a review edited after it was reported. | 04/11/2026 | `s5`, `s10`; [screen-spec-s-f02-01.md](../external-design/screens/specs/screen-spec-s-f02-01.md), [screen-spec-s-f02-02.md](../external-design/screens/specs/screen-spec-s-f02-02.md), [screen-spec-s-f02-04.md](../external-design/screens/specs/screen-spec-s-f02-04.md) |
-| DEC-03 | How long is a removed review kept in storage? | Kept with state Removed; no automatic purge in release 1. | 04/11/2026 | `s6`, section 4; [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-13) |
+| DEC-01 | May a reader write more than one review for the same book? | Yes; FR-02-01 sets no limit. Decided by Chi. | 04/11/2026 | `s3` |
+| DEC-02 | Is an edited review marked "edited" with a date? | No marker for readers in release 1. Only staff see the mark «Đã sửa», on the reported-reviews card of a review edited after it was reported. Decided by Chi. | 04/11/2026 | `s5`, `s10`; [screen-spec-s-f02-01.md](../external-design/screens/specs/screen-spec-s-f02-01.md), [screen-spec-s-f02-02.md](../external-design/screens/specs/screen-spec-s-f02-02.md), [screen-spec-s-f02-04.md](../external-design/screens/specs/screen-spec-s-f02-04.md) |
+| DEC-03 | How long is a removed review kept in storage? | Kept with state Removed; no automatic purge in release 1. Decided by Chi. | 04/11/2026 | `s6`, section 4; [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-13) |

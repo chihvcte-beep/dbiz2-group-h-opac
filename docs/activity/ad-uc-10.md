@@ -417,5 +417,5 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | The QR generation is started by time, not by staff. Keep it in UC-10, as its name says, or move it to a sync use case? | QR generation stays in UC-10, as its name says, drawn as the time event `t1`. The daily sync itself became its own use case, UC-15. | 04/11/2026 | `t1`–`s7`; [ad-uc-15.md](ad-uc-15.md); [activity-index.md](activity-index.md) (Inputs check) |
-| DEC-02 | What happens if a QR code cannot be generated for a book? | It is tried again at the next sync; until then the book shows up in the "no QR code" list of `s3`. | 04/11/2026 | `s3`, `s7`; [screen-spec-s-f02-03.md](../external-design/screens/specs/screen-spec-s-f02-03.md) |
+| DEC-01 | The QR generation is started by time, not by staff. Keep it in UC-10, as its name says, or move it to a sync use case? | QR generation stays in UC-10, as its name says, drawn as the time event `t1`. The daily sync itself became its own use case, UC-15. Decided by Chi. | 04/11/2026 | `t1`–`s7`; [ad-uc-15.md](ad-uc-15.md); [activity-index.md](activity-index.md) (Inputs check) |
+| DEC-02 | What happens if a QR code cannot be generated for a book? | It is tried again at the next sync; until then the book shows up in the "no QR code" list of `s3`. Decided by Chi. | 04/11/2026 | `s3`, `s7`; [screen-spec-s-f02-03.md](../external-design/screens/specs/screen-spec-s-f02-03.md) |

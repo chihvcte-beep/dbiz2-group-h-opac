@@ -15,7 +15,7 @@
 | Wireframe notes | [s-f01-02-notes.md](../notes/s-f01-02-notes.md) (same element numbers as section 3) |
 | Wireframe author | Nhi |
 | Screen spec author | Nhi |
-| UI conventions | v0.16 |
+| UI conventions | v1.0 |
 
 ## 1. Purpose
 
@@ -28,7 +28,7 @@
 
 ## 2. Mockup
 
-Ảnh Default của màn hình S-F01-02 (một màn hình, cắt riêng), ảnh wireframe đánh số và ảnh riêng cho từng trạng thái.
+The Default image of S-F01-02 (one screen, cropped), the numbered wireframe and one image per state.
 
 ![S-F01-02](../img/s-f01-02/s-f01-02.png)
 
@@ -56,7 +56,7 @@
 
 Overview sheet of all states (reference only, not the main image): [s-f01-02-states.png](../img/s-f01-02/s-f01-02-states.png).
 
-Use UI Conventions v0.16 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
+Use UI Conventions v1.0 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
 **All images (exported from the HTML source, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f01-02-warning-2-numbered](../img/s-f01-02/s-f01-02-warning-2-numbered.png) · [s-f01-02-warning-2](../img/s-f01-02/s-f01-02-warning-2.png) · [s-f01-02-warning-3-numbered](../img/s-f01-02/s-f01-02-warning-3-numbered.png) · [s-f01-02-warning-3](../img/s-f01-02/s-f01-02-warning-3.png) · [s-f01-02-error-numbered](../img/s-f01-02/s-f01-02-error-numbered.png) · [s-f01-02-error](../img/s-f01-02/s-f01-02-error.png) · [s-f01-02-error-menu-numbered](../img/s-f01-02/s-f01-02-error-menu-numbered.png) · [s-f01-02-error-menu](../img/s-f01-02/s-f01-02-error-menu.png) · [s-f01-02-warning-numbered](../img/s-f01-02/s-f01-02-warning-numbered.png) · [s-f01-02-warning](../img/s-f01-02/s-f01-02-warning.png) · [s-f01-02-loading-numbered](../img/s-f01-02/s-f01-02-loading-numbered.png) · [s-f01-02-loading](../img/s-f01-02/s-f01-02-loading.png) · [s-f01-02-numbered](../img/s-f01-02/s-f01-02-numbered.png) · [s-f01-02-selected-room-numbered](../img/s-f01-02/s-f01-02-selected-room-numbered.png) · [s-f01-02-selected-room](../img/s-f01-02/s-f01-02-selected-room.png) · [s-f01-02-states](../img/s-f01-02/s-f01-02-states.png) · [s-f01-02-success-numbered](../img/s-f01-02/s-f01-02-success-numbered.png) · [s-f01-02-success](../img/s-f01-02/s-f01-02-success.png) · [s-f01-02](../img/s-f01-02/s-f01-02.png)
 
 ## 3. Element inventory
@@ -115,12 +115,12 @@ Numbering follows Nhi's wireframe notes and [s-f01-02-numbered.png](../img/s-f01
 | SR-002 | When opened from the OPAC menu, select the lowest floor number by default and do not highlight a room. | `AD-UC-02`; Nhi wireframe notes |
 | SR-003 | When opened from `S-F01-01`, select the book's floor, keep shelf-location details visible and highlight the book's room if its room code exists on the plan. | `FR-01-03`; `AD-UC-01` |
 | SR-004 | Floor switching and room selection remain on `S-F01-02`; they do not open another screen. | `AD-UC-02` |
-| SR-005 | If the room code is not found, show exact `MSG-08` as a warning Banner and retain shelf-location details. | `FR-01-09`; UI Conventions v0.16 |
+| SR-005 | If the room code is not found, show exact `MSG-08` as a warning Banner and retain shelf-location details. | `FR-01-09`; UI Conventions v1.0 |
 | SR-006 | If a floor plan cannot be read, show exact `MSG-07` as a warning Banner when opened from a book (retaining shelf-location details), or exact `MSG-12` when opened from the OPAC menu; do not render the unreadable floor plan. | `FR-01-10`; UI Conventions §4 |
 | SR-007 | Each room tile is an interactive keyboard-accessible button with a visible 2px focus ring; selected tiles display fill, a check icon and `Đã chọn`. | UI Conventions §5 |
 | SR-008 | The book's room highlight uses fill, a 3px border and the text label `Sách của bạn ở đây`; do not rely on colour alone. | `FR-01-03`; Nhi wireframe notes |
 | SR-009 | Selected-room details (room name, room code and floor) are displayed as a Section title in a card container (`#9`), not a Banner. | `FR-01-11`; UI Conventions §3 Banner |
-| SR-010 | A network/load failure uses shared `MSG-04` and `Thử lại`. | `FR-04-20`; UI Conventions v0.16 |
+| SR-010 | A network/load failure uses shared `MSG-04` and `Thử lại`. | `FR-04-20`; UI Conventions v1.0 |
 | SR-011 | Do not invent a real floor-plan geometry, complete floor inventory or complete room-code inventory when these data are not supplied. | Nhi wireframe notes |
 | SR-012 | Do not add a list of books in a room or staff controls for editing floor plans. | W0 scope; Nhi wireframe notes |
 
@@ -138,7 +138,7 @@ Numbering follows Nhi's wireframe notes and [s-f01-02-numbered.png](../img/s-f01
 ## 8. Responsive and accessibility notes
 
 - Reader frame: 360px; export at 3x (1080px). Smallest supported width: 360px.
-- Use UI Conventions v0.16 design tokens and typography.
+- Use UI Conventions v1.0 design tokens and typography.
 - Room tiles (`<button type="button">`) and all interactive targets must be at least 44×44px.
 - Provide the visible 2px focus ring (`colour/focus`, 2px offset, from `ui-tokens.css`; never a screen-specific colour) on interactive controls including floor buttons and room tiles.
 - Room states must be distinguishable by more than colour: use borders, labels (`Sách của bạn ở đây`, `Đã chọn`), check icons and selected-state indicators.

@@ -158,5 +158,5 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | Which floor is shown first when the map is opened from the menu? | The ground floor (lowest floor number). | 04/11/2026 | `s5`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |
-| DEC-02 | When the selected floor's plan cannot be read (`d5 [No]`), does the previous floor's map stay on screen? | Yes; the message is shown above the previous floor's map. | 04/11/2026 | `s7`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |
+| DEC-01 | Which floor is shown first when the map is opened from the menu? | The ground floor (lowest floor number). Decided by Chi. | 04/11/2026 | `s5`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |
+| DEC-02 | When the selected floor's plan cannot be read (`d5 [No]`), does the previous floor's map stay on screen? | Yes; the message is shown above the previous floor's map. Decided by Chi. | 04/11/2026 | `s7`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |

@@ -31,7 +31,7 @@ Should and Could ones (drawn now rather than marked "later").
 Priority: W0 Table 1 has no priority column, so the column below shows the effective priority (W4)
 of the use case's main FR.
 
-Business rules: the business rules BR-01 … BR-20 are listed in
+Business rules: the business rules BR-01 … BR-21 are listed in
 [w0-scope.md](../function-list/w0-scope.md#business-rules). Each AD file names the rule in words and cites the FR that
 states it.
 
@@ -113,6 +113,6 @@ Rules for the text of every activity diagram:
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | How are the steps of the AI Service drawn? It is not an outside party on the Context Diagram, and `swimlane-beta` does not draw nested lanes. | AI steps are drawn in the Library Core System lane, with the prefix "AI Service:" in the node text. The AI Service is not drawn as its own lane or as a box nested in the system lane. | 04/11/2026 | [ad-uc-08.md](ad-uc-08.md) `a1`; [ad-uc-09.md](ad-uc-09.md) `a1` |
+| DEC-01 | How are the steps of the AI Service drawn? It is not an outside party on the Context Diagram, and `swimlane-beta` does not draw nested lanes. | AI steps are drawn in the Library Core System lane, with the prefix "AI Service:" in the node text. The AI Service is not drawn as its own lane or as a box nested in the system lane. Decided by Chi. | 04/11/2026 | [ad-uc-08.md](ad-uc-08.md) `a1`; [ad-uc-09.md](ad-uc-09.md) `a1` |
 | DEC-02 | What happens when a reader cancels sign-in («Huỷ») in the middle of another use case? The diagrams looped back to "Sign in now?". | The call to Sign in (UC-11) has two exits in each diagram: [Signed in] → the session check and the pending action continues; [Huỷ] → the flow ends, the reader stays on the starting screen, and M-F00-01 shows again only when the reader repeats the action. Decided by Chi. | 03/12/2026 | [ad-uc-04.md](ad-uc-04.md), [ad-uc-07.md](ad-uc-07.md), [ad-uc-08.md](ad-uc-08.md), [ad-uc-09.md](ad-uc-09.md), [ad-uc-12.md](ad-uc-12.md), [ad-uc-14.md](ad-uc-14.md) (call `c1`, final `stopC`) |
 | DEC-03 | How is the text of actions and decisions written? Some nodes described button clicks («Choose Print labels», «Select Save», «Choose Sign out», «Select Report on a review»). | Action and decision text uses business verbs; an on-screen label may appear only inside «»; screen IDs and component names appear only in section 5 of each activity diagram (section Drawing rules). Reworded nodes keep their IDs, and the screen list and the sequence diagrams that quote them change in the same commit. Proposed by Claude, chosen by Chi. | 06/12/2026 | [ad-uc-10.md](ad-uc-10.md), [ad-uc-12.md](ad-uc-12.md), [ad-uc-13.md](ad-uc-13.md), [ad-uc-14.md](ad-uc-14.md); [sd-uc-10.md](../use-case/sd-uc-10.md), [sd-uc-12.md](../use-case/sd-uc-12.md), [sd-uc-13.md](../use-case/sd-uc-13.md), [sd-uc-14.md](../use-case/sd-uc-14.md); [screen-list.md](../external-design/screen-list.md) |

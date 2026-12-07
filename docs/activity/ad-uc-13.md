@@ -235,6 +235,6 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | Is the author told when their review is removed? | No notice in release 1. | 04/11/2026 | `s5` |
-| DEC-02 | W1 traced FR-04-05 (link an online account to a library card) and FR-04-06 (reject linking when both profiles hold data) to UC-13. Are they part of it? | No. They belong to an older account-linking use case, are Won't and have nothing to do with removing reviews; they are not drawn or counted. W1 was corrected on 04/11/2026: their source trace names UC-11 (online part, cut in W4). | 04/11/2026 | Inputs row of this file; [w1-function-list.md](../function-list/w1-function-list.md) (FR-04-05, FR-04-06) |
-| DEC-03 | Which state names does a review report use? | Open, Dismissed, Upheld, used until the data model is set in DBIZ3. | 04/11/2026 | section 4; [ad-uc-14.md](ad-uc-14.md) section 4; [activity-index.md](activity-index.md) (object states) |
+| DEC-01 | Is the author told when their review is removed? | No notice in release 1. Decided by Chi. | 04/11/2026 | `s5` |
+| DEC-02 | W1 traced FR-04-05 (link an online account to a library card) and FR-04-06 (reject linking when both profiles hold data) to UC-13. Are they part of it? | No. They belong to an older account-linking use case, are Won't and have nothing to do with removing reviews; they are not drawn or counted. W1 was corrected on 04/11/2026: their source trace names UC-11 (online part, cut in W4). Decided by Chi. | 04/11/2026 | Inputs row of this file; [w1-function-list.md](../function-list/w1-function-list.md) (FR-04-05, FR-04-06) |
+| DEC-03 | Which state names does a review report use? | Open, Dismissed, Upheld, used until the data model is set in DBIZ3. Decided by Chi. | 04/11/2026 | section 4; [ad-uc-14.md](ad-uc-14.md) section 4; [activity-index.md](activity-index.md) (object states) |

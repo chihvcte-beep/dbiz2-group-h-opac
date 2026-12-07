@@ -14,7 +14,7 @@
 | Wireframe source | [s-f02-03.html](../src/s-f02-03.html) · modal M-F02-03-01: states `#modal`, `#partial`, `#modal-reprint`, `#modal-multipage`, `#modal-multipage-page-2`, `#modal-sending`, `#modal-error`, `#modal-error-2` of the same file |
 | Wireframe notes | [s-f02-03-notes.md](../notes/s-f02-03-notes.md), [m-f02-03-01-notes.md](../notes/m-f02-03-01-notes.md) (same element numbers as section 3) |
 | Author | Hà |
-| UI conventions | v0.16, 04/12/2026 |
+| UI conventions | v1.0, 07/12/2026 |
 | Sequence diagram | [SD-UC-10](../../../use-case/sd-uc-10.md) |
 | Use case | UC-10, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
@@ -521,7 +521,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 </details>
 
-Staff preview is 32px from the top, with internal scrolling and visible actions; it is wider than the 540px staff modal because it shows an A4 page ([UI conventions v0.16 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
+Staff preview is 32px from the top, with internal scrolling and visible actions; it is wider than the 540px staff modal because it shows an A4 page ([UI conventions v1.0 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
 
 ## 4. States
 
@@ -620,7 +620,7 @@ Staff preview is 32px from the top, with internal scrolling and visible actions;
 | FR-04-12 | Print audit entry, written when staff choose «Đã in xong». |
 | FR-04-20 | MSG-04 when the list cannot load (`load-error`) and MSG-20 when «In nhãn» or «Đã in xong» could not be sent (`error-3`, `modal-error`), each with «Thử lại»; the ticks, the list and the sheet are kept. |
 
-Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
+Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.0](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 ## 8. Responsive and accessibility notes
 

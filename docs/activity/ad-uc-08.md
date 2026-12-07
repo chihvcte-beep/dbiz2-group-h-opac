@@ -216,6 +216,6 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | What is "in time" for an AI reply (FR-03-17)? | 10 seconds. | 04/11/2026 | `d2`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
-| DEC-02 | Is the "temporarily unavailable" notice saved in the conversation history? | No; only the reader message is saved. | 04/11/2026 | `s2`, `s4`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
-| DEC-03 | How long are chatbot conversations kept, and can a reader delete them? | Kept for the whole release; no delete function in release 1. | 04/11/2026 | `s2`, `s5`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
+| DEC-01 | What is "in time" for an AI reply (FR-03-17)? | 10 seconds. Decided by Chi. | 04/11/2026 | `d2`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
+| DEC-02 | Is the "temporarily unavailable" notice saved in the conversation history? | No; only the reader message is saved. Decided by Chi. | 04/11/2026 | `s2`, `s4`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
+| DEC-03 | How long are chatbot conversations kept, and can a reader delete them? | Kept for the whole release; no delete function in release 1. Decided by Chi. | 04/11/2026 | `s2`, `s5`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |

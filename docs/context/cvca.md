@@ -4,7 +4,7 @@ Who pays whom, who gives what information to whom, and where our system sits amo
 
 | Field | Value |
 |---|---|
-| Version | v1.1 · 28/11/2026 |
+| Version | v1.2 · 07/12/2026 |
 | Status | Reviewed |
 | Next | [Context Diagram](context-diagram.md) |
 
@@ -52,6 +52,7 @@ flowchart LR
   DEV["Web developers<br/>(implementation)"]
   STAFF["On-site Staff"]
   READER["Readers"]
+  EMAIL["Email Service<br/>(outside service)"]
 
   MIN -->|"fund, approval"| DIR
   DIR -->|proposal| MIN
@@ -65,7 +66,9 @@ flowchart LR
   SYS -->|"attached QR code<br/>reported reviews"| STAFF
 
   READER -->|"register / sign in · filter request · chatbot request<br/>review books · report review · save/remove book<br/>QR scan per book · update reading history and preferences"| SYS
-  SYS -->|"email OTP (sign in) · book status and location<br/>book info and reviews · reading history and preferences<br/>recommendations and chatbot answer · saved list (physical books)"| READER
+  SYS -->|"book status and location<br/>book info and reviews · reading history and preferences<br/>recommendations and chatbot answer · saved list (physical books)"| READER
+  SYS -->|"OTP email to send"| EMAIL
+  EMAIL -->|"email with the OTP"| READER
 
   STAFF <-->|!| READER
   READER ==>|$| NLV
@@ -80,6 +83,7 @@ flowchart LR
 | Web developers | Build and run the system | Build, deployment, the digital floor plan | Payment from the library |
 | On-site Staff | Library staff working in the reading rooms | Review removals, QR code generation and label printing | QR labels to attach, the list of reported reviews |
 | Readers | People who use the library and its OPAC | Sign-in, searches, reviews, reports, saved books, QR scans, reading history and preferences; fees to the library | Shelf location, book information and reviews, reading history, recommendations and chatbot answers, saved list, OTP emails |
+| Email Service | Outside service that delivers email | The OTP email, delivered to the reader's inbox | Each OTP email to send from our system |
 
 ## 3. Problems and opportunities
 
@@ -179,9 +183,11 @@ existing examples for the architecture author, not new or changed FRs.
 - "Availability" was removed from the flow "book catalogue and availability" (check of 23/11/2026): copy
   availability stays on the existing OPAC. The reader flow "book status and location" is kept as drawn.
 - Payment flows: Readers → National Library, National Library → Web developers.
+- The Email Service is not in the original chain. It is drawn between our system and Readers because every OTP email goes through it ([ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md)), as in the [Context Diagram](context-diagram.md).
 
 ## 6. Decisions
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
 | DEC-01 | StR-22 and StR-23 (automated tests, automated deployment) named "Web developers", the project team itself, as the stakeholder. Keep them? | No stakeholder requirement comes from Web developers. StR-22 and StR-23 are retired (IDs not reused); P-14 keeps only the Readers and On-site Staff need to retry a failed request (StR-24). SyR-13, SyR-14 and the delivery part of architecture §3 are removed. Web developers stay in the value chain (they are paid by the library). FR-04-13 and FR-04-14 do not change and stay in architecture §7. Decided by Chi. | 28/11/2026 | [architecture.md](../architecture/architecture.md) §1–§3, §7; [README.md](../../README.md) section 4 |
+| DEC-02 | The CVCA drew the OTP email going from our system straight to Readers, but the OTP email goes through the outside Email Service. Redraw? | Yes. The Email Service is added as an outside service: our system hands it the OTP email, and it delivers the email to Readers. Decided by Chi. | 07/12/2026 | Sections 1, 2 and 5 of this file; [ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md) |

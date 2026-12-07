@@ -160,6 +160,6 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | Separate success Toasts for removing a review and dismissing a report? | Yes: «Đã gỡ đánh giá.» (FR-02-10) and «Đã bỏ qua báo cáo.» (FR-02-20); each Toast says what was done. | 22/11/2026 | [s-f02-04-notes.md](../notes/s-f02-04-notes.md) |
+| DEC-01 | Separate success Toasts for removing a review and dismissing a report? | Yes: «Đã gỡ đánh giá.» (FR-02-10) and «Đã bỏ qua báo cáo.» (FR-02-20); each Toast says what was done. Decided by Chi. | 22/11/2026 | [s-f02-04-notes.md](../notes/s-f02-04-notes.md) |
 | DEC-02 | One queue card per report or per review, and what happens to open reports when the author deletes the review? | One card per reported review, with the number of reports. When the author deletes the review, its open reports close and the card leaves the queue. Decided by Chi. | 03/12/2026 | FR-02-14, FR-02-04; [ad-uc-13.md](../../../activity/ad-uc-13.md); [ad-uc-04.md](../../../activity/ad-uc-04.md) |
 | DEC-03 | Which message shows when removing or dismissing fails, and how much review text does a queue card show? | Removing a review or dismissing a report that fails shows MSG-20 (FR-04-20). A queue card shows a one-line snippet ending with «…»; the detail panel shows the whole review. Proposed by Claude, chosen by Chi. | 06/12/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 2 Cut text and Review text in a list, section 4 |

@@ -13,8 +13,8 @@
 | Success end state | (a) The reader has seen their reading history with reading status; every update that passed the check is saved and shown; the reader chooses Finish. (b) Every new borrow record has put its book into that reader's history. (c) The opened online book is in that reader's history. |
 | Failure end state | An update fails the check: it is rejected, the saved data stays unchanged and an error message is shown (FR-03-22). Or the reader chose not to sign in. |
 | FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08; FR-04-01 through the call to UC-11; FR-04-10 as the trigger of the time event `t1` (the sync itself is drawn in AD-UC-15) |
-| Business rules applied | Reading status is Reading or Finished; progress is between 0 and 100 percent (FR-03-04). A failed update keeps the saved data (FR-03-22). Progress is entered by hand in release 1 (W0 Table 3). History entries are added automatically for borrowed books of library card accounts (FR-03-03) and for online books opened by signed-in readers (FR-03-02). The loan records are read, never written (W0 Table 4). |
-| Version / status | v1.4 · Reviewed |
+| Business rules applied | Reading status is Reading or Finished; progress is between 0 and 100 percent (FR-03-04). A failed update keeps the saved data (FR-03-22). Status and progress are entered by hand only if the Could FR-03-04 is built (W0 Table 3). History entries are added automatically for borrowed books of library card accounts (FR-03-03) and, if the Could FR-03-02 is built, for online books opened by signed-in readers. The loan records are read, never written (W0 Table 4). |
+| Version / status | v1.5 · Reviewed |
 | Author | Triệu |
 
 ## 1. Diagram
@@ -222,8 +222,8 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | What reading status does an automatic entry (`s12`, `s13`) get? FR-03-02 and FR-03-03 do not say. | Reading, 0 percent, until the reader changes it. | 04/11/2026 | `s12`, `s13`, section 4; [ad-uc-03.md](ad-uc-03.md) section 4; [activity-index.md](activity-index.md) (object states); [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md) |
-| DEC-02 | If a reader borrows the same book again, is a second history entry added? | Yes, one entry per borrow record, as FR-03-03 is written; merging repeats would need a new FR. | 04/11/2026 | `s12`; [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md) |
-| DEC-03 | What does "validate the reading preferences" check (FR-03-05)? | Every chosen subject must exist in the synced catalogue subject list. | 04/11/2026 | `s7`, `d4`; [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md) |
-| DEC-04 | May a book be Finished with progress below 100 percent? | Yes; it is saved as entered. | 04/11/2026 | `s4`; [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-18) |
-| DEC-05 | If a signed-in reader opens the same online book again, is a second history entry added? | Yes, one entry per opening, as FR-03-02 is written; merging repeats would need a new FR. | 04/11/2026 | `e1`, `s13`; [ad-uc-03.md](ad-uc-03.md) `s5` |
+| DEC-01 | What reading status does an automatic entry (`s12`, `s13`) get? FR-03-02 and FR-03-03 do not say. | Reading, 0 percent, until the reader changes it. Decided by Chi. | 04/11/2026 | `s12`, `s13`, section 4; [ad-uc-03.md](ad-uc-03.md) section 4; [activity-index.md](activity-index.md) (object states); [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md) |
+| DEC-02 | If a reader borrows the same book again, is a second history entry added? | Yes, one entry per borrow record, as FR-03-03 is written; merging repeats would need a new FR. Decided by Chi. | 04/11/2026 | `s12`; [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md) |
+| DEC-03 | What does "validate the reading preferences" check (FR-03-05)? | Every chosen subject must exist in the synced catalogue subject list. Decided by Chi. | 04/11/2026 | `s7`, `d4`; [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md) |
+| DEC-04 | May a book be Finished with progress below 100 percent? | Yes; it is saved as entered. Decided by Chi. | 04/11/2026 | `s4`; [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-18) |
+| DEC-05 | If a signed-in reader opens the same online book again, is a second history entry added? | Yes, one entry per opening, as FR-03-02 is written; merging repeats would need a new FR. Decided by Chi. | 04/11/2026 | `e1`, `s13`; [ad-uc-03.md](ad-uc-03.md) `s5` |

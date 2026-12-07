@@ -15,7 +15,7 @@
 | Wireframe notes | [s-f04-01-notes.md](../notes/s-f04-01-notes.md) (same element numbers as section 3) |
 | Wireframe author | Ha |
 | Screen spec author | Linh |
-| UI conventions | v0.16 |
+| UI conventions | v1.0 |
 
 ## 1. Purpose
 
@@ -41,7 +41,7 @@
 
 ## 3. Element inventory
 
-One number per element, the same on every state image of [s-f04-01.html](../src/s-f04-01.html) and in [s-f04-01-notes.md](../notes/s-f04-01-notes.md). #1–#3 show in every state; #4–#5 only in Default; #6 only in Loading; #7–#8 only in Error. #3 `Đăng xuất` follows FR-04-21. Component names follow UI Conventions v0.16 §3.
+One number per element, the same on every state image of [s-f04-01.html](../src/s-f04-01.html) and in [s-f04-01-notes.md](../notes/s-f04-01-notes.md). #1–#3 show in every state; #4–#5 only in Default; #6 only in Loading; #7–#8 only in Error. #3 `Đăng xuất` follows FR-04-21. Component names follow UI Conventions v1.0 §3.
 
 | # | Element | Type | Content / data source | Required | Validation / visibility |
 |---|---|---|---|---|---|
@@ -50,9 +50,9 @@ One number per element, the same on every state image of [s-f04-01.html](../src/
 | 3 | Sign out | Secondary button | `Đăng xuất`, in the Screen header (FR-04-21) | Yes | Shown in every state where the staff menu is shown; ends the staff session and opens `S-F00-03`. |
 | 4 | Print QR labels | Menu tile | `In nhãn mã QR` — `Chọn sách bản giấy để in nhãn.` | Yes | Selecting opens `S-F02-03`; requires a valid staff session. |
 | 5 | Reported reviews | Menu tile | `Đánh giá bị báo cáo` — `Xem và xử lý các đánh giá bị báo cáo.` (Could, UC-13) | Conditional | The tile appears only when UC-13 is built; without UC-13 the page shows #4 alone. Selecting opens `S-F02-04`. |
-| 6 (Loading) | Staff page loading | Skeleton | `MSG-05`; no text. Tile-shaped blocks in place of the Menu tiles. | Conditional | Visible while the staff page loads and the staff role is checked. |
-| 7 (Error) | Load error | Banner | Error, `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Error Banner at top of content when the page cannot load or the Library Internal System does not answer the staff-role check; the session is kept (FR-04-20, FR-04-23). |
-| 8 (Error) | Try again | Secondary button | `Thử lại` inside #7 | Conditional | Retries the failed load; remains on this screen unless the staff session is invalid. |
+| 6 | Staff page loading | Skeleton | `MSG-05`; no text. Tile-shaped blocks in place of the Menu tiles. | Conditional | Visible while the staff page loads and the staff role is checked. |
+| 7 | Load error | Banner | Error, `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Error Banner at top of content when the page cannot load or the Library Internal System does not answer the staff-role check; the session is kept (FR-04-20, FR-04-23). |
+| 8 | Try again | Secondary button | `Thử lại` inside #7 | Conditional | Retries the failed load; remains on this screen unless the staff session is invalid. |
 
 ## 4. States
 
@@ -85,7 +85,7 @@ One number per element, the same on every state image of [s-f04-01.html](../src/
 | SR-004 | `Đánh giá bị báo cáo` is a Could entry: the tile appears only when UC-13 is built; it navigates to `S-F02-04`. | FR-02-14 |
 | SR-005 | Loading uses `MSG-05` Skeleton; a load failure, or no answer to the staff-role check, uses `MSG-04` Banner and `Thử lại`. | FR-04-08, FR-04-20, FR-04-23; UI Conventions §4 |
 | SR-006 | `Đăng xuất` in the header ends the staff session and opens `S-F00-03`. The staff session does not time out; it stays valid until the staff member signs out. Do not add other unapproved staff actions. | FR-04-21 |
-| SR-007 | Keep component names, labels, colours, and layout consistent with UI Conventions v0.16. | UI Conventions §§1, 3–6 |
+| SR-007 | Keep component names, labels, colours, and layout consistent with UI Conventions v1.0. | UI Conventions §§1, 3–6 |
 | SR-008 | Each time this page opens and before each staff task opens, the staff account and role are checked again in the Library Internal System. If the role has been withdrawn, the staff session ends and `S-F00-03` opens; if the internal system does not answer, the `MSG-04` Error state shows and the session is kept. | FR-04-23 |
 
 ## 7. Linked requirements
@@ -104,10 +104,10 @@ One number per element, the same on every state image of [s-f04-01.html](../src/
 
 - **Frame:** Staff 1280px wide; export at 1x (1280px).
 - **Narrower screens:** Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui/ui-conventions.md), Responsive section).
-- **Typography and tokens:** Use UI Conventions v0.16 §6, including the agreed title/body fonts, brand-red and neutral surfaces. No arbitrary Draw.io colours.
+- **Typography and tokens:** Use UI Conventions v1.0 §6, including the agreed title/body fonts, brand-red and neutral surfaces. No arbitrary Draw.io colours.
 - **Keyboard:** Both Menu tiles, `Đăng xuất` and `Thử lại` must be keyboard accessible, with a visible 2px focus ring and clear accessible names.
 - **Contrast:** At least 4.5:1 for normal text and 3:1 for meaningful control boundaries. Do not rely on colour alone to communicate errors or selection.
-- **Staff controls:** Apply the v0.16 Staff sizing and spacing tokens; preserve legible text and visible focus.
+- **Staff controls:** Apply the v1.0 Staff sizing and spacing tokens; preserve legible text and visible focus.
 - **Access:** A failed session check must not reveal staff task contents.
 
 ## 9. Open questions
@@ -121,7 +121,7 @@ None.
 - [x] All eight numbered elements are the same in this spec, Ha's notes and the HTML circles (realigned 06/12/2026).
 - [x] All five states are described or explicitly marked N/A.
 - [x] Navigation targets follow Ha's notes and use existing Screen IDs.
-- [x] All required UI messages use the shared v0.16 wording.
+- [x] All required UI messages use the shared v1.0 wording.
 - [x] The Could staff tile is marked conditional: shown only when UC-13 is built.
 - [x] The scope of UC-13 is stated: Could, as in [screen-list.md](../../screen-list.md); built only if hours remain.
-- [x] Ha's exports have been verified at 1280px and reviewed against v0.16 tokens. (re-exported from the HTML with ui-tokens.css at 1280px and checked, 03/12/2026)
+- [x] Ha's exports have been verified at 1280px and reviewed against v1.0 tokens. (re-exported from the HTML with ui-tokens.css at 1280px and checked, 03/12/2026)

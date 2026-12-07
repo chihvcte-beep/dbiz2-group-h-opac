@@ -4,7 +4,7 @@ The Library Core System is a web-based add-on to the National Library of Vietnam
 
 | Field | Value |
 |---|---|
-| Version | v1.9 · 07/12/2026 |
+| Version | v1.10 · 07/12/2026 |
 | Status | Reviewed — the CVCA and the ADR files are synchronised |
 | Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
 | Detailed requirements | [Function List](../function-list/w1-function-list.md); [Scope and data functions](../function-list/w0-scope.md) |
@@ -18,10 +18,10 @@ The system requirements (SyR) consolidate the in-scope features into system-leve
 |---|---|---|---|
 | SyR-01 | The system shall show floor, room and shelf for each physical copy and distinguish online-only titles and unavailable locations. | StR-01 (Readers) | F-01 |
 | SyR-02 | The system shall display floors and reading rooms and identify a selected book's room when mapped. | StR-02 (Readers) | F-01 |
-| SyR-03 | The system shall display published reviews and let signed-in readers publish under their library-card name or anonymously, edit and delete their own reviews. | StR-03, StR-04 (Readers) | F-02 |
+| SyR-03 | The system shall display published reviews and let signed-in readers publish under their library-card name or anonymously, edit and delete their own reviews (anonymous posting, editing and deleting: Could). | StR-03, StR-04 (Readers) | F-02 |
 | SyR-04 | The system shall provide QR-linked information and reviews for physical titles and let staff select, preview, print, confirm and reprint labels using one QR per title. | StR-05 (Readers); StR-06, StR-07 (On-site Staff) | F-02 |
 | SyR-05 | The system shall filter the synced catalogue by access format and link readers to the existing OPAC for online content. | StR-10 (Readers) | F-03 |
-| SyR-06 | The system shall maintain signed-in readers' history from synced loans and online-book selections, allow manual status and progress updates, maintain preferences and allow saving and removing physical titles with shelf locations. | StR-11, StR-12, StR-13, StR-14 (Readers) | F-03 |
+| SyR-06 | The system shall maintain signed-in readers' history from synced loans and online-book selections, allow manual status and progress updates, maintain preferences and allow saving and removing physical titles with shelf locations (online-book selections, manual status and progress, and preferences: Could). | StR-11, StR-12, StR-13, StR-14 (Readers) | F-03 |
 | SyR-07 | The system shall support conversational catalogue search with retained conversations and personalised recommendations using history, preferences and conversations, including popular or trending alternatives when needed (Could). | StR-15, StR-16 (Readers) | F-03 |
 | SyR-08 | The system shall authenticate readers using library-card email OTP, resume the initiating action, authenticate staff using internal accounts, enforce roles and allow explicit staff sign-out. | StR-17 (Readers); StR-18 (On-site Staff); StR-19 (National Library of Vietnam) | F-04 |
 | SyR-09 | The system shall allow readers to report another reader's review and authorised staff to inspect reports, remove violating reviews or dismiss reports (Could). | StR-08 (Readers); StR-09 (On-site Staff) | F-02 |
@@ -151,7 +151,7 @@ All Lesson 8 screens belong to the Presentation layer. The data groups follow [w
 
 ## 4. Decisions
 
-The records below link to the actual files in [adr/](adr/). Status `Accepted` reflects the group decisions confirmed by Chi: ADR-001 to ADR-006 on 28/11/2026 (the copies uploaded on 29/11 replaced them on 03/12/2026), ADR-008 to ADR-011 written on 07/12/2026 from decisions taken between 28/11/2026 and 06/12/2026, and ADR-007 decided on 07/12/2026, which supersedes ADR-002. The ADR files carry the same status, and the CVCA marks StR-22 and StR-23 as retired.
+The records below link to the actual files in [adr/](adr/). Status `Accepted` reflects the group decisions confirmed by Chi: ADR-001 to ADR-006 on 28/11/2026 (the copies uploaded on 29/11/2026 replaced them on 03/12/2026), ADR-008 to ADR-011 written on 07/12/2026 from decisions taken between 28/11/2026 and 06/12/2026, and ADR-007 decided on 07/12/2026, which supersedes ADR-002. The ADR files carry the same status, and the CVCA marks StR-22 and StR-23 as retired.
 
 | ADR | Decision | Status |
 |---|---|---|
@@ -226,7 +226,7 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 | Network errors | Retain already displayed or typed information, show MSG-04 (loading failed) or MSG-20 (sending failed) and allow «Thử lại» | FR-04-20 |
 | Automated tests | Run unit/integration tests for changes | FR-04-14 (Must) |
 | Deployment | Build and deploy merges to `main` only after tests pass | FR-04-13 |
-| Monitoring | No automatic tracking/alerts in release 1; library staff monitor issues manually | FR-04-15 Won't; [ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md) |
+| Monitoring | No automatic tracking/alerts in release 1; the team checks the system by hand | FR-04-15 Won't; [ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md) |
 
 ### 7.1 Risks and open design questions
 
@@ -254,6 +254,7 @@ Each active SyR has stakeholder and feature traces, each function has an allocat
 | v1.7 | 06/12/2026 | Privacy row: no privacy notice, the library keeps its own record-keeping policy; §7.1: data up to 24 hours old, and the staff session; §8 points to the deferred technology choices; MSG-20 added to network errors; links to the removed task-assignment files removed | Audit of 06/12/2026 |
 | v1.8 | 07/12/2026 | Decision citations removed; ADR-008 to ADR-011 added to §4 and cited in §6–§8; §9 Decisions added | Decisions moved into the files that own them (Chi, 07/12/2026) |
 | v1.9 | 07/12/2026 | The outside Email Service replaces the reader email inbox in §3 (diagram and text) and in the outside-system table of §6; the reader sign-in flow in §5 passes through it; ADR-007 added to §4 and ADR-002 marked superseded; DEC-03 supersedes DEC-01 | [ADR-007](adr/adr-007-email-service-sends-reader-otp.md), decided by Chi on 07/12/2026 |
+| v1.10 | 07/12/2026 | SyR-03 and SyR-06 mark their Could parts; the monitoring row says the team checks the system by hand, as W0 Table 3 does; a date in §4 gets its year | Final check of 07/12/2026, decided by Chi |
 
 ## 9. Decisions
 
@@ -262,3 +263,4 @@ Each active SyR has stakeholder and feature traces, each function has an allocat
 | DEC-01 | "Internal" and "external" in the architecture: mark functions by who runs them, or data by who owns it? | By function at run time, as in the teacher's physical design ("Business, external"): a function that must call a system outside this product while it runs (Library Internal System, the reader's email inbox) is external; every other function is internal. Sign-in, the daily sync and the OTP email are external. Data ownership stays as ILF / EIF in W0 Table 4. Decided by Chi. Superseded by DEC-03. | 28/11/2026 | §2–§3 of this file; [w0-scope.md Table 4](../function-list/w0-scope.md#table-4-data-functions) |
 | DEC-02 | The SyR table gave only StR IDs; readers could not see the stakeholder or the feature behind each SyR. | The From column names the stakeholder next to each StR (for example "StR-01 (Readers)") and a Feature column (F-01 … F-04) is added. The chain StR → SyR → UC → F → FR is written in the README, as in the teacher's README. Decided by Chi. | 28/11/2026 | §1 of this file; [README.md](../../README.md) section 4 |
 | DEC-03 | With the outside Email Service ([ADR-007](adr/adr-007-email-service-sends-reader-otp.md)), DEC-01 names the reader's email inbox as the outside system the OTP email calls. Which outside systems make a function external? | The rule of DEC-01 is kept: a function that must call a system outside this product while it runs is external. The outside systems called at run time are the Library Internal System and the Email Service, which delivers the OTP email to the reader's inbox; the inbox itself is not called by the product. Sign-in, the daily sync and the OTP email stay external. Data ownership stays as ILF / EIF in W0 Table 4. Decided by Chi. | 07/12/2026 | §2–§3 and §6 of this file; [w0-scope.md Table 4](../function-list/w0-scope.md#table-4-data-functions) |
+| DEC-04 | The monitoring row said library staff monitor issues by hand, while W0 Table 3 and W4 say the team checks the system by hand. Who checks? | The team, as W0 Table 3 states. Decided by Chi. | 07/12/2026 | The Monitoring row of this file; [w0-scope.md Table 3](../function-list/w0-scope.md#table-3-wont-have) |

@@ -15,7 +15,7 @@
 | Mockup image | [s-f03-07.png](../img/s-f03-07/s-f03-07.png) |
 | Author | Triệu |
 | Status | Reviewed |
-| UI conventions | v0.16 |
+| UI conventions | v1.0 |
 
 ---
 
@@ -173,4 +173,4 @@ None.
 |---|---|---|---|---|
 | DEC-01 | Do books added from trending titles carry a tag? | Yes: books added from trending titles (FR-03-20) carry the Trend tag «Xu hướng». Decided by the group. | 22/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 3 Trend tag |
 | DEC-02 | When is «Sở thích» shown? | Always, as a Secondary button in the header in every signed-in state, so S-F03-07 → S-F03-02 is possible at any time. Decided by the group. | 22/11/2026 | [screen-transition.md](../../screen-transition.md) |
-| DEC-03 | Does each recommendation show a reason text? | No, not in release 1; no new FR. Decided by the group. | 22/11/2026 | — |
+| DEC-03 | Does each recommendation show a reason text? | No, not in release 1; no new FR. Decided by the group. | 22/11/2026 | Recommendation cards of this screen |

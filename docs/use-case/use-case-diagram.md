@@ -4,7 +4,7 @@ Who uses the system for what, and the full list of use cases with links to their
 
 | Field | Value |
 |---|---|
-| Version | v1.4 · 07/12/2026 |
+| Version | v1.5 · 07/12/2026 |
 | Status | Reviewed |
 | Changes from the original diagram | Applied the changes agreed on 23/11/2026 (check of 23/11/2026): UC-15 added, started by time; On-site Staff no longer linked to UC-11 (staff sign in with their internal account, FR-04-07); relation UC-14 → UC-06 removed; UC-04 and UC-14 now extend UC-05. UC-14 is named as in W0 Table 1. |
 
@@ -87,7 +87,7 @@ flowchart LR
 Priority is the effective priority of the use case's main FR in [w1-function-list.md](../function-list/w1-function-list.md).
 
 | Use case | Name | Primary actor | Feature | Sign-in required | Priority | Activity diagram | Sequence diagram |
-|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|
 | UC-01 | View book shelf location | Reader | F-01 | No | Must | [ad-uc-01.md](../activity/ad-uc-01.md) | [sd-uc-01.md](sd-uc-01.md) |
 | UC-02 | Browse interactive digital library map | Reader | F-01 | No | Must | [ad-uc-02.md](../activity/ad-uc-02.md) | [sd-uc-02.md](sd-uc-02.md) |
 | UC-03 | Filter books by access format (online, physical or both) | Reader | F-03 | No | Should | [ad-uc-03.md](../activity/ad-uc-03.md) | [sd-uc-03.md](sd-uc-03.md) |
@@ -191,11 +191,12 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 | v1.2 | 06/12/2026 | Section 5 (sequence index, now part of this file) v2.4: SD-UC-01, 02, 07, 08, 11 caught up with the activity diagrams; message and FR counts of every sequence diagram corrected (SD-UC-02, 04, 07, 08, 10, 11, 12, 13, 15 had changed). |
 | v1.3 | 07/12/2026 | Secondary actor Email Service added and linked to UC-11, with its row in the actor table ([ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md)); section 5 v2.5: Email Service added to the participant names, SD-UC-11 now has 40 messages. |
 | v1.4 | 07/12/2026 | Section 5 v2.6: SD-UC-04, 07, 08, 09, 10, 12, 13 and 14 caught up with their activity diagrams (see the verification log); SD-UC-12 now has 28 messages. |
+| v1.5 | 07/12/2026 | The separator row of the use case table has eight cells, so the table renders; the decision rows name who decided. |
 
 ## 7. Decisions
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | "Register" is in the name of UC-11, but online registration and account linking (FR-04-02, FR-04-03, FR-04-05, FR-04-06) are Won't. Rename UC-11 to "Sign in with library card and email OTP"? | No. The name "Register and sign in (library card with email OTP)" is kept. | 04/11/2026 | [ad-uc-11.md](../activity/ad-uc-11.md) |
-| DEC-02 | Several original sequence diagrams told two use cases (UC-01 + UC-02, UC-05 + UC-04, UC-06 + UC-04, UC-07 + UC-09, UC-14 + UC-13). May one sequence diagram cover two use cases? | No: one sequence diagram per use case. The combined diagrams were split into SD-UC-01 … SD-UC-14 on 23/11/2026. | 04/11/2026; 23/11/2026 | Section 5 (SD-UC-01 … SD-UC-15) |
-| DEC-03 | The original sequence diagrams used `opt` / `alt` for a reader's choice (map link, edit or delete own review, view history or set preferences). How is an actor's choice drawn? | An actor's choice is a decision in the activity diagram and a marked section in the sequence diagram; `alt` / `opt` are kept only for system or interaction conditions, such as an API error. | 04/11/2026; 23/11/2026 | Section 5 (SD-UC-01 … SD-UC-15); [ad-uc-02.md](../activity/ad-uc-02.md) `d4`; [ad-uc-04.md](../activity/ad-uc-04.md) `d2`; [ad-uc-07.md](../activity/ad-uc-07.md) `d2` |
+| DEC-01 | "Register" is in the name of UC-11, but online registration and account linking (FR-04-02, FR-04-03, FR-04-05, FR-04-06) are Won't. Rename UC-11 to "Sign in with library card and email OTP"? | No. The name "Register and sign in (library card with email OTP)" is kept. Decided by Chi. | 04/11/2026 | [ad-uc-11.md](../activity/ad-uc-11.md) |
+| DEC-02 | Several original sequence diagrams told two use cases (UC-01 + UC-02, UC-05 + UC-04, UC-06 + UC-04, UC-07 + UC-09, UC-14 + UC-13). May one sequence diagram cover two use cases? | No: one sequence diagram per use case. The combined diagrams were split into SD-UC-01 … SD-UC-14 on 23/11/2026. Decided by Chi. | 04/11/2026; 23/11/2026 | Section 5 (SD-UC-01 … SD-UC-15) |
+| DEC-03 | The original sequence diagrams used `opt` / `alt` for a reader's choice (map link, edit or delete own review, view history or set preferences). How is an actor's choice drawn? | An actor's choice is a decision in the activity diagram and a marked section in the sequence diagram; `alt` / `opt` are kept only for system or interaction conditions, such as an API error. Decided by Chi. | 04/11/2026; 23/11/2026 | Section 5 (SD-UC-01 … SD-UC-15); [ad-uc-02.md](../activity/ad-uc-02.md) `d4`; [ad-uc-04.md](../activity/ad-uc-04.md) `d2`; [ad-uc-07.md](../activity/ad-uc-07.md) `d2` |

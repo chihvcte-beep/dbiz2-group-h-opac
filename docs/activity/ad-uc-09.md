@@ -186,5 +186,5 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | What counts as "trending" in FR-03-20? | The most borrowed books of the same subject in the last 30 days. | 04/11/2026 | `s4`; [screen-spec-s-f03-07.md](../external-design/screens/specs/screen-spec-s-f03-07.md); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-20) |
-| DEC-02 | How many books does the list show? | 10. | 04/11/2026 | `s5`; [screen-spec-s-f03-07.md](../external-design/screens/specs/screen-spec-s-f03-07.md); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-20) |
+| DEC-01 | What counts as "trending" in FR-03-20? | The most borrowed books of the same subject in the last 30 days. Decided by Chi. | 04/11/2026 | `s4`; [screen-spec-s-f03-07.md](../external-design/screens/specs/screen-spec-s-f03-07.md); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-20) |
+| DEC-02 | How many books does the list show? | 10. Decided by Chi. | 04/11/2026 | `s5`; [screen-spec-s-f03-07.md](../external-design/screens/specs/screen-spec-s-f03-07.md); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-20) |

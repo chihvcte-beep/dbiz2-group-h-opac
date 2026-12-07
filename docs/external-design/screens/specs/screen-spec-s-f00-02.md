@@ -14,7 +14,7 @@
 | Wireframe source | [s-f00-02.html](../src/s-f00-02.html) |
 | Wireframe notes | [s-f00-02-notes.md](../notes/s-f00-02-notes.md) (same element numbers as section 3) |
 | Author | Hà |
-| UI conventions | v0.16, 04/12/2026 |
+| UI conventions | v1.0, 07/12/2026 |
 | Sequence diagram | [SD-UC-11](../../../use-case/sd-uc-11.md) |
 | Use case | UC-11, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
@@ -242,7 +242,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | FR-04-20 | MSG-20, retained code and «Thử lại» after a failed send. |
 | FR-04-12 | Sign-in audit entry. |
 
-Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
+Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.0](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 ## 8. Responsive and accessibility notes
 
@@ -259,6 +259,6 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | Show the number of attempts left? | Yes: after each wrong code the screen shows the attempts left, 4 down to 1 (FR-04-19), in the format of ui-conventions section 2. | 14/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 2 |
+| DEC-01 | Show the number of attempts left? | Yes: after each wrong code the screen shows the attempts left, 4 down to 1 (FR-04-19), in the format of ui-conventions section 2. Decided by Chi. | 14/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 2 |
 | DEC-02 | Mask the email on the OTP screen? | No. The registered email is shown in full. Decided by the group. | 22/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 4 MSG-10 |
-| DEC-03 | In Error-4 the code could not be sent, but the email line MSG-10 says it was sent. | MSG-10 (#13) is hidden in Error-4 only; every other state of S-F00-02 keeps the full email line. | 23/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 4 MSG-10; [s-f00-02-notes.md](../notes/s-f00-02-notes.md) |
+| DEC-03 | In Error-4 the code could not be sent, but the email line MSG-10 says it was sent. | MSG-10 (#13) is hidden in Error-4 only; every other state of S-F00-02 keeps the full email line. Decided by Chi. | 23/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 4 MSG-10; [s-f00-02-notes.md](../notes/s-f00-02-notes.md) |

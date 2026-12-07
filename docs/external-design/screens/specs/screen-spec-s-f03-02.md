@@ -15,7 +15,7 @@
 | Mockup image | [s-f03-02.png](../img/s-f03-02/s-f03-02.png) |
 | Author | Triệu |
 | Status | Reviewed |
-| UI conventions | v0.16 |
+| UI conventions | v1.0 |
 
 ---
 
@@ -187,4 +187,4 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | Which component lets the reader choose several subject preferences? | Multi-select chips, not Checkbox (ui-conventions section 3). | 22/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 3; [s-f03-02-notes.md](../notes/s-f03-02-notes.md) #13 |
+| DEC-01 | Which component lets the reader choose several subject preferences? | Multi-select chips, not Checkbox (ui-conventions section 3). Decided by Chi. | 22/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 3; [s-f03-02-notes.md](../notes/s-f03-02-notes.md) #13 |

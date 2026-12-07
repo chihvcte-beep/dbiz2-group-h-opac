@@ -182,5 +182,5 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | How many reviews are on one page, and in what order? | 10 per page, newest first. | 04/11/2026 | `s5`; [screen-spec-s-f02-01.md](../external-design/screens/specs/screen-spec-s-f02-01.md) |
-| DEC-02 | FR-02-15 says the request ends "without displaying a review list". Does the reader still see a short message such as "No reviews yet"? | Yes, a one-line message that there are no reviews to show; the wording of FR-02-15 in W1 and the node `s4` were updated to match. | 04/11/2026 | `s4`; [w1-function-list.md](../function-list/w1-function-list.md) (FR-02-15); [screen-spec-s-f02-01.md](../external-design/screens/specs/screen-spec-s-f02-01.md) |
+| DEC-01 | How many reviews are on one page, and in what order? | 10 per page, newest first. Decided by Chi. | 04/11/2026 | `s5`; [screen-spec-s-f02-01.md](../external-design/screens/specs/screen-spec-s-f02-01.md) |
+| DEC-02 | FR-02-15 says the request ends "without displaying a review list". Does the reader still see a short message such as "No reviews yet"? | Yes, a one-line message that there are no reviews to show; the wording of FR-02-15 in W1 and the node `s4` were updated to match. Decided by Chi. | 04/11/2026 | `s4`; [w1-function-list.md](../function-list/w1-function-list.md) (FR-02-15); [screen-spec-s-f02-01.md](../external-design/screens/specs/screen-spec-s-f02-01.md) |

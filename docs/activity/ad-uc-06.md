@@ -175,4 +175,4 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | If the same phone scans the same code several times within a minute, is every scan counted? | Yes, every scan counts. | 04/11/2026 | `s3`; FR-02-06 |
+| DEC-01 | If the same phone scans the same code several times within a minute, is every scan counted? | Yes, every scan counts. Decided by Chi. | 04/11/2026 | `s3`; FR-02-06 |

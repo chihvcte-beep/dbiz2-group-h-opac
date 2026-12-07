@@ -263,5 +263,5 @@ Conventions:
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
 | DEC-01 | Map unavailable or room not found from S-F01-01: does the reader stay on S-F01-01? | No: S-F01-02 opens and shows the message, with the shelf details kept visible. Confirmed by the group on 22/11/2026. | 08/11/2026 | [screen-spec-s-f01-02.md](screens/specs/screen-spec-s-f01-02.md); [ad-uc-01.md](../activity/ad-uc-01.md) section 5 |
-| DEC-02 | Where is the reader's own «Đăng nhập» link on the OPAC? | Only on the OPAC main menu; every other reader sign-in starts from the modal M-F00-01. | 23/11/2026 | [screen-list.md](screen-list.md) S-F00-01; [screen-spec-s-f00-01.md](screens/specs/screen-spec-s-f00-01.md) |
-| DEC-03 | Where does Back on S-F03-01 go when the page was opened from the chatbot? | To S-F03-06; when S-F03-01 was opened from the OPAC, Back returns to the OPAC results. | 23/11/2026 | [screen-spec-s-f03-01.md](screens/specs/screen-spec-s-f03-01.md) |
+| DEC-02 | Where is the reader's own «Đăng nhập» link on the OPAC? | Only on the OPAC main menu; every other reader sign-in starts from the modal M-F00-01. Decided by Chi. | 23/11/2026 | [screen-list.md](screen-list.md) S-F00-01; [screen-spec-s-f00-01.md](screens/specs/screen-spec-s-f00-01.md) |
+| DEC-03 | Where does Back on S-F03-01 go when the page was opened from the chatbot? | To S-F03-06; when S-F03-01 was opened from the OPAC, Back returns to the OPAC results. Decided by Chi. | 23/11/2026 | [screen-spec-s-f03-01.md](screens/specs/screen-spec-s-f03-01.md) |

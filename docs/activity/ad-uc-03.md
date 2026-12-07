@@ -175,5 +175,5 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | Does "Both" mean books that have both formats, or every book in either format? | Books that have both a physical copy and an online version. | 04/11/2026 | `s1`; [screen-spec-s-f03-01.md](../external-design/screens/specs/screen-spec-s-f03-01.md); FR-03-12 |
-| DEC-02 | Does the filter apply to the whole catalogue or to the current OPAC search result? | The whole synced catalogue. | 04/11/2026 | `s1`; [screen-spec-s-f03-01.md](../external-design/screens/specs/screen-spec-s-f03-01.md) |
+| DEC-01 | Does "Both" mean books that have both formats, or every book in either format? | Books that have both a physical copy and an online version. Decided by Chi. | 04/11/2026 | `s1`; [screen-spec-s-f03-01.md](../external-design/screens/specs/screen-spec-s-f03-01.md); FR-03-12 |
+| DEC-02 | Does the filter apply to the whole catalogue or to the current OPAC search result? | The whole synced catalogue. Decided by Chi. | 04/11/2026 | `s1`; [screen-spec-s-f03-01.md](../external-design/screens/specs/screen-spec-s-f03-01.md) |

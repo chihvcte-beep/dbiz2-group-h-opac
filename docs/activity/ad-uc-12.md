@@ -218,6 +218,6 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | Is there a limit on how many books a reader can save? | No limit. | 04/11/2026 | `s3` |
-| DEC-02 | If a request to save an online-only book reaches the system, is it rejected? | Save is offered only on physical books; no server-side check is drawn. | 04/11/2026 | `r2`; [screen-spec-s-f01-01.md](../external-design/screens/specs/screen-spec-s-f01-01.md) |
+| DEC-01 | Is there a limit on how many books a reader can save? | No limit. Decided by Chi. | 04/11/2026 | `s3` |
+| DEC-02 | If a request to save an online-only book reaches the system, is it rejected? | Save is offered only on physical books; no server-side check is drawn. Decided by Chi. | 04/11/2026 | `r2`; [screen-spec-s-f01-01.md](../external-design/screens/specs/screen-spec-s-f01-01.md) |
 | DEC-03 | The diagram looped back to a decision that offered saving while the reader was on S-F03-03, which has no Save. | The loop is split by screen: saving happens on S-F01-01 and ends with the Toast «Đã lưu sách vào danh sách của bạn.»; viewing and removing happen on S-F03-03. Decided by Chi. | 03/12/2026 | [screen-spec-s-f01-01.md](../external-design/screens/specs/screen-spec-s-f01-01.md), [screen-spec-s-f03-03.md](../external-design/screens/specs/screen-spec-s-f03-03.md); [sd-uc-12.md](../use-case/sd-uc-12.md) |

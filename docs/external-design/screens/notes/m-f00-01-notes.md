@@ -1,6 +1,6 @@
 # Wireframe notes: M-F00-01 Sign in to continue?
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v0.16 (numbers match the [screen spec S-F00-01 §3.1](../specs/screen-spec-s-f00-01.md#31-modal-m-f00-01), 06/12/2026) · Author: Hà
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.0 (numbers match the [screen spec S-F00-01 §3.1](../specs/screen-spec-s-f00-01.md#31-modal-m-f00-01), 06/12/2026) · Author: Hà
 
 ## Elements
 
@@ -30,7 +30,7 @@ Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v0.16
 | Sign in | Open reader sign-in. After OTP acceptance resume the requested action at the origin. | S-F00-01 |
 | Not now | Close and end the pending request. | S-F01-01, S-F02-01, S-F02-02, S-F03-02, S-F03-03, S-F03-06, S-F03-07 |
 
-The modal is the same on all seven entry screens listed above: centred, 328px wide (Reader), with the same numbers #1–#4 in every state. The dimmed background in [m-f00-01.png](../img/m-f00-01/m-f00-01.png) illustrates S-F01-01 only.
+The modal is the same on all seven entry screens listed above: centred, 328px wide (Reader), with the same numbers #1–#4 in every state. The dimmed background in [m-f00-01.png](../img/m-f00-01/m-f00-01.png) and in the chatbot images illustrates S-F01-01 only; in the product the chatbot wording opens over S-F03-06.
 
 ## Open questions
 
