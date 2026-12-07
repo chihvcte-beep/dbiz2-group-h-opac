@@ -155,13 +155,14 @@
       document.querySelectorAll('.password-input .text-button').forEach(function (button) {
         var input = button.parentNode.querySelector('input');
         var label = button.lastChild;
-        button.setAttribute('aria-pressed', 'false');
+        // The name says what the button will do; no pressed state, so a screen reader does not read «Ẩn, đã bật».
+        button.setAttribute('aria-label', 'Hiện mật khẩu');
         button.addEventListener('click', function () {
           if (button.disabled || !input) return;
           var show = input.type === 'password';
           input.type = show ? 'text' : 'password';
           label.nodeValue = show ? 'Ẩn' : 'Hiện';
-          button.setAttribute('aria-pressed', show ? 'true' : 'false');
+          button.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
         });
       });
     })();

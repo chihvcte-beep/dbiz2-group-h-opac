@@ -15,7 +15,7 @@
 | Wireframe notes | [s-f03-03-notes.md](../notes/s-f03-03-notes.md) (same element numbers as section 3) |
 | Wireframe author | Nhi |
 | Screen spec author | Nhi |
-| UI conventions | v1.5 |
+| UI conventions | v1.6 |
 
 ## 1. Purpose
 
@@ -53,7 +53,7 @@ The Default image of S-F03-03 (one screen, cropped), the numbered wireframe and 
 
 Overview sheet of all states (reference only, not the main image): [s-f03-03-states.png](../img/s-f03-03/s-f03-03-states.png).
 
-Use UI Conventions v1.5 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
+Use UI Conventions v1.6 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
 **All images (exported from the HTML source, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f03-03-empty-numbered](../img/s-f03-03/s-f03-03-empty-numbered.png) · [s-f03-03-empty](../img/s-f03-03/s-f03-03-empty.png) · [s-f03-03-warning-numbered](../img/s-f03-03/s-f03-03-warning-numbered.png) · [s-f03-03-warning](../img/s-f03-03/s-f03-03-warning.png) · [s-f03-03-error-numbered](../img/s-f03-03/s-f03-03-error-numbered.png) · [s-f03-03-error](../img/s-f03-03/s-f03-03-error.png) · [s-f03-03-error-2-numbered](../img/s-f03-03/s-f03-03-error-2-numbered.png) · [s-f03-03-error-2](../img/s-f03-03/s-f03-03-error-2.png) · [s-f03-03-loading-numbered](../img/s-f03-03/s-f03-03-loading-numbered.png) · [s-f03-03-loading](../img/s-f03-03/s-f03-03-loading.png) · [s-f03-03-numbered](../img/s-f03-03/s-f03-03-numbered.png) · [s-f03-03-sign-in-required-numbered](../img/s-f03-03/s-f03-03-sign-in-required-numbered.png) · [s-f03-03-sign-in-required](../img/s-f03-03/s-f03-03-sign-in-required.png) · [s-f03-03-states](../img/s-f03-03/s-f03-03-states.png) · [s-f03-03-success-numbered](../img/s-f03-03/s-f03-03-success-numbered.png) · [s-f03-03-success](../img/s-f03-03/s-f03-03-success.png) · [s-f03-03-not-in-catalogue-numbered](../img/s-f03-03/s-f03-03-not-in-catalogue-numbered.png) · [s-f03-03-not-in-catalogue](../img/s-f03-03/s-f03-03-not-in-catalogue.png) · [s-f03-03](../img/s-f03-03/s-f03-03.png)
 
 ## 3. Element inventory
@@ -120,9 +120,9 @@ Numbering follows Nhi's wireframe notes and [s-f03-03-numbered.png](../img/s-f03
 | SR-004 | The list contains saved physical books only; show the `Bản giấy` format label with an icon. | `FR-03-06`, `FR-03-07`; `AD-UC-12` |
 | SR-005 | Display each saved book's title, author and synced shelf location. | `FR-03-07`; `AD-UC-12` |
 | SR-006 | If a saved book's shelf location is missing or inconsistent, display exact `MSG-06` as a warning **Row notice** (`#6`, replacing the shelf-location line, no border/fill) on that book's card only; other saved books remain visible. | `FR-01-07`; `AD-UC-12` |
-| SR-007 | If no books have been saved, show the approved empty-list message. | `FR-03-25`; UI Conventions v1.5 |
+| SR-007 | If no books have been saved, show the approved empty-list message. | `FR-03-25`; UI Conventions v1.6 |
 | SR-008 | Remove (`Bỏ khỏi danh sách`) deletes the selected saved entry immediately without a confirmation modal, refreshes this screen and shows a short success Toast. If the list becomes empty, show Empty. | `FR-03-08`; `AD-UC-12`; Screen List |
-| SR-009 | A network/load failure uses shared `MSG-04` and `Thử lại`; data already shown is kept. A removal that cannot be sent uses shared `MSG-20` and `Thử lại`, which repeats the same removal; the current saved list stays as it was. A repeated removal of a book that is no longer in the list counts as done: Toast and the list read again. | `FR-04-20`; Screen List notes; UI Conventions v1.5 |
+| SR-009 | A network/load failure uses shared `MSG-04` and `Thử lại`; data already shown is kept. A removal that cannot be sent uses shared `MSG-20` and `Thử lại`, which repeats the same removal; the current saved list stays as it was. A repeated removal of a book that is no longer in the list counts as done: Toast and the list read again. | `FR-04-20`; Screen List notes; UI Conventions v1.6 |
 | SR-010 | Saving a physical book is performed from the existing OPAC book display / `S-F01-01`, not from this list screen. | `FR-03-06`; `AD-UC-12`; Screen List |
 | SR-011 | A saved book that is no longer in the catalogue stays in the list until the Reader removes it: title and author, exact `MSG-18` as an informational **Row notice** (`#7`, no border/fill), no format label, no shelf location, `Bỏ khỏi danh sách` only. | `FR-03-26` |
 
@@ -142,7 +142,7 @@ Numbering follows Nhi's wireframe notes and [s-f03-03-numbered.png](../img/s-f03
 ## 8. Responsive and accessibility notes
 
 - Reader frame: 360px; export at 3x (1080px). Smallest supported width: 360px.
-- Use UI Conventions v1.5 design tokens and typography.
+- Use UI Conventions v1.6 design tokens and typography.
 - Format labels must use an icon and the Vietnamese word `Bản giấy`; never communicate format by colour alone.
 - Shelf-location lines include a location-pin icon and show floor, room and shelf codes. Keep the full shelf code on one line where possible.
 - Row notices (`MSG-06`, `MSG-18`) use the `.row-notice` component (icon + text, no frame/background) in place of the shelf-location line so they stay scoped to the affected card without visual clutter.

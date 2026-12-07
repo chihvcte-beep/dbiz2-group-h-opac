@@ -1,6 +1,6 @@
 # Wireframe notes: S-F01-02 Interactive digital library map
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.5 (numbers, names and component types match the screen spec, 06/12/2026) · Author: Nhi
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.6 (numbers, names and component types match the screen spec, 06/12/2026) · Author: Nhi
 
 ## Elements
 

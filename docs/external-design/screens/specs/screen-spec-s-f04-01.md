@@ -15,13 +15,13 @@
 | Wireframe notes | [s-f04-01-notes.md](../notes/s-f04-01-notes.md) (same element numbers as section 3) |
 | Wireframe author | Ha |
 | Screen spec author | Linh |
-| UI conventions | v1.5 |
+| UI conventions | v1.6 |
 
 ## 1. Purpose
 
 **Shown when:** An On-site Staff member opens the staff page with a valid staff session, including after successful staff sign-in at `S-F00-03`.
 
-**The user leaves this screen when:** They select **In nhãn mã QR** to open `S-F02-03`, or select **Đánh giá bị báo cáo** to open `S-F02-04` (this tile is always shown), or select **Đăng xuất** to end the staff session and open `S-F00-03` (FR-04-21). If the staff session is missing or invalid, route to `S-F00-03` rather than exposing staff actions. The staff session does not time out: it stays valid until the staff member chooses **Đăng xuất**.
+**The user leaves this screen when:** They select **In nhãn mã QR** to open `S-F02-03`, or select **Đánh giá bị báo cáo** to open `S-F02-04` (this tile is always shown), or select **Đăng xuất** to end the staff session and open `S-F00-03` (FR-04-21). If the staff session is missing or invalid, route to `S-F00-03` rather than exposing staff actions. The staff session does not time out: it stays valid until the staff member chooses **Đăng xuất**, or until the staff-role check finds the role withdrawn (SR-008).
 
 ## 2. Mockup
 
@@ -41,7 +41,7 @@
 
 ## 3. Element inventory
 
-One number per element, the same on every state image of [s-f04-01.html](../src/s-f04-01.html) and in [s-f04-01-notes.md](../notes/s-f04-01-notes.md). #1–#3 show in every state; #4–#5 only in Default; #6 only in Loading; #7–#8 only in Error. #3 `Đăng xuất` follows FR-04-21. Component names follow UI Conventions v1.5 §3.
+One number per element, the same on every state image of [s-f04-01.html](../src/s-f04-01.html) and in [s-f04-01-notes.md](../notes/s-f04-01-notes.md). #1–#3 show in every state; #4–#5 only in Default; #6 only in Loading; #7–#8 only in Error. #3 `Đăng xuất` follows FR-04-21. Component names follow UI Conventions v1.6 §3.
 
 | # | Element | Type | Content / data source | Required | Validation / visibility |
 |---|---|---|---|---|---|
@@ -84,8 +84,8 @@ One number per element, the same on every state image of [s-f04-01.html](../src/
 | SR-003 | `In nhãn mã QR` navigates to `S-F02-03`. | FR-02-08; Ha notes |
 | SR-004 | `Đánh giá bị báo cáo` is always shown; it navigates to `S-F02-04`. | FR-02-14 |
 | SR-005 | Loading uses `MSG-05` Skeleton; a load failure, or no answer to the staff-role check, uses `MSG-04` Banner and `Thử lại`. | FR-04-08, FR-04-20, FR-04-23; UI Conventions §4 |
-| SR-006 | `Đăng xuất` in the header ends the staff session and opens `S-F00-03`. The staff session does not time out; it stays valid until the staff member signs out. Do not add other unapproved staff actions. | FR-04-21 |
-| SR-007 | Keep component names, labels, colours, and layout consistent with UI Conventions v1.5. | UI Conventions §§1, 3–6 |
+| SR-006 | `Đăng xuất` in the header ends the staff session and opens `S-F00-03`. The staff session does not time out; it stays valid until the staff member signs out, or until the check in SR-008 finds the staff role withdrawn, which also ends the session and opens `S-F00-03`. Do not add other unapproved staff actions. | FR-04-21, FR-04-23 |
+| SR-007 | Keep component names, labels, colours, and layout consistent with UI Conventions v1.6. | UI Conventions §§1, 3–6 |
 | SR-008 | Each time this page opens and before each staff task opens, the staff account and role are checked again in the Library Internal System. If the role has been withdrawn, the staff session ends and `S-F00-03` opens; if the internal system does not answer, the `MSG-04` Error state shows and the session is kept. | FR-04-23 |
 
 ## 7. Linked requirements
@@ -97,14 +97,14 @@ One number per element, the same on every state image of [s-f04-01.html](../src/
 | `FR-02-08` | Provides the entry to QR label printing (`S-F02-03`). |
 | `FR-02-14` | Provides the entry to reported-review handling (`S-F02-04`); the tile is always shown (SR-004). |
 | `FR-04-20` | Handles load errors with shared `MSG-04` and retry. |
-| `FR-04-21` | Provides `Đăng xuất`, which ends the staff session and opens `S-F00-03`; the session stays valid until then. |
+| `FR-04-21` | Provides `Đăng xuất`, which ends the staff session and opens `S-F00-03`; the session stays valid until then, unless the staff role is withdrawn (SR-008). |
 | `FR-04-23` | Checks the staff role again on every opening and before each staff task; a withdrawn role ends the session and opens `S-F00-03`; no answer from the Library Internal System shows `MSG-04` and keeps the session. |
 
 ## 8. Responsive and accessibility notes
 
 - **Frame:** Staff 1280px wide; export at 1x (1280px).
 - **Narrower screens:** Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui/ui-conventions.md), Responsive section).
-- **Typography and tokens:** Use UI Conventions v1.5 §6, including the agreed title/body fonts, brand-red and neutral surfaces. No arbitrary Draw.io colours.
+- **Typography and tokens:** Use UI Conventions v1.6 §6, including the agreed title/body fonts, brand-red and neutral surfaces. No arbitrary Draw.io colours.
 - **Keyboard:** Both Menu tiles, `Đăng xuất` and `Thử lại` must be keyboard accessible, with a visible 2px focus ring and clear accessible names.
 - **Contrast:** At least 4.5:1 for normal text and 3:1 for meaningful control boundaries. Do not rely on colour alone to communicate errors or selection.
 - **Staff controls:** Apply the v1.4 Staff sizing and spacing tokens; preserve legible text and visible focus.
@@ -124,3 +124,9 @@ None.
 - [x] All required UI messages use the shared v1.4 wording.
 - [x] The reported-reviews tile is always shown: UC-13 is Should and in release 1, as in [screen-list.md](../../screen-list.md).
 - [x] Ha's exports have been verified at 1280px and reviewed against v1.0 tokens. (re-exported from the HTML with ui-tokens.css at 1280px and checked, 03/12/2026)
+
+## 10. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | SR-006 said the staff session stays valid until the staff member signs out, but SR-008 ends it when the staff role has been withdrawn. Which holds? | Both: the session does not time out and ends when the staff member signs out, or when the check before an opening or a staff task finds the role withdrawn; `S-F00-03` then opens (SR-006, SR-008). Raised by Linh in the review of 07/12/2026; decided by Chi. | 07/12/2026 | Section 1, SR-006, section 7 `FR-04-21` |

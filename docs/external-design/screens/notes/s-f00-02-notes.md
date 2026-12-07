@@ -1,6 +1,6 @@
 # Wireframe notes: S-F00-02 Verify email OTP
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.5 (numbers match the [screen spec](../specs/screen-spec-s-f00-02.md), 06/12/2026) · Author: Hà
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.6 (numbers match the [screen spec](../specs/screen-spec-s-f00-02.md), 06/12/2026) · Author: Hà
 
 ## Elements
 
