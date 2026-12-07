@@ -12,9 +12,9 @@
 | Preconditions | The review is on public display. The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | Success end state | A report is saved against the selected review and the reader sees a confirmation. The review waits for staff in UC-13. |
 | Failure end state | The reader wrote this review (FR-02-24), has already reported it (FR-02-21), chose not to sign in, or cancelled the report at the confirmation («Huỷ»). No report is saved. |
-| FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08; FR-04-01 through the call to UC-11 |
+| FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08; FR-04-01 through the call to UC-11; FR-04-24 (return to the starting screen and continue) after the call |
 | Business rules applied | A reader cannot report their own review, also when the report was requested before sign-in (FR-02-24). One report per reader per review, until the author edits it: after an edit the same reader may report it once more (FR-02-21). Reporting needs a signed-in reader (FR-04-08). A reported review stays public until staff remove it (FR-02-10, UC-13). |
-| Version / status | v1.7 · Reviewed |
+| Version / status | v1.8 · Reviewed |
 | Author | Hoa |
 
 ## 1. Diagram
@@ -99,7 +99,7 @@ Reading notes:
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny the request | FR-04-08 |
 | d1 | Decision (Reader) | Sign in now? | FR-04-08 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01, FR-04-24 |
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F02-01, the action is not done and is not asked again | FR-04-01 |
 | d3 | Decision | Did the reader write this review? | FR-02-24 |
 | s5 | Action | Display that a reader cannot report their own review | FR-02-24 |
@@ -167,6 +167,7 @@ None.
 | v1.6: `r1` reworded with a business verb; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
 | v1.7: decision `d4` with guards on both flows, action `r3` (one FR, FR-02-09) and final node `stop5` added; no other node ID changed; matches the confirmation and «Huỷ» of SD-UC-14 | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 | Renders after v1.7 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
+| v1.8: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

@@ -39,9 +39,9 @@ The project delivers a lightweight add-on to the existing OPAC that directly res
 - **Enable Operations:** On-site Staff access a minimal operational interface to batch-print 24-up A4 QR code label sheets (enabling reader QR scanning) and review reported text reviews (keeping reader discussions safe and constructive).
 - **Non-disruptive Integration:** The system integrates as a lightweight add-on, performing automated one-way daily synchronization from the Library Internal System (catalogue, shelf placements and layout, and loan records) without modifying the internal master databases. Library card and staff accounts are checked live at sign-in and never copied.
 
-Release 1 holds the Must and Should functions of [W4](../function-list/w4-priorities.md). The Could functions (among them the AI chatbot, the recommendations, anonymous posting, manual progress tracking and the handling of reported reviews) are fully designed and are built only if hours remain.
+Release 1 holds the Must and Should functions of [W4](../function-list/w4-priorities.md). The Could functions (among them the AI chatbot, the recommendations, the reading history, anonymous posting and editing or deleting one's own review) are fully designed and are built only if hours remain.
 
-Measures and stakeholder requirements agreed with the client are in [the CVCA](../context/cvca.md) and [w0-scope.md](../function-list/w0-scope.md); in money terms, they are in [W6 cash flow](../function-list/w6-cash-flow.md).
+Stakeholder requirements are in [the CVCA](../context/cvca.md) and the agreed scope in [w0-scope.md](../function-list/w0-scope.md). No measured target has been set with the client; the benefit figures in [W6 cash flow](../function-list/w6-cash-flow.md) are team estimates, to be checked with the library after one semester of use.
 
 ## Team and roles
 

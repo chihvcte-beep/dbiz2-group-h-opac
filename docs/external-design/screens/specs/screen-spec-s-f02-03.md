@@ -14,7 +14,7 @@
 | Wireframe source | [s-f02-03.html](../src/s-f02-03.html) · modal M-F02-03-01: states `#modal`, `#partial`, `#modal-reprint`, `#modal-multipage`, `#modal-multipage-page-2`, `#modal-sending`, `#modal-error`, `#modal-error-2` of the same file |
 | Wireframe notes | [s-f02-03-notes.md](../notes/s-f02-03-notes.md), [m-f02-03-01-notes.md](../notes/m-f02-03-01-notes.md) (same element numbers as section 3) |
 | Author | Hà |
-| UI conventions | v1.1, 07/12/2026 |
+| UI conventions | v1.2, 07/12/2026 |
 | Sequence diagram | [SD-UC-10](../../../use-case/sd-uc-10.md) |
 | Use case | UC-10, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
@@ -114,7 +114,7 @@ One number per element, the same on every modal state image and in [m-f02-03-01-
 | 8 | Message | Banner | Inside the preview, above the sheet. `partial`: warning «1 sách chưa có mã QR nên chưa in được.»; the title is named by its Row notice on S-F02-03. `modal-error`: error MSG-20 «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.»; nothing is recorded. `modal-error-2`: error MSG-04 «Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.»; the Library Internal System did not answer the staff-role check at «Đã in xong», the session is kept and nothing is recorded. | No | none |
 | 9 | Try again | Secondary button | «Thử lại» inside #8, in `modal-error` and `modal-error-2` only; checks the staff role again and repeats «Đã in xong». | No | none |
 
-Staff preview is 32px from the top, with internal scrolling and visible actions; it is wider than the 540px staff modal because it shows an A4 page ([UI conventions v1.1 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
+Staff preview is 32px from the top, with internal scrolling and visible actions; it is wider than the 540px staff modal because it shows an A4 page ([UI conventions v1.2 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
 
 ## 4. States
 
@@ -213,7 +213,7 @@ Staff preview is 32px from the top, with internal scrolling and visible actions;
 | FR-04-12 | Print audit entry, written when staff choose «Đã in xong». |
 | FR-04-20 | MSG-04 when the list cannot load (`load-error`) and MSG-20 when «In nhãn» or «Đã in xong» could not be sent (`error-3`, `modal-error`), each with «Thử lại»; the ticks, the list and the sheet are kept. |
 
-Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.1](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
+Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.2](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 ## 8. Responsive and accessibility notes
 

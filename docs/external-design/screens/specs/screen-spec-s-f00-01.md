@@ -14,7 +14,7 @@
 | Wireframe source | [s-f00-01.html](../src/s-f00-01.html) · modal M-F00-01: [m-f00-01.html](../src/m-f00-01.html) |
 | Wireframe notes | [s-f00-01-notes.md](../notes/s-f00-01-notes.md), [m-f00-01-notes.md](../notes/m-f00-01-notes.md) (same element numbers as section 3) |
 | Author | Hà |
-| UI conventions | v1.1, 07/12/2026 |
+| UI conventions | v1.2, 07/12/2026 |
 | Sequence diagram | [SD-UC-11](../../../use-case/sd-uc-11.md) |
 | Use case | UC-11, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
@@ -88,7 +88,7 @@ Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» /
 | error-2 | Inline format error after submission of a blank or non-seven-digit value. Leading zeros are preserved. |
 | error-3 | MSG-20 and Thử lại when the card lookup could not be sent (network or server error); submitted card remains in its field (FR-04-20). |
 | Empty | Not applicable: an input form, not a data list. |
-| Accepted | Open S-F00-02, or its email-delivery-error state; no separate success page. |
+| Accepted | Open S-F00-02, or its email-delivery-error state, or its `error-7` state when 5 codes were already sent for the card within 60 minutes (FR-04-25); no separate success page. |
 
 ### Modal states
 
@@ -104,10 +104,10 @@ Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» /
 | # | Element | User action | System response | Goes to screen |
 | --- | --- | --- | --- | --- |
 | 1 | S-F00-01 › Library card number | Enter or correct seven digits. | Keep the number as text, including its leading zero. | stays |
-| 2 | S-F00-01 › Send code | Submit with Send code (AD-UC-11 r1). Card 0012345 illustrates the valid-lookup path to S-F00-02. Rejections stay here. | Validate seven digits, request card lookup. On match request OTP and open S-F00-02. On rejection (card not found, expired, locked or without an email) send no OTP, show MSG-17 and stay (FR-04-22). Failed email delivery is shown on S-F00-02. | S-F00-02 / stays |
+| 2 | S-F00-01 › Send code | Submit with Send code (AD-UC-11 r1). Card 0012345 illustrates the valid-lookup path to S-F00-02. Rejections stay here. | Validate seven digits, request card lookup. On match request OTP and open S-F00-02; when 5 codes were already generated for this card within 60 minutes, generate none and open S-F00-02 in `error-7` (FR-04-25). On rejection (card not found, expired, locked or without an email) send no OTP, show MSG-17 and stay (FR-04-22). Failed email delivery is shown on S-F00-02. | S-F00-02 / stays |
 | 3 | S-F00-01 › Cancel | Return to the origin. | Return to the origin screen with the pending action kept waiting: nothing entered or shown on the origin is lost (e.g. a typed review). The action is not carried out without a session; when the reader repeats it, M-F00-01 asks again. | S-F01-01 / S-F02-01 / S-F02-02 / S-F03-02 / S-F03-03 / S-F03-06 / S-F03-07 / Existing OPAC entry page (exit) |
 | 4 | S-F00-01 › Try again | Retry after a network failure. | Retry the failed request while retaining displayed data and entered values (FR-04-20). | stays |
-| 5 | M-F00-01 › Sign in | Open reader sign-in. After OTP acceptance return to the origin and continue the requested action. | Save the origin Screen ID and the pending action, close the shared prompt and open the library-card form. No code is verified by this modal. When S-F00-02 accepts the code, the reader returns to the origin and the pending action continues automatically. | S-F00-01 |
+| 5 | M-F00-01 › Sign in | Open reader sign-in. After OTP acceptance return to the origin and continue the requested action. | Save the origin Screen ID and the pending action, close the shared prompt and open the library-card form. No code is verified by this modal. When S-F00-02 accepts the code, the reader returns to the origin and the pending action continues automatically (FR-04-24). | S-F00-01 |
 | 6 | M-F00-01 › Not now | Close and end the pending request. | Dismiss M-F00-01 and end the pending request, leaving the origin visible. | stays |
 
 ## 6. Screen-level rules
@@ -117,7 +117,7 @@ Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» /
 | SR-001 | A card number is a seven-digit string. Keep a leading zero. | ui-conventions §2; FR-04-01 |
 | SR-002 | Use one generic rejection, MSG-17, for every unsuccessful card lookup: card not found, expired, locked or without a declared email. Never reveal card existence or the reason in the rejection text. | AD-UC-11 question 4; FR-04-01, FR-04-22 |
 | SR-003 | A valid card lookup advances to S-F00-02. Success has no separate page. | AD-UC-11 d1; [screen-transition.md](../../screen-transition.md) |
-| SR-004 | Keep the sign-in origin and the pending action through OTP and Cancel. After the OTP is accepted, return to the origin and continue the pending action automatically. On Cancel, return to the origin with the pending action still waiting and nothing on screen lost; it runs only after a valid sign-in, so repeating it re-opens M-F00-01. | FR-04-08 |
+| SR-004 | Keep the sign-in origin and the pending action through OTP and Cancel. After the OTP is accepted, return to the origin and continue the pending action automatically. On Cancel, return to the origin with the pending action still waiting and nothing on screen lost; it runs only after a valid sign-in, so repeating it re-opens M-F00-01. | FR-04-08, FR-04-24 |
 | SR-005 | M-F00-01 uses MSG-01, MSG-02 or MSG-03 verbatim. Not now ends the request at the origin. | ui-conventions §4; FR-04-08, FR-03-18, FR-03-21 |
 | SR-006 | Keep entered data on a failed request and offer retry. | FR-04-20 |
 | SR-007 | Primary remains enabled with blank input; validate on press. During sending use disabled Đang gửi… and no Skeleton. Send failure uses MSG-20 with Thử lại and retained input. | FR-04-20 |
@@ -133,8 +133,10 @@ Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» /
 | FR-03-21 | MSG-03 recommendations sign-in wording. |
 | FR-04-16 | Handoff to OTP email-delivery failure. |
 | FR-04-20 | Retain data and retry after network failure. |
+| FR-04-24 | Keeps the origin and the pending action through sign-in and «Huỷ». |
+| FR-04-25 | A sixth code within 60 minutes is refused; S-F00-02 opens in `error-7`. |
 
-Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.1](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
+Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.2](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 Shared modal entry traces: [AD-UC-04](../../../activity/ad-uc-04.md) / [SD-UC-04](../../../use-case/sd-uc-04.md), [AD-UC-07](../../../activity/ad-uc-07.md) / [SD-UC-07](../../../use-case/sd-uc-07.md), [AD-UC-08](../../../activity/ad-uc-08.md) / [SD-UC-08](../../../use-case/sd-uc-08.md), [AD-UC-09](../../../activity/ad-uc-09.md) / [SD-UC-09](../../../use-case/sd-uc-09.md), [AD-UC-12](../../../activity/ad-uc-12.md) / [SD-UC-12](../../../use-case/sd-uc-12.md), [AD-UC-14](../../../activity/ad-uc-14.md) / [SD-UC-14](../../../use-case/sd-uc-14.md).
 

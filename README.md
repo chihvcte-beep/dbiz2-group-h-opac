@@ -171,8 +171,8 @@ as the model, and the notes with the same numbered elements. List the images to 
 **Change wording on a screen.** Change it in [ui-conventions.md](docs/external-design/ui/ui-conventions.md) section 4 if
 it is a standard message, then in the spec, the notes and the HTML; re-export the images.
 
-**Change a decision.** Add a new `DEC-nn` row to the "Decisions" section of the file that owns the fact and mark the
-old row "Superseded by DEC-nn"; then change the documents that state the fact. An architecture decision is changed
+**Change a decision.** Edit its `DEC-nn` row in the "Decisions" section of the file that owns the fact, or add a new
+row; Git history keeps the earlier wording. Then change the documents that state the fact. An architecture decision is changed
 by a new ADR that supersedes the old one. Never change a requirement without that row.
 
 **Build a screen (DBIZ3).** Read in this order: the Screen Spec, the FRs in its section 7, the BRs its rules cite, the
@@ -220,8 +220,8 @@ The package is complete in structure. A few things are left open on purpose; an 
   delivery provider sends the reader OTP, and how data is read from the Library Internal System
   ([ADR-006](docs/architecture/adr/adr-006-read-only-library-integration-and-daily-sync.md)).
 - **Release 1 is Must + Should ([W4](docs/function-list/w4-priorities.md#decisions)).** Could functions are fully
-  designed and are built only if hours remain, in the order UC-13, UC-14, UC-08, UC-09.
-- **Every document is Reviewed by Chi.** [ui-conventions.md](docs/external-design/ui/ui-conventions.md) is at v1.1.
+  designed and are built only if hours remain, in the order UC-07, UC-08, UC-09. Reporting and removing reviews (UC-13, UC-14) are in release 1.
+- **Every document is Reviewed by Chi.** [ui-conventions.md](docs/external-design/ui/ui-conventions.md) is at v1.2.
 - **Benefit estimates** in W6 are to be checked with the library after one semester of use.
 - Every open question in the AD files, specs and notes is answered in the "Decisions" section of the file that owns
   the fact; none is open.

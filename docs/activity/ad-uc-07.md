@@ -12,9 +12,9 @@
 | Preconditions | (a) The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). (b) Loan records of library card accounts are synced daily (FR-04-10). |
 | Success end state | (a) The reader has seen their reading history with reading status; every update that passed the check is saved and shown; the reader chooses Finish. (b) Every new borrow record has put its book into that reader's history. (c) The opened online book is in that reader's history. |
 | Failure end state | An update fails the check: it is rejected, the saved data stays unchanged and an error message is shown (FR-03-22). Or the reader chose not to sign in. |
-| FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08; FR-04-01 through the call to UC-11; FR-04-10 as the trigger of the time event `t1` (the sync itself is drawn in AD-UC-15) |
+| FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08; FR-04-01 through the call to UC-11; FR-04-10 as the trigger of the time event `t1` (the sync itself is drawn in AD-UC-15); FR-04-24 (return to the starting screen and continue) after the call |
 | Business rules applied | Reading status is Reading or Finished; progress is between 0 and 100 percent (FR-03-04). A failed update keeps the saved data (FR-03-22). Status and progress are entered by hand only if the Could FR-03-04 is built (W0 Table 3). History entries are added automatically for borrowed books of library card accounts (FR-03-03) and, if the Could FR-03-02 is built, for online books opened by signed-in readers. The loan records are read, never written (W0 Table 4). |
-| Version / status | v1.5 · Reviewed |
+| Version / status | v1.6 · Reviewed |
 | Author | Triệu |
 
 ## 1. Diagram
@@ -131,7 +131,7 @@ Reading notes:
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny access | FR-04-08 |
 | d1 | Decision (Reader) | Sign in now? | FR-04-08 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01, FR-04-24 |
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-02, the action is not done and is not asked again | FR-04-01 |
 | s2 | Action | Retrieve the reader's Reading history & preferences | FR-03-01 |
 | dH | Decision | Does the reader have any history entry? | FR-03-01 |
@@ -217,6 +217,7 @@ None.
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
 | v1.4: decision `dH` and action `s14` (empty history, MSG-13); guards on both `dH` flows; `s14` joins `m1` | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: the header FR list now names FR-04-10, the trigger of `t1` | Chi | 06/12/2026 |
+| v1.6: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

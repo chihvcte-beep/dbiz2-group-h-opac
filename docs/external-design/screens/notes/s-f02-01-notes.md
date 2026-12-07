@@ -1,6 +1,6 @@
 # Wireframe notes: S-F02-01 Book reviews
 
-Actor: Reader · Frame: 360px · UI conventions: v1.1 · Author: Hoa
+Actor: Reader · Frame: 360px · UI conventions: v1.2 · Author: Hoa
 
 HTML source: [s-f02-01.html](../src/s-f02-01.html) (also holds the modals M-F02-01-01 and M-F02-01-02). Spec:
 [screen-spec-s-f02-01.md](../specs/screen-spec-s-f02-01.md).

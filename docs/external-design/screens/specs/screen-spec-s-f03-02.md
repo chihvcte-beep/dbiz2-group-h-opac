@@ -7,7 +7,7 @@
 | Vietnamese title | Lịch sử đọc và sở thích |
 | Frame width | 360px (export 3x = 1080px) |
 | Actor | Reader |
-| Priority | Should (its functions FR-03-02 and FR-03-04 are Could, FR-03-05 is Could; the screen keeps them) |
+| Priority | Could (every function of the screen is Could since 07/12/2026: UC-07 is built only if hours remain, first in the order of the Could functions) |
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Activity diagrams | `AD-UC-07` |
 | Wireframe source | [s-f03-02.html](../src/s-f03-02.html) (updated 06/12/2026: Status badge icon 20px, Load more button, Count text and Hint text) |
@@ -15,7 +15,7 @@
 | Mockup image | [s-f03-02.png](../img/s-f03-02/s-f03-02.png) |
 | Author | Triệu |
 | Status | Reviewed |
-| UI conventions | v1.1 |
+| UI conventions | v1.2 |
 
 ---
 

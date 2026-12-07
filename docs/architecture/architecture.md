@@ -4,7 +4,7 @@ The Library Core System is a web-based add-on to the National Library of Vietnam
 
 | Field | Value |
 |---|---|
-| Version | v1.10 · 07/12/2026 |
+| Version | v1.11 · 07/12/2026 |
 | Status | Reviewed — the CVCA and the ADR files are synchronised |
 | Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
 | Detailed requirements | [Function List](../function-list/w1-function-list.md); [Scope and data functions](../function-list/w0-scope.md) |
@@ -21,11 +21,11 @@ The system requirements (SyR) consolidate the in-scope features into system-leve
 | SyR-03 | The system shall display published reviews and let signed-in readers publish under their library-card name or anonymously, edit and delete their own reviews (anonymous posting, editing and deleting: Could). | StR-03, StR-04 (Readers) | F-02 |
 | SyR-04 | The system shall provide QR-linked information and reviews for physical titles and let staff select, preview, print, confirm and reprint labels using one QR per title. | StR-05 (Readers); StR-06, StR-07 (On-site Staff) | F-02 |
 | SyR-05 | The system shall filter the synced catalogue by access format and link readers to the existing OPAC for online content. | StR-10 (Readers) | F-03 |
-| SyR-06 | The system shall maintain signed-in readers' history from synced loans and online-book selections, allow manual status and progress updates, maintain preferences and allow saving and removing physical titles with shelf locations (online-book selections, manual status and progress, and preferences: Could). | StR-11, StR-12, StR-13, StR-14 (Readers) | F-03 |
+| SyR-06 | The system shall maintain signed-in readers' history from synced loans and online-book selections, allow manual status and progress updates, maintain preferences and allow saving and removing physical titles with shelf locations (reading history, status and progress, and preferences: Could; saved list: Should). | StR-11, StR-12, StR-13, StR-14 (Readers) | F-03 |
 | SyR-07 | The system shall support conversational catalogue search with retained conversations and personalised recommendations using history, preferences and conversations, including popular or trending alternatives when needed (Could). | StR-15, StR-16 (Readers) | F-03 |
 | SyR-08 | The system shall authenticate readers using library-card email OTP, resume the initiating action, authenticate staff using internal accounts, enforce roles and allow explicit staff sign-out. | StR-17 (Readers); StR-18 (On-site Staff); StR-19 (National Library of Vietnam) | F-04 |
-| SyR-09 | The system shall allow readers to report another reader's review and authorised staff to inspect reports, remove violating reviews or dismiss reports (Could). | StR-08 (Readers); StR-09 (On-site Staff) | F-02 |
-| SyR-10 | The system shall import catalogue, shelf, layout and loan data daily without write-back, retaining the last successful data on failure. | StR-20 (National Library of Vietnam) | F-04 |
+| SyR-09 | The system shall allow readers to report another reader's review and authorised staff to inspect reports, remove violating reviews or dismiss reports (rejecting a duplicate report or a report on one's own review: Could). | StR-08 (Readers); StR-09 (On-site Staff) | F-02 |
+| SyR-10 | The system shall import catalogue, shelf, layout and loan data daily without write-back, retaining the last successful data on failure (loan data: Could). | StR-20 (National Library of Vietnam) | F-04 |
 | SyR-11 | The system shall retain actor, action and time for successful sign-ins, confirmed label prints, review removals and sync runs. | StR-21 (National Library of Vietnam) | F-04 |
 | SyR-12 | The system shall let users retry failed network or loading requests while retaining displayed information. | StR-24 (Readers, On-site Staff) | F-04 |
 
@@ -42,7 +42,7 @@ Each system requirement is divided into subordinate functions. Functions with op
 | Present reader and staff screens | SyR-01–SyR-09, SyR-12 | Internal |
 | Retrieve shelf locations and map data | SyR-01, SyR-02 | Internal |
 | Manage and retrieve reviews | SyR-03 | Internal |
-| Report and moderate reviews (Could) | SyR-09 | Internal |
+| Report and moderate reviews | SyR-09 | Internal |
 | Generate QR codes, resolve QR-linked details and count scans (scan counting optional) | SyR-04 | Internal |
 | Select, preview, confirm and reprint labels | SyR-04 | Internal |
 | Filter catalogue and resolve OPAC destinations | SyR-05 | Internal |
@@ -130,7 +130,7 @@ Solid arrows show internal interactions and reader navigation to existing OPAC p
 | Present reader and staff screens | Web app | Presentation |
 | Retrieve shelf locations and map data | Book location, map and format functions | Business |
 | Manage and retrieve reviews | Review and moderation functions | Business |
-| Report and moderate reviews (Could) | Review and moderation functions | Business |
+| Report and moderate reviews | Review and moderation functions | Business |
 | Generate QR codes, resolve QR-linked details and count scans (scan counting optional) | QR and label functions | Business |
 | Select, preview, confirm and reprint labels | QR and label functions | Business |
 | Filter catalogue and resolve OPAC destinations | Book location, map and format functions | Business |
@@ -218,8 +218,8 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 | Topic | Architectural rule | Source |
 |---|---|---|
 | Access control | Protect reader-only actions and all staff pages by checking the appropriate session and role; the staff role is read again from the internal accounts on every staff request | FR-04-08, FR-04-23 |
-| Reader sign-in | Library-card number + one-time 6-digit emailed code; valid for 5 minutes, one use, revoked after five wrong attempts | FR-04-01, FR-04-04, FR-04-17 |
-| Reader return flow | After successful sign-in return to the initiating screen and continue its pending action | [BR-04](../function-list/w0-scope.md#business-rules) |
+| Reader sign-in | Library-card number + one-time 6-digit emailed code; valid for 5 minutes, one use, revoked after five wrong attempts; at most 5 codes per card within 60 minutes; the email is shown masked | FR-04-01, FR-04-04, FR-04-17, FR-04-25; [BR-01](../function-list/w0-scope.md#business-rules) |
+| Reader return flow | After successful sign-in return to the initiating screen and continue its pending action | FR-04-24; [BR-04](../function-list/w0-scope.md#business-rules) |
 | Staff sessions | No inactivity timeout; «Đăng xuất» terminates the session; a withdrawn staff role ends it at the next role check | [ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md); FR-04-21, FR-04-23 |
 | Privacy | Anonymous online-read events contain book and time, not identity, so no privacy notice is needed; the product deletes no entries and the library applies its own record-keeping policy | FR-03-13; [BR-19](../function-list/w0-scope.md#business-rules) |
 | Reader and Staff UI | Reader screens designed and supported at 360px; Staff at 1280px; smaller widths unsupported | [ADR-005](adr/adr-005-reader-and-staff-screen-widths.md); [UI conventions](../external-design/ui/ui-conventions.md) |
@@ -255,6 +255,7 @@ Each active SyR has stakeholder and feature traces, each function has an allocat
 | v1.8 | 07/12/2026 | Decision citations removed; ADR-008 to ADR-011 added to §4 and cited in §6–§8; §9 Decisions added | Decisions moved into the files that own them (Chi, 07/12/2026) |
 | v1.9 | 07/12/2026 | The outside Email Service replaces the reader email inbox in §3 (diagram and text) and in the outside-system table of §6; the reader sign-in flow in §5 passes through it; ADR-007 added to §4 and ADR-002 marked superseded; DEC-03 supersedes DEC-01 | [ADR-007](adr/adr-007-email-service-sends-reader-otp.md), decided by Chi on 07/12/2026 |
 | v1.10 | 07/12/2026 | SyR-03 and SyR-06 mark their Could parts; the monitoring row says the team checks the system by hand, as W0 Table 3 does; a date in §4 gets its year | Final check of 07/12/2026, decided by Chi |
+| v1.11 | 07/12/2026 | SyR-06, SyR-09 and SyR-10 and the moderation function follow the priorities of 07/12/2026 (reporting and removal in release 1; reading history and loan sync Could); the reader sign-in row adds the OTP limit (FR-04-25) and the masked email, the return-flow row cites FR-04-24 | [W4 Decisions](../function-list/w4-priorities.md#decisions), proposed by Claude, chosen by Chi |
 
 ## 9. Decisions
 

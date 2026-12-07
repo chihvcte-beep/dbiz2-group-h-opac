@@ -7,14 +7,14 @@
 | Feature | F-04 Platform, Access & Operations |
 | Primary actor | Reader |
 | Lanes | Reader · Library Core System · Library Internal System · Email Service |
-| Inputs (L3-L5) | Context Diagram (Reader flows "Library card info", "OTP code"; Library Internal System flow "Reader accounts"; Email Service flows "OTP email to send", "Send result", "Email with the OTP") · [ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md) · Use Case Diagram (UC-11, included by UC-04, UC-07, UC-08, UC-09, UC-12, UC-14) · Sequence: [SD-UC-11](../use-case/sd-uc-11.md) · W0 Table 3 (online accounts and Google sign-in cut), Table 4 (Reader accounts, EIF) · W1 rows FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22 |
+| Inputs (L3-L5) | Context Diagram (Reader flows "Library card info", "OTP code"; Library Internal System flow "Reader accounts"; Email Service flows "OTP email to send", "Send result", "Email with the OTP") · [ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md) · Use Case Diagram (UC-11, included by UC-04, UC-07, UC-08, UC-09, UC-12, UC-14) · Sequence: [SD-UC-11](../use-case/sd-uc-11.md) · W0 Table 3 (online accounts and Google sign-in cut), Table 4 (Reader accounts, EIF) · W1 rows FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22, FR-04-25 |
 | Trigger | The reader submits their library card number, directly or from the "Sign in (UC-11)" step of another use case |
 | Preconditions | The reader holds a library card. Whether the card can be used (not expired, not locked, email declared) is checked in the flow (FR-04-22). |
 | Success end state | A signed-in session has started for the reader, and an audit entry with actor, action and time is written. |
 | Failure end state | No session: the reader chooses «Huỷ» on S-F00-01 or S-F00-02; or the card number is not found, or the card is expired, locked or has no declared email, and the reader does not try another; or the OTP is expired or already used; or 5 incorrect attempts were made; or the OTP email could not be sent; and the reader does not ask for a new OTP. |
-| FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22 |
-| Business rules applied | An OTP expires after 5 minutes and works only once (FR-04-04). A new OTP cancels the previous one (FR-04-04). An OTP that is expired or already used is rejected before the code is compared, and that attempt is not counted as an incorrect one. After an incorrect code the reader sees how many attempts are left (FR-04-19). After 5 incorrect attempts the OTP is cancelled (FR-04-17). Every card rejection shows the same message MSG-17, which never says whether the card exists (FR-04-22). Every sign-in writes an audit entry (FR-04-01, FR-04-12). Reader accounts are read, never written (W0 Table 4). |
-| Version / status | v1.8 · Reviewed |
+| FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22, FR-04-25 |
+| Business rules applied | An OTP expires after 5 minutes and works only once (FR-04-04). A new OTP cancels the previous one (FR-04-04). At most 5 OTPs are generated for one card within 60 minutes; a sixth request makes none and the last OTP stays valid (FR-04-25). An OTP that is expired or already used is rejected before the code is compared, and that attempt is not counted as an incorrect one. After an incorrect code the reader sees how many attempts are left (FR-04-19). After 5 incorrect attempts the OTP is cancelled (FR-04-17). Every card rejection shows the same message MSG-17, which never says whether the card exists (FR-04-22). Every sign-in writes an audit entry (FR-04-01, FR-04-12). Reader accounts are read, never written (W0 Table 4). |
+| Version / status | v1.9 · Reviewed |
 | Author | Hà |
 
 ## 1. Diagram
@@ -56,6 +56,8 @@ swimlane-beta TB
     s14("Reject the sign-in without an OTP<br/>and display MSG-17 (FR-04-22)")
     m5{" "}
     m1{" "}
+    d9{"Fewer than 5 OTPs for this card<br/>in the last 60 minutes?"}
+    s15("Generate no OTP, keep the last OTP<br/>and display MSG-21 (FR-04-25)")
     s3("Generate an OTP that expires after 5 minutes<br/>and can be used only once (FR-04-04)")
     s4("Ask the Email Service to send the OTP<br/>to the email declared on the card (FR-04-04)")
     d2{"Was the OTP email sent?"}
@@ -90,7 +92,10 @@ swimlane-beta TB
   m5 --> d7
   d7 -->|"[Yes]"| m0
   d7 -->|"[No: Huỷ]"| stop1
-  m1 --> s3 --> s4 --> e1 --> d2
+  m1 --> d9
+  d9 -->|"[Yes]"| s3
+  d9 -->|"[No]"| s15 --> m2
+  s3 --> s4 --> e1 --> d2
   d2 -->|"[No]"| s5 --> m3
   d2 -->|"[Yes]"| e2 --> m2 --> d6
   d6 -->|"[Enter the code]"| r2 --> s6 --> d3
@@ -131,6 +136,9 @@ Reading notes:
   the email to the reader's inbox. A new OTP (`r3` → `s12` → `m1`) goes through `s3`, `s4`, `e1` and `d2`
   again, so a failed re-send also takes `d2 [No]` and the reader may ask for another OTP at `d5`. Every
   other branch is unchanged.
+- v1.9: every OTP request, the first and every new one, passes `d9` after the merge `m1`. When 5 OTPs
+  were already generated for the card within 60 minutes, `s15` generates none, keeps the last OTP and shows MSG-21;
+  the reader is back at the code entry (`m2`) and may still enter the last code, ask again or leave with «Huỷ».
 - "Register" stays in the use case name, but no registration step is left: online accounts
   (FR-04-02, FR-04-03) are Won't, and library card accounts already exist in the Library Internal
   System.
@@ -147,6 +155,8 @@ Reading notes:
 | d8 | Decision | Can the card be used (not expired or locked, email declared)? | FR-04-22 |
 | s14 | Action | Reject the sign-in without an OTP and display MSG-17 | FR-04-22 |
 | d7 | Decision (Reader) | Try another card number? | FR-04-01 |
+| d9 | Decision | Fewer than 5 OTPs for this card in the last 60 minutes? | FR-04-25 |
+| s15 | Action | Generate no OTP, keep the last OTP and display MSG-21 | FR-04-25 |
 | s3 | Action | Generate an OTP that expires after 5 minutes and can be used only once | FR-04-04 |
 | s4 | Action | Ask the Email Service to send the OTP to the email declared on the card | FR-04-04 |
 | e1 | Action (Email Service) | Return the send result of the OTP email | FR-04-16 |
@@ -188,6 +198,8 @@ Reading notes:
 | d5 [Yes] | the sign-in was rejected because the OTP expired | the reader asks for a new OTP | the old OTP is cancelled and a new one is generated and emailed |
 | d6 [Request a new OTP] → d2 [No] | an OTP was sent to card 0012345 two minutes ago, and the Email Service now cannot send the email | the reader asks for a new OTP | the old OTP is cancelled, a message says the code could not be sent, and the reader may ask for a new OTP again (`d5`) |
 | d5 [No] | the sign-in was rejected | the reader does not ask for a new OTP | the activity ends without a session |
+| d9 [No] | 5 OTPs were generated for card 0012345 between 09:00 and 09:20; the last one, sent at 09:20, is still unused | at 09:22 the reader asks for a new OTP | no OTP is generated or sent, MSG-21 is shown, and the code sent at 09:20 still signs the reader in |
+| d9 [Yes] | 5 OTPs were generated for card 0012345 between 09:00 and 09:20 | at 10:05 the reader asks for a new OTP | fewer than 5 OTPs fall within the last 60 minutes, so a new OTP is generated and emailed |
 
 ## 4. Object states used
 
@@ -207,6 +219,7 @@ Filled in during Lesson 8, from the Screen List.
 | See that the card is rejected: not found (s2), or expired, locked or without an email (s14) | S-F00-01 (error state, MSG-17) |
 | Enter the code or request a new OTP? (d6), Submit the OTP received by email (r2), Request a new OTP? (d5), Request a new OTP (r3) | S-F00-02 |
 | See that the code could not be sent (s5), is incorrect with the attempts left (s9, s13), or that the sign-in is rejected (s10, s11) | S-F00-02 (error state) |
+| See that too many codes were requested (s15) | S-F00-02 (error-7, MSG-21) |
 | Signed in (s7) | Back to the screen where sign-in started (for example S-F02-01, S-F03-02) |
 
 ## 6. Open questions
@@ -234,11 +247,13 @@ None.
 | v1.7: `d3` guards no longer overlap; test row for a wrong code on an expired OTP added | Pass (checked by reading) | Chi | 06/12/2026 |
 | v1.8: Email Service lane added (ADR-007) with `e1` and `e2`; `s4` reworded, node IDs kept; `d2` reads the send result of `e1`; guards on all new flows; every action cites one FR; lane names match the Context Diagram v1.2; test row for a failed new OTP added | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 | Renders after v1.8 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
+| v1.9: decision `d9` and action `s15` (FR-04-25) added after `m1`; `d9` has guards on both flows; `m2` gathers `s15` with `e2` and `s13`; every action cites one FR | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | Is there a limit on how many new OTPs a reader may request? | No limit in release 1; the 5-attempt rule applies to each OTP. Decided by Chi. | 04/11/2026 | `d5`, `r3`; [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md) |
+| DEC-01 | Is there a limit on how many new OTPs a reader may request? | No limit in release 1; the 5-attempt rule applies to each OTP. Decided by Chi. Superseded by DEC-04. | 04/11/2026 | `d5`, `r3`; [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md) |
 | DEC-02 | The diagram ended on a rejected card number with no exit, while S-F00-01 lets the reader type again and has «Huỷ». | A rejected card number loops back to the card entry; «Huỷ» on S-F00-01 or S-F00-02 ends the sign-in without a session, and the calling use case takes its [Huỷ] exit. Decided by Chi. | 03/12/2026 | `m0`, `d7`, `stop4`; [screen-spec-s-f00-01.md](../external-design/screens/specs/screen-spec-s-f00-01.md), [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md); [sd-uc-11.md](../use-case/sd-uc-11.md) |
 | DEC-03 | A wrong code typed on an expired OTP satisfied both guards [Incorrect] and [Expired or already used] of `d3`. Which check comes first? | The system checks "expired or already used" first, and that attempt is not counted as a wrong attempt. The guard [Incorrect] becomes [Incorrect, OTP still active]. Proposed by Claude, chosen by Chi. | 06/12/2026 | `d3`; [sd-uc-11.md](../use-case/sd-uc-11.md); [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md); [w1-function-list.md](../function-list/w1-function-list.md) (FR-04-17, FR-04-19) |
+| DEC-04 | Without a limit, anyone who knows a card number can fill its owner's inbox, and every new OTP gives 5 more attempts. Limit new OTPs? | Yes: at most 5 OTPs per card within 60 minutes (FR-04-25, Must). A sixth request generates none, keeps the last OTP and shows MSG-21 (`d9`, `s15`). Proposed by Claude, chosen by Chi. | 07/12/2026 | `d9`, `s15`; [sd-uc-11.md](../use-case/sd-uc-11.md); [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md); [w1-function-list.md](../function-list/w1-function-list.md) FR-04-25 |

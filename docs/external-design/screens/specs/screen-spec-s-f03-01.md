@@ -15,7 +15,7 @@
 | Wireframe notes | [s-f03-01-notes.md](../notes/s-f03-01-notes.md) (same element numbers as section 3) |
 | Wireframe author | Nhi |
 | Screen spec author | Linh |
-| UI conventions | v1.1 |
+| UI conventions | v1.2 |
 
 ## 1. Purpose
 
@@ -42,7 +42,7 @@
 
 Overview sheet of all states (reference only, not the main image): [s-f03-01-states.png](../img/s-f03-01/s-f03-01-states.png).
 
-Use [ui-conventions.md](../../ui/ui-conventions.md) v1.1 §6 for all design tokens. Reader frame: 360px, exported at 3x (1080px). Titles use Plus Jakarta Sans; other text uses Inter.
+Use [ui-conventions.md](../../ui/ui-conventions.md) v1.2 §6 for all design tokens. Reader frame: 360px, exported at 3x (1080px). Titles use Plus Jakarta Sans; other text uses Inter.
 
 **All images (exported from the HTML source, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f03-01-empty-numbered](../img/s-f03-01/s-f03-01-empty-numbered.png) · [s-f03-01-empty](../img/s-f03-01/s-f03-01-empty.png) · [s-f03-01-error-numbered](../img/s-f03-01/s-f03-01-error-numbered.png) · [s-f03-01-error](../img/s-f03-01/s-f03-01-error.png) · [s-f03-01-loading-numbered](../img/s-f03-01/s-f03-01-loading-numbered.png) · [s-f03-01-loading](../img/s-f03-01/s-f03-01-loading.png) · [s-f03-01-numbered](../img/s-f03-01/s-f03-01-numbered.png) · [s-f03-01-page-2-numbered](../img/s-f03-01/s-f03-01-page-2-numbered.png) · [s-f03-01-page-2](../img/s-f03-01/s-f03-01-page-2.png) · [s-f03-01-states](../img/s-f03-01/s-f03-01-states.png) · [s-f03-01-success-numbered](../img/s-f03-01/s-f03-01-success-numbered.png) · [s-f03-01-success](../img/s-f03-01/s-f03-01-success.png) · [s-f03-01](../img/s-f03-01/s-f03-01.png)
 
@@ -53,7 +53,7 @@ Use [ui-conventions.md](../../ui/ui-conventions.md) v1.1 §6 for all design toke
 | # | Element | Type | Content / data source | Required | Validation |
 |---|---|---|---|---|---|
 | 1 | Back navigation | Screen header | Returns to where the reader opened the filter: the existing OPAC catalogue / search results, or `S-F03-06`. | Yes | Navigation only; preserve the originating destination. |
-| 2 | Screen title | Screen header | `Lọc theo hình thức`. | Yes | Static text; title is confirmed in [ui-conventions.md](../../ui/ui-conventions.md) v1.1 §1. |
+| 2 | Screen title | Screen header | `Lọc theo hình thức`. | Yes | Static text; title is confirmed in [ui-conventions.md](../../ui/ui-conventions.md) v1.2 §1. |
 | 3 | Access-format selector | Segmented control | Control label «Chọn hình thức truy cập» above it. Exactly three choices: `Trực tuyến`, `Bản giấy`, and `Cả hai`. `Cả hai` means books that have both a physical copy and an online version. | Yes | One option can be selected at a time. No option is selected on first entry; no results are shown until the reader chooses a format. |
 | 4 | Matching book results | Book row | Book catalogue (W0 Table 4) › book title, author, cover image, and applicable access-format label(s). Each format label uses an icon + Vietnamese word (`Trực tuyến` and/or `Bản giấy`). A book that has both formats shows both Format labels, `Bản giấy` and `Trực tuyến`. | No (shown when results exist) | Read-only catalogue data. Only display the format information returned for each book; do not infer availability or stock status. |
 | 5 | No-results message | Empty state | `Không tìm thấy sách. Hãy chọn hình thức khác.` ([ui-conventions.md](../../ui/ui-conventions.md) §4, No results; Nhi's notes #7). | No (shown when no matches exist) | Not an input. Keep the selector available so the reader can choose another format. |
@@ -133,7 +133,7 @@ Background system actions (not on screen, so not numbered and without a componen
 - Access-format labels must use an icon plus the Vietnamese word `Trực tuyến` and/or `Bản giấy`; never communicate format by colour alone.
 - Interactive targets on Reader screens must be at least 44×44px; all controls must have a visible 2px focus ring.
 - Text contrast: at least 4.5:1; control borders: at least 3:1.
-- Body and input text: at least 16px; title: 20px; use Plus Jakarta Sans for titles and Inter for other text, per [ui-conventions.md](../../ui/ui-conventions.md) v1.1 §§5–6.
+- Body and input text: at least 16px; title: 20px; use Plus Jakarta Sans for titles and Inter for other text, per [ui-conventions.md](../../ui/ui-conventions.md) v1.2 §§5–6.
 - Book title and author follow the catalogue and are truncated after two lines with an ellipsis, per [ui-conventions.md](../../ui/ui-conventions.md) §2.
 
 ## 9. Open questions

@@ -5,7 +5,7 @@
 | Screen ID | `S-F02-01` |
 | Screen name | Book reviews |
 | Actor | Reader |
-| Priority | Must (edit and delete own review, report review and post anonymously are Could parts inside this Must screen; post anonymously since 06/12/2026) |
+| Priority | Must (edit and delete own review, post anonymously and the duplicate and own-review report checks are Could parts inside this Must screen; reporting itself is Should since 07/12/2026) |
 | Feature | `F-02 Reviews & QR` |
 | Activity diagrams | `AD-UC-05`, `AD-UC-04`, `AD-UC-14` |
 | Mockup image | [s-f02-01.png](../img/s-f02-01/s-f02-01.png) |
@@ -157,7 +157,7 @@ Overview sheet of the modal states (reference only): [m-f02-01-02-states.png](..
 | SR-007 | **Reviewer identity and anonymity:** Each review displays either the reader’s full name exactly as registered on their library card account, or “Bạn đọc ẩn danh” if the reader checked “Đăng ẩn danh” when submitting/editing (`FR-02-22`, Could). Internal review IDs are never shown on the UI. | `FR-02-22`, [ui-conventions.md](../../ui/ui-conventions.md) §2 |
 | SR-008 | **Text validation and ownership enforcement:** Review text must be non-empty plain text of 1 to 2,000 characters (`FR-02-01`, `FR-02-03`), checked when the reader presses `#6`, which is never disabled for missing text. Readers can edit or delete only their own reviews (`FR-02-11`); a review removed by staff can no longer be edited or deleted (`MSG-19`). Readers can submit at most one report per review until its author edits it, after which they may report it once more (`FR-02-21`). | `FR-02-01`, `FR-02-03`, `FR-02-04`, `FR-02-11`, `FR-02-21` |
 | SR-009 | **Report modal simplicity:** Modal `M-F02-01-02` contains no reason text box or category selector, and uses explicit action labels (“Báo cáo đánh giá” / “Huỷ”) rather than “Có” / “Không”. | `FR-02-09`, `AD-UC-14`, §10 Decisions, [ui-conventions.md](../../ui/ui-conventions.md) §1 |
-| SR-010 | **Could scope boundary:** Edit own review (`FR-02-03`), Delete own review (`FR-02-04`), Report review (`FR-02-09`, `FR-02-21`, `FR-02-24`) and Post anonymously (`FR-02-22`) are Could functions inside this Must screen; they stay on the screen design. If one is cut from release scope, its controls and modals are omitted without removing `S-F02-01`. | [screen-list.md](../../screen-list.md) notes |
+| SR-010 | **Could scope boundary:** Edit own review (`FR-02-03`), Delete own review (`FR-02-04`), the rejection of a duplicate report or of a report on one's own review (`FR-02-21`, `FR-02-24`) and Post anonymously (`FR-02-22`) are Could functions inside this Must screen; they stay on the screen design. If one is cut from release scope, its controls and modals are omitted without removing `S-F02-01`. | [screen-list.md](../../screen-list.md) notes |
 | SR-011 | **Sending failed:** When sending a review, an edit, a deletion or a report fails, the typed text stays and `#11` shows `MSG-20` with «Thử lại», which repeats the same send. `MSG-04` is used only when the page cannot load. | `FR-04-20` |
 
 ## 7. Linked requirements

@@ -13,8 +13,8 @@
 | Success end state | The catalogue, shelf codes, floors and rooms and the loan records of library card accounts are all returned and then imported together, without writing back; room codes that do not match the floor plan are written to the sync log; an audit entry is written. Only then do QR generation (AD-UC-10 `t1`) and reading-history entries from new loans (AD-UC-07 `t1`) start. |
 | Failure end state | The internal system does not answer or returns an error on the first run and on 3 retries: nothing of this run is imported, the last successful data is kept, every error is in the audit log, and QR generation and history from loans do not start. |
 | FRs covered | FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05 |
-| Business rules applied | The platform only reads from the Library Internal System and never writes back (W0 Table 4; FR-04-09, FR-04-10). A run imports only when every request has succeeded; a failed run keeps the last successful data and is retried from the start up to 3 times (FR-04-11). A book of the previous catalogue that is missing from a successful import is marked "no longer in the catalogue"; its reading-history entries, reviews and saved-list entries are kept (FR-04-09). A marked book that appears again in a later successful import is in the catalogue again, with its old QR code and label-printed status (FR-04-09, FR-02-07). Every sync run writes an audit entry (FR-04-12). Library staff tell the team when a room is added, renamed or removed; FR-01-05 writes the codes that no longer match to the sync log, which library staff check by hand. |
-| Version / status | v1.3 · Reviewed |
+| Business rules applied | The platform only reads from the Library Internal System and never writes back (W0 Table 4; FR-04-09, FR-04-10). A run imports only when every request has succeeded; a failed run keeps the last successful data and is retried from the start up to 3 times (FR-04-11). A book of the previous catalogue that is missing from a successful import is marked "no longer in the catalogue"; its reading-history entries, reviews and saved-list entries are kept (FR-04-09). A marked book that appears again in a later successful import is in the catalogue again, with its old QR code and label-printed status (FR-04-09, FR-02-07). Every sync run writes an audit entry (FR-04-12). The loan records (`s3`, `i2`, `d2`, `s4`) are requested and imported only if the Could FR-04-10 is built; until then a run requests and imports the catalogue, shelf codes, floors and rooms only. Library staff tell the team when a room is added, renamed or removed; FR-01-05 writes the codes that no longer match to the sync log, which library staff check by hand. |
+| Version / status | v1.4 · Reviewed |
 | Author | Chi |
 
 ## 1. Diagram
@@ -82,6 +82,8 @@ Reading notes:
   found" page (FR-02-16) and saved lists show MSG-18 (FR-03-26, AD-UC-12 `s10`).
 - v1.3: `s8` also marks a withdrawn book that is back in the import as in the catalogue again. It keeps
   its QR code and label-printed status, so AD-UC-10 `d5` generates no new code for it.
+- v1.4: FR-04-10 is Could since 07/12/2026 (W4). Without it, `s3`, `i2`, `d2` and `s4` are left out and `d1 [Yes]`
+  leads straight to `s2`.
 - Room codes that do not match (`s5`) go to the sync log; there is no screen for them. Library staff check
   the log by hand.
 - This diagram gives the daily sync, which is started by time, its own use case. UC-15 is drawn in [use-case-diagram.md](../use-case/use-case-diagram.md).
@@ -147,3 +149,4 @@ None.
 | v1.2: action `s8` added between `s2` and `s4`; it cites one FR | Pass (checked by reading) | Chi | 03/12/2026 |
 | v1.3: `s8` reworded, note and test added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: §4 no longer uses "Synced", which is not an object state | Chi | 06/12/2026 |
+| v1.4: the loan steps are marked as built only with the Could FR-04-10; flows unchanged | Pass (checked by reading) | Chi | 07/12/2026 |

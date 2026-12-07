@@ -4,13 +4,13 @@
   Screen name: Verify email OTP
   Vietnamese title: Nhập mã xác thực
   Frame: reader (360px, export 3x = 1080px)
-  ui-conventions version: v0.16
+  ui-conventions version: v1.2
   Author / date: Hà (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi) · states aligned with the spec 06/12/2026
 
-  The registered email (MSG-10) is shown in full, except in #error-4 where no code was sent.
-  bandoc@example.com is sample data.
+  The registered email (MSG-10) is shown masked (b•••c@example.com for the sample bandoc@example.com),
+  except in #error-4 where no code was sent.
   States: #default #loading (busy button «Đang gửi…») #error #error-2 #error-3 #error-4
-          #error-5 (sending failed, MSG-20) #success #error-6 (code format).
+          #error-5 (sending failed, MSG-20) #success #error-6 (code format) #error-7 (OTP limit, MSG-21).
   Recovery states (#error-2/3/4): «Gửi mã mới» is the one Primary button; «Đăng nhập» is a disabled Secondary.
   Numbers: #1-#12, one number per element, the same on every state; they match specs/screen-spec-s-f00-02.md §3
   and notes/s-f00-02-notes.md. #9-#12 appear only in the states that show them.
@@ -54,7 +54,7 @@
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
             <p class="field-hint hint-line has-num"><span class="num">4</span><span class="hint-text">Mã có hiệu lực trong 5 phút.</span></p>
           </div>
           <div class="field has-num"><span class="num">5</span>
@@ -79,7 +79,7 @@
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false" aria-busy="true">
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
             <p class="field-hint hint-line has-num"><span class="num">4</span><span class="hint-text">Mã có hiệu lực trong 5 phút.</span></p>
           </div>
           <div class="field has-num"><span class="num">5</span>
@@ -104,7 +104,7 @@
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
             <p class="field-hint hint-line has-num"><span class="num">4</span><span class="hint-text">Mã có hiệu lực trong 5 phút.</span></p>
           </div>
           <div class="field is-error has-num"><span class="num">5</span>
@@ -131,7 +131,7 @@
         <form class="reader-form" onsubmit="return false">
           <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Bạn đã nhập sai 5 lần. Mã này không còn dùng được, hãy bấm Gửi mã mới.</span></div></div>
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
           </div>
           <div class="field has-num"><span class="num">5</span>
             <label class="field-label" for="error-2-code">Mã xác thực</label>
@@ -156,7 +156,7 @@
         <form class="reader-form" onsubmit="return false">
           <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Mã đã hết hạn hoặc đã được sử dụng. Hãy bấm Gửi mã mới.</span></div></div>
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
           </div>
           <div class="field has-num"><span class="num">5</span>
             <label class="field-label" for="error-3-code">Mã xác thực</label>
@@ -203,7 +203,7 @@
         <form class="reader-form" onsubmit="return false">
           <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span><button class="secondary-button has-num" type="button"><span class="num">11</span>Thử lại</button></div></div>
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
             <p class="field-hint hint-line has-num"><span class="num">4</span><span class="hint-text">Mã có hiệu lực trong 5 phút.</span></p>
           </div>
           <div class="field has-num"><span class="num">5</span>
@@ -228,7 +228,7 @@
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
             <p class="field-hint hint-line has-num"><span class="num">4</span><span class="hint-text">Mã có hiệu lực trong 5 phút.</span></p>
           </div>
           <div class="field has-num"><span class="num">5</span>
@@ -254,7 +254,7 @@
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
             <p class="field-hint hint-line has-num"><span class="num">4</span><span class="hint-text">Mã có hiệu lực trong 5 phút.</span></p>
           </div>
           <div class="field is-error has-num"><span class="num">5</span>
@@ -265,6 +265,31 @@
           <div class="form-actions">
             <button class="primary-button has-num" type="button"><span class="num">6</span>Đăng nhập</button>
             <button class="secondary-button has-num" type="button"><span class="num">7</span>Gửi mã mới</button>
+            <button class="secondary-button has-num" type="button"><span class="num">8</span>Huỷ</button>
+          </div>
+        </form>
+      </main>
+    </section>
+
+    <!-- ===================== ERROR 7: sixth OTP request within 60 minutes, MSG-21; the last code still works (FR-04-25) ===================== -->
+    <section data-state="error-7">
+      <header class="screen-header">
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <span class="title-wrap has-num"><h1 class="screen-title">Nhập mã xác thực</h1><span class="num after">2</span></span>
+      </header>
+      <main class="screen-body">
+        <form class="reader-form" onsubmit="return false">
+          <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Bạn đã yêu cầu quá nhiều mã. Hãy dùng mã gần nhất đã gửi tới email của bạn, hoặc thử lại sau 1 giờ.</span></div></div>
+          <div class="code-hints">
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
+          </div>
+          <div class="field has-num"><span class="num">5</span>
+            <label class="field-label" for="error-7-code">Mã xác thực</label>
+            <input class="code-input" id="error-7-code" type="text" inputmode="numeric" maxlength="6">
+          </div>
+          <div class="form-actions">
+            <button class="primary-button has-num" type="button"><span class="num">6</span>Đăng nhập</button>
+            <button class="secondary-button has-num" type="button" disabled><span class="num">7</span>Gửi mã mới</button>
             <button class="secondary-button has-num" type="button"><span class="num">8</span>Huỷ</button>
           </div>
         </form>

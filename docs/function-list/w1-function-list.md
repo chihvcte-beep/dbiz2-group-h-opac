@@ -4,9 +4,9 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 
 | Field | Value |
 |---|---|
-| Version | v1.5 · 07/12/2026 (the criterion of FR-04-11 names FR-03-03); v1.4 · 07/12/2026 (source traces of FR-04-04 and FR-04-16 name the Email Service; no criterion changed); v1.3 · 06/12/2026 (file renamed from fr-list.md) |
+| Version | v1.6 · 07/12/2026 (FR-04-24 and FR-04-25 added; priorities of 9 FRs changed in W4; FR-04-11 depends on FR-04-10 only when it is built, DEC-13; the OTP limit of FR-04-25 confirmed by the library, DEC-14; criterion of FR-04-01 names the exceptions of FR-04-22 and FR-04-25, DEC-15); v1.5 · 07/12/2026 (the criterion of FR-04-11 names FR-03-03); v1.4 · 07/12/2026 (source traces of FR-04-04 and FR-04-16 name the Email Service; no criterion changed); v1.3 · 06/12/2026 (file renamed from fr-list.md) |
 | Exported from | Sheets W1_FunctionList and W4_Prioritization of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen, read-only). Effective priorities and every priority change with its reason: [W4](w4-priorities.md). |
-| Counts | 84 FRs (L2) · 142 work items (L3) · Must 35, Should 16, Could 26, Won't 7 |
+| Counts | 86 FRs (L2) · 145 work items (L3) · Must 36, Should 18, Could 25, Won't 7 |
 | How to change | Edit the FR here, in the same commit add the row to the [Decisions](#decisions) section of this file that explains it, change W4 if the priority moved, and tell the cost owner to recompute W2, W5 and W6. Never reuse a removed FR ID. |
 
 ## How to read an FR
@@ -42,26 +42,26 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-02-06](#fr-02-06) | Count QR code scans | F-02 | UC-06 | Could |
 | [FR-02-07](#fr-02-07) | Generate QR codes for new physical books | F-02 | UC-10 | Must |
 | [FR-02-08](#fr-02-08) | Print QR code labels | F-02 | UC-10 | Must |
-| [FR-02-09](#fr-02-09) | Report a review that breaks the rules | F-02 | UC-14 | Could |
-| [FR-02-10](#fr-02-10) | Review and remove reported reviews | F-02 | UC-13 | Could |
+| [FR-02-09](#fr-02-09) | Report a review that breaks the rules | F-02 | UC-14 | Should |
+| [FR-02-10](#fr-02-10) | Review and remove reported reviews | F-02 | UC-13 | Should |
 | [FR-02-11](#fr-02-11) | Reject invalid review actions | F-02 | UC-04 | Must |
 | [FR-02-12](#fr-02-12) | Confirm review changes | F-02 | UC-04 | Must |
 | [FR-02-13](#fr-02-13) | Hide removed reviews from the list | F-02 | UC-05 | Must |
-| [FR-02-14](#fr-02-14) | View the reported-reviews list | F-02 | UC-13 | Could |
+| [FR-02-14](#fr-02-14) | View the reported-reviews list | F-02 | UC-13 | Should |
 | [FR-02-15](#fr-02-15) | End a review request with nothing to show | F-02 | UC-05 | Must |
 | [FR-02-16](#fr-02-16) | Handle a QR code linked to no book | F-02 | UC-06 | Must |
 | [FR-02-17](#fr-02-17) | Require at least one book for label printing | F-02 | UC-10 | Must |
 | [FR-02-18](#fr-02-18) | Leave books without a QR code out of the label sheet | F-02 | UC-10 | Must |
-| [FR-02-19](#fr-02-19) | Show an empty reported-reviews list | F-02 | UC-13 | Could |
-| [FR-02-20](#fr-02-20) | Dismiss a report on a review that follows the rules | F-02 | UC-13 | Could |
+| [FR-02-19](#fr-02-19) | Show an empty reported-reviews list | F-02 | UC-13 | Should |
+| [FR-02-20](#fr-02-20) | Dismiss a report on a review that follows the rules | F-02 | UC-13 | Should |
 | [FR-02-21](#fr-02-21) | Reject a duplicate report | F-02 | UC-14 | Could |
 | [FR-02-22](#fr-02-22) | Post a review under the reader's name or anonymously | F-02 | UC-04, UC-06 | Could |
 | [FR-02-23](#fr-02-23) | List physical books awaiting a QR label | F-02 | UC-10 | Must |
 | [FR-02-24](#fr-02-24) | Reject a report on the reader's own review | F-02 | UC-14 | Could |
 | [FR-02-25](#fr-02-25) | Reprint QR labels for labelled books | F-02 | UC-10 | Should |
-| [FR-03-01](#fr-03-01) | View reading history | F-03 | UC-07 | Should |
+| [FR-03-01](#fr-03-01) | View reading history | F-03 | UC-07 | Could |
 | [FR-03-02](#fr-03-02) | Add a history entry when an online book is opened from this platform | F-03 | UC-07, UC-03 | Could |
-| [FR-03-03](#fr-03-03) | Add history entries from borrowed physical books | F-03 | UC-07 | Should |
+| [FR-03-03](#fr-03-03) | Add history entries from borrowed physical books | F-03 | UC-07 | Could |
 | [FR-03-04](#fr-03-04) | Mark reading status and progress | F-03 | UC-07 | Could |
 | [FR-03-05](#fr-03-05) | Set reading preferences | F-03 | UC-07 | Could |
 | [FR-03-06](#fr-03-06) | Save a physical book to a personal list | F-03 | UC-12 | Should |
@@ -80,7 +80,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-03-19](#fr-03-19) | Recommend popular books when there is no reader data | F-03 | UC-09 | Could |
 | [FR-03-20](#fr-03-20) | Top up short recommendation lists | F-03 | UC-09 | Could |
 | [FR-03-21](#fr-03-21) | Prompt sign-in for recommendations | F-03 | UC-09 | Could |
-| [FR-03-22](#fr-03-22) | Reject invalid reading history or preference updates | F-03 | UC-07 | Should |
+| [FR-03-22](#fr-03-22) | Reject invalid reading history or preference updates | F-03 | UC-07 | Could |
 | [FR-03-23](#fr-03-23) | Show no results for an access-format filter | F-03 | UC-03 | Should |
 | [FR-03-24](#fr-03-24) | Reject saving a book twice | F-03 | UC-12 | Should |
 | [FR-03-25](#fr-03-25) | Show an empty saved books list | F-03 | UC-12 | Should |
@@ -94,7 +94,7 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-04-07](#fr-04-07) | Sign in On-site Staff with internal library account | F-04 | UC-10, UC-13 | Must |
 | [FR-04-08](#fr-04-08) | Enforce sign-in and staff access control | F-04 | UC-04, UC-07, UC-08, UC-09, UC-12, UC-14, UC-10, UC-13 | Must |
 | [FR-04-09](#fr-04-09) | Sync catalogue, shelf placement and library layout | F-04 | UC-15 | Must |
-| [FR-04-10](#fr-04-10) | Sync loan records | F-04 | UC-15 | Must |
+| [FR-04-10](#fr-04-10) | Sync loan records | F-04 | UC-15 | Could |
 | [FR-04-11](#fr-04-11) | Handle sync failures | F-04 | UC-15 | Should |
 | [FR-04-12](#fr-04-12) | Keep an audit log | F-04 | UC-10, UC-11, UC-13, UC-15 | Must |
 | [FR-04-13](#fr-04-13) | Deploy automatically | F-04 | – | Must |
@@ -108,6 +108,8 @@ Every functional requirement (FR) of the product, with its acceptance criterion,
 | [FR-04-21](#fr-04-21) | Sign out of the staff page | F-04 | UC-10, UC-13 | Should |
 | [FR-04-22](#fr-04-22) | Reject sign-in with a card that cannot be used | F-04 | UC-11 | Must |
 | [FR-04-23](#fr-04-23) | End the staff session when the staff role is withdrawn | F-04 | UC-10, UC-13 | Must |
+| [FR-04-24](#fr-04-24) | Return to the starting screen and continue the pending action after sign-in | F-04 | UC-11 (called by UC-04, UC-07, UC-08, UC-09, UC-12, UC-14) | Must |
+| [FR-04-25](#fr-04-25) | Limit the OTPs sent for one library card | F-04 | UC-11 | Must |
 
 ## F-01 Book Location & Library Map
 
@@ -444,7 +446,7 @@ Work items (L3):
 | Criterion | WHEN a signed-in Reader submits a report for a selected review, the system SHALL save the report, associate it with that specific review and display a confirmation. |
 | Source trace | UC:UC-14 |
 | Depends on | FR-02-02; FR-04-01 |
-| Priority | Could |
+| Priority | Should (was Could, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
 | FP type | EI |
 
@@ -462,7 +464,7 @@ Work items (L3):
 | Criterion | WHEN signed-in On-site Staff confirm the removal of a selected review from the reported-reviews list, the system SHALL remove that review from public display. |
 | Source trace | UC:UC-13 |
 | Depends on | FR-02-14 |
-| Priority | Could |
+| Priority | Should (was Could, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
 | FP type | EI |
 
@@ -532,7 +534,7 @@ Work items (L3):
 | Criterion | WHEN signed-in On-site Staff request the reported-reviews list, the system SHALL retrieve and display each reported review once, with the number of its open reports, its current text and, when the review was edited after it was reported, the mark «Đã sửa». |
 | Source trace | UC:UC-13; PCCV (activity diagram edge case) |
 | Depends on | FR-02-09; FR-04-07 |
-| Priority | Could |
+| Priority | Should (was Could, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
 | FP type | EQ |
 
@@ -620,7 +622,7 @@ Work items (L3):
 | Criterion | IF there are no reported reviews, THEN the system SHALL display that no reported reviews are waiting. |
 | Source trace | UC:UC-13; PCCV (activity diagram edge case) |
 | Depends on | FR-02-14 |
-| Priority | Could |
+| Priority | Should (was Could, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
 | FP type | NC |
 
@@ -637,7 +639,7 @@ Work items (L3):
 | Criterion | WHEN signed-in On-site Staff dismiss the report of a selected review that does not violate the rules, the system SHALL keep the review on public display and remove it from the reported-reviews list. |
 | Source trace | UC:UC-13; PCCV (activity diagram edge case) |
 | Depends on | FR-02-14 |
-| Priority | Could |
+| Priority | Should (was Could, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
 | FP type | EI |
 
@@ -750,7 +752,7 @@ Readers filter books by access format (online, physical or both), keep a reading
 | Criterion | WHEN an authenticated reader accesses their reading history, the system SHALL retrieve and display their reading history, including reading status, and display the updated history after a successful update. |
 | Source trace | UC:UC-07; DFD L0: Reading history & preferences (ILF) |
 | Depends on | FR-04-01; FR-03-03 |
-| Priority | Should |
+| Priority | Could (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
 | FP type | EQ |
 
@@ -785,7 +787,7 @@ Work items (L3):
 | Criterion | WHEN a synced loan record of a library card account shows a borrowed book, the system SHALL add that book to the reading history of that reader. |
 | Source trace | UC:UC-07; DFD L0: Reader loan records (EIF) |
 | Depends on | FR-04-10 |
-| Priority | Should |
+| Priority | Could (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
 | FP type | NC |
 
@@ -1122,7 +1124,7 @@ Work items (L3):
 | Criterion | IF a signed-in reader submits a reading status or progress that fails the check in FR-03-04, or reading preferences that fail the validation in FR-03-05, THEN the system SHALL reject the update, keep the saved data unchanged and display an error message. |
 | Source trace | UC:UC-07; PCCV (activity diagram edge case) |
 | Depends on | FR-03-04; FR-03-05 |
-| Priority | Should |
+| Priority | Could (was Should, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | No |
 | FP type | NC |
 
@@ -1212,9 +1214,9 @@ Readers sign in (library card with email OTP), On-site Staff sign in with their 
 
 | Field | Value |
 |---|---|
-| Criterion | WHEN a reader submits a library card number, the system SHALL look up the card in the Library Internal System reader accounts and, if the card is found, SHALL send an OTP to the email declared on that card. WHEN the reader submits an OTP that is correct, not expired and not used before, the system SHALL start a signed-in session for that reader and SHALL write an audit entry with the actor, the action and the time. IF the card number is not found, THEN the system SHALL reject the sign-in and display MSG-17, the one message for every card rejection. IF the OTP is expired or already used, THEN the system SHALL reject the sign-in and display an error message. The reader session SHALL end when the reader closes the browser; there is no reader sign-out and no time-out. |
+| Criterion | WHEN a reader submits a library card number, the system SHALL look up the card in the Library Internal System reader accounts and, if the card is found, can be used (FR-04-22) and has not reached the OTP limit (FR-04-25), SHALL send an OTP to the email declared on that card. WHEN the reader submits an OTP that is correct, not expired and not used before, the system SHALL start a signed-in session for that reader and SHALL write an audit entry with the actor, the action and the time. IF the card number is not found, THEN the system SHALL reject the sign-in and display MSG-17, the one message for every card rejection. IF the OTP is expired or already used, THEN the system SHALL reject the sign-in, SHALL not count the attempt as incorrect (FR-04-17) and SHALL display that the code has expired or has already been used, as state error-3 of S-F00-02 shows. The reader session SHALL end when the reader closes the browser; there is no reader sign-out and no time-out. |
 | Source trace | UC:UC-11; DFD L0: Reader accounts (EIF) |
-| Depends on | FR-04-04; FR-04-22 |
+| Depends on | FR-04-04 |
 | Priority | Must |
 | Hidden work | No |
 | FP type | EI |
@@ -1377,7 +1379,7 @@ Work items (L3):
 | Criterion | WHEN the daily sync time (02:00) is reached, the system SHALL import the loan records of library card accounts from the internal library system without writing back to it. |
 | Source trace | UC:UC-15; DFD L0: Reader loan records (EIF) |
 | Depends on | – |
-| Priority | Must |
+| Priority | Could (was Must, see [W4](w4-priorities.md#priority-changes)) |
 | Hidden work | Yes |
 | FP type | NC |
 
@@ -1393,7 +1395,7 @@ Work items (L3):
 |---|---|
 | Criterion | IF a sync run fails, THEN the system SHALL keep the last successful data, retry the whole run from the start up to 3 times and write the error to the audit log. QR code generation (FR-02-07) and reading history from loans (FR-03-03) SHALL start only after a fully successful run. |
 | Source trace | UC:UC-15; Derived: FR-04-09 and FR-04-10 |
-| Depends on | FR-04-09; FR-04-10 |
+| Depends on | FR-04-09 |
 | Priority | Should |
 | Hidden work | Yes |
 | FP type | NC |
@@ -1614,6 +1616,41 @@ Work items (L3):
 - `FR-04-23-BE` · BE · S (4 h) · Check the staff role on every staff page request and staff action; end the session when the role is gone
 - `FR-04-23-INT` · INT · S (4 h) · Live look-up of the staff account and role in the internal library accounts
 
+<a id="fr-04-24"></a>
+
+### FR-04-24 Return to the starting screen and continue the pending action after sign-in
+
+| Field | Value |
+|---|---|
+| Criterion | WHEN a reader without a valid session starts a protected reader action (FR-04-08) and then signs in (FR-04-01), the system SHALL return the reader to the screen where the action started, with the data shown and typed there kept, and SHALL carry out the pending action without asking the reader again. IF the reader cancels the sign-in («Huỷ»), THEN the system SHALL return the reader to that screen with the data shown and typed there kept, and SHALL not carry out the action. IF the reader declines to sign in («Để sau»), THEN the system SHALL end the request and leave the reader on that screen. |
+| Source trace | UC:UC-11 (included by UC-04, UC-07, UC-08, UC-09, UC-12, UC-14); BR-04 |
+| Depends on | FR-04-01; FR-04-08 |
+| Priority | Must |
+| Hidden work | No |
+| FP type | NC |
+
+Work items (L3):
+
+- `FR-04-24-FE` · FE · M (8 h) · Keep the starting screen, its typed data and the pending action through sign-in; return to the screen and carry out the action after sign-in, or keep it waiting after «Huỷ»
+
+<a id="fr-04-25"></a>
+
+### FR-04-25 Limit the OTPs sent for one library card
+
+| Field | Value |
+|---|---|
+| Criterion | IF a reader asks for an OTP for a library card, at the card entry (FR-04-01) or as a new OTP (FR-04-04), and 5 OTPs have already been generated for that card within the last 60 minutes, THEN the system SHALL not generate or send another OTP, SHALL keep the last OTP valid until it expires or is used, and SHALL display that too many codes were requested (MSG-21). |
+| Source trace | UC:UC-11; DFD L0: OTP email to send (Email Service); limit of 5 OTPs within 60 minutes confirmed by the library (DEC-14) |
+| Depends on | FR-04-04 |
+| Priority | Must |
+| Hidden work | No |
+| FP type | NC |
+
+Work items (L3):
+
+- `FR-04-25-FE` · FE · S (4 h) · MSG-21 on the code screen, «Gửi mã mới» disabled, the code field kept for the last code
+- `FR-04-25-BE` · BE · S (4 h) · Count the OTPs generated per card in the last 60 minutes and refuse the sixth
+
 ## Decisions
 
 | ID | Question | Decision | Date | Applies to |
@@ -1628,3 +1665,8 @@ Work items (L3):
 | DEC-08 | FR-01-08 is missing from the FR series. | Never used: every workbook version from 01/11/2026 numbers FR-01-07 then FR-01-09; the 30/10/2026 version stopped at FR-01-05. The ID is marked "not used" in the summary and is never reused. Checked by Chi. | 03/12/2026 | FR-01-08 |
 | DEC-09 | The six L3 rows added on 03/12/2026 (FR-03-26-FE, FR-03-26-BE, FR-04-22-FE, FR-04-22-BE, FR-04-23-BE, FR-04-23-INT) had no size, and their FRs no function-point type. | All six rows are size S; FR-03-26, FR-04-22 and FR-04-23 are FP type NC. W2, W5 and W6 are recomputed from them by the cost owner. Computed by Claude, chosen by Chi. | 06/12/2026 | FR-03-26, FR-04-22, FR-04-23; [w2-cost.md](w2-cost.md); [w5-handover.md](w5-handover.md); [w6-cash-flow.md](w6-cash-flow.md) |
 | DEC-10 | The criterion of FR-04-11 started the reading history from loans with FR-03-01, which only shows the history. Which FR adds those entries? | FR-03-03 (history entries from borrowed physical books), as AD-UC-15 draws it. Only the cited ID changes; the size of FR-04-11 is unchanged. Decided by Chi. | 07/12/2026 | [FR-04-11](#fr-04-11); [ad-uc-15.md](../activity/ad-uc-15.md) |
+| DEC-11 | BR-04 (return to the starting screen and continue the pending action after sign-in) had no FR, so it had no work item and no acceptance criterion. | New FR-04-24 (Must, FP type NC, one FE work item of size M). Its use case is UC-11, called by the six use cases that need a signed-in reader. Proposed by Claude, chosen by Chi. | 07/12/2026 | [FR-04-24](#fr-04-24); [w0-scope.md](w0-scope.md#business-rules) BR-04; [w2-cost.md](w2-cost.md) |
+| DEC-12 | A reader could ask for new OTPs without limit, so anyone who knows a card number could fill its owner's inbox, and each new OTP gave 5 more attempts. | New FR-04-25 (Must, FP type NC, FE and BE work items of size S): at most 5 OTPs per card within 60 minutes; the sixth request is refused with MSG-21 and the last OTP stays valid. Proposed by Claude, chosen by Chi. Superseded by DEC-14. | 07/12/2026 | [FR-04-25](#fr-04-25); [w0-scope.md](w0-scope.md#business-rules) BR-02; [ad-uc-11.md](../activity/ad-uc-11.md); [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md); [w2-cost.md](w2-cost.md) |
+| DEC-13 | FR-04-10 (loan sync) became Could, but FR-04-11 (Should) still depended on it, so a Should function waited for a Could one. | FR-04-11 depends on FR-04-09 in release 1; it covers the loan sync too only when FR-04-10 is built. Its criterion and size do not change: in release 1 it handles the failures of the catalogue, shelf and layout sync. Proposed by Claude, chosen by Chi. | 07/12/2026 | [FR-04-11](#fr-04-11); [FR-04-10](#fr-04-10) |
+| DEC-14 | DEC-12 set the limit of FR-04-25 at 5 OTPs per card, a number proposed by Claude with no source. Are 5 OTPs within 60 minutes right? | Yes: at most 5 OTPs per library card within 60 minutes, both figures confirmed with the library. The criterion of FR-04-25 does not change, and neither do MSG-21, AD-UC-11, SD-UC-11 or S-F00-02. Reported by Chi. | 07/12/2026 | [FR-04-25](#fr-04-25); [w0-scope.md](w0-scope.md#business-rules) BR-02 |
+| DEC-15 | The criterion of FR-04-01 sent an OTP for every card that was found, while FR-04-22 (card that cannot be used) and FR-04-25 (OTP limit) send none; FR-04-01 and FR-04-22 depended on each other; an expired or used OTP showed "an error message" with no stated text. | FR-04-01 sends an OTP only for a card that is found, can be used (FR-04-22) and has not reached the OTP limit (FR-04-25). An expired or used OTP is not counted as an incorrect attempt and shows the message of state error-3 of S-F00-02, as AD-UC-11 `d3` and SD-UC-11 already draw it. FR-04-01 no longer depends on FR-04-22; FR-04-22 still depends on FR-04-01. Size and priority unchanged. Proposed by Claude, chosen by Chi. | 07/12/2026 | [FR-04-01](#fr-04-01); [FR-04-22](#fr-04-22); [FR-04-25](#fr-04-25) |

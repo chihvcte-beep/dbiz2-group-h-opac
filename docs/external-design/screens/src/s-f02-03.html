@@ -5,7 +5,7 @@
   Screen name: QR code label printing (+ modal M-F02-03-01 as state "modal")
   Vietnamese title: In nhãn mã QR
   Frame: staff (1280px, export 1x; preview scrolls inside the 900px viewport)
-  ui-conventions version: v0.16
+  ui-conventions version: v1.2
   Author / date: Hà (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi)
 
   States: #default #empty #loading #error #error-2 (no QR code, Row notices) #error-3 (MSG-20) #load-error (MSG-04)
@@ -2524,7 +2524,7 @@ document.addEventListener('change',e=>{
 </div>
 </div>
 </main>
-<div class="toast is-floating has-num" data-component="Toast" data-content="Đã ghi nhận in nhãn cho 3 sách." role="status"><span class="num">0</span><svg class="icon" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã ghi nhận in lại nhãn cho 1 sách.</div></section><section data-state="partial-success">
+<div class="toast is-floating has-num" data-component="Toast" data-content="Đã ghi nhận in lại nhãn cho 1 sách." role="status"><span class="num">0</span><svg class="icon" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã ghi nhận in lại nhãn cho 1 sách.</div></section><section data-state="partial-success">
 <header class="screen-header">
 <button aria-label="Quay lại" class="back has-num" data-component="Screen header" data-content="Quay lại"><span aria-hidden="true" class="num">1</span><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
 <span class="title-wrap has-num" data-component="Screen header" data-content="Title"><h1 class="screen-title">In nhãn mã QR</h1><span aria-hidden="true" class="num">2</span></span>
@@ -2617,7 +2617,7 @@ document.addEventListener('change',e=>{
 </div>
 </div>
 </main>
-<div class="toast is-floating has-num" data-component="Toast" data-content="Đã ghi nhận in nhãn cho 3 sách." role="status"><span class="num">14</span><svg class="icon" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã ghi nhận in nhãn cho 2 sách.</div></section><section data-state="multipage-success">
+<div class="toast is-floating has-num" data-component="Toast" data-content="Đã ghi nhận in nhãn cho 2 sách." role="status"><span class="num">14</span><svg class="icon" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã ghi nhận in nhãn cho 2 sách.</div></section><section data-state="multipage-success">
 <header class="screen-header">
 <button aria-label="Quay lại" class="back has-num" data-component="Screen header" data-content="Quay lại"><span aria-hidden="true" class="num">1</span><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
 <span class="title-wrap has-num" data-component="Screen header" data-content="Title"><h1 class="screen-title">In nhãn mã QR</h1><span aria-hidden="true" class="num">2</span></span>
@@ -2629,7 +2629,7 @@ document.addEventListener('change',e=>{
 <p>Tất cả sách bản giấy đã được in nhãn. Sách mới sẽ hiện ở đây sau lần đồng bộ danh mục tiếp theo.</p>
 </div>
 </main>
-<div class="toast is-floating has-num" data-component="Toast" data-content="Đã ghi nhận in nhãn cho 3 sách." role="status"><span class="num">6</span><svg class="icon" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã ghi nhận in nhãn cho 25 sách.</div></section></div>
+<div class="toast is-floating has-num" data-component="Toast" data-content="Đã ghi nhận in nhãn cho 25 sách." role="status"><span class="num">6</span><svg class="icon" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã ghi nhận in nhãn cho 25 sách.</div></section></div>
 <script>
 (function(){
  const sections=[...document.querySelectorAll('[data-state]')];

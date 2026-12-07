@@ -4,7 +4,7 @@ The system boundary: the outside parties our system talks to and the information
 
 | Field | Value |
 |---|---|
-| Version | v1.2 · 07/12/2026 |
+| Version | v1.3 · 07/12/2026 |
 | Status | Reviewed |
 | Used by | [w0-scope.md](../function-list/w0-scope.md#table-4-data-functions) (data the system keeps or only reads), [architecture.md](../architecture/architecture.md), source traces "DFD L0" in [w1-function-list.md](../function-list/w1-function-list.md) |
 
@@ -19,15 +19,15 @@ flowchart LR
   SYS(["LIBRARY CORE SYSTEM<br/>filter access format · shelf map · QR<br/>reviews · saved list · history<br/>AI chatbot and recommendations · OTP sign-in"])
 
   R -->|"library card info · OTP code · filter queries<br/>reviews · report reviews · save / remove book<br/>reading history and preferences<br/>chatbot questions · QR scan"| SYS
-  SYS -->|"book info · reading format<br/>shelf location and library map<br/>reviews from other readers · saved list<br/>reading history · recommendations and chatbot answers"| R
+  SYS --->|"book info · reading format<br/>shelf location and library map<br/>reviews from other readers · saved list<br/>reading history · recommendations and chatbot answers"| R
 
-  L -->|"book catalogue<br/>shelf placement, floors and rooms<br/>borrow/return records<br/>reader accounts · staff accounts"| SYS
+  L ---->|"book catalogue<br/>shelf placement, floors and rooms<br/>borrow/return records<br/>reader accounts · staff accounts"| SYS
 
   SYS -->|"OTP email to send:<br/>reader's email address and code"| E
-  E -->|"send result:<br/>accepted or failed"| SYS
+  E ---->|"send result:<br/>accepted or failed"| SYS
   E -->|"email with the OTP"| R
 
-  S -->|"print QR request · remove review<br/>staff sign-in"| SYS
+  S ---->|"print QR request · remove review<br/>staff sign-in"| SYS
   SYS -->|"QR code labels<br/>reported reviews"| S
 
   classDef ext fill:#E8DCD0,stroke:#555,stroke-dasharray:4 3,color:#B3261E
@@ -72,3 +72,4 @@ flowchart LR
 |---|---|---|
 | v1.1 | 03/12/2026 | Section 3 says which data comes through the daily sync and which is checked live at sign-in. |
 | v1.2 | 07/12/2026 | External entity Email Service added with three flows (OTP email to send, send result, email with the OTP); "email OTP" removed from the Library Core System → Reader flow; section 3 rule on the OTP email ([ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md)). |
+| v1.3 | 07/12/2026 | Layout only: longer arrows so that flow labels no longer overlap; no entity or flow changed. |

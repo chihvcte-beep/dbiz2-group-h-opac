@@ -12,9 +12,9 @@
 | Preconditions | The book is in the synced catalogue. The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | Success end state | The review is saved, replaced or removed from public display, and the reader sees a confirmation and the updated review list of the book (FR-02-12). |
 | Failure end state | Nothing is saved: the text failed the check or the review is not the reader's own (error message, FR-02-11); or the reader cancelled the deletion; or the reader chose not to sign in. |
-| FRs covered | FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22, FR-04-08; FR-04-01 through the call to UC-11 |
+| FRs covered | FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22, FR-04-08; FR-04-01 through the call to UC-11; FR-04-24 (return to the starting screen and continue) after the call |
 | Business rules applied | Review text is not empty, at most 2,000 characters, plain text (FR-02-01, FR-02-03). A reader edits or deletes only their own review, and a review removed from public display can no longer be edited (FR-02-03, FR-02-04, FR-02-11). Editing a reported review keeps its open reports open and marks it as edited after it was reported (FR-02-03); deleting it closes its open reports (FR-02-04). Deletion needs a confirmation (FR-02-04). For each review the reader chooses to post under the full name on the library card or as «Bạn đọc ẩn danh» (FR-02-22). Review actions need a signed-in reader (FR-04-08). A review action asked for before sign-in is kept: after sign-in it continues by itself; if the reader cancels sign-in it is still waiting, with the text kept on screen. |
-| Version / status | v1.5 · Reviewed |
+| Version / status | v1.6 · Reviewed |
 | Author | Hoa |
 
 ## 1. Diagram
@@ -25,6 +25,8 @@ Rendered with `swimlane-beta`, which needs Mermaid 11.16 or later.
 ```mermaid
 ---
 config:
+  flowchart:
+    rankSpacing: 80
   theme: base
   themeVariables:
     primaryColor: "#d5e8d4"
@@ -160,7 +162,7 @@ Reading notes:
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny the request | FR-04-08 |
 | d1 | Decision (Reader) | Sign in now? | FR-04-08 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01, FR-04-24 |
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F02-01 / S-F02-02, the action is not done and is not asked again | FR-04-01 |
 | d2 | Decision (Reader) | Which action? | FR-02-01, FR-02-03, FR-02-04 |
 | r8 | Action (Reader) | Ask to sign in to edit or delete own review | FR-04-08 |
@@ -261,6 +263,8 @@ None.
 | v1.4: decision `d9`, action `s10`, merge `m4` added; `s6` and `d4` reworded; `d9` has guards on both flows | Pass (checked by reading) | Chi | 03/12/2026 |
 | v1.5: branch `[Sign in to edit or delete]` (`r8`, `d10`, `c2`, `s11`, merge `mD`) added; MSG-19 for a removed review at `d4` / `d7`; guards on all new flows | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 2 findings fixed: `d7` now also rejects the delete of a removed review (MSG-19); screen and component names taken out of the trace of `r8` and `d10` | Chi | 06/12/2026 |
+| v1.6: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
+| Rendered diagram checked for overlapping text: the labels `[Edit]` and `[Sign in to edit or delete]` at `d2` overlapped; rank spacing set to 80, no node, flow or label changed | Pass (mermaid@11, Chrome; no text overlaps) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 
