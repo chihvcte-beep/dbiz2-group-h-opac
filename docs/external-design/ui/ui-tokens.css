@@ -1,6 +1,6 @@
 /* =========================================================================
    Group H Library Core System — design tokens and component styles
-   Source of truth: docs/external-design/ui-conventions.md v0.17, sections 3 and 6.
+   Source of truth: docs/external-design/ui/ui-conventions.md v0.17, sections 3 and 6.
    Rule: a colour, size or font is written ONLY in the :root block below.
    Every component rule uses var(--…). Class names = component names of
    section 3 in kebab-case.
@@ -194,7 +194,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-he
 /* ===================== Text link ===================== */
 .text-link { color: var(--colour-link); text-decoration: underline; cursor: pointer; }
 .banner.info .text-link { color: var(--colour-info-text); }
-.banner.error .text-link { color: var(--colour-error-red); }   /* colour/link is 4.26:1 on the error Banner; error-red is 4.92:1 (D46) */
+.banner.error .text-link { color: var(--colour-error-red); }   /* colour/link is 4.26:1 on the error Banner; error-red is 4.92:1 */
 
 /* ===================== Inputs ===================== */
 .field { display: flex; flex-direction: column; gap: var(--space-1); }
@@ -363,7 +363,7 @@ img.cover { object-fit: cover; background: var(--colour-surface); border: var(--
 .label-sheet { background: var(--colour-card); border: var(--border-width) solid var(--colour-border-light); padding: var(--space-4); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
 .label-sheet .label { border: var(--border-width) dashed var(--colour-border); border-radius: var(--space-1); padding: var(--space-2); display: flex; gap: var(--space-2); align-items: center; font-size: var(--font-size-small); color: var(--colour-text); }
 /* sample QR picture (qr-sample.svg): it looks like a QR code but encodes nothing */
-.label-sheet .qr { flex: none; width: var(--space-12); height: var(--space-12); background: var(--colour-card) url("qr-sample.svg") center / contain no-repeat; }
+.label-sheet .qr { flex: none; width: var(--space-12); height: var(--space-12); background: var(--colour-card) url("assets/qr-sample.svg") center / contain no-repeat; }
 
 /* ===================== Sign-in card =====================
    Staff sign-in (S-F00-03): the form sits in one card centred horizontally and vertically
@@ -374,11 +374,18 @@ img.cover { object-fit: cover; background: var(--colour-surface); border: var(--
 .sign-in-card .primary-button { width: 100%; }
 .sign-in-card .banner { font-size: var(--font-size-button); }
 
-/* ===================== Brand header (ui-conventions §3, D67) ===================== */
+/* ===================== Brand header (ui-conventions §3) ===================== */
 .brand-header { display: flex; justify-content: center; padding: var(--space-4) var(--screen-padding) 0; background: var(--colour-card); }
 .brand-logo { display: block; height: var(--space-8); width: auto; }
 .screen-header .brand-logo { margin-right: var(--space-3); }
 .sign-in-card .brand-logo { align-self: center; }
+
+/* ===================== Asset frame (ui-conventions §8: the HTML shows a frame; mockup-assets.js puts the image in) ===================== */
+.asset-frame { display: block; border: var(--border-width) solid var(--colour-border); background-color: var(--colour-surface);
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - var(--border-width) / 2), var(--colour-border) calc(50% - var(--border-width) / 2), var(--colour-border) calc(50% + var(--border-width) / 2), transparent calc(50% + var(--border-width) / 2)),
+    linear-gradient(to bottom right, transparent calc(50% - var(--border-width) / 2), var(--colour-border) calc(50% - var(--border-width) / 2), var(--colour-border) calc(50% + var(--border-width) / 2), transparent calc(50% + var(--border-width) / 2)); }
+.brand-logo.asset-frame { flex: none; aspect-ratio: 908 / 208; } /* the box of assets/logo-nlv.png (908 × 208px) at the logo height */
 
 /* ===================== Template mechanics (state + numbered) ===================== */
 [data-state] { display: none; }
@@ -387,7 +394,7 @@ img.cover { object-fit: cover; background: var(--colour-surface); border: var(--
 body.numbered .num { display: block; }
 .has-num { position: relative; }
 
-/* D102: passive row-level notice; no border or background. */
+/* Row notice: passive row-level notice; no border or background. */
 .row-notice { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-small); line-height: var(--line-height-body); }
 .row-notice .icon { width: var(--size-icon-small); height: var(--size-icon-small); flex: none; }
 .row-notice.warning { color: var(--colour-warning-text); }

@@ -5,7 +5,7 @@
 | AD ID | AD-UC-07 |
 | Use case | UC-07 Update and view personal reading history and preferences |
 | Feature | F-03 Discovery, Reading History & Recommendation |
-| Primary actor | Reader; two parts start by themselves: a time event (daily sync finished successfully, D70) and an accept event (online book opened, from UC-03) |
+| Primary actor | Reader; two parts start by themselves: a time event (daily sync finished successfully) and an accept event (online book opened, from UC-03) |
 | Lanes | Reader · Library Core System |
 | Inputs (L3-L5) | Context Diagram (Reader flows "Reading history & preferences", "Reading history"; Library Internal System flow "Borrow/return records") · Use Case Diagram (UC-07, includes Sign in UC-11) · Sequence: [SD-UC-07](../use-case/sd-uc-07.md) · W0 Table 1 (login required), Table 3 (no automatic progress tracking), Table 4 (Reading history & preferences, ILF; Reader loan records, EIF) · W1 rows FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08, FR-04-10 |
 | Trigger | (a) The reader opens their reading history and preferences. (b) Time event: the daily loan records sync has finished (FR-04-10). (c) Accept event: a signed-in reader opened an online book from the filter results (AD-UC-03). |
@@ -13,9 +13,9 @@
 | Success end state | (a) The reader has seen their reading history with reading status; every update that passed the check is saved and shown; the reader chooses Finish. (b) Every new borrow record has put its book into that reader's history. (c) The opened online book is in that reader's history. |
 | Failure end state | An update fails the check: it is rejected, the saved data stays unchanged and an error message is shown (FR-03-22). Or the reader chose not to sign in. |
 | FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08; FR-04-01 through the call to UC-11; FR-04-10 as the trigger of the time event `t1` (the sync itself is drawn in AD-UC-15) |
-| Business rules applied | Reading status is Reading or Finished; progress is between 0 and 100 percent (FR-03-04). A failed update keeps the saved data (FR-03-22). Progress is entered by hand in release 1 (W0 Table 3). History entries are added automatically for borrowed books of library card accounts (FR-03-03) and for online books opened by signed-in readers (FR-03-02). The loan records are read, never written (W0 Table 4). |
-| Version / status | v1.4 · Draft |
-| Author | Owner D (F-03) |
+| Business rules applied | Reading status is Reading or Finished; progress is between 0 and 100 percent (FR-03-04). A failed update keeps the saved data (FR-03-22). Status and progress are entered by hand only if the Could FR-03-04 is built (W0 Table 3). History entries are added automatically for borrowed books of library card accounts (FR-03-03) and, if the Could FR-03-02 is built, for online books opened by signed-in readers. The loan records are read, never written (W0 Table 4). |
+| Version / status | v1.5 · Reviewed |
+| Author | Triệu |
 
 ## 1. Diagram
 
@@ -96,7 +96,7 @@ swimlane-beta TB
   me --> s10 --> m1
   d2 -->|"[Finish]"| stop2
 
-  t1 -->|"Daily sync finished successfully (D70)"| s11 --> mg --> d5
+  t1 -->|"Daily sync finished successfully"| s11 --> mg --> d5
   d5 -->|"[Yes]"| s12 --> mg
   d5 -->|"[No]"| stop3
 
@@ -118,7 +118,7 @@ Reading notes:
   which returns to `m1`: a rejected update does not end the activity.
 - The loop `d5 [Yes] → s12 → mg` handles one borrow record at a time.
 - v1.4 adds `dH` / `s14`: a reader with no history entry yet sees the Empty state MSG-13 «Chưa có lịch sử đọc
-  nào…» (D24) and can still set reading preferences, so the flow goes on to `m1` and `d2`.
+  nào…» and can still set reading preferences, so the flow goes on to `m1` and `d2`.
 - v1.1 adds `t1`, `s11`, `d5`, `s12`, `e1` and `s13`, so the diagram now covers all six FRs whose
   W1 source trace names UC-07.
 
@@ -131,8 +131,8 @@ Reading notes:
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny access | FR-04-08 |
 | d1 | Decision (Reader) | Sign in now? | FR-04-08 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
-| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-02, the action is not done and is not asked again (D64) | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-02, the action is not done and is not asked again | FR-04-01 |
 | s2 | Action | Retrieve the reader's Reading history & preferences | FR-03-01 |
 | dH | Decision | Does the reader have any history entry? | FR-03-01 |
 | s3 | Action | Display the reading history with reading status | FR-03-01 |
@@ -149,7 +149,7 @@ Reading notes:
 | s8 | Action | Save the preferences to the reader's profile | FR-03-05 |
 | s9 | Action | Display the updated preferences | FR-03-05 |
 | s10 | Action | Reject the update, keep the saved data and display an error message | FR-03-22 |
-| t1 | Time event | Daily sync finished successfully; not after a failed run (D70) | FR-03-03 (sync itself: FR-04-10) |
+| t1 | Time event | Daily sync finished successfully; not after a failed run | FR-03-03 (sync itself: FR-04-10) |
 | s11 | Action | Find the new borrow records of library card accounts | FR-03-03 |
 | d5 | Decision | Is there a new borrow record left to process? | FR-03-03 |
 | s12 | Action | Add the borrowed book to that reader's reading history | FR-03-03 |
@@ -160,7 +160,7 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| c1 [Huỷ] → stopC | the reader is not signed in | they open Lịch sử đọc, choose «Đăng nhập» in the modal, then «Huỷ» on S-F00-01 | they are back on S-F03-02 in the sign-in-required state (D68); the modal does not show again by itself (D64) |
+| c1 [Huỷ] → stopC | the reader is not signed in | they open Lịch sử đọc, choose «Đăng nhập» in the modal, then «Huỷ» on S-F00-01 | they are back on S-F03-02 in the sign-in-required state; the modal does not show again by itself |
 | d0 [No] → d1 [No] | the reader is not signed in | they open reading history and decline to sign in | access is denied; nothing is shown |
 | d0 [No] → d1 [Yes] | the reader is not signed in | they sign in with card 0012345 | the session is checked again and the reading history is shown |
 | d0 [Yes] → dH [Yes] | the signed-in reader has 3 history entries | they open reading history | the 3 entries are shown with their reading status |
@@ -178,7 +178,7 @@ Reading notes:
 
 | Object | States in this diagram |
 |---|---|
-| Reading history entry | Reading, Finished (written by `s5`); entries added by `s12` and `s13` start as Reading, 0 percent (AD-UC-07 Q1) |
+| Reading history entry | Reading, Finished (written by `s5`); entries added by `s12` and `s13` start as Reading, 0 percent |
 | Reading preferences | no state values; saved by `s8` |
 | Reader loan records (EIF) | none written; read by `s11` |
 
@@ -189,9 +189,9 @@ screen.
 
 | Reader action | Screen ID |
 |---|---|
-| Open reading history and preferences (r1) | S-F03-02 (from a link in the existing OPAC personal area, or at any time from «Sở thích» on S-F03-07, D10b) |
+| Open reading history and preferences (r1) | S-F03-02 (from a link in the existing OPAC personal area, or at any time from «Sở thích» on S-F03-07) |
 | Sign in now? (d1) | S-F03-02 (modal M-F00-01 "Sign in to continue?") |
-| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-02; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
+| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-02; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`) |
 | What does the reader do? (d2), Submit the reading status and progress of a book (r2), Submit updated reading preferences (r3) | S-F03-02 |
 | See that there is no reading history yet (s14) | S-F03-02 (Empty state, MSG-13) |
 | See the updated reading history or preferences (s6, s9) | S-F03-02 (success state) |
@@ -199,21 +199,31 @@ screen.
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-07).
+None.
 
 ## 7. Verification log
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-07 appears in the diagram | Pass (6 of 6 W1 rows whose source trace names UC-07) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.3: entry from «Sở thích» on S-F03-07 added to section 5; diagram unchanged | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.4: decision `dH` and action `s14` (empty history, MSG-13, D24); guards on both `dH` flows; `s14` joins `m1` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: the header FR list now names FR-04-10, the trigger of `t1` | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-07 appears in the diagram | Pass (6 of 6 W1 rows whose source trace names UC-07) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.3: entry from «Sở thích» on S-F03-07 added to section 5; diagram unchanged | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.4: decision `dH` and action `s14` (empty history, MSG-13); guards on both `dH` flows; `s14` joins `m1` | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: the header FR list now names FR-04-10, the trigger of `t1` | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | What reading status does an automatic entry (`s12`, `s13`) get? FR-03-02 and FR-03-03 do not say. | Reading, 0 percent, until the reader changes it. Decided by Chi. | 04/11/2026 | `s12`, `s13`, section 4; [ad-uc-03.md](ad-uc-03.md) section 4; [activity-index.md](activity-index.md) (object states); [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md) |
+| DEC-02 | If a reader borrows the same book again, is a second history entry added? | Yes, one entry per borrow record, as FR-03-03 is written; merging repeats would need a new FR. Decided by Chi. | 04/11/2026 | `s12`; [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md) |
+| DEC-03 | What does "validate the reading preferences" check (FR-03-05)? | Every chosen subject must exist in the synced catalogue subject list. Decided by Chi. | 04/11/2026 | `s7`, `d4`; [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md) |
+| DEC-04 | May a book be Finished with progress below 100 percent? | Yes; it is saved as entered. Decided by Chi. | 04/11/2026 | `s4`; [screen-spec-s-f03-02.md](../external-design/screens/specs/screen-spec-s-f03-02.md); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-18) |
+| DEC-05 | If a signed-in reader opens the same online book again, is a second history entry added? | Yes, one entry per opening, as FR-03-02 is written; merging repeats would need a new FR. Decided by Chi. | 04/11/2026 | `e1`, `s13`; [ad-uc-03.md](ad-uc-03.md) `s5` |

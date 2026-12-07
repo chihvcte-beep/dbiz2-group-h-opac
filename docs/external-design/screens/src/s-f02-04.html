@@ -4,7 +4,7 @@
   Screen name: Reported reviews
   Vietnamese title: Đánh giá bị báo cáo
   Frame: staff (1280px, export 1x = 1280 × 900)
-  ui-conventions version: v0.16 (with D104)
+  ui-conventions version: v0.16
   Author / date: Hoa (drawing, states of 05/12/2026) · HTML aligned with the spec and notes on 06/12/2026
 
   States (URL hash; add "-numbered" to show the element numbers, e.g. #default-numbered, #modal-numbered):
@@ -12,17 +12,18 @@
     #empty      Empty                           -> img/s-f02-04/s-f02-04-empty.png
     #loading    Loading                         -> img/s-f02-04/s-f02-04-loading.png
     #error      Error (MSG-04)                  -> img/s-f02-04/s-f02-04-error.png
+    #error-2    Error-2 (MSG-20, send failed)   -> img/s-f02-04/s-f02-04-error-2.png
     #success    Success (review removed)        -> img/s-f02-04/s-f02-04-success.png
     #success-2  Success-2 (report dismissed)    -> img/s-f02-04/s-f02-04-success-2.png
     #modal      M-F02-04-01 over dimmed S-F02-04 -> img/m-f02-04-01/m-f02-04-01.png
   Numbers: S-F02-04 #1-#12 = specs/screen-spec-s-f02-04.md §3 and notes/s-f02-04-notes.md;
            modal #1-#3 = spec §3.1 and notes/m-f02-04-01-notes.md.
   #4 «Đã sửa» after the posted date: Đánh giá #95 was edited by its author after it was reported; the card and the
-  detail show the current text and the reports stay open (D77).
-  #2 «Đăng xuất» in the header of every state and behind the modal (D7, FR-04-21).
-  Queue cards are real buttons (keyboard), sorted oldest reported review first (D99).
-  Modal: 540px wide (staff, D97), centred horizontally, 32px below the top edge of the frame (D104);
-  «Huỷ» left, «Gỡ đánh giá» right; focus starts on «Huỷ», Esc closes like «Huỷ» (D96).
+  detail show the current text and the reports stay open.
+  #2 «Đăng xuất» in the header of every state and behind the modal (FR-04-21).
+  Queue cards are real buttons (keyboard), sorted oldest reported review first.
+  Modal: 540px wide (staff), centred vertically and horizontally in the frame (ui-conventions §3 Modal);
+  «Huỷ» left, «Gỡ đánh giá» right; focus starts on «Huỷ», Esc closes like «Huỷ».
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
 <html lang="vi">
@@ -30,9 +31,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S-F02-04 · Đánh giá bị báo cáo</title>
-  <link rel="stylesheet" href="ui-tokens.css">
+  <link rel="stylesheet" href="../../ui/ui-tokens.css">
+  <script src="../../ui/mockup-assets.js"></script>
   <style>
-    /* Screen header: «Đăng xuất» on the right (D7) */
+    /* Screen header: «Đăng xuất» on the right */
     .screen-header .header-signout { margin-left: auto; }
 
     /* ---- body: queue column + detail column, 32px staff screen padding ---- */
@@ -42,7 +44,7 @@
     .queue { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); align-content: start; }
     .queue-title { margin: 0; font-size: var(--font-size-button-staff); font-weight: var(--font-weight-heading); color: var(--colour-text); padding-left: var(--space-1); margin-bottom: var(--space-1); }
 
-    /* Review item, queue card variant (#3): a real button, one card per reported review (D73) */
+    /* Review item, queue card variant (#3): a real button, one card per reported review */
     .report-card { display: flex; flex-direction: column; gap: var(--border-width-strong); width: 100%; text-align: left; font: inherit; padding: calc(var(--space-3) + var(--border-width)); border: var(--border-width) solid var(--colour-border-light); border-radius: var(--radius); background: var(--colour-card); color: var(--colour-text); cursor: pointer; }
     .report-card.is-selected { padding: var(--space-3); border: var(--border-width-strong) solid var(--colour-brand-red); background: var(--colour-brand-red-soft); }
     .report-card .review-head { align-items: center; }
@@ -78,8 +80,7 @@
     .sk-detail { height: calc(var(--space-12) * 3 + var(--space-2)); margin-top: var(--space-4); }
     .sk-button { height: calc(var(--size-control-staff) + var(--border-width-strong)); width: calc(var(--space-12) * 3 + var(--space-1)); margin-top: var(--space-6); }
 
-    /* Modal M-F02-04-01: staff width 540px from ui-tokens.css (D97); centred horizontally, 32px below the top edge (D104) */
-    .modal-backdrop { align-items: flex-start; justify-content: center; padding: var(--space-8) var(--screen-padding) var(--screen-padding); }
+    /* Modal M-F02-04-01: staff width 540px and centring (vertical and horizontal) come from ui-tokens.css */
     .modal .modal-body { margin: 0; font-size: var(--font-size-button-staff); color: var(--colour-text-muted); }
     .banner-body .secondary-button { width: auto; }
 
@@ -218,6 +219,53 @@
       </main>
     </section>
 
+    <!-- ========================= ERROR-2 (img/s-f02-04/s-f02-04-error-2.png) - «Gỡ đánh giá» or «Bỏ qua báo cáo» could not be sent: MSG-20 with «Thử lại», which repeats the same send; the queue and the detail stay (FR-04-20) ========================= -->
+    <section data-state="error-2">
+      <header class="screen-header has-num"><span class="num corner">1</span>
+        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <h1 class="screen-title">Đánh giá bị báo cáo</h1>
+        <button class="secondary-button header-signout has-num" type="button"><span class="num before">2</span>Đăng xuất</button>
+      </header>
+      <main class="page">
+        <div class="banner error has-num" role="alert"><span class="num">9</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+          <div class="banner-body">
+            <span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span>
+            <button class="secondary-button has-num" type="button"><span class="num">12</span>Thử lại</button>
+          </div>
+        </div>
+        <div class="columns">
+          <section class="panel queue has-num" aria-labelledby="queue-title-error-2" aria-describedby="queue-order"><span class="num">3</span>
+            <h2 class="queue-title" id="queue-title-error-2">Báo cáo đang chờ xử lý</h2>
+            <button class="report-card is-selected" type="button" aria-current="true">
+              <span class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #91</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
+              <span class="card-meta">Principles of Economics · 15/11/2026</span>
+              <span class="card-reviewer">Trần Minh Anh · <span class="card-count">3 báo cáo</span></span>
+              <span class="card-snippet">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</span>
+            </button>
+            <button class="report-card" type="button">
+              <span class="review-head"><span class="card-title">Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
+              <span class="card-meta">Principles of Economics · 16/11/2026 · <span class="has-num">Đã sửa<span class="num after">4</span></span></span>
+              <span class="card-reviewer">Nguyễn Văn An · <span class="card-count">1 báo cáo</span></span>
+              <span class="card-snippet">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp với người đọc khác.</span>
+            </button>
+          </section>
+          <section class="panel detail has-num" aria-labelledby="detail-title-error-2"><span class="num">5</span>
+            <span class="eyebrow">Đánh giá đang chọn</span>
+            <h2 class="detail-title" id="detail-title-error-2">Đánh giá #91</h2>
+            <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="small muted">15/11/2026</span></div>
+            <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
+            <hr>
+            <span class="info-title">Thông tin báo cáo</span>
+            <span class="info-line">Sách: Principles of Economics · Trạng thái: Đang chờ</span>
+            <div class="actions">
+              <button class="primary-button has-num" type="button"><span class="num">6</span>Gỡ đánh giá</button>
+              <button class="secondary-button has-num" type="button"><span class="num">7</span>Bỏ qua báo cáo</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </section>
+
     <!-- ========================= SUCCESS (img/s-f02-04/s-f02-04-success.png) - review #91 removed; #95 selected next (FR-02-10) ========================= -->
     <section data-state="success">
       <header class="screen-header has-num"><span class="num corner">1</span>
@@ -254,7 +302,7 @@
       </main>
     </section>
 
-    <!-- ========================= SUCCESS-2 (img/s-f02-04/s-f02-04-success-2.png) - report on #91 dismissed, no modal (D94); #95 selected next (FR-02-20) ========================= -->
+    <!-- ========================= SUCCESS-2 (img/s-f02-04/s-f02-04-success-2.png) - report on #91 dismissed, no modal; #95 selected next (FR-02-20) ========================= -->
     <section data-state="success-2">
       <header class="screen-header has-num"><span class="num corner">1</span>
         <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -359,11 +407,11 @@
           s.classList.toggle('is-active', s.getAttribute('data-state') === state);
         });
         document.body.classList.toggle('numbered', numbered);
-        // D96: in the remove modal focus starts on «Huỷ»
+        // In the remove modal focus starts on «Huỷ»
         var first = document.querySelector('[data-state].is-active .modal button[autofocus]');
         if (first) first.focus();
       }
-      // Esc closes the modal like «Huỷ» (D96)
+      // Esc closes the modal like «Huỷ»
       window.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && document.querySelector('[data-state].is-active .modal')) location.hash = 'default';
       });

@@ -5,15 +5,15 @@
   Vietnamese title: Nhập mã xác thực
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Ha (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi) · states aligned with the spec 06/12/2026
+  Author / date: Hà (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi) · states aligned with the spec 06/12/2026
 
-  The registered email (MSG-10) is shown in full (D2, D15), except in #error-4 where no code was sent (D31).
+  The registered email (MSG-10) is shown in full, except in #error-4 where no code was sent.
   bandoc@example.com is sample data.
   States: #default #loading (busy button «Đang gửi…») #error #error-2 #error-3 #error-4
-          #error-5 (sending failed, MSG-20, D92) #success #error-6 (code format, D93).
+          #error-5 (sending failed, MSG-20) #success #error-6 (code format).
   Recovery states (#error-2/3/4): «Gửi mã mới» is the one Primary button; «Đăng nhập» is a disabled Secondary.
-  Numbers: restart at 1 on each state, in reading order; they match the per-state tables of
-  specs/screen-spec-s-f00-02.md §3 and notes/s-f00-02-notes.md.
+  Numbers: #1-#12, one number per element, the same on every state; they match specs/screen-spec-s-f00-02.md §3
+  and notes/s-f00-02-notes.md. #9-#12 appear only in the states that show them.
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -22,7 +22,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S-F00-02 · Nhập mã xác thực</title>
-  <link rel="stylesheet" href="ui-tokens.css">
+  <link rel="stylesheet" href="../../ui/ui-tokens.css">
+  <script src="../../ui/mockup-assets.js"></script>
   <style>
     /* numbered images only: where the element-number circles sit */
     .num.after { top: 50%; left: calc(100% + var(--space-1)); transform: translateY(-50%); }
@@ -44,7 +45,7 @@
 <body data-frame="reader">
   <div class="frame">
 
-    <!-- ===================== DEFAULT (#1-#8) ===================== -->
+    <!-- ===================== DEFAULT (#1-#8; #9-#12 only in the states that show them) ===================== -->
     <section data-state="default">
       <header class="screen-header">
         <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -69,7 +70,7 @@
       </main>
     </section>
 
-    <!-- ===================== LOADING: busy button «Đang gửi…», no Skeleton (D92, D93) ===================== -->
+    <!-- ===================== LOADING: busy button «Đang gửi…», no Skeleton ===================== -->
     <section data-state="loading">
       <header class="screen-header">
         <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -109,12 +110,12 @@
           <div class="field is-error has-num"><span class="num">5</span>
             <label class="field-label" for="error-code">Mã xác thực</label>
             <input class="code-input" id="error-code" type="text" inputmode="numeric" maxlength="6" value="111111">
-            <div class="inline-error has-num" role="alert"><span class="num">6</span><span class="bang" aria-hidden="true">!</span><span>Mã chưa đúng. Bạn còn 3 lần thử.</span></div>
+            <div class="inline-error has-num" role="alert"><span class="num">9</span><span class="bang" aria-hidden="true">!</span><span>Mã chưa đúng. Bạn còn 3 lần thử.</span></div>
           </div>
           <div class="form-actions">
-            <button class="primary-button has-num" type="button"><span class="num">7</span>Đăng nhập</button>
-            <button class="secondary-button has-num" type="button"><span class="num">8</span>Gửi mã mới</button>
-            <button class="secondary-button has-num" type="button"><span class="num">9</span>Huỷ</button>
+            <button class="primary-button has-num" type="button"><span class="num">6</span>Đăng nhập</button>
+            <button class="secondary-button has-num" type="button"><span class="num">7</span>Gửi mã mới</button>
+            <button class="secondary-button has-num" type="button"><span class="num">8</span>Huỷ</button>
           </div>
         </form>
       </main>
@@ -128,9 +129,9 @@
       </header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Bạn đã nhập sai 5 lần. Mã này không còn dùng được, hãy bấm Gửi mã mới.</span></div></div>
+          <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Bạn đã nhập sai 5 lần. Mã này không còn dùng được, hãy bấm Gửi mã mới.</span></div></div>
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">4</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
           </div>
           <div class="field has-num"><span class="num">5</span>
             <label class="field-label" for="error-2-code">Mã xác thực</label>
@@ -153,9 +154,9 @@
       </header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Mã đã hết hạn hoặc đã được sử dụng. Hãy bấm Gửi mã mới.</span></div></div>
+          <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Mã đã hết hạn hoặc đã được sử dụng. Hãy bấm Gửi mã mới.</span></div></div>
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">4</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
           </div>
           <div class="field has-num"><span class="num">5</span>
             <label class="field-label" for="error-3-code">Mã xác thực</label>
@@ -170,7 +171,7 @@
       </main>
     </section>
 
-    <!-- ===================== ERROR 4: the code could not be sent; no email line (FR-04-16; D31) ===================== -->
+    <!-- ===================== ERROR 4: the code could not be sent; no email line (FR-04-16) ===================== -->
     <section data-state="error-4">
       <header class="screen-header">
         <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -178,21 +179,21 @@
       </header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không gửi được mã. Hãy bấm Gửi mã mới để thử lại.</span></div></div>
-          <div class="field has-num"><span class="num">4</span>
+          <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không gửi được mã. Hãy bấm Gửi mã mới để thử lại.</span></div></div>
+          <div class="field has-num"><span class="num">5</span>
             <label class="field-label" for="error-4-code">Mã xác thực</label>
             <input class="code-input" id="error-4-code" type="text" inputmode="numeric" maxlength="6" disabled>
           </div>
           <div class="form-actions">
-            <button class="secondary-button has-num" type="button" disabled><span class="num">5</span>Đăng nhập</button>
-            <button class="primary-button has-num" type="button"><span class="num">6</span>Gửi mã mới</button>
-            <button class="secondary-button has-num" type="button"><span class="num">7</span>Huỷ</button>
+            <button class="secondary-button has-num" type="button" disabled><span class="num">6</span>Đăng nhập</button>
+            <button class="primary-button has-num" type="button"><span class="num">7</span>Gửi mã mới</button>
+            <button class="secondary-button has-num" type="button"><span class="num">8</span>Huỷ</button>
           </div>
         </form>
       </main>
     </section>
 
-    <!-- ===================== ERROR 5: sending failed, MSG-20 + «Thử lại»; entered code kept (FR-04-20; D92) ===================== -->
+    <!-- ===================== ERROR 5: sending failed, MSG-20 + «Thử lại»; entered code kept (FR-04-20) ===================== -->
     <section data-state="error-5">
       <header class="screen-header">
         <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -200,19 +201,19 @@
       </header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span><button class="secondary-button has-num" type="button"><span class="num">4</span>Thử lại</button></div></div>
+          <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span><button class="secondary-button has-num" type="button"><span class="num">11</span>Thử lại</button></div></div>
           <div class="code-hints">
-            <p class="field-hint hint-line has-num"><span class="num">5</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
-            <p class="field-hint hint-line has-num"><span class="num">6</span><span class="hint-text">Mã có hiệu lực trong 5 phút.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới bandoc@example.com.</span></p>
+            <p class="field-hint hint-line has-num"><span class="num">4</span><span class="hint-text">Mã có hiệu lực trong 5 phút.</span></p>
           </div>
-          <div class="field has-num"><span class="num">7</span>
+          <div class="field has-num"><span class="num">5</span>
             <label class="field-label" for="error-5-code">Mã xác thực</label>
             <input class="code-input" id="error-5-code" type="text" inputmode="numeric" maxlength="6" value="482913">
           </div>
           <div class="form-actions">
-            <button class="primary-button has-num" type="button"><span class="num">8</span>Đăng nhập</button>
-            <button class="secondary-button has-num" type="button"><span class="num">9</span>Gửi mã mới</button>
-            <button class="secondary-button has-num" type="button"><span class="num">10</span>Huỷ</button>
+            <button class="primary-button has-num" type="button"><span class="num">6</span>Đăng nhập</button>
+            <button class="secondary-button has-num" type="button"><span class="num">7</span>Gửi mã mới</button>
+            <button class="secondary-button has-num" type="button"><span class="num">8</span>Huỷ</button>
           </div>
         </form>
       </main>
@@ -241,10 +242,10 @@
           </div>
         </form>
       </main>
-      <div class="toast is-floating has-num" role="status"><span class="num">9</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã gửi mã mới.</div>
+      <div class="toast is-floating has-num" role="status"><span class="num">12</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đã gửi mã mới.</div>
     </section>
 
-    <!-- ===================== ERROR 6: blank or malformed code, Inline error; no attempt used (D93) ===================== -->
+    <!-- ===================== ERROR 6: blank or malformed code, Inline error; no attempt used ===================== -->
     <section data-state="error-6">
       <header class="screen-header">
         <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -259,12 +260,12 @@
           <div class="field is-error has-num"><span class="num">5</span>
             <label class="field-label" for="error-6-code">Mã xác thực</label>
             <input class="code-input" id="error-6-code" type="text" inputmode="numeric" maxlength="6" value="4829">
-            <div class="inline-error has-num" role="alert"><span class="num">6</span><span class="bang" aria-hidden="true">!</span><span>Mã xác thực gồm 6 chữ số. Bạn kiểm tra lại nhé.</span></div>
+            <div class="inline-error has-num" role="alert"><span class="num">9</span><span class="bang" aria-hidden="true">!</span><span>Mã xác thực gồm 6 chữ số. Bạn kiểm tra lại nhé.</span></div>
           </div>
           <div class="form-actions">
-            <button class="primary-button has-num" type="button"><span class="num">7</span>Đăng nhập</button>
-            <button class="secondary-button has-num" type="button"><span class="num">8</span>Gửi mã mới</button>
-            <button class="secondary-button has-num" type="button"><span class="num">9</span>Huỷ</button>
+            <button class="primary-button has-num" type="button"><span class="num">6</span>Đăng nhập</button>
+            <button class="secondary-button has-num" type="button"><span class="num">7</span>Gửi mã mới</button>
+            <button class="secondary-button has-num" type="button"><span class="num">8</span>Huỷ</button>
           </div>
         </form>
       </main>

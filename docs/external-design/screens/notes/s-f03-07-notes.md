@@ -1,6 +1,6 @@
 # Wireframe notes: S-F03-07 Book Recommendations
 
-Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v0.16 (numbers, names and component types match the screen spec and the HTML, 06/12/2026) · Author: Trieu
+Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.1 (numbers, names and component types match the screen spec and the HTML, 06/12/2026) · Author: Triệu
 
 ## Elements
 
@@ -8,19 +8,19 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v0.16 (num
 |---|---|---|---|---|
 | 1 | Back navigation | Screen header | Returns to existing OPAC main menu | — |
 | 2 | Screen title | Screen header | “Sách gợi ý cho bạn” | — |
-| 3 | Preferences shortcut | Secondary button | “Sở thích” at the right of the header, in every signed-in state (Default, Cold-start, Topped-up, Loading, Error); opens S-F03-02 any time (D10b) | — |
+| 3 | Preferences shortcut | Secondary button | “Sở thích” at the right of the header, in every signed-in state (Default, Cold-start, Topped-up, Loading, Error); opens S-F03-02 any time | — |
 | 4 | Section subtitle | Hint text | Small muted text: “Gợi ý được cá nhân hoá dựa trên lịch sử đọc và chủ đề bạn quan tâm.” (displayed in Default and Topped-up states) | FR-03-11 |
-| 5 | Recommended book row | Book row | Book catalogue › title, author, book cover image (D67); format label (“Bản giấy” / “Trực tuyến”) with icon. Tapping entire row opens Book Detail on OPAC | FR-01-01, FR-03-11 |
+| 5 | Recommended book row | Book row | Book catalogue › title, author, book cover image; format label (“Bản giấy” / “Trực tuyến”) with icon. Tapping entire row opens Book Detail on OPAC | FR-01-01, FR-03-11 |
 | 6 | Cold-start notice banner | Banner | Info Banner: “Bạn chưa có lịch sử đọc hoặc sở thích. Dưới đây là các sách được bạn đọc quan tâm nhiều nhất qua mã QR.” | FR-03-19 |
 | 7 | Set preferences CTA | Text link | “Thiết lập sở thích đọc ngay”; styled as text link with a target at least 44px high inside the cold-start banner leading to S-F03-02 | FR-03-19 |
 | 8 | Popular books section title | Section title | “Sách phổ biến” | FR-03-19 |
-| 9 | Popular book row | Book row | Most popular books still in the library catalogue, ranked by QR scan count (D61, D87); tapping row opens OPAC Book Detail | FR-03-19 |
-| 10 | Supplemented trending books | Book row | Trending books still in the library catalogue (D87), in the same subject category from the last 30 days, integrated into list when personalized matches < 3; each carries the Trend tag #11 | FR-03-20 |
-| 11 | Trending mark | Trend tag | «Xu hướng» with trending icon, below the format label, only on books added from trending titles; no recommendation-reason text on any row (D10a, D11) | FR-03-20 |
+| 9 | Popular book row | Book row | Most popular books still in the library catalogue, ranked by QR scan count; tapping row opens OPAC Book Detail | FR-03-19 |
+| 10 | Supplemented trending books | Book row | Trending books still in the library catalogue, in the same subject category from the last 30 days, integrated into list when personalized matches < 3; each carries the Trend tag #11 | FR-03-20 |
+| 11 | Trending mark | Trend tag | «Xu hướng» with trending icon, below the format label, only on books added from trending titles; no recommendation-reason text on any row | FR-03-20 |
 | 12 | Loading placeholder | Skeleton | Five Book-row-shaped placeholders (a 48×72px cover block and two text lines each) preserving layout during recommendation computation | MSG-05 |
 | 13 | Page-level load error | Banner | Error Banner MSG-04: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” with “Thử lại” button | FR-04-20 |
-| 14 | Sign-in required message | Empty state | MSG-03 body “Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.” with lock icon (D68) | FR-03-21 |
-| 15 | Sign-in button | Primary button | «Đăng nhập» reopens the sign-in prompt M-F00-01 (D68) | FR-03-21 |
+| 14 | Sign-in required message | Empty state | MSG-03 body “Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.” with lock icon | FR-03-21 |
+| 15 | Sign-in button | Primary button | «Đăng nhập» reopens the sign-in prompt M-F00-01 | FR-03-21 |
 
 ## States drawn
 
@@ -48,4 +48,4 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v0.16 (num
 
 ## Open questions
 
-None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f03-07).
+None.

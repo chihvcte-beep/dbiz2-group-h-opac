@@ -5,12 +5,12 @@
   Vietnamese title: Trang nhân viên
   Frame: staff (1280px, export 1x)
   ui-conventions version: v0.16
-  Author / date: Ha (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi) · numbers aligned with the spec 06/12/2026
+  Author / date: Hà (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi) · numbers aligned with the spec 06/12/2026
 
-  «Đăng xuất» (#3) is in the header of every state (D7). No Primary button on this page (ui-conventions section 3).
-  The tile «Đánh giá bị báo cáo» (#5) appears only when UC-13 is built (Could, D109); without UC-13 the page shows #4 alone.
+  «Đăng xuất» (#3) is in the header of every state. No Primary button on this page (ui-conventions section 3).
+  The tile «Đánh giá bị báo cáo» (#5) appears only when UC-13 is built (Could); without UC-13 the page shows #4 alone.
   States: #default #loading #error (MSG-04: the page could not load, or the Library Internal System did not answer the
-  staff-role check; the session is kept, FR-04-23, D84). A withdrawn staff role opens S-F00-03 instead.
+  staff-role check; the session is kept, FR-04-23). A withdrawn staff role opens S-F00-03 instead.
   Numbers: #1-#8 = specs/screen-spec-s-f04-01.md §3 = notes/s-f04-01-notes.md (one number per element on every state).
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
   Colours, sizes and fonts come only from ui-tokens.css.
@@ -20,7 +20,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S-F04-01 · Trang nhân viên</title>
-  <link rel="stylesheet" href="ui-tokens.css">
+  <link rel="stylesheet" href="../../ui/ui-tokens.css">
+  <script src="../../ui/mockup-assets.js"></script>
   <style>
     /* numbered images only: where the element-number circles sit */
     .num.after { top: 50%; left: calc(100% + var(--space-1)); transform: translateY(-50%); }
@@ -42,7 +43,7 @@
 
     <!-- ===================== DEFAULT ===================== -->
     <section data-state="default">
-      <header class="screen-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span><span class="title-wrap has-num"><h1 class="screen-title">Trang nhân viên</h1><span class="num after">2</span></span><button class="secondary-button has-num header-signout" type="button"><span class="num">3</span>Đăng xuất</button></header>
+      <header class="screen-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span><span class="title-wrap has-num"><h1 class="screen-title">Trang nhân viên</h1><span class="num after">2</span></span><button class="secondary-button has-num header-signout" type="button"><span class="num">3</span>Đăng xuất</button></header>
       <main class="screen-body"><div class="tile-grid">
         <a class="menu-tile has-num" href="s-f02-03.html"><span class="num">4</span><svg class="icon" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg><span class="tile-text"><span class="tile-title">In nhãn mã QR</span><span>Chọn sách bản giấy để in nhãn.</span></span></a>
         <a class="menu-tile has-num" href="s-f02-04.html"><span class="num">5</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg><span class="tile-text"><span class="tile-title">Đánh giá bị báo cáo</span><span>Xem và xử lý các đánh giá bị báo cáo.</span></span></a>
@@ -51,7 +52,7 @@
 
     <!-- ===================== LOADING (MSG-05: skeleton, no text) ===================== -->
     <section data-state="loading">
-      <header class="screen-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span><span class="title-wrap has-num"><h1 class="screen-title">Trang nhân viên</h1><span class="num after">2</span></span><button class="secondary-button has-num header-signout" type="button"><span class="num">3</span>Đăng xuất</button></header>
+      <header class="screen-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span><span class="title-wrap has-num"><h1 class="screen-title">Trang nhân viên</h1><span class="num after">2</span></span><button class="secondary-button has-num header-signout" type="button"><span class="num">3</span>Đăng xuất</button></header>
       <main class="screen-body" aria-busy="true"><div class="tile-grid">
         <div class="card tile-skeleton has-num"><span class="num">6</span><div class="skeleton block"></div><div class="group"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div>
         <div class="card tile-skeleton has-num"><div class="skeleton block"></div><div class="group"><div class="skeleton line"></div><div class="skeleton line short"></div></div></div>
@@ -60,7 +61,7 @@
 
     <!-- ===================== ERROR: network failure (MSG-04) ===================== -->
     <section data-state="error">
-      <header class="screen-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span><span class="title-wrap has-num"><h1 class="screen-title">Trang nhân viên</h1><span class="num after">2</span></span><button class="secondary-button has-num header-signout" type="button"><span class="num">3</span>Đăng xuất</button></header>
+      <header class="screen-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span><span class="title-wrap has-num"><h1 class="screen-title">Trang nhân viên</h1><span class="num after">2</span></span><button class="secondary-button has-num header-signout" type="button"><span class="num">3</span>Đăng xuất</button></header>
       <main class="screen-body">
         <div class="banner error has-num" role="alert"><span class="num">7</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.</span><button class="secondary-button has-num" type="button"><span class="num">8</span>Thử lại</button></div></div>
       </main>

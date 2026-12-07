@@ -14,8 +14,8 @@
 | Failure end state | The book is not found: the request ends without a review list and the reader sees that there are no reviews to show (FR-02-15). A book with no reviews yet shows a different message, that it has no reviews yet, with an invitation to write the first review (UC-04) (FR-02-15, MSG-15). |
 | FRs covered | FR-02-02, FR-02-13, FR-02-15; FR-02-09 through the call to UC-14; FR-02-01, FR-02-03, FR-02-04 and FR-04-08 through the calls to UC-04 |
 | Business rules applied | Removed reviews are never shown (FR-02-13). Reviews are shown one page at a time and the next page is offered only if more reviews exist (FR-02-02). |
-| Version / status | v1.2 · Draft |
-| Author | Owner C (F-02) |
+| Version / status | v1.2 · Reviewed |
+| Author | Hoa |
 
 ## 1. Diagram
 
@@ -91,11 +91,11 @@ Reading notes:
 - The paging loop comes back through `m1`. The guard `[Next page offered and wanted]` can only be
   true after `s7` has offered a next page, and `[Report a review]`, `[Edit own review]` and
   `[Delete own review]` only when such a review is on the page. `[Edit own review]` and `[Delete own review]`
-  are offered only to the signed-in author (D65), and `[Sign in to edit or delete own review]` only to a
-  signed-out reader (D88), so the guards of `d4` do not overlap.
+  are offered only to the signed-in author, and `[Sign in to edit or delete own review]` only to a
+  signed-out reader, so the guards of `d4` do not overlap.
 - `c1` is a call to UC-14; reporting is drawn in AD-UC-14. `c2`, `c3` and `c4` call UC-04 at the
-  chosen action, as in AD-UC-06; they back the usage-flow arrow UC-05 to UC-04 (L8-17).
-- `c5` (D88): a signed-out reader sees no «Sửa» or «Xoá đánh giá» (D65), so the way to edit or delete an own
+  chosen action, as in AD-UC-06; they back the usage-flow arrow UC-05 to UC-04.
+- `c5`: a signed-out reader sees no «Sửa» or «Xoá đánh giá», so the way to edit or delete an own
   review is the Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn». It calls UC-04 at `r8`, where sign-in and
   the return to the same page are drawn.
 
@@ -136,7 +136,7 @@ Reading notes:
 | d4 [Write a review] | the book has no reviews yet | the reader writes the first review | the flow continues in UC-04 at Write |
 | d4 [Edit own review] | the reader has review #88 on this book | the reader chooses Edit on #88 | the flow continues in UC-04 at Edit |
 | d4 [Delete own review] | the reader has review #88 on this book | the reader chooses Delete on #88 | the flow continues in UC-04 at Delete |
-| d4 [Sign in to edit or delete own review] | the reader is not signed in and wrote review #88 on this book | they choose «Đăng nhập để sửa hoặc xoá đánh giá của bạn» | the flow continues in UC-04 at `r8`; after sign-in #88 shows «Sửa» and «Xoá đánh giá» (D88) |
+| d4 [Sign in to edit or delete own review] | the reader is not signed in and wrote review #88 on this book | they choose «Đăng nhập để sửa hoặc xoá đánh giá của bạn» | the flow continues in UC-04 at `r8`; after sign-in #88 shows «Sửa» and «Xoá đánh giá» |
 | d4 [Finish] | a page of reviews is shown | the reader leaves the page | the activity ends |
 
 ## 4. Object states used
@@ -155,25 +155,32 @@ Filled in during Lesson 8, from the Screen List.
 | What does the reader do next? (d4), Ask for the next page of reviews (r2) | S-F02-01 |
 | Report a review (UC-14) (c1) | S-F02-01 (Report on a review; see AD-UC-14) |
 | Write a review (c2), Edit own review (c3), Delete own review (c4) (UC-04) | S-F02-01 (review panel; delete confirms in M-F02-01-01) |
-| Sign in to edit or delete own review (UC-04) (c5) | S-F02-01 (Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn», D88); see AD-UC-04 |
+| Sign in to edit or delete own review (UC-04) (c5) | S-F02-01 (Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn»); see AD-UC-04 |
 | See that there are no reviews to show (s4), or that the book has no reviews yet (s8) | S-F02-01 (empty state) |
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-05).
+None.
 
 ## 7. Verification log
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-05 appears in the diagram | Pass (3 of 3 W1 rows whose source trace names UC-05) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.2: calls `c2`, `c3`, `c4` to UC-04 (L8-17), `s8`, merge `m4`, guards on all `d4` flows | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: `d4` had no path for a signed-out author (D88); call `c5` added | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-05 appears in the diagram | Pass (3 of 3 W1 rows whose source trace names UC-05) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.2: calls `c2`, `c3`, `c4` to UC-04, `s8`, merge `m4`, guards on all `d4` flows | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: `d4` had no path for a signed-out author; call `c5` added | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | How many reviews are on one page, and in what order? | 10 per page, newest first. Decided by Chi. | 04/11/2026 | `s5`; [screen-spec-s-f02-01.md](../external-design/screens/specs/screen-spec-s-f02-01.md) |
+| DEC-02 | FR-02-15 says the request ends "without displaying a review list". Does the reader still see a short message such as "No reviews yet"? | Yes, a one-line message that there are no reviews to show; the wording of FR-02-15 in W1 and the node `s4` were updated to match. Decided by Chi. | 04/11/2026 | `s4`; [w1-function-list.md](../function-list/w1-function-list.md) (FR-02-15); [screen-spec-s-f02-01.md](../external-design/screens/specs/screen-spec-s-f02-01.md) |

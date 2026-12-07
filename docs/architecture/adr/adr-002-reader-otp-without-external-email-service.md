@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
-| Date | 2026-11-26 |
+| Status | Superseded by [ADR-007](adr-007-email-service-sends-reader-otp.md) |
+| Date | 26/11/2026 |
 
 ## Context
 
@@ -13,9 +13,9 @@ Reader sign-in uses a one-time password (OTP) sent to the reader's registered em
 
 Do not include a separate external email service as a system participant. Keep the Context Diagram and AD-UC-11 unchanged: the Library Core System sends the OTP to the Reader's email inbox.
 
-**Decision sources:** the ADR is listed as Accepted in [architecture.md](../architecture.md) §4 (confirmed by Chi on 28/11/2026). The underlying boundary decision is [AD-UC-11 Q2](../../project/decision-index.md#ad-uc-11): no outside email service and no separate lane. The corresponding architecture mapping is in [architecture.md](../architecture.md), §§3 and 6; the OTP flow is covered by [FR-04-04](../../function-list/w1-function-list.md#fr-04-04).
+**Decision sources:** accepted by Chi on 28/11/2026; superseded by [ADR-007](adr-007-email-service-sends-reader-otp.md) on 07/12/2026, as [architecture.md](../architecture.md) §4 lists it. The underlying boundary decision: no outside email service and no separate lane. The corresponding architecture mapping is in [architecture.md](../architecture.md), §§3 and 6; the OTP flow is covered by [FR-04-04](../../function-list/w1-function-list.md#fr-04-04).
 
-The technical email-delivery mechanism is not decided by this ADR. It remains an implementation choice, made at the start of DBIZ3 (D106 in the [Decision index](../../project/decision-index.md)); no email provider, SMTP server or delivery technology is selected here.
+The technical email-delivery mechanism is not decided by this ADR. It remains an implementation choice, made at the start of DBIZ3; no email provider, SMTP server or delivery technology is selected here.
 
 ## Consequences
 

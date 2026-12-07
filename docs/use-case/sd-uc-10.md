@@ -11,13 +11,12 @@
 | Preconditions | Staff have an internal library account (FR-04-07). The catalogue is synced daily (FR-04-09). |
 | FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Activity diagram | [AD-UC-10](../activity/ad-uc-10.md) |
-| Redrawn from | `QR Code Label Printing-2026-10-12-033525.png` |
-| Version / status | v2.6 · Draft |
+| Version / status | v2.8 · Reviewed |
 
 ## 1. Diagram
 
 Blue sections are choices of the actor, grey sections run automatically, and `alt` / `opt` are system
-conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#53-drawing-rules).
+conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#52-drawing-rules).
 
 ```mermaid
 ---
@@ -40,7 +39,7 @@ sequenceDiagram
   else The internal system does not answer
     B-->>W: Keep the staff session and do not do the action (FR-04-23)
     W-->>S: Show MSG-04 with «Thử lại» (FR-04-23)
-    Note over S,B: The flow stops here, staff try again from the same screen (D84)
+    Note over S,B: The flow stops here, staff try again from the same screen
   end
   opt No valid staff session, or the staff role is gone
     B->>B: End the staff session if there is one (FR-04-23)
@@ -62,7 +61,7 @@ sequenceDiagram
     end
   end
   W-->>S: Show the staff page (FR-04-08)
-  Note over S,LIS: The same role check runs again before every staff action, and a withdrawn role ends the session (FR-04-23, D84)
+  Note over S,LIS: The same role check runs again before every staff action, and a withdrawn role ends the session (FR-04-23)
   S->>W: Open QR label printing (FR-02-23)
   W->>B: Get physical books awaiting a QR label (FR-02-23)
   B->>BDB: Read books never labelled, 20 per page, by floor, room, shelf (FR-02-23)
@@ -124,7 +123,7 @@ sequenceDiagram
     end
   end
   rect rgba(120, 160, 220, 0.12)
-    Note over S,B: Staff choice: the «Đã in nhãn» filter, to reprint labels for other copies (AD-UC-10 d13, D40)
+    Note over S,B: Staff choice on the list, also on the empty list: the «Đã in nhãn» filter, to reprint labels for other copies (AD-UC-10 d13, d17).<br/>Switching the filter either way clears all ticks. From the «Đã in nhãn» list, empty or not, staff can switch back to «Chưa in nhãn» (AD-UC-10 d18, d19), which gets the books awaiting a QR label again, as after «Open QR label printing»
     S->>W: Ask to see the books whose label is already printed «Đã in nhãn» (FR-02-25)
     W->>B: Get the books that already have a printed label (FR-02-25)
     B->>BDB: Read labelled books, 20 per page, by floor, room, shelf (FR-02-25)
@@ -158,7 +157,7 @@ sequenceDiagram
     end
   end
   rect rgba(120, 160, 220, 0.12)
-    Note over S,B: Staff choice, available on every staff screen (D7)
+    Note over S,B: Staff choice, available on every staff screen
     S->>W: Ask to end the staff session «Đăng xuất» (FR-04-21)
     W->>B: Close the staff session (FR-04-21)
     B-->>W: Confirm the session is closed (FR-04-21)
@@ -171,19 +170,23 @@ sequenceDiagram
     loop Each new physical book without a QR code
       B->>BDB: Save one unique QR code linked to the book title (FR-02-07)
     end
-    Note over B,BDB: A book back in the catalogue keeps its code and gets no new one (D83)
+    Note over B,BDB: A book back in the catalogue keeps its code and gets no new one
   end
 ```
 
 ## 2. Changes from the original diagram
 
-- Added the list of books awaiting a label (FR-02-23), «Đã in xong» / «Đóng» (FR-02-08, D12) and sign-out (FR-04-21, D7).
-- Added staff sign-in with its audit entry and rejection (FR-04-07, FR-04-12, FR-04-18, D30), the selection errors (FR-02-17, FR-02-18) and QR generation (FR-02-07).
+- Added the list of books awaiting a label (FR-02-23), «Đã in xong» / «Đóng» (FR-02-08) and sign-out (FR-04-21).
+- Added staff sign-in with its audit entry and rejection (FR-04-07, FR-04-12, FR-04-18), the selection errors (FR-02-17, FR-02-18) and QR generation (FR-02-07).
 - v2.1 (23/11/2026): added opening QR label printing from the staff page, the empty list (MSG-11) and the choices to print another sheet or select other books (AD-UC-10 v1.6).
-- v2.1 (23/11/2026): the audit entry of a label print is now written after «Đã in xong», not when the sheet is produced (D32).
-- v2.2 (23/11/2026): one QR code per title, reprint from the «Đã in nhãn» filter with no shelf location (FR-02-25, D40), and 24 labels per A4 page with further pages when needed (D41).
+- v2.1 (23/11/2026): the audit entry of a label print is now written after «Đã in xong», not when the sheet is produced.
+- v2.2 (23/11/2026): one QR code per title, reprint from the «Đã in nhãn» filter with no shelf location (FR-02-25), and 24 labels per A4 page with further pages when needed.
 - v2.3 (23/11/2026): the sheet is shown in the preview and printed with the browser print dialog, not as a PDF file.
-- v2.4 (03/12/2026): the staff role is checked again in the internal system on every opening and before every staff action, and a withdrawn role ends the session (FR-04-23, D84); a book back in the catalogue keeps its QR code (D83).
-- v2.5 (03/12/2026): when the internal system does not answer the role check, the session is kept, the action is not done and MSG-04 shows (FR-04-23, D84; AD-UC-10 v1.9 `s22`).
+- v2.4 (03/12/2026): the staff role is checked again in the internal system on every opening and before every staff action, and a withdrawn role ends the session (FR-04-23); a book back in the catalogue keeps its QR code.
+- v2.5 (03/12/2026): when the internal system does not answer the role check, the session is kept, the action is not done and MSG-04 shows (FR-04-23; AD-UC-10 v1.9 `s22`).
 - v2.6 (06/12/2026): the staff messages for printing, reprinting, closing the sheet and signing out use the business
-  wording of AD-UC-10 v1.10 `a2`, `a7`, `a9`, `a11`, `a13`, `a16` (D117).
+  wording of AD-UC-10 v1.10 `a2`, `a7`, `a9`, `a11`, `a13`, `a16`.
+- v2.7 (07/12/2026): the note on the «Đã in nhãn» filter names both places it is offered in AD-UC-10 v1.11: on the
+  list of books awaiting a label (`d13`) and on the empty list (`d17`). No message changed.
+- v2.8 (07/12/2026): the «Đã in nhãn» note says that switching the filter clears all ticks and that staff can go back
+  to «Chưa in nhãn» from the labelled list, empty or not (AD-UC-10 v1.12 `d18`, `d19`). No message changed.

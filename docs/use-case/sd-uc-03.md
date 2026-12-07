@@ -11,13 +11,12 @@
 | Preconditions | No sign-in is needed (W0 Table 1). The catalogue, with the access format of each book, has been synced (FR-04-09). |
 | FRs covered | FR-03-02, FR-03-12, FR-03-13, FR-03-23 |
 | Activity diagram | [AD-UC-03](../activity/ad-uc-03.md) |
-| Redrawn from | `User Interface Flow-2026-10-12-032159.png` |
-| Version / status | v2.2 · Draft |
+| Version / status | v2.2 · Reviewed |
 
 ## 1. Diagram
 
 Blue sections are choices of the actor, grey sections run automatically, and `alt` / `opt` are system
-conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#53-drawing-rules).
+conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#52-drawing-rules).
 
 ```mermaid
 ---
@@ -55,7 +54,7 @@ sequenceDiagram
     B-->>W: Return the page (FR-03-12)
     W-->>R: Show that page of the results (FR-03-12)
   end
-  Note over R,B: Choosing another access format repeats the query from page 1 (D14)
+  Note over R,B: Choosing another access format repeats the query from page 1
   rect rgba(120, 160, 220, 0.12)
     Note over R,B: Reader's choice, repeatable: open an online book (AD-UC-03 d2)
     R->>W: Open an online book from the results (FR-03-13)
@@ -73,6 +72,6 @@ sequenceDiagram
 ## 2. Changes from the original diagram
 
 - Added the no-result case (FR-03-23) and opening an online book (FR-03-13, FR-03-02), as in AD-UC-03.
-- The filter opens with no format selected (D19).
-- v2.1 (23/11/2026): added paging, 20 books per page, and the return to page 1 when the format changes (FR-03-12; D9, D14, D33).
-- v2.2 (06/12/2026): the first message uses the business wording of AD-UC-03 v1.5 `r1` (D117).
+- The filter opens with no format selected.
+- v2.1 (23/11/2026): added paging, 20 books per page, and the return to page 1 when the format changes (FR-03-12).
+- v2.2 (06/12/2026): the first message uses the business wording of AD-UC-03 v1.5 `r1`.

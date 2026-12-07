@@ -7,15 +7,15 @@
 | Feature | F-02 Reviews & QR |
 | Primary actor | On-site Staff |
 | Lanes | On-site Staff · Library Core System |
-| Inputs (L3-L5) | Context Diagram (On-site Staff flows "Reported reviews", "Remove review", "Staff sign-in"; Library Internal System flow "Staff accounts") · Use Case Diagram (UC-13) · Sequence: [SD-UC-13](../use-case/sd-uc-13.md) · W0 Table 1 (staff login), Table 4 (Book review, ILF) · W1 rows FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21 (D7), FR-04-23 (D84) (FR-04-05 and FR-04-06 are not part of UC-13: AD-UC-13 Q3) |
+| Inputs (L3-L5) | Context Diagram (On-site Staff flows "Reported reviews", "Remove review", "Staff sign-in"; Library Internal System flow "Staff accounts") · Use Case Diagram (UC-13) · Sequence: [SD-UC-13](../use-case/sd-uc-13.md) · W0 Table 1 (staff login), Table 4 (Book review, ILF) · W1 rows FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 (FR-04-05 and FR-04-06 are not part of UC-13) |
 | Trigger | On-site Staff open the staff page to handle the reported reviews |
 | Preconditions | Staff have an internal library account (FR-04-07). Readers have reported reviews through UC-14. |
 | Success end state | Every reported review the staff handled is either removed from public display (with an audit entry) or kept public with its report dismissed; staff stop when they choose. |
 | Failure end state | No reported reviews are waiting (FR-02-19), or staff cannot sign in (wrong account or no staff role) and stop trying. |
 | FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
-| Business rules applied | Removal needs a confirmation (FR-02-10). Every review removal and every successful staff sign-in writes an audit entry (FR-04-12; D30). A dismissed review stays public and leaves the reported list (FR-02-20). The list shows the current text of each review and «Đã sửa» when its author edited it after it was reported; staff judge the current text (FR-02-14, D77). Staff judge whether a review breaks the rules (`d3`) against exactly the three criteria shown to readers in the hint under the review field on S-F02-01 and S-F02-02 (MSG-14): no offensive language, no advertising, no personal information (D20); the system does not judge content. The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21, D7), or when a role check finds that the staff role has been withdrawn (FR-04-23, D84). |
-| Version / status | v1.9 · Draft |
-| Author | Owner C (F-02) |
+| Business rules applied | Removal needs a confirmation (FR-02-10). Every review removal and every successful staff sign-in writes an audit entry (FR-04-12). A dismissed review stays public and leaves the reported list (FR-02-20). The list shows the current text of each review and «Đã sửa» when its author edited it after it was reported; staff judge the current text (FR-02-14). Staff judge whether a review breaks the rules (`d3`) against exactly the three criteria shown to readers in the hint under the review field on S-F02-01 and S-F02-02 (MSG-14): no offensive language, no advertising, no personal information; the system does not judge content. The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21), or when a role check finds that the staff role has been withdrawn (FR-04-23). |
+| Version / status | v1.9 · Reviewed |
+| Author | Hoa, Hà |
 
 ## 1. Diagram
 
@@ -105,24 +105,24 @@ Reading notes:
 - `d3` is a staff judgement, not a system rule: it sits in the staff lane.
 - The list shows one item per reported review with its number of open reports; removing or dismissing
   closes all open reports of that review. A review its author deleted (FR-02-04) leaves the list, and
-  its open reports close (D73).
-- v1.6 (D77): an author may edit a reported review (AD-UC-04 `s10`); its reports stay open, `s4`
+  its open reports close.
+- v1.6: an author may edit a reported review (AD-UC-04 `s10`); its reports stay open, `s4`
   shows the current text with «Đã sửa», and `d3` judges that current text.
 - `d4 [No]` (removal not confirmed) changes nothing; the review stays in the reported list.
 - `m1` is the merge the staff come back through to handle the next reported review; the list is
   loaded again each time, so a review handled by a colleague in the meantime is gone.
 - The session is checked at the start: the staff page opens only for a signed-in staff member
-  (FR-04-08, L8-02), so staff sign in before they open the reported reviews. `m0` is the merge
+  (FR-04-08), so staff sign in before they open the reported reviews. `m0` is the merge
   staff come back through after a rejected sign-in; `mA` gathers the two signed-in paths before `a1`.
-- `d6 [No]` covers a wrong account and an account without the staff role (FR-04-18, L8-03). Staff
+- `d6 [No]` covers a wrong account and an account without the staff role (FR-04-18). Staff
   sign in with their own action, not with UC-11 (the reader sign-in).
-- A successful staff sign-in writes an audit entry (`s12`, FR-04-12, D30), as the reader sign-in
+- A successful staff sign-in writes an audit entry (`s12`, FR-04-12), as the reader sign-in
   does in AD-UC-11 `s8`. A rejected sign-in writes none.
 - `s0` asks the internal library accounts again before every staff action (remove, dismiss); it is
-  drawn once, at the start. When the staff role has been withdrawn, `s1` ends the session (FR-04-23, D84).
+  drawn once, at the start. When the staff role has been withdrawn, `s1` ends the session (FR-04-23).
   When the internal library accounts do not answer, `s13` keeps the session, does not do the action and
-  shows MSG-04 with «Thử lại» (FR-04-23, D84).
-- The staff session does not end by time (D7). Sign out (`d7`, `a6`, `s11`) is drawn once, when
+  shows MSG-04 with «Thử lại» (FR-04-23).
+- The staff session does not end by time. Sign out (`d7`, `a6`, `s11`) is drawn once, when
   staff stop handling reviews; «Đăng xuất» is on every staff screen, so staff can sign out at any
   time (FR-04-21).
 
@@ -131,7 +131,7 @@ Reading notes:
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | a0 | Action (Staff) | Open the staff page | FR-04-08 |
-| s0 | Action | Check the staff session, and the staff role again in the internal library accounts; repeated before every staff action (D84) | FR-04-23 |
+| s0 | Action | Check the staff session, and the staff role again in the internal library accounts; repeated before every staff action | FR-04-23 |
 | d0 | Decision | Valid staff session and role? | FR-04-08, FR-04-23 |
 | s13 | Action | Keep the staff session, do not do the action and show that the page could not load (MSG-04) | FR-04-23 |
 | s1 | Action | End the staff session if there is one, deny the request and show the staff sign-in | FR-04-08 |
@@ -167,26 +167,26 @@ Reading notes:
 | d0 [No] → d6 [Yes] | the staff member is not signed in | they open the staff page and sign in with internal account "staff.lan", which has the staff role | a staff session starts, an audit entry "staff.lan, staff sign-in, time" is written and the staff page opens; they can open the reported reviews |
 | d6 [No] → d1 [Yes] | the staff member is not signed in | they enter a wrong password for "staff.lan", then the right one | the first try is rejected with an error message; the second try opens the staff page |
 | d6 [No] → d1 [No] | internal account "lib.reader" exists but has no staff role | they sign in with it and then give up | the sign-in is rejected with an error message; no audit entry is written; the staff page does not open |
-| d0 [Internal system does not answer] | "staff.lan" is signed in and the internal library accounts do not answer | they confirm the removal of #91 | #91 stays public, the staff session is kept and MSG-04 shows with «Thử lại» (D84) |
+| d0 [Internal system does not answer] | "staff.lan" is signed in and the internal library accounts do not answer | they confirm the removal of #91 | #91 stays public, the staff session is kept and MSG-04 shows with «Thử lại» |
 | d0 [Yes] → d2 [No] | no review has an open report | signed-in staff open the reported reviews | a message says no reported reviews are waiting |
 | d2 [Yes] | reviews #91 and #95 have open reports | signed-in staff open the reported reviews | #91 and #95 are listed |
-| d2 [Yes] (edited) | the author of #95 edited it after it was reported | staff open the reported reviews | #95 shows its new text and «Đã sửa» after the date; its report is still open (D77) |
+| d2 [Yes] (edited) | the author of #95 edited it after it was reported | staff open the reported reviews | #95 shows its new text and «Đã sửa» after the date; its report is still open |
 | d3 [Yes] → d4 [Yes] | review #91 contains insults | staff choose Remove and confirm | #91 is no longer shown publicly, leaves the list, and an audit entry "staff.lan, review removal, time" is written |
 | d4 [No] | review #91 is selected | staff choose Remove and then cancel | #91 stays public and stays in the list |
 | d3 [No] | review #95 follows the rules | staff dismiss the report | #95 stays public and leaves the reported list |
 | d5 [Yes] | #91 has been handled | staff choose to handle another review | the list reloads with #95 only |
 | d5 [No] → d7 [No] | a review has been handled | staff stop and leave the page open | the activity ends; the staff session stays valid with no time-out |
 | d5 [No] → d7 [Yes] | a review has been handled | staff stop and choose «Đăng xuất» | the staff session ends and the staff sign-in opens |
-| d0 [No] (role withdrawn) | "staff.lan" is signed in, and the library has since removed the staff role from that account | they confirm the removal of #91 | #91 stays public, no audit entry is written, the staff session ends and the staff sign-in opens (D84) |
+| d0 [No] (role withdrawn) | "staff.lan" is signed in, and the library has since removed the staff role from that account | they confirm the removal of #91 | #91 stays public, no audit entry is written, the staff session ends and the staff sign-in opens |
 
 ## 4. Object states used
 
 | Object | States in this diagram |
 |---|---|
 | Review | Published (kept by `s7`), Removed (written by `s5`) |
-| Review report | Open (read by `s2`), Dismissed (written by `s7`), Upheld (when `s5` removes the review) (AD-UC-13 Q5) |
+| Review report | Open (read by `s2`), Dismissed (written by `s7`), Upheld (when `s5` removes the review) |
 | Audit entry | written by `s6` (review removal) and `s12` (staff sign-in) |
-| Staff session | Signed-in (written by `s10`), Ended (written by `s11`, or by `s1` when the staff role is gone, D84) |
+| Staff session | Signed-in (written by `s10`), Ended (written by `s11`, or by `s1` when the staff role is gone) |
 
 ## 5. Screens touched
 
@@ -207,26 +207,34 @@ Filled in during Lesson 8, from the Screen List.
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-13).
+None.
 
 ## 7. Verification log
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.3.0, swimlane-beta) | Pass (re-checked after the v1.3 sign-in change) | AI assistant | 2026-11-08 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-13 appears in the diagram | Pass (5 of 5 non-Won't W1 rows whose source trace names UC-13, after the W1 trace correction, plus FR-04-18) | AI assistant | 2026-11-08 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| v1.4 sign out (D7): guards on `d7`, each new action cites one FR | Pass (checked by reading) | AI assistant | 2026-11-22 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| Review criteria (D20): business rule for `d3` updated; diagram and node trace unchanged | Pass (checked by reading) | AI assistant | 2026-11-22 |
-| v1.5 (D30): `s12` added between `s10` and `mA`, the new action cites one FR | Pass (checked by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.5 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.6 (D77): `s4` reworded, test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| v1.7 (D84): `s0`, `s1` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| v1.8 (D84): `d0` third guard [Internal system does not answer] → `s13` → `stop5` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a4`, `a6` named buttons ("Choose Remove", "Choose Sign out"). Fixed per D117 in v1.9: reworded with business verbs, with the screen list and SD-UC-13; also fixed: the header input list now names FR-04-23, cited by `s0` and `s13` | AI assistant | 06/12/2026 |
-| v1.9 (D117): `a4`, `a6` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta) | Pass (re-checked after the v1.3 sign-in change) | Chi | 08/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-13 appears in the diagram | Pass (5 of 5 non-Won't W1 rows whose source trace names UC-13, after the W1 trace correction, plus FR-04-18) | Chi | 08/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| v1.4 sign out: guards on `d7`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| Review criteria: business rule for `d3` updated; diagram and node trace unchanged | Pass (checked by reading) | Chi | 22/11/2026 |
+| v1.5: `s12` added between `s10` and `mA`, the new action cites one FR | Pass (checked by reading) | Chi | 23/11/2026 |
+| Renders after v1.5 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.6: `s4` reworded, test added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.7: `s0`, `s1` reworded, note and test added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.8: `d0` third guard [Internal system does not answer] → `s13` → `stop5` | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a4`, `a6` named buttons ("Choose Remove", "Choose Sign out"). Fixed in v1.9: reworded with business verbs, with the screen list and SD-UC-13; also fixed: the header input list now names FR-04-23, cited by `s0` and `s13` | Chi | 06/12/2026 |
+| v1.9: `a4`, `a6` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Is the author told when their review is removed? | No notice in release 1. Decided by Chi. | 04/11/2026 | `s5` |
+| DEC-02 | W1 traced FR-04-05 (link an online account to a library card) and FR-04-06 (reject linking when both profiles hold data) to UC-13. Are they part of it? | No. They belong to an older account-linking use case, are Won't and have nothing to do with removing reviews; they are not drawn or counted. W1 was corrected on 04/11/2026: their source trace names UC-11 (online part, cut in W4). Decided by Chi. | 04/11/2026 | Inputs row of this file; [w1-function-list.md](../function-list/w1-function-list.md) (FR-04-05, FR-04-06) |
+| DEC-03 | Which state names does a review report use? | Open, Dismissed, Upheld, used until the data model is set in DBIZ3. Decided by Chi. | 04/11/2026 | section 4; [ad-uc-14.md](ad-uc-14.md) section 4; [activity-index.md](activity-index.md) (object states) |

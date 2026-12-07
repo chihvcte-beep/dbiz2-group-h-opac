@@ -5,11 +5,11 @@
   Vietnamese title: Đăng nhập để tiếp tục?
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Ha (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi)
+  Author / date: Hà (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi)
 
   The dimmed background illustrates S-F01-01 only; the modal is the same on all seven entry screens.
   States: #default (MSG-01) #chatbot (MSG-02) #recommendations (MSG-03); each is exported with its numbered copy.
-  The modal is centred vertically and horizontally, 328px wide (Reader); Esc closes it like «Để sau» (D96).
+  The modal is centred vertically and horizontally, 328px wide (Reader); Esc closes it like «Để sau».
   Numbers: #1-#4 = specs/screen-spec-s-f00-01.md §3.1 = notes/m-f00-01-notes.md.
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
   Colours, sizes and fonts come only from ui-tokens.css.
@@ -19,7 +19,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>M-F00-01 · Đăng nhập để tiếp tục?</title>
-  <link rel="stylesheet" href="ui-tokens.css">
+  <link rel="stylesheet" href="../../ui/ui-tokens.css">
+  <script src="../../ui/mockup-assets.js"></script>
   <style>
     /* numbered images only: where the element-number circles sit */
     .num.after { top: 50%; left: calc(100% + var(--space-1)); transform: translateY(-50%); }

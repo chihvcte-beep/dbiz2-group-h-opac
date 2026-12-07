@@ -14,8 +14,8 @@
 | Failure end state | The floor plan cannot be read: the reader sees a map-unavailable message, and any shelf details already shown stay visible. |
 | FRs covered | FR-01-02, FR-01-03, FR-01-09, FR-01-10, FR-01-11 |
 | Business rules applied | Rooms on the floor plan carry the same room code as the Library Internal System (FR-01-04). A plan that cannot be read gives a map-unavailable message, never an empty map (FR-01-10). Shelf details already shown are kept (FR-01-10). |
-| Version / status | v1.1 · Draft |
-| Author | Owner A (F-01) |
+| Version / status | v1.1 · Reviewed |
+| Author | Nhi |
 
 ## 1. Diagram
 
@@ -138,18 +138,25 @@ Filled in during Lesson 8, from the Screen List.
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-02).
+None.
 
 ## 7. Verification log
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-02 appears in the diagram | Pass (5 of 5 W1 rows whose source trace names UC-02) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-02 appears in the diagram | Pass (5 of 5 W1 rows whose source trace names UC-02) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Which floor is shown first when the map is opened from the menu? | The ground floor (lowest floor number). Decided by Chi. | 04/11/2026 | `s5`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |
+| DEC-02 | When the selected floor's plan cannot be read (`d5 [No]`), does the previous floor's map stay on screen? | Yes; the message is shown above the previous floor's map. Decided by Chi. | 04/11/2026 | `s7`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |

@@ -11,13 +11,12 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session and shows a sign-in prompt (FR-03-21). |
 | FRs covered | FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08 |
 | Activity diagram | [AD-UC-09](../activity/ad-uc-09.md) |
-| Redrawn from | `Reader Interaction Flow-2026-10-12-031246.png` |
-| Version / status | v2.2 · Draft |
+| Version / status | v2.3 · Reviewed |
 
 ## 1. Diagram
 
 Blue sections are choices of the actor, grey sections run automatically, and `alt` / `opt` are system
-conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#53-drawing-rules).
+conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#52-drawing-rules).
 
 ```mermaid
 ---
@@ -39,7 +38,7 @@ sequenceDiagram
   opt No valid session
     B-->>W: Deny the request (FR-03-21)
     W-->>R: Show that recommendations require a library card account (FR-03-21)
-    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the pending action continues (D1).
+    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). «Để sau» or «Huỷ» in UC-11 stops here (AD-UC-09 d1 [No], c1 [Huỷ]). After sign-in the request starts again from the session check (message 3, AD-UC-09 m0).
   end
   B->>RDB: Retrieve history, preferences and chatbot conversations (FR-03-11)
   RDB-->>B: Return the reader data (FR-03-11)
@@ -61,12 +60,15 @@ sequenceDiagram
     B-->>W: Return the recommended books (FR-03-11)
   end
   W-->>R: Display the recommended book list (FR-03-11)
-  Note over R,B: ref Open a physical book (UC-01, SD-UC-01), open an online book on the OPAC, or set preferences (UC-07, SD-UC-07), then the list is rebuilt
+  Note over R,B: ref Open a physical book (UC-01, SD-UC-01), open an online book on the OPAC, or set preferences (UC-07, SD-UC-07).<br/>After UC-07 the request starts again from the session check (message 3, AD-UC-09 c3 to m0) and the list is built again with the new preferences
 ```
 
 ## 2. Changes from the original diagram
 
-- Split from the combined UC-07 + UC-09 image (Inputs check 4).
+- Split from the combined UC-07 + UC-09 image.
 - Added the sign-in prompt (FR-03-21), popular books when there is no reader data (FR-03-19) and the top-up (FR-03-20).
 - v2.1 (23/11/2026): a recommended online book opens on the OPAC (AD-UC-09 v1.3).
-- v2.2 (03/12/2026): every list holds only books still in the catalogue (D87, AD-UC-09 v1.4).
+- v2.2 (03/12/2026): every list holds only books still in the catalogue (AD-UC-09 v1.4).
+- v2.3 (07/12/2026): the sign-in note names both exits, «Để sau» and «Huỷ» in UC-11, and says that after sign-in,
+  and after returning from preferences (UC-07), the request starts again from the session check, as the merge `m0`
+  in AD-UC-09.

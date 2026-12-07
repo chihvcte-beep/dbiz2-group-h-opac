@@ -6,17 +6,20 @@
   Vietnamese title: In nhãn mã QR
   Frame: staff (1280px, export 1x; preview scrolls inside the 900px viewport)
   ui-conventions version: v0.16
-  Author / date: Ha (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi)
+  Author / date: Hà (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi)
 
-  States: #default #empty #loading #error #error-2 (no QR code, Row notices, D102) #error-3 (MSG-20) #load-error (MSG-04)
+  States: #default #empty #loading #error #error-2 (no QR code, Row notices) #error-3 (MSG-20) #load-error (MSG-04)
+          #sending (busy «Đang gửi…» on «In nhãn» while the sheet request is sent)
           #warning #page-2 #success #partial-success #multipage-success
-          #reprint #reprint-empty #reprint-error #reprint-success = filter «Đã in nhãn» (D40)
+          #reprint #reprint-empty #reprint-error #reprint-success = filter «Đã in nhãn»
           M-F02-03-01: #modal over the dimmed list; #partial = two labels, one omitted; #modal-reprint = reprint sheet,
-          no shelf location (D40); #modal-multipage, #modal-multipage-page-2 = 25 labels on two A4 pages (D41).
-          Exported as m-f02-03-01.png, -partial, -reprint, -multipage, -multipage-page-2.
-  Sample rows are in floor -> room -> shelf order (D3d, D13). A real page holds 20 rows (D3c); the frame shows four.
-  Numbers: local to each visible state, in reading order, a floating Toast last; they match the per-state tables of
-  specs/screen-spec-s-f02-03.md §3 / §3.1, notes/s-f02-03-notes.md and notes/m-f02-03-01-notes.md.
+          no shelf location; #modal-multipage, #modal-multipage-page-2 = 25 labels on two A4 pages;
+          #modal-sending = busy «Đang gửi…» on «Đã in xong»; #modal-error = «Đã in xong» could not be sent (MSG-20);
+          #modal-error-2 = the Library Internal System did not answer the role check at «Đã in xong» (MSG-04).
+          Exported as m-f02-03-01.png, -partial, -reprint, -multipage, -multipage-page-2, -sending, -error, -error-2.
+  Sample rows are in floor -> room -> shelf order. A real page holds 20 rows; the frame shows four.
+  Numbers: one fixed number per element, the same on every state (#1-#18 on the screen, #1-#9 in M-F02-03-01);
+  a repeated element is numbered once. They match specs/screen-spec-s-f02-03.md §3 / §3.1 and the notes.
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -25,7 +28,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>S-F02-03 · In nhãn mã QR</title>
-<link href="ui-tokens.css" rel="stylesheet"/>
+<link href="../../ui/ui-tokens.css" rel="stylesheet"/>
+<script src="../../ui/mockup-assets.js"></script>
 <style>
     .title-wrap { display: inline-flex; min-width: 0; }
 
@@ -63,7 +67,7 @@
     .modal-title .selection-counter { font-weight: var(--font-weight-regular); }
   </style>
 <style>
-/* Ha v0.16: annotation anchors match ui-tokens.css; numbers are local to each state. */
+/* Ha v0.16: annotation anchors match ui-tokens.css; numbers are fixed per element (script below). */
 .has-num { position:relative; }
 .num { top:calc((var(--space-3) + var(--border-width-strong)) * -1) !important; left:calc((var(--space-3) + var(--border-width-strong)) * -1) !important; right:auto !important; transform:none !important; }
 .frame { padding-top:var(--space-4); }
@@ -72,12 +76,13 @@
 .modal-title.has-num, .modal-body.has-num { padding-top:var(--space-2); }
 .brand-header { padding-top:var(--space-4); }
 
-/* Row notice (D102) comes from ui-tokens.css: .row-notice.warning. */
+/* Row notice comes from ui-tokens.css: .row-notice.warning. */
 .book-list { max-height:calc(var(--space-12) * 10); overflow-y:auto; padding:var(--space-4); }
 .book-list .shelf-location-line { font-size:var(--font-size-small); }
 .book-list .book-row { align-items:flex-start; }
 .book-list .book-meta { padding-top:var(--space-2); }
 .select-page { padding-top:var(--space-2); }
+.book-list[data-component="Skeleton"] { overflow:visible; } /* the scroll box clipped the #17 circle */
 body { --mm:var(--space-1); }
 .modal-backdrop { position:fixed; padding:var(--space-8); align-items:flex-start; overflow:hidden; }
 .modal { max-width:calc(var(--mm) * 210 + var(--space-12) + var(--border-width-strong)); max-height:calc(100vh - var(--space-8) * 2); }
@@ -215,7 +220,7 @@ document.addEventListener('change',e=>{
 <div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
 </div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
 <label class="checkbox"><input aria-label="Chọn Principles of Economics" type="checkbox"/></label>
-<img alt="Principles of Economics" class="cover" src="covers/principles-of-economics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
 <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-13|Management">
 <label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
@@ -346,7 +351,7 @@ document.addEventListener('change',e=>{
 <div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
 </div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
 <label class="checkbox"><input aria-label="Chọn Principles of Economics" type="checkbox"/></label>
-<img alt="Principles of Economics" class="cover" src="covers/principles-of-economics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
 <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-13|Management">
 <label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
@@ -451,7 +456,7 @@ document.addEventListener('change',e=>{
 <div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
 </div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
 <label class="checkbox"><input aria-label="Chọn Principles of Economics" type="checkbox"/></label>
-<img alt="Principles of Economics" class="cover" src="covers/principles-of-economics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
 <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-13|Management">
 <label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
@@ -499,7 +504,7 @@ document.addEventListener('change',e=>{
 </div>
 </main>
 </section>
-<!-- ===================== ERROR 3: network failure (MSG-04), ticks kept ===================== -->
+<!-- ===================== ERROR 3: sending the sheet request failed (MSG-20), ticks kept ===================== -->
 <section data-state="error-3">
 <header class="screen-header">
 <button aria-label="Quay lại" class="back has-num" data-component="Screen header" data-content="Quay lại"><span aria-hidden="true" class="num">1</span><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
@@ -556,7 +561,7 @@ document.addEventListener('change',e=>{
 <div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
 </div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
 <label class="checkbox"><input aria-label="Chọn Principles of Economics" type="checkbox"/></label>
-<img alt="Principles of Economics" class="cover" src="covers/principles-of-economics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
 <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-13|Management">
 <label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
@@ -600,6 +605,110 @@ document.addEventListener('change',e=>{
 <div class="print-bar">
 <span class="selection-counter has-num" data-component="Selection counter" data-content="Đã chọn 2 sách"><span aria-hidden="true" class="num">13</span>Đã chọn 2 sách</span>
 <button class="primary-button has-num" data-component="Primary button" data-content="In nhãn" type="button"><span aria-hidden="true" class="num">6</span>In nhãn</button>
+</div>
+</div>
+</main>
+</section>
+<!-- ===================== SENDING: «In nhãn» busy while the sheet request is sent (SR-018), no Skeleton ===================== -->
+<section data-state="sending">
+<header class="screen-header">
+<button aria-label="Quay lại" class="back has-num" data-component="Screen header" data-content="Quay lại"><span aria-hidden="true" class="num">1</span><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span class="title-wrap has-num" data-component="Screen header" data-content="Title"><h1 class="screen-title">In nhãn mã QR</h1><span aria-hidden="true" class="num">2</span></span>
+<button class="secondary-button has-num header-signout" data-component="Secondary button" data-content="Đăng xuất" type="button"><span aria-hidden="true" class="num">14</span>Đăng xuất</button>
+</header>
+<main class="screen-body">
+<div class="status-filter has-num" data-component="Segmented control" data-content="Chưa in nhãn Đã in nhãn"><span aria-hidden="true" class="num">15</span><div aria-label="Trạng thái nhãn" class="segmented-control" role="group"><button aria-pressed="true" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Chưa in nhãn</button><button aria-pressed="false" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã in nhãn</button></div></div>
+<label class="checkbox select-page has-num" data-component="Checkbox" data-content="Chọn cả trang"><span class="num">0</span><input data-select-page="" type="checkbox"/>Chọn cả trang</label><div class="book-list">
+<div class="book-row" data-sort="1|R-101|S-05|Essentials of Library Science">
+<label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><span aria-hidden="true" class="num">0</span><input aria-label="Chọn Essentials of Library Science" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta has-num" data-component="Book row"><span aria-hidden="true" class="num">0</span><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line"><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row has-num" data-sort="1|R-101|S-05|Introduction to Public Policy">
+<label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Introduction to Public Policy"><input aria-label="Chọn Introduction to Public Policy" checked="" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta has-num" data-component="Book row" data-content="Introduction to Public Policy Trần Thị Hoa Bản giấy 0 Tầng 1 · Phòng R-101 · Kệ S-05"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line" data-content="Tầng 1 · Phòng R-101 · Kệ S-05"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="1|R-101|S-05|Modern Business Ethics">
+<label class="checkbox"><input aria-label="Chọn Modern Business Ethics" checked="" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="2|R-204|S-05|Intermediate Microeconomics">
+<label class="checkbox"><input aria-label="Chọn Intermediate Microeconomics" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Intermediate Microeconomics</span><span class="book-author">Hal R. Varian</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-05</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-06|Principles of Marketing">
+<label class="checkbox"><input aria-label="Chọn Principles of Marketing" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Principles of Marketing</span><span class="book-author">Philip Kotler, Gary Armstrong</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-06</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-07|Financial Management">
+<label class="checkbox"><input aria-label="Chọn Financial Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Financial Management</span><span class="book-author">Timothy J. Gallagher</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-07</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-08|The Economics of Money, Banking and Financial Markets">
+<label class="checkbox"><input aria-label="Chọn The Economics of Money, Banking and Financial Markets" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Economics of Money, Banking and Financial Markets</span><span class="book-author">Frederic S. Mishkin</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-08</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-09|Accounting Principles">
+<label class="checkbox"><input aria-label="Chọn Accounting Principles" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Accounting Principles</span><span class="book-author">Jerry J. Weygandt</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-09</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-10|Marketing Management">
+<label class="checkbox"><input aria-label="Chọn Marketing Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Marketing Management</span><span class="book-author">Philip Kotler, Kevin Lane Keller</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-10</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-11|Business Research Methods">
+<label class="checkbox"><input aria-label="Chọn Business Research Methods" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Business Research Methods</span><span class="book-author">Donald R. Cooper</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-11</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-12|Organizational Behavior">
+<label class="checkbox"><input aria-label="Chọn Organizational Behavior" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
+<label class="checkbox"><input aria-label="Chọn Principles of Economics" type="checkbox"/></label>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
+<div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
+</div><div class="book-row" data-sort="2|R-204|S-13|Management">
+<label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Management</span><span class="book-author">Stephen P. Robbins, Mary Coulter</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-13</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-14|International Business">
+<label class="checkbox"><input aria-label="Chọn International Business" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">International Business</span><span class="book-author">Charles W. L. Hill</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-14</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-15|Competitive Strategy">
+<label class="checkbox"><input aria-label="Chọn Competitive Strategy" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Competitive Strategy</span><span class="book-author">Michael E. Porter</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-15</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-16|The Wealth of Nations">
+<label class="checkbox"><input aria-label="Chọn The Wealth of Nations" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Wealth of Nations</span><span class="book-author">Adam Smith</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-16</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-17|Capital in the Twenty-First Century">
+<label class="checkbox"><input aria-label="Chọn Capital in the Twenty-First Century" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Capital in the Twenty-First Century</span><span class="book-author">Thomas Piketty</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-17</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-18|Thinking, Fast and Slow">
+<label class="checkbox"><input aria-label="Chọn Thinking, Fast and Slow" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Thinking, Fast and Slow</span><span class="book-author">Daniel Kahneman</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-18</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-19|The Lean Startup">
+<label class="checkbox"><input aria-label="Chọn The Lean Startup" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Lean Startup</span><span class="book-author">Eric Ries</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-19</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-20|The Innovator’s Dilemma">
+<label class="checkbox"><input aria-label="Chọn The Innovator’s Dilemma" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Innovator’s Dilemma</span><span class="book-author">Clayton M. Christensen</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-20</span></div>
+</div></div>
+<div class="list-footer">
+<nav aria-label="Phân trang" class="pagination has-num" data-component="Pagination" data-content="Trang trước 7 Trang 1 / 2 Trang sau"><span aria-hidden="true" class="num">5</span>
+<button class="secondary-button" disabled="" type="button">Trang trước</button>
+<span class="page-status has-num" data-component="Page status" data-content="Trang 1 / 2"><span aria-hidden="true" class="num">7</span>Trang 1 / 2</span>
+<button class="secondary-button" type="button">Trang sau</button>
+</nav>
+<div class="print-bar">
+<span class="selection-counter has-num" data-component="Selection counter" data-content="Đã chọn 2 sách"><span aria-hidden="true" class="num">13</span>Đã chọn 2 sách</span>
+<button aria-busy="true" class="primary-button has-num" data-component="Primary button" data-content="Đang gửi…" disabled="" type="button"><span aria-hidden="true" class="num">6</span>Đang gửi…</button>
 </div>
 </div>
 </main>
@@ -661,7 +770,7 @@ document.addEventListener('change',e=>{
 <div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
 </div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
 <label class="checkbox"><input aria-label="Chọn Principles of Economics" checked="" type="checkbox"/></label>
-<img alt="Principles of Economics" class="cover" src="covers/principles-of-economics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
 <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-13|Management">
 <label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
@@ -810,7 +919,7 @@ document.addEventListener('change',e=>{
 <div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
 </div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
 <label class="checkbox"><input aria-label="Chọn Principles of Economics" checked="" type="checkbox"/></label>
-<img alt="Principles of Economics" class="cover" src="covers/principles-of-economics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
 <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-13|Management">
 <label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
@@ -948,7 +1057,7 @@ document.addEventListener('change',e=>{
 <div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
 </div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
 <label class="checkbox"><input aria-label="Chọn Principles of Economics" checked="" type="checkbox"/></label>
-<img alt="Principles of Economics" class="cover" src="covers/principles-of-economics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
 <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-13|Management">
 <label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
@@ -998,9 +1107,9 @@ document.addEventListener('change',e=>{
 <div class="modal-backdrop">
 <div aria-labelledby="modal-modal-title" aria-modal="true" class="modal" role="dialog">
 <h2 class="modal-title has-num" data-component="Modal" data-content="Xem trước trang nhãn mã QR" id="modal-modal-title"><span aria-hidden="true" class="num">0</span>Xem trước trang nhãn mã QR</h2><div class="preview-meta"><span class="page-status has-num" data-component="Page status" data-content="Trang 1 / 1"><span class="num">0</span>Trang 1 / 1</span><span class="count-text has-num" data-component="Count text" data-content="3 nhãn"><span class="num">0</span>3 nhãn</span></div>
-<div class="preview-region has-num" data-component="Label sheet" data-content="A4 label sheet; 24 slots per page; QR, title, primary shelf location and scan hint. Reprints omit location."><span aria-hidden="true" class="num">0</span><div aria-label="Trang nhãn A4, cuộn để xem các trang" class="preview-scroll" tabindex="0"><div class="label-sheet has-num" data-component="Label sheet" data-content="Introduction to Public Policy Tầng 1 Phòng R-101 · Kệ S-05 Quét để xem thông tin và đánh giá Modern Business Ethics Tầng 2 Phòng R-203 · Kệ S-09 Quét để xem thông tin và đánh giá Principles of Economics Tầng 2 Phòng R-204 · Kệ S-12 Quét để xem thông tin và đánh giá" data-sheet-page="1">
+<div class="preview-region has-num" data-component="Label sheet" data-content="A4 label sheet; 24 slots per page; QR, title, primary shelf location and scan hint. Reprints omit location."><span aria-hidden="true" class="num">0</span><div aria-label="Trang nhãn A4, cuộn để xem các trang" class="preview-scroll" tabindex="0"><div class="label-sheet has-num" data-component="Label sheet" data-content="Introduction to Public Policy Tầng 1 Phòng R-101 · Kệ S-05 Quét để xem thông tin và đánh giá Modern Business Ethics Tầng 1 Phòng R-101 · Kệ S-05 Quét để xem thông tin và đánh giá Principles of Economics Tầng 2 Phòng R-204 · Kệ S-12 Quét để xem thông tin và đánh giá" data-sheet-page="1">
 <div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Introduction to Public Policy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 1</span><span class="location-room">Phòng R-101</span> · <span class="location-shelf">Kệ S-05</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
-<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Modern Business Ethics</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 2</span><span class="location-room">Phòng R-203</span> · <span class="location-shelf">Kệ S-09</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
+<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Modern Business Ethics</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 1</span><span class="location-room">Phòng R-101</span> · <span class="location-shelf">Kệ S-05</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
 <div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Principles of Economics</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 2</span><span class="location-room">Phòng R-204</span> · <span class="location-shelf">Kệ S-12</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
 <div aria-hidden="true" class="label"></div>
 <div aria-hidden="true" class="label"></div>
@@ -1029,7 +1138,420 @@ document.addEventListener('change',e=>{
 </div>
 </div>
 </section>
-<!-- ===================== REPRINT: filter «Đã in nhãn» (D40) ===================== -->
+<!-- ===================== MODAL M-F02-03-01 SENDING: «Đã in xong» busy «Đang gửi…» (SR-018) ===================== -->
+<section data-state="modal-sending">
+<header class="screen-header">
+<button aria-label="Quay lại" class="back"><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span class="title-wrap has-num"><h1 class="screen-title">In nhãn mã QR</h1></span>
+<button class="secondary-button header-signout" type="button">Đăng xuất</button>
+</header>
+<main class="screen-body">
+<div class="status-filter has-num"><div aria-label="Trạng thái nhãn" class="segmented-control" role="group"><button aria-pressed="true" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Chưa in nhãn</button><button aria-pressed="false" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã in nhãn</button></div></div>
+<label class="checkbox select-page has-num" data-component="Checkbox" data-content="Chọn cả trang"><span class="num">0</span><input data-select-page="" type="checkbox"/>Chọn cả trang</label><div class="book-list">
+<div class="book-row" data-sort="1|R-101|S-05|Essentials of Library Science">
+<label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><span aria-hidden="true" class="num">0</span><input aria-label="Chọn Essentials of Library Science" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta has-num" data-component="Book row"><span aria-hidden="true" class="num">0</span><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line"><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="1|R-101|S-05|Introduction to Public Policy">
+<label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Introduction to Public Policy"><input aria-label="Chọn Introduction to Public Policy" checked="" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta has-num" data-component="Book row" data-content="Introduction to Public Policy Trần Thị Hoa Bản giấy 0 Tầng 1 · Phòng R-101 · Kệ S-05"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line" data-content="Tầng 1 · Phòng R-101 · Kệ S-05"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="1|R-101|S-05|Modern Business Ethics">
+<label class="checkbox"><input aria-label="Chọn Modern Business Ethics" checked="" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="2|R-204|S-05|Intermediate Microeconomics">
+<label class="checkbox"><input aria-label="Chọn Intermediate Microeconomics" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Intermediate Microeconomics</span><span class="book-author">Hal R. Varian</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-05</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-06|Principles of Marketing">
+<label class="checkbox"><input aria-label="Chọn Principles of Marketing" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Principles of Marketing</span><span class="book-author">Philip Kotler, Gary Armstrong</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-06</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-07|Financial Management">
+<label class="checkbox"><input aria-label="Chọn Financial Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Financial Management</span><span class="book-author">Timothy J. Gallagher</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-07</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-08|The Economics of Money, Banking and Financial Markets">
+<label class="checkbox"><input aria-label="Chọn The Economics of Money, Banking and Financial Markets" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Economics of Money, Banking and Financial Markets</span><span class="book-author">Frederic S. Mishkin</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-08</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-09|Accounting Principles">
+<label class="checkbox"><input aria-label="Chọn Accounting Principles" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Accounting Principles</span><span class="book-author">Jerry J. Weygandt</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-09</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-10|Marketing Management">
+<label class="checkbox"><input aria-label="Chọn Marketing Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Marketing Management</span><span class="book-author">Philip Kotler, Kevin Lane Keller</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-10</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-11|Business Research Methods">
+<label class="checkbox"><input aria-label="Chọn Business Research Methods" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Business Research Methods</span><span class="book-author">Donald R. Cooper</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-11</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-12|Organizational Behavior">
+<label class="checkbox"><input aria-label="Chọn Organizational Behavior" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
+<label class="checkbox"><input aria-label="Chọn Principles of Economics" checked="" type="checkbox"/></label>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
+<div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
+</div><div class="book-row" data-sort="2|R-204|S-13|Management">
+<label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Management</span><span class="book-author">Stephen P. Robbins, Mary Coulter</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-13</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-14|International Business">
+<label class="checkbox"><input aria-label="Chọn International Business" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">International Business</span><span class="book-author">Charles W. L. Hill</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-14</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-15|Competitive Strategy">
+<label class="checkbox"><input aria-label="Chọn Competitive Strategy" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Competitive Strategy</span><span class="book-author">Michael E. Porter</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-15</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-16|The Wealth of Nations">
+<label class="checkbox"><input aria-label="Chọn The Wealth of Nations" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Wealth of Nations</span><span class="book-author">Adam Smith</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-16</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-17|Capital in the Twenty-First Century">
+<label class="checkbox"><input aria-label="Chọn Capital in the Twenty-First Century" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Capital in the Twenty-First Century</span><span class="book-author">Thomas Piketty</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-17</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-18|Thinking, Fast and Slow">
+<label class="checkbox"><input aria-label="Chọn Thinking, Fast and Slow" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Thinking, Fast and Slow</span><span class="book-author">Daniel Kahneman</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-18</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-19|The Lean Startup">
+<label class="checkbox"><input aria-label="Chọn The Lean Startup" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Lean Startup</span><span class="book-author">Eric Ries</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-19</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-20|The Innovator’s Dilemma">
+<label class="checkbox"><input aria-label="Chọn The Innovator’s Dilemma" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Innovator’s Dilemma</span><span class="book-author">Clayton M. Christensen</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-20</span></div>
+</div></div>
+<div class="list-footer">
+<nav aria-label="Phân trang" class="pagination">
+<button class="secondary-button" disabled="" type="button">Trang trước</button>
+<span class="page-status has-num">Trang 1 / 2</span>
+<button class="secondary-button" type="button">Trang sau</button>
+</nav>
+<div class="print-bar">
+<span class="selection-counter">Đã chọn 3 sách</span>
+<button class="primary-button" type="button">In nhãn</button>
+</div>
+</div>
+</main>
+<div class="modal-backdrop">
+<div aria-labelledby="modal-sending-title" aria-modal="true" class="modal" role="dialog">
+<h2 class="modal-title has-num" data-component="Modal" data-content="Xem trước trang nhãn mã QR" id="modal-sending-title"><span aria-hidden="true" class="num">0</span>Xem trước trang nhãn mã QR</h2><div class="preview-meta"><span class="page-status has-num" data-component="Page status" data-content="Trang 1 / 1"><span class="num">0</span>Trang 1 / 1</span><span class="count-text has-num" data-component="Count text" data-content="3 nhãn"><span class="num">0</span>3 nhãn</span></div>
+<div class="preview-region has-num" data-component="Label sheet" data-content="A4 label sheet; 24 slots per page; QR, title, primary shelf location and scan hint. Reprints omit location."><span aria-hidden="true" class="num">0</span><div aria-label="Trang nhãn A4, cuộn để xem các trang" class="preview-scroll" tabindex="0"><div class="label-sheet has-num" data-component="Label sheet" data-content="Introduction to Public Policy Tầng 1 Phòng R-101 · Kệ S-05 Quét để xem thông tin và đánh giá Modern Business Ethics Tầng 1 Phòng R-101 · Kệ S-05 Quét để xem thông tin và đánh giá Principles of Economics Tầng 2 Phòng R-204 · Kệ S-12 Quét để xem thông tin và đánh giá" data-sheet-page="1">
+<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Introduction to Public Policy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 1</span><span class="location-room">Phòng R-101</span> · <span class="location-shelf">Kệ S-05</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
+<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Modern Business Ethics</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 1</span><span class="location-room">Phòng R-101</span> · <span class="location-shelf">Kệ S-05</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
+<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Principles of Economics</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 2</span><span class="location-room">Phòng R-204</span> · <span class="location-shelf">Kệ S-12</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+</div></div></div>
+<div class="modal-actions">
+<button class="secondary-button has-num" data-component="Secondary button" data-content="Đóng" type="button"><span aria-hidden="true" class="num">4</span>Đóng</button><button aria-busy="true" class="secondary-button has-num" data-component="Secondary button" data-content="Đang gửi…" disabled="" type="button"><span aria-hidden="true" class="num">6</span>Đang gửi…</button><button class="primary-button has-num" data-component="Primary button" data-content="In" type="button"><span aria-hidden="true" class="num">3</span>In</button></div>
+</div>
+</div>
+</section>
+<!-- ===================== MODAL M-F02-03-01 ERROR: «Đã in xong» could not be sent (MSG-20); sheet and ticks kept, nothing recorded ===================== -->
+<section data-state="modal-error">
+<header class="screen-header">
+<button aria-label="Quay lại" class="back"><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span class="title-wrap has-num"><h1 class="screen-title">In nhãn mã QR</h1></span>
+<button class="secondary-button header-signout" type="button">Đăng xuất</button>
+</header>
+<main class="screen-body">
+<div class="status-filter has-num"><div aria-label="Trạng thái nhãn" class="segmented-control" role="group"><button aria-pressed="true" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Chưa in nhãn</button><button aria-pressed="false" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã in nhãn</button></div></div>
+<label class="checkbox select-page has-num" data-component="Checkbox" data-content="Chọn cả trang"><span class="num">0</span><input data-select-page="" type="checkbox"/>Chọn cả trang</label><div class="book-list">
+<div class="book-row" data-sort="1|R-101|S-05|Essentials of Library Science">
+<label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><span aria-hidden="true" class="num">0</span><input aria-label="Chọn Essentials of Library Science" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta has-num" data-component="Book row"><span aria-hidden="true" class="num">0</span><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line"><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="1|R-101|S-05|Introduction to Public Policy">
+<label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Introduction to Public Policy"><input aria-label="Chọn Introduction to Public Policy" checked="" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta has-num" data-component="Book row" data-content="Introduction to Public Policy Trần Thị Hoa Bản giấy 0 Tầng 1 · Phòng R-101 · Kệ S-05"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line" data-content="Tầng 1 · Phòng R-101 · Kệ S-05"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="1|R-101|S-05|Modern Business Ethics">
+<label class="checkbox"><input aria-label="Chọn Modern Business Ethics" checked="" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="2|R-204|S-05|Intermediate Microeconomics">
+<label class="checkbox"><input aria-label="Chọn Intermediate Microeconomics" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Intermediate Microeconomics</span><span class="book-author">Hal R. Varian</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-05</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-06|Principles of Marketing">
+<label class="checkbox"><input aria-label="Chọn Principles of Marketing" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Principles of Marketing</span><span class="book-author">Philip Kotler, Gary Armstrong</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-06</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-07|Financial Management">
+<label class="checkbox"><input aria-label="Chọn Financial Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Financial Management</span><span class="book-author">Timothy J. Gallagher</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-07</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-08|The Economics of Money, Banking and Financial Markets">
+<label class="checkbox"><input aria-label="Chọn The Economics of Money, Banking and Financial Markets" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Economics of Money, Banking and Financial Markets</span><span class="book-author">Frederic S. Mishkin</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-08</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-09|Accounting Principles">
+<label class="checkbox"><input aria-label="Chọn Accounting Principles" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Accounting Principles</span><span class="book-author">Jerry J. Weygandt</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-09</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-10|Marketing Management">
+<label class="checkbox"><input aria-label="Chọn Marketing Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Marketing Management</span><span class="book-author">Philip Kotler, Kevin Lane Keller</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-10</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-11|Business Research Methods">
+<label class="checkbox"><input aria-label="Chọn Business Research Methods" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Business Research Methods</span><span class="book-author">Donald R. Cooper</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-11</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-12|Organizational Behavior">
+<label class="checkbox"><input aria-label="Chọn Organizational Behavior" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
+<label class="checkbox"><input aria-label="Chọn Principles of Economics" checked="" type="checkbox"/></label>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
+<div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
+</div><div class="book-row" data-sort="2|R-204|S-13|Management">
+<label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Management</span><span class="book-author">Stephen P. Robbins, Mary Coulter</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-13</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-14|International Business">
+<label class="checkbox"><input aria-label="Chọn International Business" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">International Business</span><span class="book-author">Charles W. L. Hill</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-14</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-15|Competitive Strategy">
+<label class="checkbox"><input aria-label="Chọn Competitive Strategy" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Competitive Strategy</span><span class="book-author">Michael E. Porter</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-15</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-16|The Wealth of Nations">
+<label class="checkbox"><input aria-label="Chọn The Wealth of Nations" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Wealth of Nations</span><span class="book-author">Adam Smith</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-16</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-17|Capital in the Twenty-First Century">
+<label class="checkbox"><input aria-label="Chọn Capital in the Twenty-First Century" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Capital in the Twenty-First Century</span><span class="book-author">Thomas Piketty</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-17</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-18|Thinking, Fast and Slow">
+<label class="checkbox"><input aria-label="Chọn Thinking, Fast and Slow" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Thinking, Fast and Slow</span><span class="book-author">Daniel Kahneman</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-18</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-19|The Lean Startup">
+<label class="checkbox"><input aria-label="Chọn The Lean Startup" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Lean Startup</span><span class="book-author">Eric Ries</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-19</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-20|The Innovator’s Dilemma">
+<label class="checkbox"><input aria-label="Chọn The Innovator’s Dilemma" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Innovator’s Dilemma</span><span class="book-author">Clayton M. Christensen</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-20</span></div>
+</div></div>
+<div class="list-footer">
+<nav aria-label="Phân trang" class="pagination">
+<button class="secondary-button" disabled="" type="button">Trang trước</button>
+<span class="page-status has-num">Trang 1 / 2</span>
+<button class="secondary-button" type="button">Trang sau</button>
+</nav>
+<div class="print-bar">
+<span class="selection-counter">Đã chọn 3 sách</span>
+<button class="primary-button" type="button">In nhãn</button>
+</div>
+</div>
+</main>
+<div class="modal-backdrop">
+<div aria-labelledby="modal-error-title" aria-modal="true" class="modal" role="dialog">
+<h2 class="modal-title has-num" data-component="Modal" data-content="Xem trước trang nhãn mã QR" id="modal-error-title"><span aria-hidden="true" class="num">0</span>Xem trước trang nhãn mã QR</h2><div class="preview-meta"><span class="page-status has-num" data-component="Page status" data-content="Trang 1 / 1"><span class="num">0</span>Trang 1 / 1</span><span class="count-text has-num" data-component="Count text" data-content="3 nhãn"><span class="num">0</span>3 nhãn</span></div>
+<div class="banner error has-num" data-component="Banner" data-content="Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ. 0 Thử lại" role="alert"><span aria-hidden="true" class="num">0</span><svg class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><div class="banner-body"><span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span><button class="secondary-button has-num" data-component="Secondary button" data-content="Thử lại" type="button"><span aria-hidden="true" class="num">0</span>Thử lại</button></div></div>
+<div class="preview-region has-num" data-component="Label sheet" data-content="A4 label sheet; 24 slots per page; QR, title, primary shelf location and scan hint. Reprints omit location."><span aria-hidden="true" class="num">0</span><div aria-label="Trang nhãn A4, cuộn để xem các trang" class="preview-scroll" tabindex="0"><div class="label-sheet has-num" data-component="Label sheet" data-content="Introduction to Public Policy Tầng 1 Phòng R-101 · Kệ S-05 Quét để xem thông tin và đánh giá Modern Business Ethics Tầng 1 Phòng R-101 · Kệ S-05 Quét để xem thông tin và đánh giá Principles of Economics Tầng 2 Phòng R-204 · Kệ S-12 Quét để xem thông tin và đánh giá" data-sheet-page="1">
+<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Introduction to Public Policy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 1</span><span class="location-room">Phòng R-101</span> · <span class="location-shelf">Kệ S-05</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
+<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Modern Business Ethics</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 1</span><span class="location-room">Phòng R-101</span> · <span class="location-shelf">Kệ S-05</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
+<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Principles of Economics</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 2</span><span class="location-room">Phòng R-204</span> · <span class="location-shelf">Kệ S-12</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+</div></div></div>
+<div class="modal-actions">
+<button class="secondary-button has-num" data-component="Secondary button" data-content="Đóng" type="button"><span aria-hidden="true" class="num">4</span>Đóng</button><button class="secondary-button has-num" data-component="Secondary button" data-content="Đã in xong" type="button"><span aria-hidden="true" class="num">6</span>Đã in xong</button><button class="primary-button has-num" data-component="Primary button" data-content="In" type="button"><span aria-hidden="true" class="num">3</span>In</button></div>
+</div>
+</div>
+</section>
+<!-- ===================== MODAL M-F02-03-01 ERROR-2: no answer to the staff-role check at «Đã in xong» (MSG-04, FR-04-23); session, sheet and ticks kept, nothing recorded ===================== -->
+<section data-state="modal-error-2">
+<header class="screen-header">
+<button aria-label="Quay lại" class="back"><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span class="title-wrap has-num"><h1 class="screen-title">In nhãn mã QR</h1></span>
+<button class="secondary-button header-signout" type="button">Đăng xuất</button>
+</header>
+<main class="screen-body">
+<div class="status-filter has-num"><div aria-label="Trạng thái nhãn" class="segmented-control" role="group"><button aria-pressed="true" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Chưa in nhãn</button><button aria-pressed="false" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã in nhãn</button></div></div>
+<label class="checkbox select-page has-num" data-component="Checkbox" data-content="Chọn cả trang"><span class="num">0</span><input data-select-page="" type="checkbox"/>Chọn cả trang</label><div class="book-list">
+<div class="book-row" data-sort="1|R-101|S-05|Essentials of Library Science">
+<label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><span aria-hidden="true" class="num">0</span><input aria-label="Chọn Essentials of Library Science" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta has-num" data-component="Book row"><span aria-hidden="true" class="num">0</span><span class="book-title">Essentials of Library Science</span><span class="book-author">Đỗ Khánh Linh</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line"><span aria-hidden="true" class="num">0</span><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="1|R-101|S-05|Introduction to Public Policy">
+<label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Introduction to Public Policy"><input aria-label="Chọn Introduction to Public Policy" checked="" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta has-num" data-component="Book row" data-content="Introduction to Public Policy Trần Thị Hoa Bản giấy 0 Tầng 1 · Phòng R-101 · Kệ S-05"><span class="book-title">Introduction to Public Policy</span><span class="book-author">Trần Thị Hoa</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line" data-content="Tầng 1 · Phòng R-101 · Kệ S-05"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="1|R-101|S-05|Modern Business Ethics">
+<label class="checkbox"><input aria-label="Chọn Modern Business Ethics" checked="" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Modern Business Ethics</span><span class="book-author">Nguyễn Văn An</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 1 · Phòng R-101 · Kệ S-05</span></span></div>
+</div><div class="book-row" data-sort="2|R-204|S-05|Intermediate Microeconomics">
+<label class="checkbox"><input aria-label="Chọn Intermediate Microeconomics" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Intermediate Microeconomics</span><span class="book-author">Hal R. Varian</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-05</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-06|Principles of Marketing">
+<label class="checkbox"><input aria-label="Chọn Principles of Marketing" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Principles of Marketing</span><span class="book-author">Philip Kotler, Gary Armstrong</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-06</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-07|Financial Management">
+<label class="checkbox"><input aria-label="Chọn Financial Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Financial Management</span><span class="book-author">Timothy J. Gallagher</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-07</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-08|The Economics of Money, Banking and Financial Markets">
+<label class="checkbox"><input aria-label="Chọn The Economics of Money, Banking and Financial Markets" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Economics of Money, Banking and Financial Markets</span><span class="book-author">Frederic S. Mishkin</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-08</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-09|Accounting Principles">
+<label class="checkbox"><input aria-label="Chọn Accounting Principles" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Accounting Principles</span><span class="book-author">Jerry J. Weygandt</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-09</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-10|Marketing Management">
+<label class="checkbox"><input aria-label="Chọn Marketing Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Marketing Management</span><span class="book-author">Philip Kotler, Kevin Lane Keller</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-10</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-11|Business Research Methods">
+<label class="checkbox"><input aria-label="Chọn Business Research Methods" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Business Research Methods</span><span class="book-author">Donald R. Cooper</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-11</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-12|Organizational Behavior">
+<label class="checkbox"><input aria-label="Chọn Organizational Behavior" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
+<label class="checkbox"><input aria-label="Chọn Principles of Economics" checked="" type="checkbox"/></label>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
+<div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
+</div><div class="book-row" data-sort="2|R-204|S-13|Management">
+<label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Management</span><span class="book-author">Stephen P. Robbins, Mary Coulter</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-13</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-14|International Business">
+<label class="checkbox"><input aria-label="Chọn International Business" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">International Business</span><span class="book-author">Charles W. L. Hill</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-14</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-15|Competitive Strategy">
+<label class="checkbox"><input aria-label="Chọn Competitive Strategy" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Competitive Strategy</span><span class="book-author">Michael E. Porter</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-15</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-16|The Wealth of Nations">
+<label class="checkbox"><input aria-label="Chọn The Wealth of Nations" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Wealth of Nations</span><span class="book-author">Adam Smith</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-16</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-17|Capital in the Twenty-First Century">
+<label class="checkbox"><input aria-label="Chọn Capital in the Twenty-First Century" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Capital in the Twenty-First Century</span><span class="book-author">Thomas Piketty</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-17</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-18|Thinking, Fast and Slow">
+<label class="checkbox"><input aria-label="Chọn Thinking, Fast and Slow" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">Thinking, Fast and Slow</span><span class="book-author">Daniel Kahneman</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-18</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-19|The Lean Startup">
+<label class="checkbox"><input aria-label="Chọn The Lean Startup" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Lean Startup</span><span class="book-author">Eric Ries</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-19</span></div>
+</div><div class="book-row" data-sort="2|R-204|S-20|The Innovator’s Dilemma">
+<label class="checkbox"><input aria-label="Chọn The Innovator’s Dilemma" type="checkbox"/></label>
+<div aria-label="Chưa có ảnh bìa" class="cover no-cover"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path></svg><span></span></div>
+<div class="book-meta"><span class="book-title">The Innovator’s Dilemma</span><span class="book-author">Clayton M. Christensen</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-20</span></div>
+</div></div>
+<div class="list-footer">
+<nav aria-label="Phân trang" class="pagination">
+<button class="secondary-button" disabled="" type="button">Trang trước</button>
+<span class="page-status has-num">Trang 1 / 2</span>
+<button class="secondary-button" type="button">Trang sau</button>
+</nav>
+<div class="print-bar">
+<span class="selection-counter">Đã chọn 3 sách</span>
+<button class="primary-button" type="button">In nhãn</button>
+</div>
+</div>
+</main>
+<div class="modal-backdrop">
+<div aria-labelledby="modal-error-2-title" aria-modal="true" class="modal" role="dialog">
+<h2 class="modal-title has-num" data-component="Modal" data-content="Xem trước trang nhãn mã QR" id="modal-error-2-title"><span aria-hidden="true" class="num">0</span>Xem trước trang nhãn mã QR</h2><div class="preview-meta"><span class="page-status has-num" data-component="Page status" data-content="Trang 1 / 1"><span class="num">0</span>Trang 1 / 1</span><span class="count-text has-num" data-component="Count text" data-content="3 nhãn"><span class="num">0</span>3 nhãn</span></div>
+<div class="banner error has-num" data-component="Banner" data-content="Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại. 0 Thử lại" role="alert"><span aria-hidden="true" class="num">0</span><svg class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><div class="banner-body"><span>Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.</span><button class="secondary-button has-num" data-component="Secondary button" data-content="Thử lại" type="button"><span aria-hidden="true" class="num">0</span>Thử lại</button></div></div>
+<div class="preview-region has-num" data-component="Label sheet" data-content="A4 label sheet; 24 slots per page; QR, title, primary shelf location and scan hint. Reprints omit location."><span aria-hidden="true" class="num">0</span><div aria-label="Trang nhãn A4, cuộn để xem các trang" class="preview-scroll" tabindex="0"><div class="label-sheet has-num" data-component="Label sheet" data-content="Introduction to Public Policy Tầng 1 Phòng R-101 · Kệ S-05 Quét để xem thông tin và đánh giá Modern Business Ethics Tầng 1 Phòng R-101 · Kệ S-05 Quét để xem thông tin và đánh giá Principles of Economics Tầng 2 Phòng R-204 · Kệ S-12 Quét để xem thông tin và đánh giá" data-sheet-page="1">
+<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Introduction to Public Policy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 1</span><span class="location-room">Phòng R-101</span> · <span class="location-shelf">Kệ S-05</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
+<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Modern Business Ethics</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 1</span><span class="location-room">Phòng R-101</span> · <span class="location-shelf">Kệ S-05</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
+<div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Principles of Economics</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 2</span><span class="location-room">Phòng R-204</span> · <span class="location-shelf">Kệ S-12</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+<div aria-hidden="true" class="label"></div>
+</div></div></div>
+<div class="modal-actions">
+<button class="secondary-button has-num" data-component="Secondary button" data-content="Đóng" type="button"><span aria-hidden="true" class="num">4</span>Đóng</button><button class="secondary-button has-num" data-component="Secondary button" data-content="Đã in xong" type="button"><span aria-hidden="true" class="num">6</span>Đã in xong</button><button class="primary-button has-num" data-component="Primary button" data-content="In" type="button"><span aria-hidden="true" class="num">3</span>In</button></div>
+</div>
+</div>
+</section>
+<!-- ===================== REPRINT: filter «Đã in nhãn» ===================== -->
 <section data-state="reprint">
 <header class="screen-header">
 <button aria-label="Quay lại" class="back has-num" data-component="Screen header" data-content="Quay lại"><span aria-hidden="true" class="num">1</span><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
@@ -1147,7 +1669,7 @@ document.addEventListener('change',e=>{
 </div>
 </main>
 </section>
-<!-- ===================== M-F02-03-01: reprint, no shelf location (D40) ===================== -->
+<!-- ===================== M-F02-03-01: reprint, no shelf location ===================== -->
 <section data-state="modal-reprint">
 <header class="screen-header">
 <button aria-label="Quay lại" class="back"><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
@@ -1284,7 +1806,7 @@ document.addEventListener('change',e=>{
 </div>
 </div>
 </section>
-<!-- ===================== M-F02-03-01: first A4 page of 25 labels (D41) ===================== -->
+<!-- ===================== M-F02-03-01: first A4 page of 25 labels ===================== -->
 <section data-selected-books='["Principles of Economics", "Kinh tế học Vi mô", "Marketing Căn bản", "Quản trị học", "Tài chính Doanh nghiệp", "Kế toán Quản trị", "Luật Kinh tế", "Thống kê Ứng dụng", "Quản trị Chuỗi Cung ứng Toàn cầu", "Logistics và Quản lý Chuỗi Cung ứng", "Nguyên lý Vận hành Chuỗi Cung ứng", "Thực hành Kinh tế Vĩ mô", "Tài chính Doanh nghiệp Ứng dụng", "Phương pháp Tư duy Khoa học", "Kinh tế học Phát triển", "Kinh tế Vĩ mô Thực tiễn", "Phân tích Báo cáo Tài chính", "Introduction to Public Policy", "Modern Business Ethics", "Essentials of Library Science", "Financial Management", "The Economics of Money, Banking and Financial Markets", "Accounting Principles", "Business Research Methods", "Organizational Behavior"]' data-state="modal-multipage">
 <header class="screen-header">
 <button aria-label="Quay lại" class="back"><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
@@ -1295,15 +1817,15 @@ document.addEventListener('change',e=>{
 <div class="status-filter has-num"><div aria-label="Trạng thái nhãn" class="segmented-control" role="group"><button aria-pressed="true" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Chưa in nhãn</button><button aria-pressed="false" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã in nhãn</button></div></div>
 <label class="checkbox select-page has-num" data-component="Checkbox" data-content="Chọn cả trang"><span class="num">0</span><input checked="" data-select-page="" type="checkbox"/>Chọn cả trang</label><div class="book-list"><div class="book-row" data-sort="1|R-101|S-01">
 <label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><input aria-label="Chọn Principles of Economics" checked="" type="checkbox"/></label>
-<img alt="Principles of Economics" class="cover" src="covers/principles-of-economics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
 <div class="book-meta has-num" data-component="Book row"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 1 · Phòng R-101 · Kệ S-01</span></div>
 </div><div class="book-row" data-sort="1|R-101|S-02">
 <label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><input aria-label="Chọn Kinh tế học Vi mô" checked="" type="checkbox"/></label>
-<img alt="Kinh tế học Vi mô" class="cover" src="covers/intermediate-microeconomics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Kinh tế học Vi mô" data-asset="cover:intermediate-microeconomics"></span>
 <div class="book-meta has-num" data-component="Book row"><span class="book-title">Kinh tế học Vi mô</span><span class="book-author">Hal R. Varian</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 1 · Phòng R-101 · Kệ S-02</span></div>
 </div><div class="book-row" data-sort="1|R-101|S-03">
 <label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><input aria-label="Chọn Marketing Căn bản" checked="" type="checkbox"/></label>
-<img alt="Marketing Căn bản" class="cover" src="covers/principles-of-marketing.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Marketing Căn bản" data-asset="cover:principles-of-marketing"></span>
 <div class="book-meta has-num" data-component="Book row"><span class="book-title">Marketing Căn bản</span><span class="book-author">Philip Kotler</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 1 · Phòng R-101 · Kệ S-03</span></div>
 </div><div class="book-row" data-sort="1|R-101|S-04">
 <label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><input aria-label="Chọn Quản trị học" checked="" type="checkbox"/></label>
@@ -1699,7 +2221,7 @@ document.addEventListener('change',e=>{
 <div class="book-meta"><span class="book-title">Organizational Behavior</span><span class="book-author">Stephen P. Robbins</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
 </div><div class="book-row" data-sort="2|R-204|S-12|Principles of Economics">
 <label class="checkbox"><input aria-label="Chọn Principles of Economics" type="checkbox"/></label>
-<img alt="Principles of Economics" class="cover" src="covers/principles-of-economics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
 <div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></span></div>
 </div><div class="book-row" data-sort="2|R-204|S-13|Management">
 <label class="checkbox"><input aria-label="Chọn Management" type="checkbox"/></label>
@@ -1756,15 +2278,15 @@ document.addEventListener('change',e=>{
 <div class="status-filter has-num"><div aria-label="Trạng thái nhãn" class="segmented-control" role="group"><button aria-pressed="true" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Chưa in nhãn</button><button aria-pressed="false" type="button"><svg class="icon check" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>Đã in nhãn</button></div></div>
 <label class="checkbox select-page has-num" data-component="Checkbox" data-content="Chọn cả trang"><span class="num">0</span><input checked="" data-select-page="" type="checkbox"/>Chọn cả trang</label><div class="book-list"><div class="book-row" data-sort="1|R-101|S-01">
 <label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><input aria-label="Chọn Principles of Economics" checked="" type="checkbox"/></label>
-<img alt="Principles of Economics" class="cover" src="covers/principles-of-economics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
 <div class="book-meta has-num" data-component="Book row"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 1 · Phòng R-101 · Kệ S-01</span></div>
 </div><div class="book-row" data-sort="1|R-101|S-02">
 <label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><input aria-label="Chọn Kinh tế học Vi mô" checked="" type="checkbox"/></label>
-<img alt="Kinh tế học Vi mô" class="cover" src="covers/intermediate-microeconomics.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Kinh tế học Vi mô" data-asset="cover:intermediate-microeconomics"></span>
 <div class="book-meta has-num" data-component="Book row"><span class="book-title">Kinh tế học Vi mô</span><span class="book-author">Hal R. Varian</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 1 · Phòng R-101 · Kệ S-02</span></div>
 </div><div class="book-row" data-sort="1|R-101|S-03">
 <label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><input aria-label="Chọn Marketing Căn bản" checked="" type="checkbox"/></label>
-<img alt="Marketing Căn bản" class="cover" src="covers/principles-of-marketing.jpg"/>
+<span class="cover asset-frame" role="img" aria-label="Marketing Căn bản" data-asset="cover:principles-of-marketing"></span>
 <div class="book-meta has-num" data-component="Book row"><span class="book-title">Marketing Căn bản</span><span class="book-author">Philip Kotler</span><span class="format-label"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"></path></svg>Bản giấy</span><span class="shelf-location-line has-num" data-component="Shelf location line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Tầng 1 · Phòng R-101 · Kệ S-03</span></div>
 </div><div class="book-row" data-sort="1|R-101|S-04">
 <label class="checkbox has-num" data-component="Checkbox" data-content="Chọn Essentials of Library Science"><input aria-label="Chọn Quản trị học" checked="" type="checkbox"/></label>
@@ -1849,7 +2371,7 @@ document.addEventListener('change',e=>{
 </main>
 <div class="modal-backdrop">
 <div aria-labelledby="modal-multipage-page-2-multipage-title" aria-modal="true" class="modal" role="dialog">
-<h2 class="modal-title has-num" data-component="Modal" data-content="Xem trước trang nhãn mã QR" id="modal-multipage-page-2-multipage-title"><span aria-hidden="true" class="num">0</span>Xem trước trang nhãn mã QR</h2><div class="preview-meta"><span class="page-status has-num" data-component="Page status" data-content="Trang 1 / 2"><span class="num">0</span>Trang 1 / 2</span><span class="count-text has-num" data-component="Count text" data-content="25 nhãn"><span class="num">0</span>25 nhãn</span></div>
+<h2 class="modal-title has-num" data-component="Modal" data-content="Xem trước trang nhãn mã QR" id="modal-multipage-page-2-multipage-title"><span aria-hidden="true" class="num">0</span>Xem trước trang nhãn mã QR</h2><div class="preview-meta"><span class="page-status has-num" data-component="Page status" data-content="Trang 2 / 2"><span class="num">0</span>Trang 2 / 2</span><span class="count-text has-num" data-component="Count text" data-content="25 nhãn"><span class="num">0</span>25 nhãn</span></div>
 <div class="preview-region has-num" data-component="Label sheet" data-content="A4 label sheet; 24 slots per page; QR, title, primary shelf location and scan hint. Reprints omit location."><span aria-hidden="true" class="num">0</span><div aria-label="Trang nhãn A4, cuộn để xem các trang" class="preview-scroll" tabindex="0"><div class="label-sheet has-num" data-component="Label sheet" data-content="Introduction to Public Policy Tầng 1 Phòng R-101 · Kệ S-01 Quét để xem thông tin và đánh giá Modern Business Ethics Tầng 1 Phòng R-101 · Kệ S-02 Quét để xem thông tin và đánh giá Principles of Economics Tầng 1 Phòng R-101 · Kệ S-03 Quét để xem thông tin và đánh giá Essentials of Library Science Tầng 1 Phòng R-101 · Kệ S-04 Quét để xem thông tin và đánh giá Intermediate Microeconomics Tầng 1 Phòng R-102 · Kệ S-05 Quét để xem thông tin và đánh giá Principles of Marketing Tầng 1 Phòng R-102 · Kệ S-06 Quét để xem thông tin và đánh giá Financial Management Tầng 1 Phòng R-102 · Kệ S-07 Quét để xem thông tin và đánh giá The Economics of Money, Banking and Financial Markets Tầng 1 Phòng R-102 · Kệ S-08 Quét để xem thông tin và đánh giá Accounting Principles Tầng 2 Phòng R-201 · Kệ S-01 Quét để xem thông tin và đánh giá Marketing Management Tầng 2 Phòng R-201 · Kệ S-02 Quét để xem thông tin và đánh giá Business Research Methods Tầng 2 Phòng R-201 · Kệ S-03 Quét để xem thông tin và đánh giá Organizational Behavior Tầng 2 Phòng R-201 · Kệ S-04 Quét để xem thông tin và đánh giá Management Tầng 2 Phòng R-202 · Kệ S-05 Quét để xem thông tin và đánh giá International Business Tầng 2 Phòng R-202 · Kệ S-06 Quét để xem thông tin và đánh giá Competitive Strategy Tầng 2 Phòng R-202 · Kệ S-07 Quét để xem thông tin và đánh giá The Wealth of Nations Tầng 2 Phòng R-202 · Kệ S-08 Quét để xem thông tin và đánh giá Capital in the Twenty-First Century Tầng 3 Phòng R-301 · Kệ S-01 Quét để xem thông tin và đánh giá Thinking, Fast and Slow Tầng 3 Phòng R-301 · Kệ S-02 Quét để xem thông tin và đánh giá The Lean Startup Tầng 3 Phòng R-301 · Kệ S-03 Quét để xem thông tin và đánh giá The Innovator’s Dilemma Tầng 3 Phòng R-301 · Kệ S-04 Quét để xem thông tin và đánh giá Good to Great Tầng 3 Phòng R-302 · Kệ S-05 Quét để xem thông tin và đánh giá The Personal MBA Tầng 3 Phòng R-302 · Kệ S-06 Quét để xem thông tin và đánh giá Nudge Tầng 3 Phòng R-302 · Kệ S-07 Quét để xem thông tin và đánh giá Predictably Irrational Tầng 3 Phòng R-302 · Kệ S-08 Quét để xem thông tin và đánh giá" data-sheet-page="1">
 <div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Principles of Economics</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 1</span><span class="location-room">Phòng R-101</span> · <span class="location-shelf">Kệ S-01</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
 <div class="label"><span aria-label="Mã QR" class="qr" role="img"></span><span class="label-text"><span class="label-title">Kinh tế học Vi mô</span><span class="shelf-location-line"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="location-floor">Tầng 1</span><span class="location-room">Phòng R-101</span> · <span class="location-shelf">Kệ S-02</span></span></span><span class="label-scan">Quét để xem thông tin và đánh giá</span></span></div>
@@ -2116,10 +2638,15 @@ document.addEventListener('change',e=>{
    const root=active();if(!root)return;
    const scope=root.querySelector('.modal')||root;
    root.querySelectorAll('.num').forEach(n=>n.style.visibility=scope.contains(n)?'':'hidden');
-   const ns=[...scope.querySelectorAll('.num')].filter(n=>n.parentElement.getBoundingClientRect().height>0);
-   ns.sort((a,b)=>a.parentElement.getBoundingClientRect().top-b.parentElement.getBoundingClientRect().top); const bands=[]; ns.forEach(n=>{const y=n.parentElement.getBoundingClientRect().top;const band=bands.at(-1);if(band&&y-band.y<24)band.items.push(n);else bands.push({y,items:[n]})});ns.length=0;bands.forEach(b=>{b.items.sort((a,z)=>a.parentElement.getBoundingClientRect().left-z.parentElement.getBoundingClientRect().left);ns.push(...b.items)});
-   const late=ns.filter(n=>n.parentElement.matches('.toast'));late.forEach(n=>ns.splice(ns.indexOf(n),1));ns.push(...late); // a floating Toast is numbered last
-   ns.forEach((n,i)=>n.textContent=i+1);
+    // One fixed number per element, the same on every state: spec §3 for the screen, §3.1 for M-F02-03-01.
+    // A repeated element (Book row, Row notice) is numbered on its first occurrence only.
+    const fixed=(el,inModal)=>{const c=el.dataset.component,t=el.dataset.content||'';
+     if(inModal){if(el.closest('.banner')&&c!=='Banner')return 9;return {'Modal':1,'Page status':2,'Count text':3,'Label sheet':4,'Banner':8,'Primary button':7}[c]||(t==='Đóng'?5:c==='Secondary button'?6:0);}
+     if(el.matches('.back'))return 1;if(el.matches('.title-wrap'))return 2;if(el.matches('.header-signout'))return 3;if(el.matches('.select-page'))return 5;
+     if(el.closest('.banner')&&c!=='Banner')return 14;
+     return {'Segmented control':4,'Checkbox':6,'Book row':7,'Shelf location line':8,'Pagination':9,'Page status':10,'Selection counter':11,'Primary button':12,'Banner':13,'Row notice':15,'Empty state':16,'Skeleton':17,'Toast':18}[c]||0;};
+    const seen=new Set();
+    scope.querySelectorAll('.num').forEach(n=>{const k=fixed(n.parentElement,scope!==root);n.textContent=k;const show=k&&!seen.has(k)&&n.parentElement.getBoundingClientRect().height>0;n.style.visibility=show?'':'hidden';if(show)seen.add(k);});
  }
  function apply(){
    const hash=decodeURIComponent(location.hash.slice(1));const numbered=/-numbered$/.test(hash);let state=hash.replace(/-numbered$/,'')||'default';
@@ -2154,6 +2681,7 @@ document.addEventListener('change',e=>{
    if(e.key==='Tab'){const focus=[...modal.querySelectorAll('button:not(:disabled),[tabindex="0"]')];const a=focus[0],z=focus.at(-1);if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
  });
  document.querySelectorAll('.modal-actions button').forEach(b=>{if(b.textContent.includes('Đóng'))b.addEventListener('click',closePreview);if(b.textContent.trim().endsWith('In'))b.addEventListener('click',()=>window.print());if(b.textContent.includes('Đã in xong'))b.addEventListener('click',confirmPreview)});
+ document.querySelectorAll('.modal .banner-body button').forEach(b=>b.addEventListener('click',confirmPreview)); // «Thử lại» repeats «Đã in xong»
  window.addEventListener('hashchange',apply);window.addEventListener('resize',number);document.fonts.ready.then(number);window.numberElements=number;apply();
 })();
 </script><script>

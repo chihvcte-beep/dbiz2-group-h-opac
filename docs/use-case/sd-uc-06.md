@@ -11,13 +11,12 @@
 | Preconditions | The book has a QR code (FR-02-07) and a printed label (UC-10). No sign-in is needed to view the page. |
 | FRs covered | FR-02-02, FR-02-05, FR-02-06, FR-02-16, FR-02-22 |
 | Activity diagram | [AD-UC-06](../activity/ad-uc-06.md) |
-| Redrawn from | `Book Review API Interaction-2026-10-12-032039.png` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.1 · Reviewed |
 
 ## 1. Diagram
 
 Blue sections are choices of the actor, grey sections run automatically, and `alt` / `opt` are system
-conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#53-drawing-rules).
+conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#52-drawing-rules).
 
 ```mermaid
 ---
@@ -40,7 +39,7 @@ sequenceDiagram
   alt QR code linked to no book
     B-->>W: Return book not found (FR-02-16)
     W-->>R: Display that the book cannot be found (FR-02-16)
-    Note over R,W: The error offers the link «Về OPAC» to the OPAC main menu (D37)
+    Note over R,W: The error offers the link «Về OPAC» to the OPAC main menu
   else QR code linked to a book
     par Count the scan
       B->>BDB: Increase the scan count by one (FR-02-06)
@@ -67,7 +66,7 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- Split from the combined UC-06 + UC-04 image (Inputs check 4). Writing a review is now in SD-UC-04.
+- Split from the combined UC-06 + UC-04 image. Writing a review is now in SD-UC-04.
 - The old step with two FRs is now two steps, drawn in parallel as in the fork of AD-UC-06.
-- Added the QR code linked to no book (FR-02-16) and the next page of reviews (D6).
-- v2.1 (23/11/2026): added the reviewer name (FR-02-22) and the way out of the invalid-QR error (D37), as in AD-UC-06 v1.3.
+- Added the QR code linked to no book (FR-02-16) and the next page of reviews.
+- v2.1 (23/11/2026): added the reviewer name (FR-02-22) and the way out of the invalid-QR error, as in AD-UC-06 v1.3.

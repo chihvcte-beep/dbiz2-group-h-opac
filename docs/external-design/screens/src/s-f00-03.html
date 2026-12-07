@@ -5,13 +5,13 @@
   Vietnamese title: Đăng nhập nhân viên
   Frame: staff (1280px, export 1x)
   ui-conventions version: v0.16
-  Author / date: Ha (wireframe) · HTML redraw with centred Sign-in card 22/11/2026 (Chi) · states aligned with the spec 06/12/2026
+  Author / date: Hà (wireframe) · HTML redraw with centred Sign-in card 22/11/2026 (Chi) · states aligned with the spec 06/12/2026
 
   Layout: the whole form sits in one Sign-in card, centred horizontally and vertically in the
   1280px frame; the title is inside the card (ui-conventions section 3, Sign-in card). Replaces the
   left-aligned S-F00-03 page of wireframes-f00-f02-f04.drawio.
-  States: #default #loading (busy button «Đang gửi…») #error (rejection, FR-04-18) #error-2 (sending failed, MSG-20, D92).
-  This screen also opens after «Đăng xuất» (FR-04-21) and when a role check finds the staff role withdrawn (FR-04-23, D84).
+  States: #default #loading (busy button «Đang gửi…») #error (rejection, FR-04-18) #error-2 (sending failed, MSG-20).
+  This screen also opens after «Đăng xuất» (FR-04-21) and when a role check finds the staff role withdrawn (FR-04-23).
   Numbers: #1-#8 = specs/screen-spec-s-f00-03.md §3 = notes/s-f00-03-notes.md (one number per element on every state).
   Open from disk: s-f00-03.html#loading, #error, #error-2; add "-numbered" for the circles.
   Colours, sizes and fonts come only from ui-tokens.css.
@@ -21,7 +21,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S-F00-03 · Đăng nhập nhân viên</title>
-  <link rel="stylesheet" href="ui-tokens.css">
+  <link rel="stylesheet" href="../../ui/ui-tokens.css">
+  <script src="../../ui/mockup-assets.js"></script>
   <style>
     /* numbered images only: field circles sit on the top-right corner so they do not cover the label */
     .sign-in-card .field > .num { left: auto; right: calc(var(--space-2) * -1); }
@@ -33,7 +34,7 @@
     <!-- ===================== DEFAULT (#1-#6) ===================== -->
     <section data-state="default">
       <main class="sign-in-page">
-        <form class="sign-in-card" onsubmit="return false"><span class="has-num" style="align-self:center"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span>
+        <form class="sign-in-card" onsubmit="return false"><span class="has-num" style="align-self:center"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span>
           <h1 class="screen-title has-num"><span class="num">2</span>Đăng nhập nhân viên</h1>
           <div class="field has-num"><span class="num">3</span>
             <label class="field-label" for="d-acc">Tài khoản thư viện</label>
@@ -51,10 +52,10 @@
       </main>
     </section>
 
-    <!-- ===================== LOADING: busy button «Đang gửi…», no Skeleton (D92, D93) ===================== -->
+    <!-- ===================== LOADING: busy button «Đang gửi…», no Skeleton ===================== -->
     <section data-state="loading">
       <main class="sign-in-page">
-        <form class="sign-in-card" onsubmit="return false" aria-busy="true"><span class="has-num" style="align-self:center"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span>
+        <form class="sign-in-card" onsubmit="return false" aria-busy="true"><span class="has-num" style="align-self:center"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span>
           <h1 class="screen-title has-num"><span class="num">2</span>Đăng nhập nhân viên</h1>
           <div class="field has-num"><span class="num">3</span>
             <label class="field-label" for="l-acc">Tài khoản thư viện</label>
@@ -75,7 +76,7 @@
     <!-- ===================== ERROR: rejected credentials or missing staff role, one message (FR-04-18) ===================== -->
     <section data-state="error">
       <main class="sign-in-page">
-        <form class="sign-in-card" onsubmit="return false"><span class="has-num" style="align-self:center"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span>
+        <form class="sign-in-card" onsubmit="return false"><span class="has-num" style="align-self:center"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span>
           <h1 class="screen-title has-num"><span class="num">2</span>Đăng nhập nhân viên</h1>
           <div class="banner error has-num" role="alert"><span class="num">7</span>
             <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
@@ -99,10 +100,10 @@
       </main>
     </section>
 
-    <!-- ===================== ERROR 2: sending failed, MSG-20 + «Thử lại»; account and password kept (FR-04-20; D92) ===================== -->
+    <!-- ===================== ERROR 2: sending failed, MSG-20 + «Thử lại»; account and password kept (FR-04-20) ===================== -->
     <section data-state="error-2">
       <main class="sign-in-page">
-        <form class="sign-in-card" onsubmit="return false"><span class="has-num" style="align-self:center"><span class="num">1</span><img class="brand-logo" src="../img/brand/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span>
+        <form class="sign-in-card" onsubmit="return false"><span class="has-num" style="align-self:center"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span>
           <h1 class="screen-title has-num"><span class="num">2</span>Đăng nhập nhân viên</h1>
           <div class="banner error has-num" role="alert"><span class="num">7</span>
             <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>

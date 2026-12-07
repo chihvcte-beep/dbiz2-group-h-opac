@@ -11,13 +11,12 @@
 | Preconditions | The connection to the Library Internal System is set up. The digital floor plan exists (FR-01-04). |
 | FRs covered | FR-01-05, FR-04-09, FR-04-10, FR-04-11, FR-04-12 |
 | Activity diagram | [AD-UC-15](../activity/ad-uc-15.md) |
-| Redrawn from | New on 23/11/2026 (no original diagram; D48) |
-| Version / status | v1.2 · Draft |
+| Version / status | v1.2 · Reviewed |
 
 ## 1. Diagram
 
 Blue sections are choices of the actor, grey sections run automatically, and `alt` / `opt` are system
-conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#53-drawing-rules).
+conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#52-drawing-rules).
 
 ```mermaid
 ---
@@ -58,7 +57,7 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- New diagram for UC-15, which gives the daily sync its own use case (Inputs check 3, L8-20, D48).
+- New diagram for UC-15, which gives the daily sync its own use case.
 - Nothing is written back to the Library Internal System (W0 Table 4).
-- v1.1 (03/12/2026): both requests run first and the import starts only when both have answered without error, as in AD-UC-15 v1.1 (D70); books missing from the import are marked "no longer in the catalogue" (D78, AD-UC-15 v1.2 `s8`).
-- v1.2 (03/12/2026): a withdrawn book that is back in the import is in the catalogue again with its old QR code (D83, AD-UC-15 v1.3).
+- v1.1 (03/12/2026): both requests run first and the import starts only when both have answered without error, as in AD-UC-15 v1.1; books missing from the import are marked "no longer in the catalogue" (AD-UC-15 v1.2 `s8`).
+- v1.2 (03/12/2026): a withdrawn book that is back in the import is in the catalogue again with its old QR code (AD-UC-15 v1.3).

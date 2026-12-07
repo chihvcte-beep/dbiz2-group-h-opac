@@ -11,13 +11,12 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session and prompts sign-in with a library card (FR-03-18). |
 | FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20 |
 | Activity diagram | [AD-UC-08](../activity/ad-uc-08.md) |
-| Redrawn from | `AI Service Chatbot-2026-10-12-032513.png` |
-| Version / status | v2.4 · Draft |
+| Version / status | v2.5 · Reviewed |
 
 ## 1. Diagram
 
 Blue sections are choices of the actor, grey sections run automatically, and `alt` / `opt` are system
-conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#53-drawing-rules).
+conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#52-drawing-rules).
 
 ```mermaid
 ---
@@ -37,13 +36,13 @@ sequenceDiagram
   W->>B: Send the chat message (FR-03-09)
   alt The message does not reach the Backend (network or server failure, AD-UC-08 dN)
     W-->>R: Keep the typed question and display MSG-20 with «Thử lại» (FR-04-20)
-    Note over R,W: Nothing is saved. «Thử lại» sends the same text again (D74, D92). This is not the AI-unavailable message.
+    Note over R,W: Nothing is saved. «Thử lại» sends the same text again from message 2 (AD-UC-08 d4, r3). This is not the AI-unavailable message.
   else The message reaches the Backend
     B->>B: Check the reader's session (FR-04-08)
     opt No valid session
       B-->>W: Deny the request (FR-03-18)
       W-->>R: Prompt the reader to sign in with a library card (FR-03-18)
-      Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the message already sent goes on by itself, the reader does not send it again (D1).
+      Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). «Để sau» or «Huỷ» in UC-11 stops here (AD-UC-08 d1 [No], c1 [Huỷ]). After sign-in the message already sent goes on by itself, the reader does not send it again.
     end
     B->>RDB: Save the reader message in the conversation history (FR-03-10)
     B->>AI: Forward the message and reader context (FR-03-09)
@@ -73,9 +72,11 @@ sequenceDiagram
 
 - Added the sign-in prompt (FR-03-18), no results (FR-03-16) and AI failure (FR-03-17), as in AD-UC-08.
 - Participant names are cleaned (the image showed "WebApp as Web App").
-- v2.1 (23/11/2026): the note on sign-in now says that the message goes on by itself (D1, AD-UC-08 v1.3).
+- v2.1 (23/11/2026): the note on sign-in now says that the message goes on by itself (AD-UC-08 v1.3).
 - v2.2 (23/11/2026): an online book card opens the book on the OPAC (AD-UC-08 v1.4).
 - v2.3 (06/12/2026): a message that cannot reach the Backend keeps the typed question and shows MSG-20 with
-  «Thử lại» (FR-04-20), as `dN` / `s8` in AD-UC-08 v1.5 (D74, D92). FR-04-20 is drawn here, not only stated in the
+  «Thử lại» (FR-04-20), as `dN` / `s8` in AD-UC-08 v1.5. FR-04-20 is drawn here, not only stated in the
   drawing rules, because the activity diagram gives it its own branch.
-- v2.4 (06/12/2026): two reply messages use the business wording of AD-UC-08 v1.6 `s4`, `s6` (D117).
+- v2.4 (06/12/2026): two reply messages use the business wording of AD-UC-08 v1.6 `s4`, `s6`.
+- v2.5 (07/12/2026): the sign-in note names both exits, «Để sau» and «Huỷ» in UC-11; the «Thử lại» note points to
+  the branch `r3` of AD-UC-08 v1.7.

@@ -11,13 +11,12 @@
 | Preconditions | None: no sign-in is needed to read reviews (W0 Table 1). |
 | FRs covered | FR-02-02, FR-02-13, FR-02-15 |
 | Activity diagram | [AD-UC-05](../activity/ad-uc-05.md) |
-| Redrawn from | `User Review Interaction Flow-2026-10-12-032334.png` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.1 · Reviewed |
 
 ## 1. Diagram
 
 Blue sections are choices of the actor, grey sections run automatically, and `alt` / `opt` are system
-conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#53-drawing-rules).
+conditions. Reading rules: [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#52-drawing-rules).
 
 ```mermaid
 ---
@@ -66,6 +65,6 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- Split from the combined UC-05 + UC-04 image (Inputs check 4). Edit and delete are now in SD-UC-04.
-- Added: book not found or no reviews (FR-02-15), removed reviews left out (FR-02-13), 10 reviews per page (D6).
-- v2.1 (23/11/2026): a book with no reviews yet invites the first review, and the page calls UC-04 (AD-UC-05 v1.2, L8-17).
+- Split from the combined UC-05 + UC-04 image. Edit and delete are now in SD-UC-04.
+- Added: book not found or no reviews (FR-02-15), removed reviews left out (FR-02-13), 10 reviews per page.
+- v2.1 (23/11/2026): a book with no reviews yet invites the first review, and the page calls UC-04 (AD-UC-05 v1.2).

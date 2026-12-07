@@ -5,10 +5,10 @@
   Vietnamese title: Lịch sử đọc và sở thích
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Trieu · 21/11/2026 · updated 06/12/2026: Status badge icon 20px (size/control icon), Load more button class, Count text and Hint text classes
+  Author / date: Triệu · 21/11/2026 · updated 06/12/2026: Status badge icon 20px (size/control icon), Load more button class, Count text and Hint text classes
   States (URL hash; add "-numbered" to show element numbers):
     #default #empty #sign-in-required #loading #error (invalid progress, Inline error) #error-2 (load failed, MSG-04)
-    #success #error-3 (save failed, MSG-20, D92) #multipage (longer history, «Xem thêm», D99)
+    #success #error-3 (save failed, MSG-20) #multipage (longer history, «Xem thêm»)
   Element numbers follow screen-spec-s-f03-02.md section 3.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -17,7 +17,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S-F03-02 · Lịch sử đọc và sở thích</title>
-  <link rel="stylesheet" href="ui-tokens.css">
+  <link rel="stylesheet" href="../../ui/ui-tokens.css">
+  <script src="../../ui/mockup-assets.js"></script>
   <style>
     /* Specialized layouts using design tokens */
     .progress-bar-bg {
@@ -83,7 +84,7 @@
         <div class="history-card has-num">
           <span class="num">4</span>
           <div class="history-card-top">
-            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
             <div class="book-meta">
               <span class="book-title">Principles of Economics</span>
               <span class="book-author">N. Gregory Mankiw</span>
@@ -159,7 +160,7 @@
         <!-- Book 3: Microeconomics Finished -->
         <div class="history-card">
           <div class="history-card-top">
-            <img class="cover" src="covers/intermediate-microeconomics.jpg" alt="Kinh tế học Vi mô">
+            <span class="cover asset-frame" role="img" aria-label="Kinh tế học Vi mô" data-asset="cover:intermediate-microeconomics"></span>
             <div class="book-meta">
               <span class="book-title">Kinh tế học Vi mô</span>
               <span class="book-author">Hal R. Varian</span>
@@ -235,7 +236,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: SIGN-IN REQUIRED (after «Để sau» in M-F00-01, D68)
+         STATE: SIGN-IN REQUIRED (after «Để sau» in M-F00-01)
          ======================================================== -->
     <section data-state="sign-in-required">
       <header class="screen-header">
@@ -265,9 +266,9 @@
         <h1 class="screen-title">Lịch sử đọc và sở thích</h1>
       </header>
 
-      <main class="screen-body has-num" aria-busy="true">
-        <span class="num">19</span>
-        <div class="group"><div class="skeleton line short"></div></div>
+      <main class="screen-body" aria-busy="true">
+        <!-- #19 sits on the first Skeleton block so the circle stays inside the frame -->
+        <div class="group has-num"><span class="num">19</span><div class="skeleton line short"></div></div>
 
         <div class="book-row">
           <div class="skeleton block"></div>
@@ -309,7 +310,7 @@
       <main class="screen-body">
         <div class="history-card">
           <div class="history-card-top">
-            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
             <div class="book-meta">
               <span class="book-title">Principles of Economics</span>
               <span class="book-author">N. Gregory Mankiw</span>
@@ -405,7 +406,7 @@
         <!-- Book 1 updated to 65% -->
         <div class="history-card">
           <div class="history-card-top">
-            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
             <div class="book-meta">
               <span class="book-title">Principles of Economics</span>
               <span class="book-author">N. Gregory Mankiw</span>
@@ -453,7 +454,7 @@
         </div>
         <div class="history-card">
           <div class="history-card-top">
-            <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+            <span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
             <div class="book-meta">
               <span class="book-title">Principles of Economics</span>
               <span class="book-author">N. Gregory Mankiw</span>
@@ -519,7 +520,7 @@
         <!-- Book 3: Microeconomics Finished -->
         <div class="history-card">
           <div class="history-card-top">
-            <img class="cover" src="covers/intermediate-microeconomics.jpg" alt="Kinh tế học Vi mô">
+            <span class="cover asset-frame" role="img" aria-label="Kinh tế học Vi mô" data-asset="cover:intermediate-microeconomics"></span>
             <div class="book-meta">
               <span class="book-title">Kinh tế học Vi mô</span>
               <span class="book-author">Hal R. Varian</span>

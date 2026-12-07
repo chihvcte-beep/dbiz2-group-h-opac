@@ -5,9 +5,10 @@
   Vietnamese title: Vị trí kệ sách
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Nhi (screen) · Updated 04/12/2026 (D89) · 06/12/2026: MSG-06 is a warning Banner (D95), skeleton shaped like the content
+  Author / date: Nhi (screen) · Updated 04/12/2026 · 06/12/2026: MSG-06 is a warning Banner, skeleton shaped like the content
   States (URL hash; add "-numbered" to show element numbers):
-    #default #loading #warning #error #success #success-2 #online-only
+    #default #loading #warning #error #error-2 #success #success-2 #online-only
+    #error-2 = «Lưu vào danh sách» could not be sent: MSG-20 with «Thử lại»; book and shelf location kept (FR-04-20)
   Element numbers follow screen-spec-s-f01-01.md section 3.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -16,7 +17,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S-F01-01 · Vị trí kệ sách</title>
-  <link rel="stylesheet" href="ui-tokens.css">
+  <link rel="stylesheet" href="../../ui/ui-tokens.css">
+  <script src="../../ui/mockup-assets.js"></script>
   <style>
     .title-wrap { display: inline-flex; min-width: 0; }
     .toast.is-floating.wrap { white-space: normal; width: calc(100% - var(--screen-padding) * 2); }
@@ -84,6 +86,19 @@
         <div class="banner error has-num" role="alert"><span class="num">9</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.</span><button class="secondary-button has-num" type="button"><span class="num">10</span>Thử lại</button></div></div>
         <div class="group has-num"><span class="num">2</span><h2 class="section-title">Principles of Economics</h2><span class="muted">N. Gregory Mankiw</span></div>
         <div class="card group"><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 1 · Phòng R-102 · Kệ B-01</span></div></div>
+        <div class="actions"><button class="primary-button has-num" type="button"><span class="num">6</span>Lưu vào danh sách</button><button class="secondary-button has-num" type="button"><span class="num">7</span>Xem trên bản đồ</button></div>
+      </main>
+    </section>
+
+    <section data-state="error-2">
+      <header class="screen-header">
+        <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <h1 class="screen-title">Vị trí kệ sách</h1>
+      </header>
+      <main class="screen-body">
+        <div class="banner error has-num" role="alert"><span class="num">9</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span><button class="secondary-button has-num" type="button"><span class="num">10</span>Thử lại</button></div></div>
+        <div class="group has-num"><span class="num">2</span><h2 class="section-title">Principles of Economics</h2><span class="muted">N. Gregory Mankiw</span></div>
+        <div class="card group"><div class="shelf-location-line has-num"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 1 · Phòng R-102 · Kệ B-01</span></div></div>
         <div class="actions"><button class="primary-button has-num" type="button"><span class="num">6</span>Lưu vào danh sách</button><button class="secondary-button has-num" type="button"><span class="num">7</span>Xem trên bản đồ</button></div>
       </main>
     </section>

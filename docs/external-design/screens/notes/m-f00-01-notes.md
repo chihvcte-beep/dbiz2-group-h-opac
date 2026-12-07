@@ -1,6 +1,6 @@
 # Wireframe notes: M-F00-01 Sign in to continue?
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v0.16 (numbers match the [screen spec S-F00-01 §3.1](../specs/screen-spec-s-f00-01.md#31-modal-m-f00-01), 06/12/2026) · Author: Ha
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.1 (numbers match the [screen spec S-F00-01 §3.1](../specs/screen-spec-s-f00-01.md#31-modal-m-f00-01), 06/12/2026) · Author: Hà
 
 ## Elements
 
@@ -9,7 +9,7 @@ Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v0.16
 | 1 | Title | Modal | «Đăng nhập để tiếp tục?» | FR-04-08 |
 | 2 | Message | Modal | MSG-01, MSG-02 or MSG-03 (one per state, texts below) | FR-04-08, FR-03-18, FR-03-21 |
 | 3 | Sign in | Primary button | «Đăng nhập» | FR-04-08 |
-| 4 | Not now | Secondary button | «Để sau»; Esc does the same (D96). | FR-04-08 |
+| 4 | Not now | Secondary button | «Để sau»; Esc does the same. | FR-04-08 |
 
 ## States drawn
 
@@ -27,11 +27,11 @@ Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v0.16
 
 | Element | User action | Goes to |
 | --- | --- | --- |
-| Sign in | Open reader sign-in. After OTP acceptance resume the requested action at the origin (L8-01). | S-F00-01 |
+| Sign in | Open reader sign-in. After OTP acceptance resume the requested action at the origin. | S-F00-01 |
 | Not now | Close and end the pending request. | S-F01-01, S-F02-01, S-F02-02, S-F03-02, S-F03-03, S-F03-06, S-F03-07 |
 
-The modal is the same on all seven entry screens listed above: centred, 328px wide (Reader), with the same numbers #1–#4 in every state. The dimmed background in [m-f00-01.png](../img/m-f00-01/m-f00-01.png) illustrates S-F01-01 only.
+The modal is the same on all seven entry screens listed above: centred, 328px wide (Reader), with the same numbers #1–#4 in every state. The dimmed background in [m-f00-01.png](../img/m-f00-01/m-f00-01.png) and in the chatbot images illustrates S-F01-01 only; in the product the chatbot wording opens over S-F03-06.
 
 ## Open questions
 
-None. Decisions: see [decision-index.md](../../../project/decision-index.md#m-f00-01).
+None.

@@ -5,11 +5,11 @@
   Vietnamese title: Sách gợi ý cho bạn
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Trieu · 21/11/2026 · updated 06/12/2026: Hint text class for #4, Primary button width from ui-tokens.css
-  Updated 22/11/2026 - Group decision 22/11/2026 (Chi):
-    D10a  trending titles added to a short list carry the Trend tag «Xu hướng» (.trend-tag, FR-03-20)
-    D10b  «Sở thích» Secondary button in the header in every signed-in state (incl. Cold-start)
-    D11   no recommendation-reason text on book rows
+  Author / date: Triệu · 21/11/2026 · updated 06/12/2026: Hint text class for #4, Primary button width from ui-tokens.css
+  Updated 22/11/2026 (Chi):
+    -  trending titles added to a short list carry the Trend tag «Xu hướng» (.trend-tag, FR-03-20)
+    -  «Sở thích» Secondary button in the header in every signed-in state (incl. Cold-start)
+    -  no recommendation-reason text on book rows
   States (URL hash; add "-numbered" to show element numbers):
     #default  #cold-start  #topped-up  #loading  #error  #sign-in-required
   Element numbers follow screen-spec-s-f03-07.md section 3 (#1–#15).
@@ -20,7 +20,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S-F03-07 · Sách gợi ý cho bạn</title>
-  <link rel="stylesheet" href="ui-tokens.css">
+  <link rel="stylesheet" href="../../ui/ui-tokens.css">
+  <script src="../../ui/mockup-assets.js"></script>
   <style>
     /* Styling conforming to ui-tokens.css */
     .recommendations-header {
@@ -31,7 +32,7 @@
     }
     .header-left { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
     .title-wrap { display: block; min-width: 0; }
-    /* «Sở thích» Secondary button, compact as drawn (44px); shown in every signed-in state (D10b) */
+    /* «Sở thích» Secondary button, compact as drawn (44px); shown in every signed-in state */
     .preferences-link { display: inline-flex; align-items: center; min-height: var(--size-target-reader); }
     .pref-button { flex: none; min-height: var(--size-target-reader); padding: 0 var(--space-3); }
   </style>
@@ -64,7 +65,7 @@
         <!-- Book 1 -->
         <a class="book-row has-num" href="#">
           <span class="num">5</span>
-          <img class="cover" src="covers/principles-of-marketing.jpg" alt="Marketing Căn bản">
+          <span class="cover asset-frame" role="img" aria-label="Marketing Căn bản" data-asset="cover:principles-of-marketing"></span>
           <div class="book-meta">
             <span class="book-title">Marketing Căn bản</span>
             <span class="book-author">Philip Kotler</span>
@@ -145,7 +146,7 @@
 
         <a class="book-row has-num" href="#">
           <span class="num">9</span>
-          <img class="cover" src="covers/principles-of-economics.jpg" alt="Principles of Economics">
+          <span class="cover asset-frame" role="img" aria-label="Principles of Economics" data-asset="cover:principles-of-economics"></span>
           <div class="book-meta">
             <span class="book-title">Principles of Economics</span>
             <span class="book-author">N. Gregory Mankiw</span>
@@ -223,7 +224,7 @@
           </div>
         </a>
 
-        <!-- Supplemented trending books (FR-03-20): same list, each carries the Trend tag «Xu hướng» (Group decision 22/11/2026 (Chi), D10a) -->
+        <!-- Supplemented trending books (FR-03-20): same list, each carries the Trend tag «Xu hướng» (decided by Chi, 22/11/2026) -->
         <a class="book-row has-num" href="#">
           <span class="num">10</span>
           <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
@@ -252,7 +253,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: SIGN-IN REQUIRED (after «Để sau» in M-F00-01, D68)
+         STATE: SIGN-IN REQUIRED (after «Để sau» in M-F00-01)
          ======================================================== -->
     <section data-state="sign-in-required">
       <header class="screen-header">
@@ -287,9 +288,9 @@
         </div>
       </header>
 
-      <main class="screen-body has-num" aria-busy="true">
-        <span class="num">12</span>
-        <div class="book-row">
+      <main class="screen-body" aria-busy="true">
+        <!-- #12 sits on the first Skeleton row so the circle stays inside the frame -->
+        <div class="book-row has-num"><span class="num">12</span>
           <div class="skeleton block"></div>
           <div class="book-meta">
             <div class="skeleton line"></div>

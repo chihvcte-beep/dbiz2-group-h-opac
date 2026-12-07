@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-26 |
+| Date | 26/11/2026 |
 
 ## Context
 
@@ -13,7 +13,7 @@ The Library Core System serves two user groups: Readers and On-site Staff. They 
 
 Use one web app in the Presentation layer to provide both Reader screens and Staff screens. The web app communicates with the Backend API, while the system's business functions remain separate logical responsibilities behind that API.
 
-**Decision source:** [decision-index.md, D55](../../project/decision-index.md#group-decisions-22112026). The architecture detail is recorded in [architecture.md](../architecture.md), §3 Physical design and §4 Decisions (the row “One web app for Readers and On-site Staff (D55)”).
+The architecture detail is recorded in [architecture.md](../architecture.md), §3 Physical design and §4 Decisions (the row “One web app for Readers and On-site Staff”).
 
 ## Consequences
 
