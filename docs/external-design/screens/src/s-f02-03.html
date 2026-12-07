@@ -18,8 +18,8 @@
           #modal-error-2 = the Library Internal System did not answer the role check at «Đã in xong» (MSG-04).
           Exported as m-f02-03-01.png, -partial, -reprint, -multipage, -multipage-page-2, -sending, -error, -error-2.
   Sample rows are in floor -> room -> shelf order. A real page holds 20 rows; the frame shows four.
-  Numbers: local to each visible state, in reading order, a floating Toast last; they match the per-state tables of
-  specs/screen-spec-s-f02-03.md §3 / §3.1, notes/s-f02-03-notes.md and notes/m-f02-03-01-notes.md.
+  Numbers: one fixed number per element, the same on every state (#1-#18 on the screen, #1-#9 in M-F02-03-01);
+  a repeated element is numbered once. They match specs/screen-spec-s-f02-03.md §3 / §3.1 and the notes.
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -67,7 +67,7 @@
     .modal-title .selection-counter { font-weight: var(--font-weight-regular); }
   </style>
 <style>
-/* Ha v0.16: annotation anchors match ui-tokens.css; numbers are local to each state. */
+/* Ha v0.16: annotation anchors match ui-tokens.css; numbers are fixed per element (script below). */
 .has-num { position:relative; }
 .num { top:calc((var(--space-3) + var(--border-width-strong)) * -1) !important; left:calc((var(--space-3) + var(--border-width-strong)) * -1) !important; right:auto !important; transform:none !important; }
 .frame { padding-top:var(--space-4); }
@@ -82,6 +82,7 @@
 .book-list .book-row { align-items:flex-start; }
 .book-list .book-meta { padding-top:var(--space-2); }
 .select-page { padding-top:var(--space-2); }
+.book-list[data-component="Skeleton"] { overflow:visible; } /* the scroll box clipped the #17 circle */
 body { --mm:var(--space-1); }
 .modal-backdrop { position:fixed; padding:var(--space-8); align-items:flex-start; overflow:hidden; }
 .modal { max-width:calc(var(--mm) * 210 + var(--space-12) + var(--border-width-strong)); max-height:calc(100vh - var(--space-8) * 2); }
@@ -2637,10 +2638,15 @@ document.addEventListener('change',e=>{
    const root=active();if(!root)return;
    const scope=root.querySelector('.modal')||root;
    root.querySelectorAll('.num').forEach(n=>n.style.visibility=scope.contains(n)?'':'hidden');
-   const ns=[...scope.querySelectorAll('.num')].filter(n=>n.parentElement.getBoundingClientRect().height>0);
-   ns.sort((a,b)=>a.parentElement.getBoundingClientRect().top-b.parentElement.getBoundingClientRect().top); const bands=[]; ns.forEach(n=>{const y=n.parentElement.getBoundingClientRect().top;const band=bands.at(-1);if(band&&y-band.y<24)band.items.push(n);else bands.push({y,items:[n]})});ns.length=0;bands.forEach(b=>{b.items.sort((a,z)=>a.parentElement.getBoundingClientRect().left-z.parentElement.getBoundingClientRect().left);ns.push(...b.items)});
-   const late=ns.filter(n=>n.parentElement.matches('.toast'));late.forEach(n=>ns.splice(ns.indexOf(n),1));ns.push(...late); // a floating Toast is numbered last
-   ns.forEach((n,i)=>n.textContent=i+1);
+    // One fixed number per element, the same on every state: spec §3 for the screen, §3.1 for M-F02-03-01.
+    // A repeated element (Book row, Row notice) is numbered on its first occurrence only.
+    const fixed=(el,inModal)=>{const c=el.dataset.component,t=el.dataset.content||'';
+     if(inModal){if(el.closest('.banner')&&c!=='Banner')return 9;return {'Modal':1,'Page status':2,'Count text':3,'Label sheet':4,'Banner':8,'Primary button':7}[c]||(t==='Đóng'?5:c==='Secondary button'?6:0);}
+     if(el.matches('.back'))return 1;if(el.matches('.title-wrap'))return 2;if(el.matches('.header-signout'))return 3;if(el.matches('.select-page'))return 5;
+     if(el.closest('.banner')&&c!=='Banner')return 14;
+     return {'Segmented control':4,'Checkbox':6,'Book row':7,'Shelf location line':8,'Pagination':9,'Page status':10,'Selection counter':11,'Primary button':12,'Banner':13,'Row notice':15,'Empty state':16,'Skeleton':17,'Toast':18}[c]||0;};
+    const seen=new Set();
+    scope.querySelectorAll('.num').forEach(n=>{const k=fixed(n.parentElement,scope!==root);n.textContent=k;const show=k&&!seen.has(k)&&n.parentElement.getBoundingClientRect().height>0;n.style.visibility=show?'':'hidden';if(show)seen.add(k);});
  }
  function apply(){
    const hash=decodeURIComponent(location.hash.slice(1));const numbered=/-numbered$/.test(hash);let state=hash.replace(/-numbered$/,'')||'default';

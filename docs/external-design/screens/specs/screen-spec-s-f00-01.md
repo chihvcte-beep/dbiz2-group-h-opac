@@ -52,104 +52,29 @@
 
 ## 3. Element inventory
 
-Numbers restart at 1 on each state image and follow visual reading order (top to bottom, left to right within a row). Match a number against the table for that same state; the same tables are in [s-f00-01-notes.md](../notes/s-f00-01-notes.md) and the circles in [s-f00-01.html](../src/s-f00-01.html).
+One number per element, the same on every state image of [s-f00-01.html](../src/s-f00-01.html) and in [s-f00-01-notes.md](../notes/s-f00-01-notes.md). #1–#5 show in every state; #6 in `error` and `error-3`, #7 in `error-3` only, #8 in `error-2` only. An element that appears only in some states keeps its number, so a higher number may sit above a lower one (#6 above #3).
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../../ui/assets/logo-nlv.png). | Yes | none |
 | 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen. | Yes | none |
-| 3 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press. |
-| 4 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank. | Yes | none |
+| 3 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number. `loading`: sample 0012345 kept, disabled while sending. `error`: the rejected number stays in the field. `error-2`: sample 12345, 2px error border. `error-3`: the typed number is kept. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press. |
+| 4 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank. `loading`: «Đang gửi…», disabled while the card lookup is sent (busy button). | Yes | none |
 | 5 | Cancel | Secondary button | «Huỷ» | Yes | none |
-
-<details>
-<summary>loading — numbers on this state image</summary>
-
-| # | Element | Type | Content / data source | Required | Validation |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../../ui/assets/logo-nlv.png). | Yes | none |
-| 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen. | Yes | none |
-| 3 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number; sample 0012345 kept, disabled while sending. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press. |
-| 4 | Send code | Primary button | «Đang gửi…», disabled while the card lookup is sent (busy button). | Yes | none |
-| 5 | Cancel | Secondary button | «Huỷ» | Yes | none |
-
-</details>
-
-<details>
-<summary>error — numbers on this state image</summary>
-
-| # | Element | Type | Content / data source | Required | Validation |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../../ui/assets/logo-nlv.png). | Yes | none |
-| 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen. | Yes | none |
-| 3 | Card rejection | Banner | Error, MSG-17: «Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.» One text for every rejection: card not found, expired, locked or without a declared email (FR-04-01, FR-04-22). | No | none |
-| 4 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number; the rejected number stays in the field. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press. |
-| 5 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank. | Yes | none |
-| 6 | Cancel | Secondary button | «Huỷ» | Yes | none |
-
-</details>
-
-<details>
-<summary>error-2 — numbers on this state image</summary>
-
-| # | Element | Type | Content / data source | Required | Validation |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../../ui/assets/logo-nlv.png). | Yes | none |
-| 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen. | Yes | none |
-| 3 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number; sample 12345, 2px error border. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press. |
-| 4 | Card format error | Inline error | «Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé.» Shown on press when the field is blank or not seven digits. | No | none |
-| 5 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank. | Yes | none |
-| 6 | Cancel | Secondary button | «Huỷ» | Yes | none |
-
-</details>
-
-<details>
-<summary>error-3 — numbers on this state image</summary>
-
-| # | Element | Type | Content / data source | Required | Validation |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Client logo | Brand header | National Library of Vietnam logo; alt «Thư viện Quốc gia Việt Nam»; [logo-nlv.png](../../ui/assets/logo-nlv.png). | Yes | none |
-| 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen. | Yes | none |
-| 3 | Sending failed | Banner | Error, MSG-20: «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.» (FR-04-20). | No | none |
-| 4 | Try again | Secondary button | «Thử lại» inside #3; repeats the same send. | Yes | none |
-| 5 | Library card number | Text input | Label «Số thẻ thư viện»; numeric keyboard; reader accounts › library card number; the typed number is kept. | Yes | Exactly 7 digits; retain leading zero; no spaces. Checked on press. |
-| 6 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank. | Yes | none |
-| 7 | Cancel | Secondary button | «Huỷ» | Yes | none |
-
-</details>
+| 6 | Sign-in error | Banner | Error, above #3. `error`: MSG-17 «Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.», one text for every rejection: card not found, expired, locked or without a declared email (FR-04-01, FR-04-22). `error-3`: MSG-20 «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.» (FR-04-20). | No | none |
+| 7 | Try again | Secondary button | «Thử lại» inside #6, in `error-3` only; repeats the same send. | No | none |
+| 8 | Card format error | Inline error | «Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé.» under #3, in `error-2` only. Shown on press when the field is blank or not seven digits. | No | none |
 
 ### 3.1 Modal M-F00-01
 
-| # | Element | Type | Content / data source | Required | Validation |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Đăng nhập để tiếp tục?» | Yes | none |
-| 2 | Message | Modal | MSG-01: «Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.» | Yes | none |
-| 3 | Sign in | Primary button | «Đăng nhập» | Yes | none |
-| 4 | Not now | Secondary button | «Để sau» | Yes | none |
-
-<details>
-<summary>chatbot — numbers on this state image</summary>
+One number per element, the same on the three variant images; only the message (#2) changes.
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Title | Modal | «Đăng nhập để tiếp tục?» | Yes | none |
-| 2 | Message | Modal | MSG-02: «Bạn cần đăng nhập bằng thẻ thư viện để trò chuyện với trợ lý tìm sách.» | Yes | none |
+| 2 | Message | Modal | `default`: MSG-01 «Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.» `chatbot`: MSG-02 «Bạn cần đăng nhập bằng thẻ thư viện để trò chuyện với trợ lý tìm sách.» `recommendations`: MSG-03 «Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.» | Yes | none |
 | 3 | Sign in | Primary button | «Đăng nhập» | Yes | none |
 | 4 | Not now | Secondary button | «Để sau» | Yes | none |
-
-</details>
-
-<details>
-<summary>recommendations — numbers on this state image</summary>
-
-| # | Element | Type | Content / data source | Required | Validation |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Đăng nhập để tiếp tục?» | Yes | none |
-| 2 | Message | Modal | MSG-03: «Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.» | Yes | none |
-| 3 | Sign in | Primary button | «Đăng nhập» | Yes | none |
-| 4 | Not now | Secondary button | «Để sau» | Yes | none |
-
-</details>
 
 Same title «Đăng nhập để tiếp tục?» and actions «Đăng nhập» / «Để sau» in all three variants; the same table is in [m-f00-01-notes.md](../notes/m-f00-01-notes.md). The modal is centred, 328px wide; Esc closes it like «Để sau». Exact bodies are in §4. Shared by S-F01-01, S-F02-01, S-F02-02, S-F03-02, S-F03-03, S-F03-06 and S-F03-07. Other specs may keep linking to this §3.1.
 

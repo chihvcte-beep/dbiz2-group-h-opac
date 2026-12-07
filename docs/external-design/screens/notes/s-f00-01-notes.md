@@ -4,72 +4,20 @@ Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.0 
 
 ## Elements
 
-Numbers restart at 1 on each state image, in reading order, as in [s-f00-01.html](../src/s-f00-01.html) and the
-[screen spec](../specs/screen-spec-s-f00-01.md) §3. Default state:
+One number per element, the same on every state image of [s-f00-01.html](../src/s-f00-01.html) and in the
+[screen spec](../specs/screen-spec-s-f00-01.md) §3. #1–#5 show in every state; #6 in Error and Error — sending
+failed, #7 in Error — sending failed only, #8 in Error — format only.
 
 | # | Element | Component | Content / data source | FR |
 | --- | --- | --- | --- | --- |
 | 1 | Client logo | Brand header | National Library of Vietnam logo, alt «Thư viện Quốc gia Việt Nam». | — |
 | 2 | Title | Screen header | «Đăng nhập»; no Back button: «Huỷ» returns to the starting screen. | FR-04-01 |
-| 3 | Library card number | Text input | «Số thẻ thư viện»; reader accounts › library card number (seven digits, leading zero kept). | FR-04-01 |
-| 4 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank, checked on press. | FR-04-01 |
+| 3 | Library card number | Text input | «Số thẻ thư viện»; reader accounts › library card number (seven digits, leading zero kept). Kept after a rejection or a failed send; disabled while sending. | FR-04-01 |
+| 4 | Send code | Primary button | «Gửi mã»; enabled even when the field is blank, checked on press. «Đang gửi…», disabled while sending (busy button, no Skeleton). | FR-04-01 |
 | 5 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-<details>
-<summary>loading — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Client logo | Brand header | As default. | — |
-| 2 | Title | Screen header | «Đăng nhập» | FR-04-01 |
-| 3 | Library card number | Text input | Sample 0012345 kept, disabled while sending. | FR-04-01 |
-| 4 | Send code | Primary button | «Đang gửi…», disabled (busy button, no Skeleton). | FR-04-01 |
-| 5 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
-
-<details>
-<summary>error — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Client logo | Brand header | As default. | — |
-| 2 | Title | Screen header | «Đăng nhập» | FR-04-01 |
-| 3 | Card rejection | Banner | Error, MSG-17: «Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.» | FR-04-01, FR-04-22 |
-| 4 | Library card number | Text input | The rejected number stays in the field. | FR-04-01 |
-| 5 | Send code | Primary button | «Gửi mã» | FR-04-01 |
-| 6 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
-
-<details>
-<summary>error-2 — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Client logo | Brand header | As default. | — |
-| 2 | Title | Screen header | «Đăng nhập» | FR-04-01 |
-| 3 | Library card number | Text input | Sample 12345, 2px error border. | FR-04-01 |
-| 4 | Card format error | Inline error | «Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé.» | FR-04-01 |
-| 5 | Send code | Primary button | «Gửi mã» | FR-04-01 |
-| 6 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
-
-<details>
-<summary>error-3 — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Client logo | Brand header | As default. | — |
-| 2 | Title | Screen header | «Đăng nhập» | FR-04-01 |
-| 3 | Sending failed | Banner | Error, MSG-20: «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.» | FR-04-20 |
-| 4 | Try again | Secondary button | «Thử lại» inside #3; repeats the same send. | FR-04-20 |
-| 5 | Library card number | Text input | The typed number is kept. | FR-04-01 |
-| 6 | Send code | Primary button | «Gửi mã» | FR-04-01 |
-| 7 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
+| 6 | Sign-in error | Banner | Error. MSG-17 «Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.» for every card rejection; MSG-20 «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.» when the send failed. | FR-04-01, FR-04-22, FR-04-20 |
+| 7 | Try again | Secondary button | «Thử lại» inside #6 after MSG-20; repeats the same send. | FR-04-20 |
+| 8 | Card format error | Inline error | «Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé.» | FR-04-01 |
 
 ## States drawn
 

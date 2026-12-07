@@ -4,151 +4,23 @@ Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.0 
 
 ## Elements
 
-Numbers restart at 1 on each state image, in reading order, as in [s-f00-02.html](../src/s-f00-02.html) and the
-[screen spec](../specs/screen-spec-s-f00-02.md) §3. Default state:
+One number per element, the same on every state image of [s-f00-02.html](../src/s-f00-02.html) and in the
+[screen spec](../specs/screen-spec-s-f00-02.md) §3, which says in which states each number shows.
 
 | # | Element | Component | Content / data source | FR |
 | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | [screen-transition.md](../../screen-transition.md) |
 | 2 | Title | Screen header | «Nhập mã xác thực» | FR-04-01 |
-| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked. | FR-04-04 |
-| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | FR-04-04 |
-| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard. | FR-04-04 |
-| 6 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank. | FR-04-01 |
-| 7 | Send a new code | Secondary button | «Gửi mã mới» | FR-04-04 |
+| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked. Not shown in Error-4. | FR-04-04 |
+| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» Not shown in Error-2, Error-3 and Error-4. | FR-04-04 |
+| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard. Disabled while sending and in Error-2, Error-3 and Error-4. | FR-04-04 |
+| 6 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank. «Đang gửi…» while sending; a disabled Secondary button in Error-2, Error-3 and Error-4. | FR-04-01 |
+| 7 | Send a new code | Secondary button | «Gửi mã mới»; the one Primary button in Error-2, Error-3 and Error-4. | FR-04-04, FR-04-16 |
 | 8 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-<details>
-<summary>loading — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | [screen-transition.md](../../screen-transition.md) |
-| 2 | Title | Screen header | «Nhập mã xác thực» | FR-04-01 |
-| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked. | FR-04-04 |
-| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | FR-04-04 |
-| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard; sample 482913 kept, disabled while sending. | FR-04-04 |
-| 6 | Sign in | Primary button | «Đang gửi…», disabled while the code is checked (busy button, no Skeleton). | FR-04-01 |
-| 7 | Send a new code | Secondary button | «Gửi mã mới» | FR-04-04 |
-| 8 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
-
-<details>
-<summary>error — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | [screen-transition.md](../../screen-transition.md) |
-| 2 | Title | Screen header | «Nhập mã xác thực» | FR-04-01 |
-| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked. | FR-04-04 |
-| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | FR-04-04 |
-| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard; sample 111111, 2px error border. | FR-04-04 |
-| 6 | Incorrect code | Inline error | «Mã chưa đúng. Bạn còn 3 lần thử.» The number of attempts left (4 to 1) follows the attempts made. | FR-04-17, FR-04-19 |
-| 7 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank. | FR-04-01 |
-| 8 | Send a new code | Secondary button | «Gửi mã mới» | FR-04-04 |
-| 9 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
-
-<details>
-<summary>error-2 — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | [screen-transition.md](../../screen-transition.md) |
-| 2 | Title | Screen header | «Nhập mã xác thực» | FR-04-01 |
-| 3 | Recovery message | Banner | Error: «Bạn đã nhập sai 5 lần. Mã này không còn dùng được, hãy bấm Gửi mã mới.» | FR-04-17 |
-| 4 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked. | FR-04-04 |
-| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard, disabled. | FR-04-04 |
-| 6 | Sign in | Secondary button | «Đăng nhập», disabled: this code can no longer work. | FR-04-01 |
-| 7 | Send a new code | Primary button | «Gửi mã mới» becomes the one Primary button because sign-in cannot work. | FR-04-04, FR-04-16 |
-| 8 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
-
-<details>
-<summary>error-3 — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | [screen-transition.md](../../screen-transition.md) |
-| 2 | Title | Screen header | «Nhập mã xác thực» | FR-04-01 |
-| 3 | Recovery message | Banner | Error: «Mã đã hết hạn hoặc đã được sử dụng. Hãy bấm Gửi mã mới.» | FR-04-01, FR-04-04 |
-| 4 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked. | FR-04-04 |
-| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard, disabled. | FR-04-04 |
-| 6 | Sign in | Secondary button | «Đăng nhập», disabled: this code can no longer work. | FR-04-01 |
-| 7 | Send a new code | Primary button | «Gửi mã mới» becomes the one Primary button because sign-in cannot work. | FR-04-04, FR-04-16 |
-| 8 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
-
-<details>
-<summary>error-4 — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | [screen-transition.md](../../screen-transition.md) |
-| 2 | Title | Screen header | «Nhập mã xác thực» | FR-04-01 |
-| 3 | Recovery message | Banner | Error: «Không gửi được mã. Hãy bấm Gửi mã mới để thử lại.» No email line and no validity line: no code was sent. | FR-04-16 |
-| 4 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard, disabled. | FR-04-04 |
-| 5 | Sign in | Secondary button | «Đăng nhập», disabled: this code can no longer work. | FR-04-01 |
-| 6 | Send a new code | Primary button | «Gửi mã mới» becomes the one Primary button because sign-in cannot work. | FR-04-04, FR-04-16 |
-| 7 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
-
-<details>
-<summary>error-5 — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | [screen-transition.md](../../screen-transition.md) |
-| 2 | Title | Screen header | «Nhập mã xác thực» | FR-04-01 |
-| 3 | Sending failed | Banner | Error, MSG-20: «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.». | FR-04-20 |
-| 4 | Try again | Secondary button | «Thử lại» inside the Banner; repeats the same send. | FR-04-20 |
-| 5 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked. | FR-04-04 |
-| 6 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | FR-04-04 |
-| 7 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard; the typed code 482913 is kept. | FR-04-04 |
-| 8 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank. | FR-04-01 |
-| 9 | Send a new code | Secondary button | «Gửi mã mới» | FR-04-04 |
-| 10 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
-
-<details>
-<summary>success — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | [screen-transition.md](../../screen-transition.md) |
-| 2 | Title | Screen header | «Nhập mã xác thực» | FR-04-01 |
-| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked. | FR-04-04 |
-| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | FR-04-04 |
-| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard; blank, ready for the new code. | FR-04-04 |
-| 6 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank. | FR-04-01 |
-| 7 | Send a new code | Secondary button | «Gửi mã mới» | FR-04-04 |
-| 8 | Cancel | Secondary button | «Huỷ» | BR-04 |
-| 9 | New code sent | Toast | Success: «Đã gửi mã mới.» The old code no longer works. | FR-04-04 |
-
-</details>
-
-<details>
-<summary>error-6 — numbers on this state image</summary>
-
-| # | Element | Component | Content / data source | FR |
-| --- | --- | --- | --- | --- |
-| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại». | [screen-transition.md](../../screen-transition.md) |
-| 2 | Title | Screen header | «Nhập mã xác thực» | FR-04-01 |
-| 3 | Email line | Hint text | MSG-10: «Mã đã được gửi tới bandoc@example.com.» Reader accounts › registered email in full, not masked. | FR-04-04 |
-| 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» | FR-04-04 |
-| 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard; sample 4829, 2px error border. | FR-04-04 |
-| 6 | Code format error | Inline error | «Mã xác thực gồm 6 chữ số. Bạn kiểm tra lại nhé.» Checked on the screen; no attempt is used. | FR-04-04 |
-| 7 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank. | FR-04-01 |
-| 8 | Send a new code | Secondary button | «Gửi mã mới» | FR-04-04 |
-| 9 | Cancel | Secondary button | «Huỷ» | BR-04 |
-
-</details>
+| 9 | Code error | Inline error | «Mã chưa đúng. Bạn còn 3 lần thử.» (Error) or «Mã xác thực gồm 6 chữ số. Bạn kiểm tra lại nhé.» (Error-6). | FR-04-17, FR-04-19, FR-04-04 |
+| 10 | Code message | Banner | Error: the Error-2, Error-3, Error-4 recovery texts or MSG-20 (Error-5), as listed in the spec. | FR-04-17, FR-04-01, FR-04-16, FR-04-20 |
+| 11 | Try again | Secondary button | «Thử lại» inside #10 after MSG-20; repeats the same send. | FR-04-20 |
+| 12 | New code sent | Toast | Success: «Đã gửi mã mới.» The old code no longer works. | FR-04-04 |
 
 ## States drawn
 

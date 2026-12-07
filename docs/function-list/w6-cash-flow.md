@@ -6,7 +6,7 @@ Takes the three scenarios from [W5](w5-handover.md) and asks whether each one pa
 
 | Field | Value |
 |---|---|
-| Version | v1.3 · 06/12/2026 (D112, D113) |
+| Version | v1.4 · 07/12/2026 (decision codes removed, Decisions section added; no figure changed); v1.3 · 06/12/2026 |
 | Method from | Sheet W6_CashFlow of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen); the errors of that sheet are corrected, see [Corrections](#corrections-to-the-2311-workbook). |
 
 ## 1. Assumptions
@@ -22,7 +22,7 @@ Takes the three scenarios from [W5](w5-handover.md) and asks whether each one pa
 
 ### Where the benefit comes from
 
-Team estimates (D113), to be checked with the library after one semester of use. The benefit is library staff time no longer spent, valued at 75,000 VND per hour (a library officer at about 10,000,000 VND per month × 1.35 overhead / 176 h). The library opens about 300 days a year.
+Team estimates, to be checked with the library after one semester of use. The benefit is library staff time no longer spent, valued at 75,000 VND per hour (a library officer at about 10,000,000 VND per month × 1.35 overhead / 176 h). The library opens about 300 days a year.
 
 | Tier | Driver | Estimate | Hours per year | VND per year |
 |---|---|---|---|---|
@@ -96,8 +96,15 @@ Sensitivity: the Base NPV stays positive while the steady-state benefit of Must 
 
 ## Corrections to the 23/11 workbook
 
-The frozen workbook had three errors in this sheet. They are corrected here (D112):
+The frozen workbook had three errors in this sheet. They are corrected here:
 
 1. Base scenario, year 0: the net cash flow was typed as -71,462,000 VND instead of the year-0 investment (build + contingency); every NPV, IRR and payback of the Base scenario followed from the wrong figure.
 2. Pessimistic scenario heading named a year-0 investment of 51,942,000 VND that its own table did not use.
 3. The decision signals of the Pessimistic and Base scenarios were typed as ACCEPT instead of computed; the Pessimistic scenario had a negative NPV. All three signals are now computed by the rule above.
+
+## Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | On what basis is the yearly benefit of each priority tier estimated? | Library-staff time saved, valued at 75,000 VND per hour: Must 42,000,000, Should 18,000,000, Could 12,000,000 VND a year, as broken down in [Where the benefit comes from](#where-the-benefit-comes-from). These are team estimates, to be checked with the library after one semester of use. Computed by Claude, chosen by Chi. | 06/12/2026 | Assumptions; all three scenarios; Results |
+| DEC-02 | The cash-flow sheet of the frozen 23/11 workbook had three errors (base year-0 cash flow typed, unused pessimistic heading, typed decision signals). | Year 0 is the investment (build + contingency), each heading uses the figure of its own table, and every decision signal is computed from the rule under Results. All three scenarios are recomputed from [W2](w2-cost.md) and [W5](w5-handover.md). Computed by Claude, chosen by Chi. | 06/12/2026 | All three scenarios; Results; [Corrections](#corrections-to-the-2311-workbook) |

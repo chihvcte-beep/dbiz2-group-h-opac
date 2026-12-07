@@ -10,8 +10,8 @@
   No Back button: «Huỷ» returns to the starting screen and the pending action is kept.
   States: #default #loading (busy button «Đang gửi…») #error (MSG-17: every card rejection, FR-04-22)
           #error-2 (card format) #error-3 (sending failed, MSG-20).
-  Numbers: restart at 1 on each state, in reading order; they match the per-state tables of
-  specs/screen-spec-s-f00-01.md §3 and notes/s-f00-01-notes.md.
+  Numbers: #1-#8, one number per element, the same on every state; they match specs/screen-spec-s-f00-01.md §3
+  and notes/s-f00-01-notes.md. #6-#8 appear only in the error states.
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -39,7 +39,7 @@
 <body data-frame="reader">
   <div class="frame">
 
-    <!-- ===================== DEFAULT (#1-#5) ===================== -->
+    <!-- ===================== DEFAULT (#1-#5; #6-#8 only in the error states) ===================== -->
     <section data-state="default">
       <div class="brand-header"><span class="has-num"><span class="num">1</span><span class="brand-logo asset-frame" role="img" aria-label="Thư viện Quốc gia Việt Nam" data-asset="logo"></span></span></div>
       <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>
@@ -81,14 +81,14 @@
       <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.</span></div></div>
-          <div class="field has-num"><span class="num">4</span>
+          <div class="banner error has-num" role="alert"><span class="num">6</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Không thể đăng nhập bằng số thẻ này. Bạn kiểm tra lại số thẻ hoặc hỏi quầy thông tin ở tầng trệt nhé.</span></div></div>
+          <div class="field has-num"><span class="num">3</span>
             <label class="field-label" for="error-card">Số thẻ thư viện</label>
             <input class="text-input" id="error-card" type="text" inputmode="numeric" maxlength="7" value="9999999">
           </div>
           <div class="form-actions">
-            <button class="primary-button has-num" type="button"><span class="num">5</span>Gửi mã</button>
-            <button class="secondary-button has-num" type="button"><span class="num">6</span>Huỷ</button>
+            <button class="primary-button has-num" type="button"><span class="num">4</span>Gửi mã</button>
+            <button class="secondary-button has-num" type="button"><span class="num">5</span>Huỷ</button>
           </div>
         </form>
       </main>
@@ -103,11 +103,11 @@
           <div class="field is-error has-num"><span class="num">3</span>
             <label class="field-label" for="error-2-card">Số thẻ thư viện</label>
             <input class="text-input" id="error-2-card" type="text" inputmode="numeric" maxlength="7" value="12345">
-            <div class="inline-error has-num" role="alert"><span class="num">4</span><span class="bang" aria-hidden="true">!</span><span>Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé.</span></div>
+            <div class="inline-error has-num" role="alert"><span class="num">8</span><span class="bang" aria-hidden="true">!</span><span>Số thẻ thư viện gồm 7 chữ số. Bạn kiểm tra lại nhé.</span></div>
           </div>
           <div class="form-actions">
-            <button class="primary-button has-num" type="button"><span class="num">5</span>Gửi mã</button>
-            <button class="secondary-button has-num" type="button"><span class="num">6</span>Huỷ</button>
+            <button class="primary-button has-num" type="button"><span class="num">4</span>Gửi mã</button>
+            <button class="secondary-button has-num" type="button"><span class="num">5</span>Huỷ</button>
           </div>
         </form>
       </main>
@@ -119,14 +119,14 @@
       <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">3</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span><button class="secondary-button has-num" type="button"><span class="num">4</span>Thử lại</button></div></div>
-          <div class="field has-num"><span class="num">5</span>
+          <div class="banner error has-num" role="alert"><span class="num">6</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span><button class="secondary-button has-num" type="button"><span class="num">7</span>Thử lại</button></div></div>
+          <div class="field has-num"><span class="num">3</span>
             <label class="field-label" for="error-3-card">Số thẻ thư viện</label>
             <input class="text-input" id="error-3-card" type="text" inputmode="numeric" maxlength="7" value="0012345">
           </div>
           <div class="form-actions">
-            <button class="primary-button has-num" type="button"><span class="num">6</span>Gửi mã</button>
-            <button class="secondary-button has-num" type="button"><span class="num">7</span>Huỷ</button>
+            <button class="primary-button has-num" type="button"><span class="num">4</span>Gửi mã</button>
+            <button class="secondary-button has-num" type="button"><span class="num">5</span>Huỷ</button>
           </div>
         </form>
       </main>

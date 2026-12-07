@@ -6,7 +6,7 @@ The baseline every later document and DBIZ3 refer to: three scenarios, the assum
 
 | Field | Value |
 |---|---|
-| Version | v1.3 · 06/12/2026 (D110–D112) |
+| Version | v1.4 · 07/12/2026 (decision codes removed, question 4 follows ADR-006, Decisions section added; no figure changed); v1.3 · 06/12/2026 |
 | Method from | Sheet W5_Handover of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen). |
 
 ## 1. Three scenarios
@@ -29,7 +29,7 @@ The three MoSCoW tiers are the three scenarios; no invented plus or minus 20%.
 | Hours per function point (cross-check only) | 3 | Class Parameters |
 | Team capacity | 360 person-hours (6 people × 12 weeks × 5 h) | Class Parameters |
 | Money contingency on the Must set | 10% = 7,274,000 VND | Covers estimation error only. No extra 20% on top of the Could pool: that would count the same buffer twice. |
-| Sizes of the six L3 rows added on 03/12/2026 | FR-03-26-FE/BE, FR-04-22-FE/BE, FR-04-23-BE/INT: all S | Team estimate, 06/12/2026 (D112) |
+| Sizes of the six L3 rows added on 03/12/2026 | FR-03-26-FE/BE, FR-04-22-FE/BE, FR-04-23-BE/INT: all S | Team estimate, 06/12/2026 ([W2 Decisions](w2-cost.md#decisions)) |
 
 ## 3. tasks.md seed (effective priority Must)
 
@@ -104,9 +104,16 @@ Every question raised during the analysis, with its answer. None is open.
 
 | # | Question | Blocking? | Feature | Default applied |
 |---|---|---|---|---|
-| 1 | Resolved 23/11/2026 (D42): the platform records the event when a reader selects an online book in its own results («Mở trên OPAC»); what the reader then reads or downloads on the existing OPAC is not seen. | No | F-03 | FR-03-02 and FR-03-13 record the selection, not the download (D42) |
-| 2 | Resolved 23/11/2026 (D47): the internal library system holds the access format (online, physical or both) of every book. | No | F-03 | FR-03-12 filters on the synced access format (D47) |
-| 3 | Resolved 23/11/2026 (D47): library staff tell the team when a room is added, renamed or removed. | No | F-01 | Library staff report room changes; FR-01-05 checks the codes after each sync (D47) |
-| 4 | Resolved 23/11/2026 (D47): library staff watch errors and availability after release; no uptime report is needed in release 1. | No | F-04 | Library staff check the system by hand in release 1 (D47) |
-| 5 | Resolved 03/12/2026 (D81): the anonymous read log needs no privacy notice, because it holds no reader identity; the product deletes no entries and the library applies its own record-keeping policy. | No | F-03 | FR-03-13 stores only the book ID and the time (D81) |
-| 6 | Resolved 23/11/2026 (D43): the 360 h team capacity covers Must + Should; the Could pool is optional. | No | All | Must + Should = 353.6 p-h, within 360 p-h (D43, D111) |
+| 1 | Resolved 23/11/2026: the platform records the event when a reader selects an online book in its own results («Mở trên OPAC»); what the reader then reads or downloads on the existing OPAC is not seen. | No | F-03 | FR-03-02 and FR-03-13 record the selection, not the download |
+| 2 | Resolved 23/11/2026: the internal library system holds the access format (online, physical or both) of every book. | No | F-03 | FR-03-12 filters on the synced access format |
+| 3 | Resolved 23/11/2026: library staff tell the team when a room is added, renamed or removed. | No | F-01 | Library staff report room changes; FR-01-05 checks the codes after each sync |
+| 4 | Resolved 07/12/2026: the team, not library staff, checks errors and availability by hand after release ([W0 Table 3](w0-scope.md#table-3-wont-have), [ADR-006](../architecture/adr/adr-006-read-only-library-integration-and-daily-sync.md)); no uptime report is needed in release 1. | No | F-04 | The team checks the system by hand in release 1; FR-04-15 stays Won't |
+| 5 | Resolved 03/12/2026: the anonymous read log needs no privacy notice, because it holds no reader identity; the product deletes no entries and the library applies its own record-keeping policy. | No | F-03 | FR-03-13 stores only the book ID and the time |
+| 6 | Resolved 23/11/2026 ([W2 Decisions](w2-cost.md#decisions)): the 360 h team capacity covers Must + Should; the Could pool is optional. | No | All | Must + Should = 353.6 p-h, within 360 p-h |
+
+## Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Answers from the library to questions 2, 3 and 4. | (a) The internal system holds the access format of every book. (b) The library agrees to the new links on its existing OPAC pages. (c) Library staff tell the team when a room is added, renamed or removed. (d) Library staff watch errors and availability after release: superseded by DEC-02. Reported by Chi. | 23/11/2026 | Questions 2, 3, 4; FR-03-12, FR-01-05, FR-04-15 |
+| DEC-02 | Part (d) of DEC-01 said library staff watch errors and availability, while W0 Table 3 and ADR-006 say the team checks the system by hand. Who checks? | The team, as [W0 Table 3](w0-scope.md#table-3-wont-have) and [ADR-006](../architecture/adr/adr-006-read-only-library-integration-and-daily-sync.md) state. Decided by Chi. | 07/12/2026 | Question 4; FR-04-15 |

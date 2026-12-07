@@ -42,7 +42,7 @@ Each lesson writes into its own folder, as in the teacher's LabDesk example.
 README.md                    this file
 AGENTS.md                    rules for AI agents
 CLAUDE.md                    one line, @AGENTS.md, so Claude Code loads the rules
-.claude/settings.json        blocks AI reads of W2, W5, W6 and docs/archive/
+.claude/settings.json        blocks AI reads of W2, W5 and W6
 .github/CODEOWNERS           only the repository owner approves pull requests
 docs/
   project/                   Lessons 1-2   project-brief.md, ai-log.md
@@ -221,8 +221,7 @@ The package is complete in structure. A few things are left open on purpose; an 
   ([ADR-006](docs/architecture/adr/adr-006-read-only-library-integration-and-daily-sync.md)).
 - **Release 1 is Must + Should ([W4](docs/function-list/w4-priorities.md#decisions)).** Could functions are fully
   designed and are built only if hours remain, in the order UC-13, UC-14, UC-08, UC-09.
-- **Every document is Reviewed by Chi.** [ui-conventions.md](docs/external-design/ui/ui-conventions.md) reaches v1.0
-  after every PNG has been re-exported from its HTML.
+- **Every document is Reviewed by Chi.** [ui-conventions.md](docs/external-design/ui/ui-conventions.md) is at v1.0.
 - **Benefit estimates** in W6 are to be checked with the library after one semester of use.
 - Every open question in the AD files, specs and notes is answered in the "Decisions" section of the file that owns
   the fact; none is open.

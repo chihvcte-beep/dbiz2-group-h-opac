@@ -6,7 +6,7 @@ Fully derived from [W1](w1-function-list.md) (size, layer, EARS precision, hidde
 
 | Field | Value |
 |---|---|
-| Version | v1.3 · 06/12/2026 (D110–D112) |
+| Version | v1.4 · 07/12/2026 (decision codes removed, Decisions section added; no figure changed); v1.3 · 06/12/2026 |
 | Method from | Sheets Parameters, W2_Costing and W2_Rollup of [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) (frozen). Recomputed for the 84 L2 / 142 L3 rows of W1 v1.3. |
 | Money | VND. Hours are person-hours (p-h) unless written "base h". |
 
@@ -293,7 +293,7 @@ Always say which one you mean.
 | Must share of in-scope effort | 50.6% | at most 60% | PASS |
 | Could share (contingency pool) | 32.7% | target 20% | PASS |
 | In-scope effort (Must + Should + Could) vs team capacity | 525.4 p-h | at most 360 p-h | OVER CAPACITY: accepted, see below |
-| Committed + expected effort (Must + Should) vs team capacity | 353.6 p-h | at most 360 p-h | PASS (D43, D111) |
+| Committed + expected effort (Must + Should) vs team capacity | 353.6 p-h | at most 360 p-h | PASS |
 | Hidden technical work, share of effort | 29.0% | at least 10% | PASS |
 | L3 rows above 16 hours | 0 | 0 | PASS |
 | Feature count | 4 | 3 to 6 | PASS |
@@ -301,6 +301,14 @@ Always say which one you mean.
 
 Three observations the team carries into W4 and W5:
 
-1. The 360 p-h capacity covers Must + Should (353.6 p-h), not the Could pool (D43). After the 03/12/2026 changes Must + Should rose to 374.4 p-h; three Should functions were lowered to Could to come back under the ceiling (D111).
+1. The 360 p-h capacity covers Must + Should (353.6 p-h), not the Could pool. After the 03/12/2026 changes Must + Should rose to 374.4 p-h; three Should functions were lowered to Could to come back under the ceiling ([W4 Priority changes](w4-priorities.md#priority-changes)).
 2. Must sits at 50.6% of in-scope effort, well under 60%: there is room to raise a Should if the client insists, but only with a matching demotion.
 3. Hidden technical work is 29.0%, inside the 20 to 30% real projects show; most of it is F-04 (sync, deployment, tests, audit, session checks).
+
+## Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Team capacity for DBIZ3: 360 or 240 person-hours? | 360 person-hours (6 people × 12 weeks × 5 h, class Parameters). Replaces the 240 h of the 23/11 workbook. Decided by Chi. | 23/11/2026 | Parameters; Threshold check; [w5-handover.md](w5-handover.md) section 2 |
+| DEC-02 | Does the 360 h team capacity cover Must + Should only, or also the Could pool? | Must + Should only; the Could pool is optional and is built only if hours remain. Must + Should stays at or under 360 p-h (353.6 p-h after the priority changes of 06/12/2026 in [W4](w4-priorities.md#decisions)). Decided by Chi. | 23/11/2026 | Threshold check; [w5-handover.md](w5-handover.md) question 6; [w6-cash-flow.md](w6-cash-flow.md) Base scenario |
+| DEC-03 | The six L3 rows added on 03/12/2026 (FR-03-26-FE/BE, FR-04-22-FE/BE, FR-04-23-BE/INT) had no size, so the totals were those of 23/11/2026. | All six rows are size S, and FR-03-26, FR-04-22 and FR-04-23 are function-point type NC. Every table of this file is recomputed for the 142 L3 rows. Computed by Claude, chosen by Chi. | 06/12/2026 | Cost per L3 work item; roll-up; [w1-function-list.md](w1-function-list.md) FR-03-26, FR-04-22, FR-04-23; [w5-handover.md](w5-handover.md); [w6-cash-flow.md](w6-cash-flow.md) |

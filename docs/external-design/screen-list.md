@@ -1,6 +1,6 @@
 # Screen List: Group H Library Core System
 
-Group H Library Core System is an add-on to the library's existing OPAC, used by the Reader and by On-site Staff. Existing OPAC pages (catalogue and search results, Book Detail, main menu, personal area, online book page) are entry points and exits, not screens of this product; the product only adds new links to them. Version v1.5 · 07/12/2026 (v1.4 06/12/2026, v1.3 06/12/2026, v1.2 06/12/2026, v1.1 23/11/2026, v1.0 08/11/2026).
+Group H Library Core System is an add-on to the library's existing OPAC, used by the Reader and by On-site Staff. Existing OPAC pages (catalogue and search results, Book Detail, main menu, personal area, online book page) are entry points and exits, not screens of this product; the product only adds new links to them. Version v1.6 · 07/12/2026 (v1.5 07/12/2026, v1.4 06/12/2026, v1.3 06/12/2026, v1.2 06/12/2026, v1.1 23/11/2026, v1.0 08/11/2026).
 
 Screen ID pattern: `S-<feature>-<nn>`, for example `S-F01-02` is the second screen of feature F-01.
 Screens shared by every feature (sign in) use `S-F00-<nn>`; they belong to feature F-04 (sign-in and access control).

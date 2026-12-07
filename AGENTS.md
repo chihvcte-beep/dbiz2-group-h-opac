@@ -77,7 +77,8 @@ This rule is the group's own; the teacher's example has none.
 - **When you search the repository,** exclude these paths, for example with ripgrep:
   `--glob '!docs/function-list/w2-cost.md' --glob '!docs/function-list/w5-handover.md'
   --glob '!docs/function-list/w6-cash-flow.md' --glob '!docs/archive/**'`.
-  [.claude/settings.json](.claude/settings.json) blocks the same paths for Claude Code.
+  [.claude/settings.json](.claude/settings.json) blocks W2, W5 and W6 for Claude Code; `docs/archive/` no longer
+  exists on disk, so it needs no block.
 
 ## Decisions
 
