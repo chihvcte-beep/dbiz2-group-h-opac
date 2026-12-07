@@ -14,7 +14,7 @@
 | Failure end state | No reported reviews are waiting (FR-02-19), or staff cannot sign in (wrong account or no staff role) and stop trying. |
 | FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Business rules applied | Removal needs a confirmation (FR-02-10). Every review removal and every successful staff sign-in writes an audit entry (FR-04-12). A dismissed review stays public and leaves the reported list (FR-02-20). The list shows the current text of each review and «Đã sửa» when its author edited it after it was reported; staff judge the current text (FR-02-14). Staff judge whether a review breaks the rules (`d3`) against exactly the three criteria shown to readers in the hint under the review field on S-F02-01 and S-F02-02 (MSG-14): no offensive language, no advertising, no personal information; the system does not judge content. The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21), or when a role check finds that the staff role has been withdrawn (FR-04-23). |
-| Version / status | v1.9 · Reviewed |
+| Version / status | v1.10 · Reviewed |
 | Author | Hoa, Hà |
 
 ## 1. Diagram
@@ -121,7 +121,9 @@ Reading notes:
 - `s0` asks the internal library accounts again before every staff action (remove, dismiss); it is
   drawn once, at the start. When the staff role has been withdrawn, `s1` ends the session (FR-04-23).
   When the internal library accounts do not answer, `s13` keeps the session, does not do the action and
-  shows MSG-04 with «Thử lại» (FR-04-23).
+  shows MSG-04 with «Thử lại» (FR-04-23). «Thử lại» repeats the same request from `s0`: after a removal
+  or a dismissal, the role is checked again and the same action is done, with no new selection or
+  confirmation on [S-F02-04](../external-design/screens/specs/screen-spec-s-f02-04.md).
 - The staff session does not end by time. Sign out (`d7`, `a6`, `s11`) is drawn once, when
   staff stop handling reviews; «Đăng xuất» is on every staff screen, so staff can sign out at any
   time (FR-04-21).
@@ -230,6 +232,7 @@ None.
 | v1.8: `d0` third guard [Internal system does not answer] → `s13` → `stop5` | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a4`, `a6` named buttons ("Choose Remove", "Choose Sign out"). Fixed in v1.9: reworded with business verbs, with the screen list and SD-UC-13; also fixed: the header input list now names FR-04-23, cited by `s0` and `s13` | Chi | 06/12/2026 |
 | v1.9: `a4`, `a6` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+| v1.10: note on `s13` says what «Thử lại» repeats; node IDs and flows unchanged | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

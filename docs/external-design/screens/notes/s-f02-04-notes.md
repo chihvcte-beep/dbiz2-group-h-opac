@@ -1,6 +1,6 @@
 # Wireframe notes: S-F02-04 Reported reviews
 
-Actor: On-site Staff · Frame: 1280px · UI conventions: v1.2 · Author: Hoa
+Actor: On-site Staff · Frame: 1280px · UI conventions: v1.4 · Author: Hoa
 
 HTML source: [s-f02-04.html](../src/s-f02-04.html) (also holds M-F02-04-01 as state `modal`). Spec:
 [screen-spec-s-f02-04.md](../specs/screen-spec-s-f02-04.md).
@@ -21,7 +21,7 @@ Layout: 32px staff screen padding on all four sides ([ui-conventions.md](../../u
 | 9 | Page feedback | Banner | Error Banner: MSG-04 load failure; MSG-20 when a removal or dismissal could not be sent | FR-04-20, FR-02-10, FR-02-20 |
 | 10 | Loading placeholder | Skeleton | Queue and selected review detail placeholders | MSG-05 |
 | 11 | Success confirmation | Toast | “Đã gỡ đánh giá.” / “Đã bỏ qua báo cáo.” with refreshed queue; both are success Toasts | FR-02-10, FR-02-20 |
-| 12 | Retry action | Secondary button | “Thử lại” inside the #9 Banner; after MSG-20 it repeats the same send | FR-04-20 |
+| 12 | Retry action | Secondary button | “Thử lại” inside the #9 Banner; repeats the request that failed (the same removal or dismissal after MSG-20, or after MSG-04 from the staff-role check); otherwise reloads the queue | FR-04-20, FR-04-23 |
 
 ## States drawn
 | State | Image | What the user sees | FR |
@@ -42,7 +42,7 @@ Layout: 32px staff screen padding on all four sides ([ui-conventions.md](../../u
 | Queue item | select a reported review | stays (detail updates on S-F02-04) |
 | Gỡ đánh giá | select Remove | M-F02-04-01 |
 | Bỏ qua báo cáo | dismiss the report | stays (review remains public; report leaves queue) |
-| Thử lại | retry the failed load or send | stays |
+| Thử lại | repeat the failed request: the same removal or dismissal, or the queue load | stays |
 | Confirm Gỡ đánh giá | confirm removal | stays (review removed from public display; audit entry written) |
 | Huỷ in the modal (or Esc) | cancel removal | stays (review remains public and in queue) |
 

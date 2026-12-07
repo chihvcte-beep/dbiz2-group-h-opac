@@ -1,6 +1,6 @@
 # Wireframe notes: S-F03-03 Saved books list
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.2 (numbers, names and component types match the screen spec and the HTML; renumbered in reading order 06/12/2026) · Author: Nhi
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.4 (numbers, names and component types match the screen spec and the HTML; renumbered in reading order 06/12/2026) · Author: Nhi
 
 ## Elements
 
@@ -20,7 +20,7 @@ Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.2 
 | 12 | Sign-in button | Primary button | “Đăng nhập”; opens M-F00-01 again. | FR-04-08 |
 | 13 | Loading placeholders | Skeleton | Card-shaped skeleton blocks matching a saved book card (one cover block + two text lines per card, `ui-conventions §3 Skeleton`). | FR-03-07 |
 | 14 | Error message | Banner | Error Banner at the top of the content: MSG-04 when the list cannot load (“Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.”); MSG-20 when a removal could not be sent (“Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.”). Keep the list already shown. | FR-04-20 |
-| 15 | Retry action | Secondary button | “Thử lại” inside #14. After MSG-04 retries retrieving the saved-books list; after MSG-20 repeats the same removal. | FR-04-20 |
+| 15 | Retry action | Secondary button | “Thử lại” inside #14. After MSG-04 retries retrieving the saved-books list; after MSG-20 repeats the same removal; if the book is no longer in the list, the removal counts as done (Toast #16 and the list read again). | FR-04-20, FR-03-08 |
 | 16 | Removal success feedback | Toast | Short success feedback after immediate removal: “Đã bỏ sách khỏi danh sách.” The list is refreshed underneath. | FR-03-08 |
 
 ## States drawn
@@ -45,7 +45,7 @@ Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.2 
 | Back navigation | Reader taps Back. | Existing OPAC personal area (exit destination). |
 | Remove saved book | Reader taps “Bỏ khỏi danh sách”. | Delete the selected saved entry immediately without a confirmation modal, refresh S-F03-03 and show success Toast. If no books remain, show Empty. |
 | Load more | Reader taps “Xem thêm” (`#9`). | Append the next 20 saved books in newest-saved-first order; stay on S-F03-03. |
-| Retry | Reader taps “Thử lại” after a load error (MSG-04) or a removal that could not be sent (MSG-20). | Retry retrieving the saved-books list, or repeat the same removal; stay on S-F03-03. |
+| Retry | Reader taps “Thử lại” after a load error (MSG-04) or a removal that could not be sent (MSG-20). | Retry retrieving the saved-books list, or repeat the same removal (a book no longer in the list counts as removed: Toast and the list read again); stay on S-F03-03. |
 | Save a physical book | Reader saves a physical book from the existing OPAC book display / S-F01-01 flow. | This action is outside S-F03-03; the saved entry becomes available at the top of this list. |
 
 ## Open questions

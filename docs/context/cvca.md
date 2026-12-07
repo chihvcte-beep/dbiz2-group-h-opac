@@ -4,7 +4,7 @@ Who pays whom, who gives what information to whom, and where our system sits amo
 
 | Field | Value |
 |---|---|
-| Version | v1.4 · 07/12/2026 |
+| Version | v1.5 · 07/12/2026 |
 | Status | Reviewed |
 | Next | [Context Diagram](context-diagram.md) |
 
@@ -62,8 +62,8 @@ flowchart LR
   NLV ==>|$| DEV
   DEV -->|"build, deploy, floor plan"| SYS
 
-  STAFF -->|"remove review<br/>generate QR code"| SYS
-  SYS -->|"attached QR code<br/>reported reviews"| STAFF
+  STAFF -->|"remove review<br/>print / reprint QR labels<br/>confirm labels printed"| SYS
+  SYS -->|"QR labels to print<br/>reported reviews"| STAFF
 
   READER -->|"register / sign in · filter request · chatbot request<br/>review books · report review · save/remove book<br/>QR scan per book · update reading history and preferences"| SYS
   SYS -->|"book status and location<br/>book info and reviews · reading history and preferences<br/>recommendations and chatbot answer · saved list (physical books)"| READER
@@ -81,7 +81,7 @@ flowchart LR
 | Ministry of Culture, Sport and Tourism | Owner and funder of the National Library | Funding, approval | Proposals from the library's directors |
 | National Library of Vietnam (customer) | Buys the system; its Director and Vice Directors direct eight divisions | Catalogue, shelf placement, floors and rooms, loan records, reader and staff accounts (through the Library Internal System); payment to the web developers | A system that serves its readers and staff |
 | Web developers | Build and run the system | Build, deployment, the digital floor plan | Payment from the library |
-| On-site Staff | Library staff working in the reading rooms | Review removals, QR code generation and label printing | QR labels to attach, the list of reported reviews |
+| On-site Staff | Library staff working in the reading rooms | Review removals, QR label print and reprint requests, confirmation that labels are printed | QR labels to print and attach, the list of reported reviews |
 | Readers | People who use the library and its OPAC | Sign-in, searches, reviews, reports, saved books, QR scans, reading history and preferences; fees to the library | Shelf location, book information and reviews, reading history, recommendations and chatbot answers, saved list, OTP emails |
 | Email Service | Outside service that delivers email | The OTP email, delivered to the reader's inbox | Each OTP email to send from our system |
 
@@ -175,9 +175,10 @@ existing examples for the architecture author, not new or changed FRs.
 ## 5. Notes on the redraw
 
 - The two staff arrows of the original are drawn with stacked labels («Remove review / attached QR code»,
-  «Generate QR code / reported reviews»). They are read here as: staff **send** "remove review" and "generate QR
-  code"; staff **receive** the attached QR code and the reported reviews. QR codes are in fact generated
-  automatically for new physical books (FR-02-07); staff print the labels (FR-02-08).
+  «Generate QR code / reported reviews»). Staff do not generate QR codes: the system generates one for each new
+  physical title after the sync (FR-02-07). The redraw therefore shows staff **sending** "remove review", the
+  request to print or reprint QR labels and the confirmation that labels are printed (StR-06, StR-07), and
+  **receiving** the QR labels to print and the reported reviews.
 - The flow "reader feedback and rate books" from readers to the library was removed from the CVCA before this
   redraw ([w0-scope.md](../function-list/w0-scope.md#table-3-wont-have)): reviews stay inside this product.
 - "Availability" was removed from the flow "book catalogue and availability" (check of 23/11/2026): copy
@@ -191,6 +192,7 @@ Versions up to v1.3 are in the Git history of this file.
 
 | Version | Date | Change |
 |---|---|---|
+| v1.5 | 07/12/2026 | The staff flows say "print / reprint QR labels, confirm labels printed" and "QR labels to print" instead of "generate QR code" and "attached QR code", in the diagram, the On-site Staff row of section 2 and the note in section 5 (DEC-03). |
 | v1.4 | 07/12/2026 | Layout only: the arrow "fund, approval" is longer and the National Library → Library Core System flow is drawn from the other side, so that flow labels no longer overlap; no actor, flow or label changed. |
 
 ## 7. Decisions
@@ -199,3 +201,4 @@ Versions up to v1.3 are in the Git history of this file.
 |---|---|---|---|---|
 | DEC-01 | StR-22 and StR-23 (automated tests, automated deployment) named "Web developers", the project team itself, as the stakeholder. Keep them? | No stakeholder requirement comes from Web developers. StR-22 and StR-23 are retired (IDs not reused); P-14 keeps only the Readers and On-site Staff need to retry a failed request (StR-24). SyR-13, SyR-14 and the delivery part of architecture §3 are removed. Web developers stay in the value chain (they are paid by the library). FR-04-13 and FR-04-14 do not change and stay in architecture §7. Decided by Chi. | 28/11/2026 | [architecture.md](../architecture/architecture.md) §1–§3, §7; [README.md](../../README.md) section 4 |
 | DEC-02 | The CVCA drew the OTP email going from our system straight to Readers, but the OTP email goes through the outside Email Service. Redraw? | Yes. The Email Service is added as an outside service: our system hands it the OTP email, and it delivers the email to Readers. Decided by Chi. | 07/12/2026 | Sections 1, 2 and 5 of this file; [ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md) |
+| DEC-03 | The diagram and section 2 said staff "generate QR code", but the system generates each QR code itself after the sync (FR-02-07); staff print, reprint and confirm the labels (StR-06, StR-07). Keep the original label? | No. The staff flows are "remove review", "print / reprint QR labels" and "confirm labels printed"; the system sends staff "QR labels to print" and the reported reviews, as in the [Context Diagram](context-diagram.md). Decided by Chi. | 07/12/2026 | Sections 1, 2 and 5 of this file |

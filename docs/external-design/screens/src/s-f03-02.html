@@ -9,6 +9,7 @@
   States (URL hash; add "-numbered" to show element numbers):
     #default #empty #sign-in-required #loading #error (invalid progress, Inline error) #error-2 (load failed, MSG-04)
     #success #error-3 (save failed, MSG-20) #multipage (longer history, «Xem thêm»)
+    #error-4 (preferences rejected: a chosen subject is no longer in the catalogue, Inline error #24; added 07/12/2026)
   Element numbers follow screen-spec-s-f03-02.md section 3.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -561,6 +562,44 @@
           </div>
 
           <button class="secondary-button has-num" type="button" style="width:100%;">Lưu thay đổi</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ========================================================
+         STATE: ERROR-4 (PREFERENCES REJECTED: A CHOSEN SUBJECT IS NO LONGER IN THE CATALOGUE)
+         The subject list was read again, so the subject that left the catalogue is gone;
+         the other chosen chips stay selected; the saved preferences are unchanged.
+         ======================================================== -->
+    <section data-state="error-4">
+      <header class="screen-header">
+        <button class="back" aria-label="Quay lại">
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="screen-title">Lịch sử đọc và sở thích</h1>
+      </header>
+
+      <main class="screen-body">
+        <div class="card group">
+          <h2 class="section-title">Sở thích đọc sách</h2>
+          <span class="hint-text">Chọn các chủ đề từ danh mục để hệ thống gợi ý sách phù hợp.</span>
+
+          <div class="multi-select-chips has-num" role="group" aria-label="Chủ đề quan tâm" aria-describedby="pref-error" aria-invalid="true">
+            <span class="num">13</span>
+            <button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Kinh tế</button>
+            <button type="button" aria-pressed="true"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Marketing</button>
+            <button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Công nghệ thông tin</button>
+            <button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Kỹ năng mềm</button>
+            <button type="button" aria-pressed="false"><svg class="icon check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Văn học</button>
+          </div>
+
+          <div class="inline-error has-num" id="pref-error" role="alert">
+            <span class="num">24</span>
+            <span class="bang">!</span>
+            <span>Có chủ đề không còn trong danh mục nên sở thích chưa được lưu. Bạn chọn lại rồi bấm Lưu thay đổi. Sở thích đã lưu trước đó được giữ nguyên.</span>
+          </div>
+
+          <button class="secondary-button has-num" type="button" style="width:100%;"><span class="num">14</span>Lưu thay đổi</button>
         </div>
       </main>
     </section>

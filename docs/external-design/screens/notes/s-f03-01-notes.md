@@ -1,6 +1,6 @@
 # Wireframe notes: S-F03-01 Access-format filter and results
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.2 (numbers, names and component types match the screen spec, 06/12/2026) · Author: Nhi
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.4 (numbers, names and component types match the screen spec, 06/12/2026) · Author: Nhi
 
 ## Elements
 
@@ -11,10 +11,10 @@ Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.2 
 | 3 | Access-format selector | Segmented control | Control label «Chọn hình thức truy cập» above it. Exactly three choices: “Trực tuyến”, “Bản giấy”, “Cả hai”. “Cả hai” means books that have both a physical copy and an online version. | FR-03-12 |
 | 4 | Matching book results | Book row | Book cover, title, author and the Format label(s) (icon + word, never colour alone); matching books from the whole synced catalogue. | FR-03-12 |
 | 5 | No-results message | Empty state | “Không tìm thấy sách. Hãy chọn hình thức khác.” Keep the selector available so the reader can choose another format. | FR-03-23 |
-| 6 | Online-book link | Text link | «Mở trên OPAC»; opens the online book on the existing OPAC and is logged. The reading-history entry (FR-03-02) is Could. | FR-03-02, FR-03-13 |
+| 6 | Online-book link | Text link | «Mở trên OPAC»; opens the online book on the existing OPAC with the link returned in the results. The anonymous log (FR-03-13) and the reading-history entry (FR-03-02) are Could and run in the background only when built. | FR-03-12 |
 | 7 | Page status | Page status | «Trang n / m» between the Pagination buttons. | FR-03-12 |
 | 8 | Load error | Banner | MSG-04: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” Keep data already shown. | FR-04-20 |
-| 9 | Try again | Secondary button | “Thử lại”. Retry retrieval for the currently selected access format. | FR-04-20 |
+| 9 | Try again | Secondary button | “Thử lại”. Retry the request that failed for the selected access format; after a failed «Trang sau» / «Trang trước», load the page the reader asked for while the page shown stays. | FR-04-20 |
 | 10 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 results per page. | FR-03-12 |
 | 11 | Loading results | Skeleton | Book-row-shaped placeholders: a 48×72px cover block and two text lines per row; no loading text (MSG-05). | FR-03-12 |
 
@@ -38,9 +38,9 @@ Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.2 
 | Choose another format | Reader changes the selected format after an empty state or results | Stay on S-F03-01; retrieve and display the new matching results from page 1. |
 | Physical book row | Reader opens a physical book result | Existing OPAC Book Detail (exit destination); the current project does not create another book-detail screen here. |
 | Online book row | Reader opens an online book result | Current OPAC online-book page (existing destination; no new viewer or download function is built here). |
-| Online book opened | System records the book and time without reader identity | Background action s4 · FR-03-13. |
+| Online book opened | System records the book and time without reader identity | Background action s4 · FR-03-13 (Could, only when built). |
 | Library-card sign-in check | System checks whether the reader is signed in with a library card | If Yes, add the book to reading history (s5 · FR-03-02); if No, do not add a history entry. These are background actions, not visible UI elements. |
-| Retry | Reader taps “Thử lại” | Retry loading results for the currently selected format; stay on S-F03-01. |
+| Retry | Reader taps “Thử lại” | Retry the request that failed for the selected format (after a failed page change, the page the reader asked for); stay on S-F03-01. |
 
 ## Open questions
 

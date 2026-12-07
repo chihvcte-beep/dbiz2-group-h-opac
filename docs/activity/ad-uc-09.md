@@ -10,11 +10,11 @@
 | Inputs (L3-L5) | Context Diagram (Reader flow "Recommendations & chatbot answers"; system function "AI chatbot & recommendations") · Use Case Diagram (UC-09, includes Sign in UC-11) · Sequence: [SD-UC-09](../use-case/sd-uc-09.md) · W0 Table 1 (login required), Table 4 (Reading history & preferences, Chatbot conversations, Book QR codes) · W1 rows FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08 |
 | Trigger | The reader opens the recommendations section |
 | Preconditions | The reader may not be signed in yet: the flow checks the session and shows a sign-in prompt (FR-03-21). |
-| Success end state | The reader sees a list of recommended books: personalised, topped up with trending books when short, or popular books when there is no reader data. |
+| Success end state | The reader sees a list of recommended books: personalised, topped up with trending books when short, or popular books when there is no reader data. A list may hold fewer than three books; when it holds none, the reader is told that no book can be recommended yet. |
 | Failure end state | The reader is not signed in and chooses not to sign in: no recommendations are shown. |
 | FRs covered | FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08; FR-04-01, FR-01-01 and FR-03-05 through the calls to UC-11, UC-01 and UC-07; FR-04-24 (return to the starting screen and continue) after the call |
-| Business rules applied | Personalised recommendations need a library card account (FR-03-21). With no reading history, preferences or chatbot conversations, popular books by QR scan count are shown and the reader is asked to set preferences (FR-03-19). Fewer than three matching titles are topped up with trending books of the same subjects (FR-03-20). Every list holds only books that are still in the catalogue (FR-03-11, FR-03-19, FR-03-20). |
-| Version / status | v1.5 · Reviewed |
+| Business rules applied | Personalised recommendations need a library card account (FR-03-21). With no reading history, preferences or chatbot conversations, popular books by QR scan count are shown and the reader is asked to set preferences (FR-03-19). Fewer than three matching titles are topped up with trending books of the same subjects (FR-03-20); trending books come from the synced loan records, so the top-up adds books only if the Could FR-04-10 is built. Every list holds only books that are still in the catalogue (FR-03-11, FR-03-19, FR-03-20). |
+| Version / status | v1.6 · Reviewed |
 | Author | Triệu |
 
 ## 1. Diagram
@@ -41,6 +41,7 @@ swimlane-beta TB
     c1[["Sign in (UC-11) (FR-04-01)"]]
     stopC@{ shape: fr-circ }
     r2("View the recommended books (FR-03-11)")
+    m2{" "}
     d4{"What does the reader do next?"}
     c2[["View book shelf location (UC-01) (FR-01-01)"]]
     c3[["Update reading preferences (UC-07) (FR-03-05)"]]
@@ -61,7 +62,9 @@ swimlane-beta TB
     d3{"At least three matching titles?"}
     s4("Add trending books still in the catalogue<br/>from the same subject categories (FR-03-20)")
     m1{" "}
+    d5{"Does the list hold at least one book?"}
     s5("Display the recommended book list (FR-03-11)")
+    s6("Display that no book can be recommended yet (FR-03-11)")
     a1("AI Service: compute recommendation scores (FR-03-11)")
   end
 
@@ -76,7 +79,10 @@ swimlane-beta TB
   d2 -->|"[Yes]"| a1 --> d3
   d3 -->|"[Yes]"| m1
   d3 -->|"[No]"| s4 --> m1
-  m1 --> s5 --> r2 --> d4
+  m1 --> d5
+  d5 -->|"[Yes]"| s5 --> r2 --> m2
+  d5 -->|"[No]"| s6 --> m2
+  m2 --> d4
   d4 -->|"[Open a physical book]"| c2 --> stop3
   d4 -->|"[Set reading preferences]"| c3 --> m0
   d4 -->|"[Open an online book]"| r3 --> stop4
@@ -99,6 +105,10 @@ Reading notes:
   opens or downloads it. The platform does not see that step.
 - v1.4: `a1`, `s3` and `s4` take only books still in the catalogue; a withdrawn book is never
   recommended, even when it still has many QR scans or loans.
+- v1.6 (07/12/2026): the top-up `s4` adds the trending books that exist, so a list can hold fewer than three
+  books. `d5` checks that the built list holds at least one book; when no personalised, trending or popular
+  book is found, `s6` says that no book can be recommended yet (S-F03-07 Empty state). `m2` joins both before
+  the reader's next choice `d4`.
 
 ## 2. Node trace
 
@@ -117,7 +127,9 @@ Reading notes:
 | a1 | Action (AI Service, in the system) | Compute recommendation scores | FR-03-11 |
 | d3 | Decision | At least three matching titles? | FR-03-20 |
 | s4 | Action | Add trending books still in the catalogue from the same subject categories | FR-03-20 |
+| d5 | Decision | Does the list hold at least one book? | FR-03-11, FR-03-19, FR-03-20 |
 | s5 | Action | Display the recommended book list | FR-03-11 |
+| s6 | Action | Display that no book can be recommended yet | FR-03-11 |
 | r2 | Action (Reader) | View the recommended books | FR-03-11 |
 | d4 | Decision (Reader) | What does the reader do next? | FR-03-11, FR-01-01, FR-03-19 |
 | c2 | Call (Reader) | View book shelf location (UC-01) | FR-01-01 |
@@ -134,6 +146,8 @@ Reading notes:
 | d0 [Yes] → d2 [No] | a new signed-in reader has no history, no preferences and no chatbot messages | they open recommendations | the books with the highest QR scan counts are shown with a prompt to set reading preferences |
 | d2 [Yes] → d3 [Yes] | the reader's history and preferences give 8 matching titles | they open recommendations | 8 personalised titles are shown |
 | d3 [No] | the reader's data gives only 2 matching titles, both in Economics | they open recommendations | the 2 titles are shown, topped up with the most borrowed Economics books of the last 30 days |
+| d3 [No] → d5 [Yes] (short list) | the reader's data gives 1 matching title in Economics and no Economics book was borrowed in the last 30 days | they open recommendations | the 1 title is shown alone, with no extra message |
+| d5 [No] | a new signed-in reader has no data and no book has a QR scan yet | they open recommendations | no list is shown; a message says no book can be recommended yet and points to «Sở thích» |
 | d4 [Open a physical book] | the recommended list is shown | the reader opens a recommended physical book | the book opens on the existing OPAC Book Detail and UC-01 starts (shelf location) |
 | d4 [Set reading preferences] | a new reader sees popular books and the prompt to set preferences | they set "Economics" as a preference and come back | the session is checked again and the list is rebuilt with Economics titles |
 | d4 [Open an online book] | the list shows "Chiến lược Marketing Đột phá" as an online book | the reader opens it | the book opens on the existing OPAC Book Detail; the activity ends |
@@ -161,6 +175,7 @@ Filled in during Lesson 8, from the Screen List.
 | Update reading preferences (UC-07) (c3) | S-F03-07 → S-F03-02, then back to S-F03-07 |
 | Open a recommended online book on the OPAC (r3) | S-F03-07 → existing OPAC Book Detail (exit) |
 | See popular books and the prompt to set reading preferences (s3) | S-F03-07 (no-history state) |
+| See that no book can be recommended yet (s6) | S-F03-07 (Empty state) |
 
 ## 6. Open questions
 
@@ -182,6 +197,7 @@ None.
 | v1.4: `s3`, `s4` reworded, note added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: QR code state is Generated or Label printed | Chi | 06/12/2026 |
 | v1.5: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
+| v1.6: decision `d5` (guards on both flows), action `s6` (one FR) and merge `m2` added; `d4` has one incoming flow, from `m2` | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

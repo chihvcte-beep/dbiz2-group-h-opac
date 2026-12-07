@@ -15,7 +15,7 @@
 | Mockup image | [s-f03-06.png](../img/s-f03-06/s-f03-06.png) |
 | Author | Triệu |
 | Status | Reviewed |
-| UI conventions | v1.2 |
+| UI conventions | v1.4 |
 
 ---
 
@@ -72,7 +72,7 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 | 12 | AI service error banner | Banner | Banner alert with text: “Tìm kiếm bằng AI đang tạm ngưng.” (`FR-03-17`) | Yes | none |
 | 13 | Format filter link | Text link | Static text: “Lọc theo hình thức” inside `#12`; opens `S-F03-01` | Yes | none |
 | 14 | Network error banner | Banner | `MSG-20`: “Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.” (`FR-04-20`) | Conditional | none |
-| 15 | Retry action | Secondary button | Static text: “Thử lại” inside `#14`; resends the last inquiry | Conditional | none |
+| 15 | Retry action | Secondary button | Static text: “Thử lại” inside `#14`; resends the last inquiry with the same send ID | Conditional | none |
 | 16 | Empty question error | Inline error | «Bạn chưa nhập câu hỏi.» below the composer, with the “!” icon; the question field (#8) gets the 2px `colour/error-red` border | Conditional | none |
 
 ---
@@ -83,12 +83,12 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 |---|---|---|
 | Default | Clean conversational screen with screen header and message composer ready at the bottom. Previous session history loaded if authenticated. | Reader opens S-F03-06. |
 | Empty (no data) | Identical to Default: empty chat thread with input placeholder “Nhập câu hỏi tìm sách…” and enabled “Gửi” button. | First-time visitor or reader with no previous conversation history (`FR-03-09`). |
-| Error — empty question | The question field (#8) gets the 2px `colour/error-red` border and the Inline error (#16) appears directly below the composer; nothing is sent. | Reader submits an empty or whitespace-only question. |
+| Error — empty question | The question field (#8) gets the 2px `colour/error-red` border and the Inline error (#16) appears directly below the composer; nothing is sent and no sign-in is asked. | Reader submits an empty or whitespace-only question (`AD-UC-08 d5 [Yes]`). |
 | Loading | User's sent query bubble displayed on the right; assistant bubble below displays “Đang tải…” (`MSG-05`); message composer is disabled and the button reads «Đang gửi…». | Reader submits inquiry; AI Service query in progress (`FR-03-17`). |
 | Success — results | Assistant response summarizing findings, followed by 4 rich book cards (#6) with format labels and “Xem chi tiết sách” links; composer is re-enabled. | AI Service returns matching books from the synced catalogue (`FR-03-09`, `FR-03-10`). |
 | No match | Assistant reply bubble (#11) explaining no books matched the inquiry, suggesting broader topics or alternative search keywords. | AI Service finds zero catalogue titles matching the inquiry (`FR-03-16`). |
 | Error — AI service unavailable | AI service error banner (#12) notifying that AI search is temporarily unavailable, with the text link «Lọc theo hình thức» (#13) to `S-F03-01`; the composer stays enabled with its normal placeholder. | The AI Service itself fails or does not answer within 10 s (`FR-03-17`). |
-| Error — send failed (`MSG-20`) | Network error banner `MSG-20` (#14) with «Thử lại» (#15); the reader's question remains in the composer. | The network or server fails before the AI Service answers (`FR-04-20`). |
+| Error — send failed (`MSG-20`) | Network error banner `MSG-20` (#14) with «Thử lại» (#15); the reader's question remains in the composer. | The network or server fails before the screen gets an answer: the question did not reach the Library Core System, or it did and the answer was lost on the way back (`FR-04-20`, `AD-UC-08 dN`, `d6`). |
 
 ---
 
@@ -102,7 +102,7 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 | 4 | Gửi button (#9) [signed out] | Tap “Gửi” (or press Enter) without active session | Intercepts submission; opens sign-in prompt modal with `MSG-02`; preserves entered text. «Để sau» keeps the current screen and draft. The next valid send prompts again. After sign-in via `S-F00-01` → `S-F00-02`, returns to `S-F03-06` and sends inquiry | `M-F00-01` (variant `MSG-02`; see [screen-spec-s-f00-01.md](screen-spec-s-f00-01.md) §3.1) |
 | 5 | Xem chi tiết sách (#7) | Tap link on any book result card | Navigates to Book Detail on current OPAC, allowing reader to view full details or shelf location (`UC-01`) | Existing OPAC Book Detail (`exit`, leading to `S-F01-01`) |
 | 6 | Lọc theo hình thức (#13) | Tap fallback link in error banner | Navigates directly to Access-format filter screen | `S-F03-01` (`UC-03`) |
-| 7 | Thử lại (#15) | Tap “Thử lại” in the network error banner | Resends the last inquiry; shows Loading (#10) | `stays` (`FR-04-20`) |
+| 7 | Thử lại (#15) | Tap “Thử lại” in the network error banner | Resends the last inquiry with the same send ID; shows Loading (#10). A question the system already saved is not saved again; a reply it already saved is shown without asking the AI Service again | `stays` (`FR-04-20`, `FR-03-10`) |
 
 ---
 
@@ -119,6 +119,8 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 | SR-F03-06-007 | Book result cards embedded in assistant replies must display access format labels with SVG icons and provide a text link to the OPAC Book Detail. | `FR-03-09`, [ui-conventions.md](../../ui/ui-conventions.md) §3 |
 | SR-F03-06-008 | The message composer is fixed at the viewport bottom and contains exactly one Primary button labeled “Gửi” while idle. Validate before requesting sign-in or sending the question. | [ui-conventions.md](../../ui/ui-conventions.md) §1, §3 |
 | SR-F03-06-009 | Out of scope per W0 Table 3: floating chatbot widgets across other pages, voice input, file/image attachments, thumbs up/down rating, and conversation management dashboards. | `W0 Table 3` |
+| SR-F03-06-010 | Each new question carries a send ID; «Thử lại» (#15) resends the same ID. The Library Core System saves a question and its reply only once per send ID: a resend of a question already saved does not save it again, and a resend whose reply is already saved shows that reply without asking the AI Service again. | `FR-03-10`, `FR-04-20`, `AD-UC-08 d6, s10` |
+| SR-F03-06-011 | The blank-question check (#16) is a screen check under `FR-03-09`, with no FR of its own: it runs before sign-in is asked and before anything is sent. | `FR-03-09`, `AD-UC-08 d5, s9` |
 
 ---
 
@@ -126,8 +128,8 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 
 | FR ID | What this screen does for it |
 |---|---|
-| FR-03-09 | Provides a conversational natural-language chat interface for discovering library catalogue books. |
-| FR-03-10 | Records reader inquiries and chatbot responses into persistent conversation history linked to the reader account. |
+| FR-03-09 | Provides a conversational natural-language chat interface for discovering library catalogue books; a blank question is stopped on the screen (#16). |
+| FR-03-10 | Records reader inquiries and chatbot responses into persistent conversation history linked to the reader account, once per send ID. |
 | FR-03-16 | Displays conversational explanation and alternative keyword suggestions when no catalogue books match the query. |
 | FR-03-17 | Displays system error banner with direct fallback text link to `S-F03-01` when the AI service is unavailable or times out. |
 | FR-03-18 | Requires reader library card authentication before processing chatbot inquiries. |

@@ -1,6 +1,6 @@
 # Wireframe notes: S-F02-02 Book information and reviews (QR landing page)
 
-Actor: Reader · Frame: 360px · UI conventions: v1.2 · Author: Hoa
+Actor: Reader · Frame: 360px · UI conventions: v1.4 · Author: Hoa
 
 HTML source: [s-f02-02.html](../src/s-f02-02.html). Spec: [screen-spec-s-f02-02.md](../specs/screen-spec-s-f02-02.md).
 The delete confirmation M-F02-01-01 is drawn over S-F02-01 ([m-f02-01-01-notes.md](m-f02-01-01-notes.md)).

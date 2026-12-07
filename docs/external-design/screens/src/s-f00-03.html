@@ -149,6 +149,22 @@
       window.addEventListener('hashchange', apply);
       apply();
     })();
+
+    // «Hiện» / «Ẩn» (#5): shows or masks the password; the typed value is not changed.
+    (function () {
+      document.querySelectorAll('.password-input .text-button').forEach(function (button) {
+        var input = button.parentNode.querySelector('input');
+        var label = button.lastChild;
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', function () {
+          if (button.disabled || !input) return;
+          var show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          label.nodeValue = show ? 'Ẩn' : 'Hiện';
+          button.setAttribute('aria-pressed', show ? 'true' : 'false');
+        });
+      });
+    })();
   </script>
 </body>
 </html>

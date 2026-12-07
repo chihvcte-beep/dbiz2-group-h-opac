@@ -145,7 +145,11 @@ function confirmPreview(){
  if(reprint){window.haChecked=new Set();location.hash='reprint-success'+(document.body.classList.contains('numbered')?'-numbered':'');return;}
  const selected=origin.dataset.selectedBooks?JSON.parse(origin.dataset.selectedBooks):[...origin.querySelectorAll('.book-row input:checked')].map(i=>i.getAttribute('aria-label').replace(/^Chọn /,''));
  window.haChecked=new Set(selected.filter(t=>!printed.includes(t)).map(t=>'Chọn '+t));
- const target=document.querySelector('[data-state="success"]'),list=target.querySelector('.book-list');
+ // Rebuild the success state from its original markup each time: an earlier confirmation may have replaced its list with the Empty state.
+ const target=document.querySelector('[data-state="success"]');
+ window.haSuccessBody ||= target.querySelector('.screen-body').cloneNode(true);
+ target.querySelector('.screen-body').replaceWith(window.haSuccessBody.cloneNode(true));
+ const list=target.querySelector('.book-list');
  const sourceRows=[...origin.querySelectorAll('.book-list .book-row')];const extra=origin.querySelector('template[data-selected-page-two]');if(extra)sourceRows.push(...extra.content.querySelectorAll('.book-row'));
  list.replaceChildren(...sourceRows.filter(row=>!printed.includes(row.querySelector('.book-title').textContent.trim())).slice(0,20).map(row=>row.cloneNode(true)));
  const toast=target.querySelector('.toast');toast.lastChild.textContent='Đã ghi nhận in nhãn cho '+printed.length+' sách.';

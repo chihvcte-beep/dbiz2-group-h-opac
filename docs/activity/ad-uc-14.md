@@ -14,7 +14,7 @@
 | Failure end state | The reader wrote this review (FR-02-24), has already reported it (FR-02-21), chose not to sign in, or cancelled the report at the confirmation («Huỷ»). No report is saved. |
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08; FR-04-01 through the call to UC-11; FR-04-24 (return to the starting screen and continue) after the call |
 | Business rules applied | A reader cannot report their own review, also when the report was requested before sign-in (FR-02-24). One report per reader per review, until the author edits it: after an edit the same reader may report it once more (FR-02-21). Reporting needs a signed-in reader (FR-04-08). A reported review stays public until staff remove it (FR-02-10, UC-13). |
-| Version / status | v1.8 · Reviewed |
+| Version / status | v1.9 · Reviewed |
 | Author | Hoa |
 
 ## 1. Diagram
@@ -89,6 +89,12 @@ Reading notes:
   SD-UC-14). `[Yes]` submits the report (`r2`); `[No]` is «Huỷ» (`r3`), which ends the flow at `stop5` with
   nothing saved, as the deletion confirmation `d6` / `r5` in AD-UC-04. The confirmation comes after `d3`, so a
   reader is never asked to confirm a report on their own review.
+- Release 1 ([W4](../function-list/w4-priorities.md) effective priorities): FR-02-09 is Should, FR-02-21 and FR-02-24
+  are Could. The diagram draws the full flow; the two Could checks run only once their FRs are built.
+  Without FR-02-24, `d3` and `s5` are skipped: `d0 [Yes]` goes straight to the confirmation `d4`, and a reader
+  who asked to report while signed out can report their own review after sign-in. Without FR-02-21, `d2` and
+  `s2` are skipped: `r2` goes straight to `s3`, and a repeat report by the same reader is saved as one more
+  report on the review. The release-1 path is `r1` → `s0` → `d0` → `d4` → `r2` → `s3` → `s4`.
 
 ## 2. Node trace
 
@@ -168,6 +174,7 @@ None.
 | v1.7: decision `d4` with guards on both flows, action `r3` (one FR, FR-02-09) and final node `stop5` added; no other node ID changed; matches the confirmation and «Huỷ» of SD-UC-14 | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 | Renders after v1.7 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
 | v1.8: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
+| v1.9: reading note on the release-1 path without the Could checks `d3` (FR-02-24) and `d2` (FR-02-21); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 
@@ -175,3 +182,4 @@ None.
 |---|---|---|---|---|
 | DEC-01 | Must the reader give a reason for the report? | No reason field; FR-02-09 asks for none. Decided by Chi. | 04/11/2026 | `r2`; [screen-spec-s-f02-01.md](../external-design/screens/specs/screen-spec-s-f02-01.md) (M-F02-01-02); [screen-spec-s-f02-04.md](../external-design/screens/specs/screen-spec-s-f02-04.md) |
 | DEC-02 | W1 traced FR-02-10 (review and remove reported reviews) to UC-14, but it is done by On-site Staff and drawn in AD-UC-13. Is it part of UC-14? | No; UC-14 ends when the report is saved. FR-02-10 is not drawn or counted here; it is cited only as a business rule (a reported review stays public until staff remove it). W1 was corrected on 04/11/2026: its source trace names UC-13 only. Decided by Chi. | 04/11/2026 | Inputs row and business rules of this file; [w1-function-list.md](../function-list/w1-function-list.md) (FR-02-10); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-15) |
+| DEC-03 | Release 1 has FR-02-09 (Should) but not FR-02-21 or FR-02-24 (Could). How does the diagram show which flow applies? | The diagram keeps the full flow; a reading note names the release-1 path and what is skipped while the Could checks are not built (`d3`, `s5`, `d2`, `s2`). Neither FR changes priority. Decided by Chi. | 07/12/2026 | Reading notes of this file; [sd-uc-14.md](../use-case/sd-uc-14.md) |

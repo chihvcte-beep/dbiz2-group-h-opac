@@ -153,6 +153,22 @@
       window.addEventListener('hashchange', apply);
       apply();
     })();
+
+    // «Gửi mã» (#4): a blank or non-seven-digit card number shows error-2 on press (SR-007); the typed value is kept.
+    (function () {
+      document.addEventListener('click', function (e) {
+        var button = e.target.closest('.primary-button');
+        var section = button && button.closest('[data-state]');
+        if (!section || button.disabled || button.textContent.indexOf('Gửi mã') < 0) return;
+        var input = section.querySelector('.text-input');
+        if (!input || /^\d{7}$/.test(input.value)) return;
+        var typed = input.value;
+        var numbered = document.body.classList.contains('numbered') ? '-numbered' : '';
+        location.hash = 'error-2' + numbered;
+        var field = document.querySelector('[data-state="error-2"] .text-input');
+        if (field) field.value = typed;
+      });
+    })();
   </script>
 </body>
 </html>

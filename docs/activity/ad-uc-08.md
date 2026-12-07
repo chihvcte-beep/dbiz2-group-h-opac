@@ -13,8 +13,8 @@
 | Success end state | Each message got a reply: book result cards, or a no-results message with other search terms. The reader message and the chatbot reply are saved in that reader's conversation history (FR-03-10). |
 | Failure end state | The AI Service did not answer in time or returned an error: the reader is told AI search is temporarily unavailable and advised to use the format filter (FR-03-17). Or the reader chose not to sign in. |
 | FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20; FR-04-01, FR-01-01 and FR-03-12 through the calls to UC-11, UC-01 and UC-03; FR-04-24 (return to the starting screen and continue) after the call |
-| Business rules applied | The chatbot is only for signed-in library card readers (FR-03-18). Every reader message and chatbot reply is saved per reader (FR-03-10). If the AI fails, the reader is pointed to the format filter (FR-03-17). A message sent before sign-in is kept and goes on by itself after sign-in. |
-| Version / status | v1.8 · Reviewed |
+| Business rules applied | The chatbot is only for signed-in library card readers (FR-03-18). Every reader message and chatbot reply is saved per reader (FR-03-10). If the AI fails, the reader is pointed to the format filter (FR-03-17). A message sent before sign-in is kept and goes on by itself after sign-in. A blank question is stopped on the screen before anything is sent. Each new message carries a send ID and «Thử lại» resends the same ID, so a message and its reply are saved only once. |
+| Version / status | v1.9 · Reviewed |
 | Author | Triệu |
 
 ## 1. Diagram
@@ -53,13 +53,19 @@ swimlane-beta TB
     stop4@{ shape: fr-circ }
   end
   subgraph SYS["Library Core System"]
+    d5{"Is the question blank?"}
+    s9("Show that the question is empty and send nothing (FR-03-09)")
     mS{" "}
     dN{"Did the message reach the system?"}
     s8("Keep the typed question and show that it could not<br/>be sent, with «Thử lại» (FR-04-20)")
     s0("Check the reader's session (FR-04-08)")
     d0{"Valid signed-in session?"}
     s1("Deny the request and prompt the reader<br/>to sign in with a library card (FR-03-18)")
+    d6{"Is this message already saved (same send ID)?"}
     s2("Save the reader message to the conversation history (FR-03-10)")
+    s10("Take the reply already saved for this message<br/>instead of asking the AI Service again (FR-03-10)")
+    m3{" "}
+    m4{" "}
     s3("Forward the message and reader context<br/>to the AI Service (FR-03-09)")
     d2{"Did the AI Service reply in time without error?"}
     s4("Display that AI search is temporarily unavailable<br/>and advise filtering books by access format (FR-03-17)")
@@ -71,7 +77,9 @@ swimlane-beta TB
     a1("AI Service: find matching catalogue books<br/>and compose the reply (FR-03-09)")
   end
 
-  start --> m0 --> r1 --> mS --> dN
+  start --> m0 --> r1 --> d5
+  d5 -->|"[Yes]"| s9 --> m0
+  d5 -->|"[No]"| mS --> dN
   dN -->|"[No: network or server failure]"| s8 --> m2
   dN -->|"[Yes]"| s0 --> d0
   d0 -->|"[No]"| s1 --> d1
@@ -79,9 +87,13 @@ swimlane-beta TB
   c1 -->|"[Signed in]"| mS
   c1 -->|"[Huỷ]"| stopC
   d1 -->|"[No]"| stop1
-  d0 -->|"[Yes]"| s2 --> s3 --> a1 --> d2
+  d0 -->|"[Yes]"| d6
+  d6 -->|"[No]"| s2 --> m3
+  d6 -->|"[Yes, no reply saved yet]"| m3
+  d6 -->|"[Yes, with its reply]"| s10 --> m4
+  m3 --> s3 --> a1 --> d2
   d2 -->|"[No]"| s4 --> m2
-  d2 -->|"[Yes]"| s5 --> d3
+  d2 -->|"[Yes]"| s5 --> m4 --> d3
   d3 -->|"[Yes]"| s6 --> m2
   d3 -->|"[No]"| s7 --> m2
   m2 --> d4
@@ -117,12 +129,23 @@ Reading notes:
   `s8`. The reader action `r3` sends the kept question again and re-enters at `mS`, as after sign-in, so the reader
   does not type it again. This replaces the reading of «Thử lại» as "[Send another message]" in the v1.5 note.
   The message is saved (`s2`) only once it has reached the system and the session is valid.
+- v1.9 (07/12/2026): `d5` / `s9` stop a blank question on the screen, before anything is sent and before sign-in
+  is asked; nothing reaches the system. The check has no FR of its own and traces to FR-03-09, whose message must
+  hold a question.
+- v1.9 (07/12/2026): the screen gives each new message a send ID, and «Thử lại» (`r3`) sends the same ID again.
+  If the connection drops after the system received the message, the screen gets no answer and shows the same
+  MSG-20 (`s8`): it cannot tell a message that never arrived from an answer lost on the way back. `d6` makes the
+  resend safe: a message already saved is not saved again (`[Yes, no reply saved yet]` goes straight to the AI
+  Service), and a reply already saved is shown without asking the AI Service again (`s10`). `m3` and `m4` are the
+  merges these paths need.
 
 ## 2. Node trace
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | r1 | Action (Reader) | Send an inquiry message to the chatbot | FR-03-09 |
+| d5 | Decision | Is the question blank? | FR-03-09 |
+| s9 | Action | Show that the question is empty and send nothing | FR-03-09 |
 | dN | Decision | Did the message reach the system? | FR-04-20 |
 | s8 | Action | Keep the typed question and show that it could not be sent, with «Thử lại» (MSG-20) | FR-04-20 |
 | s0 | Action | Check the reader's session | FR-04-08 |
@@ -131,7 +154,9 @@ Reading notes:
 | d1 | Decision (Reader) | Sign in now? | FR-03-18 |
 | c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01, FR-04-24 |
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-06, the action is not done and is not asked again | FR-04-01 |
+| d6 | Decision | Is this message already saved (same send ID)? | FR-03-10 |
 | s2 | Action | Save the reader message to the conversation history | FR-03-10 |
+| s10 | Action | Take the reply already saved for this message instead of asking the AI Service again | FR-03-10 |
 | s3 | Action | Forward the message and reader context to the AI Service | FR-03-09 |
 | a1 | Action (AI Service, in the system) | Find matching catalogue books and compose the reply | FR-03-09 |
 | d2 | Decision | Did the AI Service reply in time without error? | FR-03-17 |
@@ -150,6 +175,7 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
+| d5 [Yes] | the reader has typed only spaces | they choose «Gửi» | nothing is sent and no sign-in is asked; the question field shows that the question is empty, and the reader can type again |
 | c1 [Huỷ] → stopC | the reader is not signed in | they send a chatbot message, choose «Đăng nhập», then «Huỷ» on S-F00-01 | they are back on S-F03-06 with the typed message kept; the modal does not show again by itself |
 | dN [No: network or server failure] | the reader's phone has lost its connection | the signed-in reader sends "books about supply chains" | nothing is saved; the question stays in the field and MSG-20 shows with «Thử lại» |
 | d0 [No] → d1 [No] | the reader is not signed in | they send "books about supply chains" and decline to sign in | the message is not sent; a prompt to sign in with a library card is shown |
@@ -157,6 +183,8 @@ Reading notes:
 | d0 [Yes] → d2 [No] | the AI Service does not answer within 10 seconds | the signed-in reader sends "books about supply chains" | the message is saved; a notice says AI search is temporarily unavailable and suggests the format filter |
 | d2 [Yes] → d3 [Yes] | the catalogue holds 4 books on supply chains | the reader sends "books about supply chains" | message and reply are saved; the reply shows 4 book cards |
 | d3 [No] | the catalogue holds no book on "underwater basket weaving" | the reader sends that inquiry | message and reply are saved; the reply says no results were found and suggests other terms or subjects |
+| d6 [Yes, no reply saved yet] | "books about supply chains" reached the system and was saved, then the connection dropped before the AI answered; the screen shows MSG-20 | the reader chooses «Thử lại» | the same send ID arrives again; the message is not saved a second time, the AI Service is asked and its reply is saved and shown once |
+| d6 [Yes, with its reply] | the message and its reply with 4 book cards were saved, but the answer was lost on the way back; the screen shows MSG-20 | the reader chooses «Thử lại» | the saved reply with its 4 book cards is shown; nothing is saved again and the AI Service is not asked again |
 | d4 [Send another message] | a reply is shown | the reader sends another message | the flow starts again from `r1` |
 | d4 [Try again after a failed send] → r3 | "books about supply chains" could not be sent and MSG-20 shows; the connection is back | the reader chooses «Thử lại» | the same question is sent without typing it again; the session is checked, the message is saved and the reply shows |
 | d4 [Open a physical book from the reply] | the reply shows 4 book cards | the reader opens the card of a physical book | the book opens on the existing OPAC Book Detail and UC-01 starts (shelf location) |
@@ -186,6 +214,8 @@ Filled in during Lesson 8, from the Screen List.
 | See that no results were found (s7) | S-F03-06 (no-results state) |
 | See that AI search is temporarily unavailable (s4) | S-F03-06 (error state, link «Lọc theo hình thức» to S-F03-01) |
 | See that the question could not be sent (s8), Send the same question again (r3) | S-F03-06 (Error — send failed, MSG-20 with «Thử lại») |
+| See that the question is empty (s9) | S-F03-06 (Error — empty question) |
+| See the reply already saved after «Thử lại» (s10) | S-F03-06 (Success — results or No match) |
 
 ## 6. Open questions
 
@@ -212,6 +242,7 @@ None.
 | v1.7: new branch `d4 [Try again after a failed send]` with action `r3` (one FR, FR-04-20) into the merge `mS`; every flow out of `d4` has a guard; no other node ID changed | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 | Renders after v1.7 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
 | v1.8: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
+| v1.9: decisions `d5`, `d6` (guards on every flow), actions `s9`, `s10` (one FR each) and merges `m3`, `m4` added; `s3` and `d3` each have one incoming flow, from a merge | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 
@@ -220,3 +251,5 @@ None.
 | DEC-01 | What is "in time" for an AI reply (FR-03-17)? | 10 seconds. Decided by Chi. | 04/11/2026 | `d2`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
 | DEC-02 | Is the "temporarily unavailable" notice saved in the conversation history? | No; only the reader message is saved. Decided by Chi. | 04/11/2026 | `s2`, `s4`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
 | DEC-03 | How long are chatbot conversations kept, and can a reader delete them? | Kept for the whole release; no delete function in release 1. Decided by Chi. | 04/11/2026 | `s2`, `s5`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
+| DEC-04 | «Thử lại» resends a question that may already be saved, when the connection dropped after the system received it. Is it saved again? | No. The screen gives each new message a send ID and «Thử lại» resends the same ID. The system saves a message only once per send ID: a message already saved goes on to the AI Service without a second copy, and a reply already saved is shown again without asking the AI Service. Decided by Chi. | 07/12/2026 | `d6`, `s10`, `r3`; [sd-uc-08.md](../use-case/sd-uc-08.md); [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
+| DEC-05 | The screen stops a blank question, but no FR covers that check. Does it need an FR of its own? | No. It is a check on the screen before the message is sent; nothing reaches the system. It is drawn as `d5`, `s9` and traced to FR-03-09. Decided by Chi. | 07/12/2026 | `d5`, `s9`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |

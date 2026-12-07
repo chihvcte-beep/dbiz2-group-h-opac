@@ -1,6 +1,6 @@
 # Wireframe notes: S-F00-02 Verify email OTP
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.2 (numbers match the [screen spec](../specs/screen-spec-s-f00-02.md), 06/12/2026) · Author: Hà
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.4 (numbers match the [screen spec](../specs/screen-spec-s-f00-02.md), 06/12/2026) · Author: Hà
 
 ## Elements
 
@@ -15,7 +15,7 @@ One number per element, the same on every state image of [s-f00-02.html](../src/
 | 4 | Validity | Hint text | MSG-09: «Mã có hiệu lực trong 5 phút.» Not shown in Error-2, Error-3, Error-4 and Error-7. | FR-04-04 |
 | 5 | Email code | Code input | Label «Mã xác thực»; one field, six digits, numeric keyboard. Disabled while sending and in Error-2, Error-3 and Error-4. | FR-04-04 |
 | 6 | Sign in | Primary button | «Đăng nhập»; enabled even when the field is blank. «Đang gửi…» while sending; a disabled Secondary button in Error-2, Error-3 and Error-4. | FR-04-01 |
-| 7 | Send a new code | Secondary button | «Gửi mã mới»; the one Primary button in Error-2, Error-3 and Error-4; a disabled Secondary in Error-7. | FR-04-04, FR-04-16, FR-04-25 |
+| 7 | Send a new code | Secondary button | «Gửi mã mới»; the one Primary button in Error-2, Error-3 and Error-4; a disabled Secondary in Error-7, enabled again at the time named in MSG-21. | FR-04-04, FR-04-16, FR-04-25 |
 | 8 | Cancel | Secondary button | «Huỷ» | FR-04-24 |
 | 9 | Code error | Inline error | «Mã chưa đúng. Bạn còn 3 lần thử.» (Error) or «Mã xác thực gồm 6 chữ số. Bạn kiểm tra lại nhé.» (Error-6). | FR-04-17, FR-04-19, FR-04-04 |
 | 10 | Code message | Banner | Error: the Error-2, Error-3, Error-4 recovery texts or MSG-20 (Error-5) or MSG-21 (Error-7), as listed in the spec. | FR-04-17, FR-04-01, FR-04-16, FR-04-20, FR-04-25 |
@@ -35,7 +35,7 @@ One number per element, the same on every state image of [s-f00-02.html](../src/
 | Error-4 — code not sent | [s-f00-02-error-4.png](../img/s-f00-02/s-f00-02-error-4.png), [s-f00-02-error-4-numbered.png](../img/s-f00-02/s-f00-02-error-4-numbered.png) | «Không gửi được mã. Hãy bấm Gửi mã mới để thử lại.» No email line and no validity line. Buttons as Error-2. | FR-04-16 |
 | Error-5 — sending failed | [s-f00-02-error-5.png](../img/s-f00-02/s-f00-02-error-5.png), [s-f00-02-error-5-numbered.png](../img/s-f00-02/s-f00-02-error-5-numbered.png) | MSG-20 with «Thử lại»; the entered code is kept. | FR-04-20 |
 | Error-6 — code format | [s-f00-02-error-6.png](../img/s-f00-02/s-f00-02-error-6.png), [s-f00-02-error-6-numbered.png](../img/s-f00-02/s-f00-02-error-6-numbered.png) | Inline error «Mã xác thực gồm 6 chữ số. Bạn kiểm tra lại nhé.» after pressing «Đăng nhập» with a blank or malformed code; no attempt is used. | FR-04-04 |
-| Error-7 — too many codes | [s-f00-02-error-7.png](../img/s-f00-02/s-f00-02-error-7.png), [s-f00-02-error-7-numbered.png](../img/s-f00-02/s-f00-02-error-7-numbered.png) | MSG-21; no new code is sent; «Gửi mã mới» is a disabled Secondary; the code field and «Đăng nhập» stay usable for the last code. | FR-04-25 |
+| Error-7 — too many codes | [s-f00-02-error-7.png](../img/s-f00-02/s-f00-02-error-7.png), [s-f00-02-error-7-numbered.png](../img/s-f00-02/s-f00-02-error-7-numbered.png) | MSG-21 with the time from which a new code can be requested (sample 10:00); no new code is sent; «Gửi mã mới» is a disabled Secondary until that time; the code field and «Đăng nhập» stay usable for the last code. | FR-04-25 |
 | Success — new code | [s-f00-02-success.png](../img/s-f00-02/s-f00-02-success.png), [s-f00-02-success-numbered.png](../img/s-f00-02/s-f00-02-success-numbered.png) | Toast «Đã gửi mã mới.» A fresh code replaces the old one. | FR-04-04 |
 | Success — accepted | Return transition | Resume the requested action at its origin. | FR-04-01, FR-04-24 |
 

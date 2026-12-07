@@ -14,7 +14,7 @@
 | Failure end state | The floor plan cannot be read: the reader sees a map-unavailable message, and any shelf details already shown stay visible. |
 | FRs covered | FR-01-02, FR-01-03, FR-01-09, FR-01-10, FR-01-11 |
 | Business rules applied | Rooms on the floor plan carry the same room code as the Library Internal System (FR-01-04). A plan that cannot be read gives a map-unavailable message, never an empty map (FR-01-10). Shelf details already shown are kept (FR-01-10). |
-| Version / status | v1.1 · Reviewed |
+| Version / status | v1.2 · Reviewed |
 | Author | Nhi |
 
 ## 1. Diagram
@@ -40,7 +40,10 @@ swimlane-beta TB
     d4{"What does the reader do next?"}
     r2("Request to view another floor (FR-01-02)")
     r3("Select a reading room on the map (FR-01-11)")
+    d6{"What does the reader do next?<br/>(no floor plan shown)"}
+    m3{" "}
     stop2@{ shape: fr-circ }
+    stop3@{ shape: fr-circ }
   end
   subgraph SYS["Library Core System"]
     s1("Retrieve the synced floor and room data<br/>and the floor plan (FR-01-02)")
@@ -69,9 +72,11 @@ swimlane-beta TB
   d3 -->|"[No]"| s4 --> m1
   m1 --> s5 --> m2
   m2 --> d4
-  d4 -->|"[View another floor]"| r2 --> d5
+  d4 -->|"[View another floor]"| m3 --> r2 --> d5
   d5 -->|"[Yes]"| s6 --> m2
-  d5 -->|"[No]"| s7 --> m2
+  d5 -->|"[No]"| s7 --> d6
+  d6 -->|"[View another floor]"| m3
+  d6 -->|"[Finish]"| stop3
   d4 -->|"[Select a room]"| r3 --> s8 --> m2
   d4 -->|"[Finish]"| stop2
 ```
@@ -83,6 +88,9 @@ Reading notes:
 - `m2` is the merge every loop comes back through before the reader's choice `d4`. The reader can
   switch floors and select rooms as often as they like, then choose Finish.
 - `m1` gathers "opened on its own" and "room not found" because both show the plain map (`s5`).
+- v1.2 (07/12/2026): when the selected floor's plan cannot be read (`s7`), no floor plan is shown, so there is no
+  room to select. The reader's next choice is `d6`, which offers only another floor (through the merge `m3`) or
+  Finish (Back on the screen). Selecting a room (`r3`) is reached only from `d4`, when a floor plan is shown.
 
 ## 2. Node trace
 
@@ -102,6 +110,7 @@ Reading notes:
 | d5 | Decision | Is the selected floor's plan available and readable? | FR-01-10 |
 | s6 | Action | Display the selected floor's map and its reading rooms | FR-01-02 |
 | s7 | Action | Display a map-unavailable message for that floor | FR-01-10 |
+| d6 | Decision (Reader) | What does the reader do next? (no floor plan shown) | FR-01-02 |
 | r3 | Action (Reader) | Select a reading room on the map | FR-01-11 |
 | s8 | Action | Highlight the room and display its room name, room code and floor | FR-01-11 |
 
@@ -114,7 +123,9 @@ Reading notes:
 | d2 [Yes] → d3 [Yes] | the reader came from book shelf location Floor 2 · Room R-204, and R-204 is on the floor 2 plan | the map opens | the floor 2 map is shown with R-204 highlighted |
 | d2 [Yes] → d3 [No] | the reader came from a book in room R-299, which is not on the floor 2 plan | the map opens | a message says the room cannot be identified, then the plain map is shown |
 | d4 [View another floor] → d5 [Yes] | the map of floor 1 is shown and the floor 3 plan is readable | the reader chooses floor 3 | the floor 3 map and its reading rooms are shown |
-| d4 [View another floor] → d5 [No] | the floor 4 plan file is damaged | the reader chooses floor 4 | a map-unavailable message for floor 4 is shown and the reader can choose again |
+| d4 [View another floor] → d5 [No] | the floor 4 plan file is damaged | the reader chooses floor 4 | a map-unavailable message for floor 4 is shown, no floor plan and no room tile are shown, and the reader can choose another floor or go back |
+| d6 [View another floor] | the floor 4 message is shown and the floor 2 plan is readable | the reader chooses floor 2 | the floor 2 map and its reading rooms are shown |
+| d6 [Finish] | the floor 4 message is shown | the reader selects Back | the activity ends; nothing is saved |
 | d4 [Select a room] | the floor 2 map is shown | the reader selects room R-204 | R-204 is highlighted with its name "Reading Room A", code R-204 and floor 2 |
 | d4 [Finish] | any map is shown | the reader leaves the map | the activity ends; nothing is saved |
 
@@ -135,6 +146,7 @@ Filled in during Lesson 8, from the Screen List.
 | See the book's room highlighted (s3), or the selected room's name, code and floor (s8) | S-F01-02 (room highlighted) |
 | See that the room cannot be identified on the map (s4) | S-F01-02 (message state, plain map shown) |
 | See that the map, or the selected floor's map, is unavailable (s2, s7) | S-F01-02 (error state) |
+| What does the reader do next? with no floor plan shown (d6) | S-F01-02 (Warning — selected floor unavailable: floor selector and Back only) |
 
 ## 6. Open questions
 
@@ -153,10 +165,11 @@ None.
 | Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks | Chi | 06/12/2026 |
+| v1.2: new decision `d6` with guards on both flows, merge `m3` before `r2`; `r3` reached only from `d4`; no other node ID changed | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
 | DEC-01 | Which floor is shown first when the map is opened from the menu? | The ground floor (lowest floor number). Decided by Chi. | 04/11/2026 | `s5`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |
-| DEC-02 | When the selected floor's plan cannot be read (`d5 [No]`), does the previous floor's map stay on screen? | Yes; the message is shown above the previous floor's map. Decided by Chi. | 04/11/2026 | `s7`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |
+| DEC-02 | When the selected floor's plan cannot be read (`d5 [No]`), does the previous floor's map stay on screen? | No. The floor selector keeps the new floor selected and no floor plan is shown, so no room can be selected; the reader chooses another floor or goes back (`d6`). Keeping the previous floor's map under the new floor's name would let the reader select a room of the wrong floor. Decided by Chi (07/12/2026; until then the previous floor's map stayed). | 04/11/2026 | `s7`, `d6`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |

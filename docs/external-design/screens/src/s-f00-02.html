@@ -279,7 +279,7 @@
       </header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Bạn đã yêu cầu quá nhiều mã. Hãy dùng mã gần nhất đã gửi tới email của bạn, hoặc thử lại sau 1 giờ.</span></div></div>
+          <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Bạn đã yêu cầu quá nhiều mã. Hãy dùng mã gần nhất đã gửi tới email của bạn, hoặc yêu cầu mã mới sau 10:00.</span></div></div>
           <div class="code-hints">
             <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
           </div>
@@ -316,6 +316,22 @@
       }
       window.addEventListener('hashchange', apply);
       apply();
+    })();
+
+    // «Đăng nhập» (#6): a blank or non-six-digit code shows error-6 on press and uses no attempt; the typed value is kept.
+    (function () {
+      document.addEventListener('click', function (e) {
+        var button = e.target.closest('.primary-button');
+        var section = button && button.closest('[data-state]');
+        if (!section || button.disabled || button.textContent.indexOf('Đăng nhập') < 0) return;
+        var input = section.querySelector('.code-input');
+        if (!input || /^\d{6}$/.test(input.value)) return;
+        var typed = input.value;
+        var numbered = document.body.classList.contains('numbered') ? '-numbered' : '';
+        location.hash = 'error-6' + numbered;
+        var field = document.querySelector('[data-state="error-6"] .code-input');
+        if (field) field.value = typed;
+      });
     })();
   </script>
 </body>

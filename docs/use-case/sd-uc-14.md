@@ -11,7 +11,7 @@
 | Preconditions | The review is on public display. The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08 |
 | Activity diagram | [AD-UC-14](../activity/ad-uc-14.md) |
-| Version / status | v2.4 · Reviewed |
+| Version / status | v2.5 · Reviewed |
 
 ## 1. Diagram
 
@@ -63,6 +63,11 @@ sequenceDiagram
   end
 ```
 
+Release 1 ([W4](../function-list/w4-priorities.md) effective priorities): FR-02-09 is Should, FR-02-21 and FR-02-24 are
+Could. Until FR-02-24 is built, messages 6 to 9 (who wrote the review, and the rejection) are not sent and the
+flow goes on with the `else` branch. Until FR-02-21 is built, the duplicate check and its `alt` are not run and
+the report is saved at once. The release-1 path is the one named in [AD-UC-14](../activity/ad-uc-14.md) reading notes.
+
 ## 2. Changes from the original diagram
 
 - Split from the combined UC-14 + UC-13 image. Staff handling is now in SD-UC-13.
@@ -71,4 +76,5 @@ sequenceDiagram
 - v2.2 (03/12/2026): a reader may report a review again after its author has edited it (FR-02-21, AD-UC-14 v1.5).
 - v2.3 (06/12/2026): the first message uses the business wording of AD-UC-14 v1.6 `r1` ("Ask to report a review").
 - v2.4 (07/12/2026): the confirmation note names the reader's decision `d4` and the «Huỷ» action `r3` of AD-UC-14
+- v2.5 (07/12/2026): a note says which steps run in release 1, while FR-02-21 and FR-02-24 (Could) are not built (AD-UC-14 v1.9).
   v1.7; the sign-in note names both exits, «Để sau» and «Huỷ» in UC-11. No message changed.

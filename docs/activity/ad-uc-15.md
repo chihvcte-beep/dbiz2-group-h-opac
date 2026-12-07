@@ -10,11 +10,11 @@
 | Inputs (L3-L5) | Context Diagram (Library Internal System flows "book catalogue", "shelf placement, floors and rooms", "borrow/return records") · Sequence: [SD-UC-15](../use-case/sd-uc-15.md) · W0 Table 1 (UC-15), Table 4 (Book catalogue, Book placement & library layout, Reader loan records: EIF) · W1 rows FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05 |
 | Trigger | Time event: the daily sync time is reached (02:00) |
 | Preconditions | The connection to the Library Internal System is set up. The digital floor plan exists and its rooms carry the room codes of the internal system (FR-01-04). |
-| Success end state | The catalogue, shelf codes, floors and rooms and the loan records of library card accounts are all returned and then imported together, without writing back; room codes that do not match the floor plan are written to the sync log; an audit entry is written. Only then do QR generation (AD-UC-10 `t1`) and reading-history entries from new loans (AD-UC-07 `t1`) start. |
+| Success end state | The catalogue, shelf codes, floors and rooms and, only if the Could FR-04-10 is built, the loan records of library card accounts are all returned and then imported together, without writing back; room codes that do not match the floor plan are written to the sync log; an audit entry is written. Only then does QR generation (AD-UC-10 `t1`) start, and, only if FR-04-10 is built, reading-history entries from new loans (AD-UC-07 `t1`). |
 | Failure end state | The internal system does not answer or returns an error on the first run and on 3 retries: nothing of this run is imported, the last successful data is kept, every error is in the audit log, and QR generation and history from loans do not start. |
 | FRs covered | FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05 |
 | Business rules applied | The platform only reads from the Library Internal System and never writes back (W0 Table 4; FR-04-09, FR-04-10). A run imports only when every request has succeeded; a failed run keeps the last successful data and is retried from the start up to 3 times (FR-04-11). A book of the previous catalogue that is missing from a successful import is marked "no longer in the catalogue"; its reading-history entries, reviews and saved-list entries are kept (FR-04-09). A marked book that appears again in a later successful import is in the catalogue again, with its old QR code and label-printed status (FR-04-09, FR-02-07). Every sync run writes an audit entry (FR-04-12). The loan records (`s3`, `i2`, `d2`, `s4`) are requested and imported only if the Could FR-04-10 is built; until then a run requests and imports the catalogue, shelf codes, floors and rooms only. Library staff tell the team when a room is added, renamed or removed; FR-01-05 writes the codes that no longer match to the sync log, which library staff check by hand. |
-| Version / status | v1.4 · Reviewed |
+| Version / status | v1.5 · Reviewed |
 | Author | Chi |
 
 ## 1. Diagram
@@ -75,8 +75,8 @@ Reading notes:
 - v1.1: both requests run first and the import (`s2`, `s4`) starts only when both have answered
   without error, so a failed run never leaves half-imported data. A retry repeats the whole run from `m0`.
 - The two timed steps drawn in other diagrams start only after a fully successful run (`stop1`): QR codes
-  for new physical books (AD-UC-10 `t1`, FR-02-07) and reading-history entries from new loans
-  (AD-UC-07 `t1`, FR-03-03). After `stop2` they do not start.
+  for new physical books (AD-UC-10 `t1`, FR-02-07) and, only if FR-04-10 is built, reading-history entries
+  from new loans (AD-UC-07 `t1`, FR-03-03). After `stop2` they do not start.
 - v1.2: `s8` runs only inside a fully successful import, so a failed run never marks a book as
   withdrawn. A marked book drops out of the QR label list (FR-02-23), its QR code opens the "book cannot be
   found" page (FR-02-16) and saved lists show MSG-18 (FR-03-26, AD-UC-12 `s10`).
@@ -111,12 +111,13 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d1 [Yes] → d2 [Yes] | the internal system has 25 new physical books and 40 new loans | the 02:00 sync runs | both are imported, nothing is written back, an audit entry "sync run, time" is written, and the QR codes for the 25 books are generated |
+| d1 [Yes] → d2 [Yes] | FR-04-10 is built; the internal system has 25 new physical books and 40 new loans | the 02:00 sync runs | both are imported, nothing is written back, an audit entry "sync run, time" is written, and the QR codes for the 25 books are generated |
+| d1 [Yes] without FR-04-10 | FR-04-10 is not built; the internal system has 25 new physical books | the 02:00 sync runs | no loan record is requested; the catalogue is imported, an audit entry is written, the QR codes for the 25 books are generated and no history entry from loans is made |
 | s8 | "Quản trị học" was in yesterday's catalogue but is missing from tonight's successful import | the sync finishes | the book is marked "no longer in the catalogue"; its 2 reviews, the history entries and the saved-list entries that refer to it are kept |
 | s8 (book back) | "Quản trị học" was marked "no longer in the catalogue" last week and is in tonight's successful import again | the sync finishes | the book is in the catalogue again, keeps its old QR code and its label-printed status, and no new code is generated |
 | s5 | room R-305 exists in the synced layout but not on the floor plan | the sync finishes | R-305 is written to the sync log as a room code with no room on the floor plan |
 | d1 [No] → d3 [Yes] | the internal system does not answer at 02:00 | the sync runs | the last successful data is kept, the error is logged and the run is retried |
-| d2 [No] → d3 [No] | the loan records fail on the first run and on 3 retries | the last retry fails | nothing of this run is imported (not even the catalogue that was returned), the last successful data is kept, every error is in the audit log, the run stops and no QR code is generated |
+| d2 [No] → d3 [No] | FR-04-10 is built; the loan records fail on the first run and on 3 retries | the last retry fails | nothing of this run is imported (not even the catalogue that was returned), the last successful data is kept, every error is in the audit log, the run stops and no QR code is generated |
 
 ## 4. Object states used
 
@@ -150,3 +151,4 @@ None.
 | v1.3: `s8` reworded, note and test added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: §4 no longer uses "Synced", which is not an object state | Chi | 06/12/2026 |
 | v1.4: the loan steps are marked as built only with the Could FR-04-10; flows unchanged | Pass (checked by reading) | Chi | 07/12/2026 |
+| v1.5: the success end state, the note on the timed steps and the tests say that loan records and history entries from loans come only if FR-04-10 is built, as SD-UC-15 v1.3; flows unchanged | Pass (checked by reading) | Chi | 07/12/2026 |

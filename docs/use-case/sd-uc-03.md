@@ -11,7 +11,7 @@
 | Preconditions | No sign-in is needed (W0 Table 1). The catalogue, with the access format of each book, has been synced (FR-04-09). |
 | FRs covered | FR-03-02, FR-03-12, FR-03-13, FR-03-23 |
 | Activity diagram | [AD-UC-03](../activity/ad-uc-03.md) |
-| Version / status | v2.2 · Reviewed |
+| Version / status | v2.3 · Reviewed |
 
 ## 1. Diagram
 
@@ -57,14 +57,15 @@ sequenceDiagram
   Note over R,B: Choosing another access format repeats the query from page 1
   rect rgba(120, 160, 220, 0.12)
     Note over R,B: Reader's choice, repeatable: open an online book (AD-UC-03 d2)
-    R->>W: Open an online book from the results (FR-03-13)
-    W->>B: Record that the book was opened (FR-03-13)
-    B->>RDB: Record the book and time, without reader identity (FR-03-13)
-    opt Reader signed in with a library card
-      B->>RDB: Add the book to the reader's reading history (FR-03-02)
+    R->>W: Open an online book from the results «Mở trên OPAC» (FR-03-12)
+    W-->>R: Hand the reader over to the online book on the current OPAC, with the link returned in the results (FR-03-12)
+    opt Read log built (FR-03-13, Could)
+      W->>B: Record that the book was opened (FR-03-13)
+      B->>RDB: Record the book and time, without reader identity (FR-03-13)
+      opt History entry built (FR-03-02, Could) and reader signed in with a library card
+        B->>RDB: Add the book to the reader's reading history (FR-03-02)
+      end
     end
-    B-->>W: Return the link to the book on the current OPAC (FR-03-13)
-    W-->>R: Hand the reader over to the online book on the OPAC (FR-03-13)
   end
   Note over R,B: ref Open a physical book: View book shelf location (UC-01), see SD-UC-01 (FR-01-01)
 ```
@@ -75,3 +76,6 @@ sequenceDiagram
 - The filter opens with no format selected.
 - v2.1 (23/11/2026): added paging, 20 books per page, and the return to page 1 when the format changes (FR-03-12).
 - v2.2 (06/12/2026): the first message uses the business wording of AD-UC-03 v1.5 `r1`.
+- v2.3 (07/12/2026): the link to the online book comes with the results (FR-03-12), so the reader is handed over to
+  the OPAC whether or not the read log (FR-03-13) and the history entry (FR-03-02) are built; both are Could and sit
+  in `opt` sections after the hand-over. The record is sent in the background and never holds back the hand-over.
