@@ -9,7 +9,7 @@
 | Feature | `F-01` |
 | Activity diagrams | `AD-UC-01`, `AD-UC-02` |
 | Mockup image | [s-f01-02.png](../img/s-f01-02/s-f01-02.png) |
-| Status | Draft |
+| Status | Reviewed |
 | Frame width | 360px (export at 3x = 1080px) |
 | Wireframe source | [s-f01-02.html](../src/s-f01-02.html) (updated 04/12/2026; 06/12/2026: focus ring from `ui-tokens.css`, room-tile-shaped Skeleton, selected-room details as Section title) |
 | Wireframe notes | [s-f01-02-notes.md](../notes/s-f01-02-notes.md) (same element numbers as section 3) |

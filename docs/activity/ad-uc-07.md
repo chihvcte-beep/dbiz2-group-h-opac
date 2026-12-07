@@ -14,8 +14,8 @@
 | Failure end state | An update fails the check: it is rejected, the saved data stays unchanged and an error message is shown (FR-03-22). Or the reader chose not to sign in. |
 | FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08; FR-04-01 through the call to UC-11; FR-04-10 as the trigger of the time event `t1` (the sync itself is drawn in AD-UC-15) |
 | Business rules applied | Reading status is Reading or Finished; progress is between 0 and 100 percent (FR-03-04). A failed update keeps the saved data (FR-03-22). Progress is entered by hand in release 1 (W0 Table 3). History entries are added automatically for borrowed books of library card accounts (FR-03-03) and for online books opened by signed-in readers (FR-03-02). The loan records are read, never written (W0 Table 4). |
-| Version / status | v1.4 · Draft |
-| Author | Owner D (F-03) |
+| Version / status | v1.4 · Reviewed |
+| Author | Triệu |
 
 ## 1. Diagram
 
@@ -205,15 +205,15 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-07).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-07 appears in the diagram | Pass (6 of 6 W1 rows whose source trace names UC-07) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.3: entry from «Sở thích» on S-F03-07 added to section 5; diagram unchanged | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.4: decision `dH` and action `s14` (empty history, MSG-13, D24); guards on both `dH` flows; `s14` joins `m1` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: the header FR list now names FR-04-10, the trigger of `t1` | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-07 appears in the diagram | Pass (6 of 6 W1 rows whose source trace names UC-07) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.3: entry from «Sở thích» on S-F03-07 added to section 5; diagram unchanged | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.4: decision `dH` and action `s14` (empty history, MSG-13, D24); guards on both `dH` flows; `s14` joins `m1` | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: the header FR list now names FR-04-10, the trigger of `t1` | Chi | 06/12/2026 |

@@ -11,8 +11,7 @@
 | Preconditions | No sign-in is needed (W0 Table 1). The digital floor plan exists and its room codes match the Library Internal System (FR-01-04). Floors and rooms have been synced (FR-04-09). |
 | FRs covered | FR-01-02, FR-01-03, FR-01-09, FR-01-10, FR-01-11 (FR-01-04 is a precondition, not a step) |
 | Activity diagram | [AD-UC-02](../activity/ad-uc-02.md) |
-| Redrawn from | `User Interface Flow-2026-10-12-031728.png` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.1 · Reviewed |
 
 ## 1. Diagram
 

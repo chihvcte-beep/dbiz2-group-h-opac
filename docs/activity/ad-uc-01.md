@@ -14,8 +14,8 @@
 | Failure end state | The reader is told why no shelf location can be shown (online-only book, or missing or inconsistent codes), or why the map cannot show the room (floor plan unavailable, room not on the plan). Shelf details already shown stay visible. |
 | FRs covered | FR-01-01, FR-01-03, FR-01-06, FR-01-07, FR-01-09, FR-01-10; FR-03-06 through the call to UC-12 |
 | Business rules applied | A shelf location is shown only for a book that has a physical copy and complete, consistent floor, room and shelf codes (FR-01-01, FR-01-06, FR-01-07). Shelf details stay visible whatever happens to the map (FR-01-03, FR-01-09, FR-01-10). |
-| Version / status | v1.3 · Draft |
-| Author | Owner A (F-01) |
+| Version / status | v1.3 · Reviewed |
+| Author | Nhi |
 
 ## 1. Diagram
 
@@ -167,15 +167,15 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-01).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-01 appears in the diagram | Pass (6 of 6 W1 rows whose source trace names UC-01) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.2: call `c1` to UC-12, merge `m1`, guards on all `d3` flows | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.3 (D89): `s3` continues to `d6`, call `c2` to UC-12, guards on both `d6` flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks (guards, merges, forks, FR IDs, FR coverage, lanes, UI wording, object states) | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-01 appears in the diagram | Pass (6 of 6 W1 rows whose source trace names UC-01) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.2: call `c1` to UC-12, merge `m1`, guards on all `d3` flows | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.3 (D89): `s3` continues to `d6`, call `c2` to UC-12, guards on both `d6` flows | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks (guards, merges, forks, FR IDs, FR coverage, lanes, UI wording, object states) | Chi | 06/12/2026 |

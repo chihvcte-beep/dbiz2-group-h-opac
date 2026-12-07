@@ -11,8 +11,7 @@
 | Preconditions | None for the reader: no sign-in is needed (W0 Table 1). The catalogue and shelf placement have been synced from the Library Internal System (FR-04-09). |
 | FRs covered | FR-01-01, FR-01-03, FR-01-06, FR-01-07, FR-01-09, FR-01-10 |
 | Activity diagram | [AD-UC-01](../activity/ad-uc-01.md) |
-| Redrawn from | `User Interface Flow-2026-10-12-031728.png` |
-| Version / status | v2.2 · Draft |
+| Version / status | v2.2 · Reviewed |
 
 ## 1. Diagram
 

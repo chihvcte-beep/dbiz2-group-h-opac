@@ -11,8 +11,7 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session and prompts sign-in with a library card (FR-03-18). |
 | FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20 |
 | Activity diagram | [AD-UC-08](../activity/ad-uc-08.md) |
-| Redrawn from | `AI Service Chatbot-2026-10-12-032513.png` |
-| Version / status | v2.4 · Draft |
+| Version / status | v2.4 · Reviewed |
 
 ## 1. Diagram
 

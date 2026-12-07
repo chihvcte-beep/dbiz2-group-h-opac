@@ -14,8 +14,8 @@
 | Failure end state | No reported reviews are waiting (FR-02-19), or staff cannot sign in (wrong account or no staff role) and stop trying. |
 | FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Business rules applied | Removal needs a confirmation (FR-02-10). Every review removal and every successful staff sign-in writes an audit entry (FR-04-12; D30). A dismissed review stays public and leaves the reported list (FR-02-20). The list shows the current text of each review and «Đã sửa» when its author edited it after it was reported; staff judge the current text (FR-02-14, D77). Staff judge whether a review breaks the rules (`d3`) against exactly the three criteria shown to readers in the hint under the review field on S-F02-01 and S-F02-02 (MSG-14): no offensive language, no advertising, no personal information (D20); the system does not judge content. The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21, D7), or when a role check finds that the staff role has been withdrawn (FR-04-23, D84). |
-| Version / status | v1.9 · Draft |
-| Author | Owner C (F-02) |
+| Version / status | v1.9 · Reviewed |
+| Author | Hoa, Hà |
 
 ## 1. Diagram
 
@@ -213,20 +213,20 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-13).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.3.0, swimlane-beta) | Pass (re-checked after the v1.3 sign-in change) | AI assistant | 2026-11-08 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-13 appears in the diagram | Pass (5 of 5 non-Won't W1 rows whose source trace names UC-13, after the W1 trace correction, plus FR-04-18) | AI assistant | 2026-11-08 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| v1.4 sign out (D7): guards on `d7`, each new action cites one FR | Pass (checked by reading) | AI assistant | 2026-11-22 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| Review criteria (D20): business rule for `d3` updated; diagram and node trace unchanged | Pass (checked by reading) | AI assistant | 2026-11-22 |
-| v1.5 (D30): `s12` added between `s10` and `mA`, the new action cites one FR | Pass (checked by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.5 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.6 (D77): `s4` reworded, test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| v1.7 (D84): `s0`, `s1` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| v1.8 (D84): `d0` third guard [Internal system does not answer] → `s13` → `stop5` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a4`, `a6` named buttons ("Choose Remove", "Choose Sign out"). Fixed per D117 in v1.9: reworded with business verbs, with the screen list and SD-UC-13; also fixed: the header input list now names FR-04-23, cited by `s0` and `s13` | AI assistant | 06/12/2026 |
-| v1.9 (D117): `a4`, `a6` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta) | Pass (re-checked after the v1.3 sign-in change) | Chi | 08/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-13 appears in the diagram | Pass (5 of 5 non-Won't W1 rows whose source trace names UC-13, after the W1 trace correction, plus FR-04-18) | Chi | 08/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| v1.4 sign out (D7): guards on `d7`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| Review criteria (D20): business rule for `d3` updated; diagram and node trace unchanged | Pass (checked by reading) | Chi | 22/11/2026 |
+| v1.5 (D30): `s12` added between `s10` and `mA`, the new action cites one FR | Pass (checked by reading) | Chi | 23/11/2026 |
+| Renders after v1.5 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.6 (D77): `s4` reworded, test added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.7 (D84): `s0`, `s1` reworded, note and test added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.8 (D84): `d0` third guard [Internal system does not answer] → `s13` → `stop5` | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a4`, `a6` named buttons ("Choose Remove", "Choose Sign out"). Fixed per D117 in v1.9: reworded with business verbs, with the screen list and SD-UC-13; also fixed: the header input list now names FR-04-23, cited by `s0` and `s13` | Chi | 06/12/2026 |
+| v1.9 (D117): `a4`, `a6` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |

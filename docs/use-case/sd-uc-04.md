@@ -11,8 +11,7 @@
 | Preconditions | The book is in the synced catalogue. The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | FRs covered | FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22, FR-04-08 |
 | Activity diagram | [AD-UC-04](../activity/ad-uc-04.md) |
-| Redrawn from | `User Review Interaction Flow-2026-10-12-032334.png` · `Book Review API Interaction-2026-10-12-032039.png` |
-| Version / status | v2.3 · Draft |
+| Version / status | v2.3 · Reviewed |
 
 ## 1. Diagram
 

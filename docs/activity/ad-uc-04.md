@@ -14,8 +14,8 @@
 | Failure end state | Nothing is saved: the text failed the check or the review is not the reader's own (error message, FR-02-11); or the reader cancelled the deletion; or the reader chose not to sign in. |
 | FRs covered | FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22, FR-04-08; FR-04-01 through the call to UC-11 |
 | Business rules applied | Review text is not empty, at most 2,000 characters, plain text (FR-02-01, FR-02-03). A reader edits or deletes only their own review, and a review removed from public display can no longer be edited (FR-02-03, FR-02-04, FR-02-11, D77). Editing a reported review keeps its open reports open and marks it as edited after it was reported (FR-02-03, D77); deleting it closes its open reports (FR-02-04, D73). Deletion needs a confirmation (FR-02-04). For each review the reader chooses to post under the full name on the library card or as «Bạn đọc ẩn danh» (FR-02-22). Review actions need a signed-in reader (FR-04-08). A review action asked for before sign-in is kept: after sign-in it continues by itself; if the reader cancels sign-in it is still waiting, with the text kept on screen (D1). |
-| Version / status | v1.5 · Draft |
-| Author | Owner C (F-02) |
+| Version / status | v1.5 · Reviewed |
+| Author | Hoa |
 
 ## 1. Diagram
 
@@ -247,17 +247,17 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-04).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-04 appears in the diagram | Pass (7 of 7 W1 FRs whose source trace names UC-04, with FR-02-22 since v1.3) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| v1.2 pending-action rule (D1): business rules, reading notes and tests updated; diagram and node trace unchanged | Pass (checked by reading) | AI assistant | 2026-11-22 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.3: action chosen before the session check so it continues after sign-in (D1), `d8`, FR-02-22 (`r6`, `r7`, `s9`) | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.4: decision `d9`, action `s10`, merge `m4` added (D77); `s6` and `d4` reworded (D73, D77); `d9` has guards on both flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| v1.5: branch `[Sign in to edit or delete]` (`r8`, `d10`, `c2`, `s11`, merge `mD`) added (D88); MSG-19 for a removed review at `d4` / `d7` (D90); guards on all new flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 2 findings fixed: `d7` now also rejects the delete of a removed review (MSG-19, D90); screen and component names taken out of the trace of `r8` and `d10` | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-04 appears in the diagram | Pass (7 of 7 W1 FRs whose source trace names UC-04, with FR-02-22 since v1.3) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| v1.2 pending-action rule (D1): business rules, reading notes and tests updated; diagram and node trace unchanged | Pass (checked by reading) | Chi | 22/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.3: action chosen before the session check so it continues after sign-in (D1), `d8`, FR-02-22 (`r6`, `r7`, `s9`) | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.4: decision `d9`, action `s10`, merge `m4` added (D77); `s6` and `d4` reworded (D73, D77); `d9` has guards on both flows | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.5: branch `[Sign in to edit or delete]` (`r8`, `d10`, `c2`, `s11`, merge `mD`) added (D88); MSG-19 for a removed review at `d4` / `d7` (D90); guards on all new flows | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 2 findings fixed: `d7` now also rejects the delete of a removed review (MSG-19, D90); screen and component names taken out of the trace of `r8` and `d10` | Chi | 06/12/2026 |

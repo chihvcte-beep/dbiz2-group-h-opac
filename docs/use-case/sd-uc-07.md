@@ -11,8 +11,7 @@
 | Preconditions | (a) The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). (b) Loan records of library card accounts are synced daily (FR-04-10). |
 | FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08 |
 | Activity diagram | [AD-UC-07](../activity/ad-uc-07.md) |
-| Redrawn from | `Reader Interaction Flow-2026-10-12-031246.png` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.1 · Reviewed |
 
 ## 1. Diagram
 

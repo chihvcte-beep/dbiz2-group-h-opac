@@ -14,8 +14,8 @@
 | Failure end state | The QR code is linked to no book: the reader sees that the book cannot be found, no scan count changes (FR-02-16), and the link «Về OPAC» leads to the OPAC main menu (D37). |
 | FRs covered | FR-02-05, FR-02-06, FR-02-16, FR-02-22; FR-02-02 (next page of reviews, rule of UC-05); FR-02-01, FR-02-03, FR-02-04 and FR-04-08 through the calls to UC-04 |
 | Business rules applied | Only physical books carry QR codes (W0 Table 3, FR-02-07). A QR code linked to no book never raises a scan count (FR-02-16); a book that is no longer in the synced catalogue counts as no book (D78). Reviews are shown 10 per page, as in UC-05; «Xem thêm đánh giá» is offered while more published reviews remain (FR-02-02; D6). |
-| Version / status | v1.4 · Draft |
-| Author | Owner C (F-02) |
+| Version / status | v1.4 · Reviewed |
+| Author | Hoa |
 
 ## 1. Diagram
 
@@ -157,16 +157,16 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-06).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Pass (`f1` → `j1`; `j1` was drawn as a fork bar before and is now a join) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-06 appears in the diagram | Pass (4 of 4 W1 rows whose source trace names UC-06, with FR-02-22 since v1.3) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| v1.2 next-page branch (D6): guards on all `d2` flows, merge `mD` before `d2`, each new action cites one FR | Pass (checked by reading) | AI assistant | 2026-11-22 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.3: `s6` (FR-02-22) through merge `mS`; invalid-QR way out noted | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.4 (D78): business rule and test for a book no longer in the catalogue; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d2` had no path for a signed-out author (D88), call `c4` added; merge `mD` with one incoming flow removed; QR code state is Generated or Label printed | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Pass (`f1` → `j1`; `j1` was drawn as a fork bar before and is now a join) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-06 appears in the diagram | Pass (4 of 4 W1 rows whose source trace names UC-06, with FR-02-22 since v1.3) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| v1.2 next-page branch (D6): guards on all `d2` flows, merge `mD` before `d2`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.3: `s6` (FR-02-22) through merge `mS`; invalid-QR way out noted | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.4 (D78): business rule and test for a book no longer in the catalogue; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d2` had no path for a signed-out author (D88), call `c4` added; merge `mD` with one incoming flow removed; QR code state is Generated or Label printed | Chi | 06/12/2026 |

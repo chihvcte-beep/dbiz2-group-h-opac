@@ -13,7 +13,7 @@
 | Wireframe source | [s-f02-01.html](../src/s-f02-01.html) |
 | Wireframe notes | [s-f02-01-notes.md](../notes/s-f02-01-notes.md), [m-f02-01-01-notes.md](../notes/m-f02-01-01-notes.md), [m-f02-01-02-notes.md](../notes/m-f02-01-02-notes.md) (same element numbers as section 3) |
 | Author | Hoa |
-| Status | Draft |
+| Status | Reviewed |
 
 ## 1. Purpose
 

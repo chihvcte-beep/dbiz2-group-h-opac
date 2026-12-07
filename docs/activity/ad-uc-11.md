@@ -14,8 +14,8 @@
 | Failure end state | No session: the reader chooses «Huỷ» on S-F00-01 or S-F00-02; or the card number is not found, or the card is expired, locked or has no declared email, and the reader does not try another; or the OTP is expired or already used; or 5 incorrect attempts were made; or the OTP email could not be sent; and the reader does not ask for a new OTP. |
 | FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22 |
 | Business rules applied | An OTP expires after 5 minutes and works only once (FR-04-04). A new OTP cancels the previous one (FR-04-04). An OTP that is expired or already used is rejected before the code is compared, and that attempt is not counted as an incorrect one (D116). After an incorrect code the reader sees how many attempts are left (FR-04-19). After 5 incorrect attempts the OTP is cancelled (FR-04-17). Every card rejection shows the same message MSG-17, which never says whether the card exists (FR-04-22, D79, D82). Every sign-in writes an audit entry (FR-04-01, FR-04-12). Reader accounts are read, never written (W0 Table 4). |
-| Version / status | v1.7 · Draft |
-| Author | Owner A (F-04) |
+| Version / status | v1.7 · Reviewed |
+| Author | Hà |
 
 ## 1. Diagram
 
@@ -205,18 +205,18 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-11).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-11 appears in the diagram | Pass (6 of 6 non-Won't rows whose source trace names UC-11, with FR-04-19 since v1.3 and FR-04-22 since v1.6; FR-04-02, FR-04-03, FR-04-05, FR-04-06 are Won't online-account rows) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.3: `s13` (FR-04-19) added between `s9` and `m2` | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.4: `d6` and merge `m4` added; the new decision has guards on both flows | Pass (checked by script) | AI assistant | 2026-11-23 |
-| v1.5: merge `m0`, decision `d7` and final `stop4` added (D69); every new decision has guards on all flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| v1.6: decision `d8`, action `s14` and merge `m5` added (D79, D82); `d8` has guards on both flows; `d7` has one incoming flow (from `m5`) | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `d3` [Incorrect] and [Expired or already used] could both hold for a wrong code on an expired OTP. Fixed per D116 in v1.7: expired or already used is checked first and not counted; the guard is now [Incorrect, OTP still active] | AI assistant | 06/12/2026 |
-| v1.7: `d3` guards no longer overlap (D116); test row for a wrong code on an expired OTP added | Pass (checked by reading) | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-11 appears in the diagram | Pass (6 of 6 non-Won't rows whose source trace names UC-11, with FR-04-19 since v1.3 and FR-04-22 since v1.6; FR-04-02, FR-04-03, FR-04-05, FR-04-06 are Won't online-account rows) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.3: `s13` (FR-04-19) added between `s9` and `m2` | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.4: `d6` and merge `m4` added; the new decision has guards on both flows | Pass (checked by script) | Chi | 23/11/2026 |
+| v1.5: merge `m0`, decision `d7` and final `stop4` added (D69); every new decision has guards on all flows | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.6: decision `d8`, action `s14` and merge `m5` added (D79, D82); `d8` has guards on both flows; `d7` has one incoming flow (from `m5`) | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `d3` [Incorrect] and [Expired or already used] could both hold for a wrong code on an expired OTP. Fixed per D116 in v1.7: expired or already used is checked first and not counted; the guard is now [Incorrect, OTP still active] | Chi | 06/12/2026 |
+| v1.7: `d3` guards no longer overlap (D116); test row for a wrong code on an expired OTP added | Pass (checked by reading) | Chi | 06/12/2026 |

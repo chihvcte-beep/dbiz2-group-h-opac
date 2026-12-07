@@ -11,8 +11,7 @@
 | Preconditions | No sign-in is needed (W0 Table 1). The catalogue, with the access format of each book, has been synced (FR-04-09). |
 | FRs covered | FR-03-02, FR-03-12, FR-03-13, FR-03-23 |
 | Activity diagram | [AD-UC-03](../activity/ad-uc-03.md) |
-| Redrawn from | `User Interface Flow-2026-10-12-032159.png` |
-| Version / status | v2.2 · Draft |
+| Version / status | v2.2 · Reviewed |
 
 ## 1. Diagram
 

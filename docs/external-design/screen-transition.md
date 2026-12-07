@@ -1,6 +1,6 @@
 # Screen Transition Diagram: Group H Library Core System
 
-Product: Group H Library Core System · Version v1.5 · Date 2026-12-06 (v1.4 2026-12-03, v1.3 2026-11-23, v1.2 2026-11-23, v1.1 2026-11-22, v1.0 2026-11-08) · Screen IDs from [screen-list.md](screen-list.md)
+Product: Group H Library Core System · Version v1.5 · Date 06/12/2026 (v1.4 03/12/2026, v1.3 23/11/2026, v1.2 23/11/2026, v1.1 22/11/2026, v1.0 08/11/2026) · Screen IDs from [screen-list.md](screen-list.md)
 
 One diagram per actor. The Reader sees 11 product screens (fewer than 15), so the Reader has one
 diagram; On-site Staff see 4 screens and have their own diagram.
@@ -206,11 +206,11 @@ Conventions:
 - [x] The main task of each actor reaches its result in three screens or fewer: Reader "find where a
       physical book is" 2 screens; On-site Staff "print QR labels" 2 screens (3 with sign-in).
 - [x] Every arrow label is a user action or a system event, never a screen name (58 Reader and 16 staff
-      labels checked; the entry arrow from the QR scan carries no label). Re-checked 2026-11-22 after
-      the three "chooses Đăng xuất" arrows and the new S-F03-07 → S-F03-02 label, and on 2026-11-23
+      labels checked; the entry arrow from the QR scan carries no label). Re-checked 22/11/2026 after
+      the three "chooses Đăng xuất" arrows and the new S-F03-07 → S-F03-02 label, and on 23/11/2026
       after the two new Reader arrows and the three "[staff session no longer valid]" arrows. Re-checked
-      2026-12-03 after the v1.4 label changes (D82, D88, D68, D46); no arrow added or removed.
-      Re-checked 2026-12-06 (v1.5): the usage-flow table now quotes the S-F03-06 → S-F03-01 arrow as drawn
+      03/12/2026 after the v1.4 label changes (D82, D88, D68, D46); no arrow added or removed.
+      Re-checked 06/12/2026 (v1.5): the usage-flow table now quotes the S-F03-06 → S-F03-01 arrow as drawn
       («Lọc theo hình thức», as in the S-F03-06 spec); the diagrams are unchanged.
 - [x] Usage-flow paths: all 20 Reader arrows between use cases in [usage-flow.md](usage-flow.md) (3 of them dashed
       "not signed in") and the 2 staff arrows have a path (table below; flows joined, L8-22).
@@ -218,10 +218,10 @@ Conventions:
       from the personal area passes through the OPAC main menu (the reader leaves the product in
       between).
 - [x] The diagram renders: both diagrams pass the Mermaid 11.4.1 parser without error (scripted check,
-      2026-11-08); every label quoted, `<br>` for line breaks, no node named `end`, no `-` in node IDs.
-      Re-run on 2026-11-22 after the edits (one changed Reader label, three new staff arrows): both
+      08/11/2026); every label quoted, `<br>` for line breaks, no node named `end`, no `-` in node IDs.
+      Re-run on 22/11/2026 after the edits (one changed Reader label, three new staff arrows): both
       diagrams still pass the Mermaid 11.4.1 parser without error. Rendered again with Mermaid 12.3.0
-      in Chrome on 2026-11-23 after the v1.2 edits.
+      in Chrome on 23/11/2026 after the v1.2 edits.
 
 ## Usage-flow paths
 

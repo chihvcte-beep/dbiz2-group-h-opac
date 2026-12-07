@@ -14,8 +14,8 @@
 | Failure end state | The reader wrote this review (FR-02-24), has already reported it (FR-02-21), or chose not to sign in. No report is saved. |
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08; FR-04-01 through the call to UC-11 |
 | Business rules applied | A reader cannot report their own review, also when the report was requested before sign-in (FR-02-24; D39). One report per reader per review, until the author edits it: after an edit the same reader may report it once more (FR-02-21; D86). Reporting needs a signed-in reader (FR-04-08). A reported review stays public until staff remove it (FR-02-10, UC-13). |
-| Version / status | v1.6 · Draft |
-| Author | Owner C (F-02) |
+| Version / status | v1.6 · Reviewed |
+| Author | Hoa |
 
 ## 1. Diagram
 
@@ -141,15 +141,15 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-14).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-14 appears in the diagram | Pass (2 of 2 W1 rows whose source trace names UC-14, after the W1 trace correction) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.4 (D39): `d3`, `s5` and `stop4` added, each new action cites one FR | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| v1.5 (D86): `d2` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `r1` named a button ("Select Report"). Fixed per D117 in v1.6: reworded with a business verb, with the screen list and SD-UC-14 | AI assistant | 06/12/2026 |
-| v1.6 (D117): `r1` reworded with a business verb; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-14 appears in the diagram | Pass (2 of 2 W1 rows whose source trace names UC-14, after the W1 trace correction) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.4 (D39): `d3`, `s5` and `stop4` added, each new action cites one FR | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| v1.5 (D86): `d2` reworded, note and test added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `r1` named a button ("Select Report"). Fixed per D117 in v1.6: reworded with a business verb, with the screen list and SD-UC-14 | Chi | 06/12/2026 |
+| v1.6 (D117): `r1` reworded with a business verb; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |

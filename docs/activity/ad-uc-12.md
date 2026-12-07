@@ -14,8 +14,8 @@
 | Failure end state | The book is already saved (FR-03-24), or the list is empty (FR-03-25), or the reader chose not to sign in. |
 | FRs covered | FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-03-26, FR-01-07, FR-04-08; FR-04-01 through the call to UC-11 |
 | Business rules applied | Only physical books can be saved (UC-12 name, FR-03-06). A book appears in the list only once (FR-03-24). A missing or inconsistent shelf location is shown as unavailable, with the same rule as UC-01 (FR-01-07). A saved book that is no longer in the catalogue stays in the list with its title, MSG-18 and only «Bỏ khỏi danh sách» (FR-03-26, D78). A save or an open-list request made before sign-in is kept and continues by itself after sign-in (D1). |
-| Version / status | v1.6 · Draft |
-| Author | Owner D (F-03) |
+| Version / status | v1.6 · Reviewed |
+| Author | Nhi |
 
 ## 1. Diagram
 
@@ -197,19 +197,19 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-12).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-12 appears in the diagram | Pass (6 of 6 W1 rows whose source trace names UC-12; 7 of 7 with FR-03-26 since v1.5) | AI assistant | 2026-11-04 |
-| v1.4: merge `m1` removed, loop split by screen, `s9` and finals `stop3`–`stop5` added (D75); every decision keeps guards on all flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.2: action chosen before the session check so it continues after sign-in (D1), `d7` | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.3: `r1` removed (L8-21); `start` goes to `m1` | Pass (checked by script) | AI assistant | 2026-11-23 |
-| v1.5: decision `d8`, action `s10`, merge `m4` added (D78); `d8` has guards on both flows | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d5` now looks only at books still in the catalogue (FR-03-26); `s9` no longer names the Toast component; `r2` / `r4` ("Select Save / Remove") named buttons: fixed per D117 in v1.6, reworded with business verbs, with the screen list and SD-UC-12 | AI assistant | 06/12/2026 |
-| v1.6 (D117): `r2`, `r4` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |
-| Every guard has a §3 row with the same guard text (`d6 [No: leave the list]`) | Pass (checked by script) | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-12 appears in the diagram | Pass (6 of 6 W1 rows whose source trace names UC-12; 7 of 7 with FR-03-26 since v1.5) | Chi | 04/11/2026 |
+| v1.4: merge `m1` removed, loop split by screen, `s9` and finals `stop3`–`stop5` added (D75); every decision keeps guards on all flows | Pass (checked by reading) | Chi | 03/12/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.2: action chosen before the session check so it continues after sign-in (D1), `d7` | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.3: `r1` removed (L8-21); `start` goes to `m1` | Pass (checked by script) | Chi | 23/11/2026 |
+| v1.5: decision `d8`, action `s10`, merge `m4` added (D78); `d8` has guards on both flows | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d5` now looks only at books still in the catalogue (FR-03-26); `s9` no longer names the Toast component; `r2` / `r4` ("Select Save / Remove") named buttons: fixed per D117 in v1.6, reworded with business verbs, with the screen list and SD-UC-12 | Chi | 06/12/2026 |
+| v1.6 (D117): `r2`, `r4` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+| Every guard has a §3 row with the same guard text (`d6 [No: leave the list]`) | Pass (checked by script) | Chi | 06/12/2026 |

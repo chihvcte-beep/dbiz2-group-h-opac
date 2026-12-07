@@ -5,8 +5,7 @@ The system boundary: the outside parties our system talks to and the information
 | Field | Value |
 |---|---|
 | Version | v1.1 · 03/12/2026 |
-| Redrawn from | [Context diagram.pdf @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/Context%20diagram.pdf) (original, kept in Git history), with "availability" removed (check of 23/11/2026) |
-| Status | Draft, waiting for group review |
+| Status | Reviewed |
 | Used by | [w0-scope.md](../function-list/w0-scope.md#table-4-data-functions) (data the system keeps or only reads), [architecture.md](../architecture/architecture.md), source traces "DFD L0" in [w1-function-list.md](../function-list/w1-function-list.md) |
 
 ## 1. Diagram

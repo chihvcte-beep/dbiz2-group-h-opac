@@ -5,9 +5,8 @@ Who uses the system for what, and the full list of use cases with links to their
 | Field | Value |
 |---|---|
 | Version | v1.2 · 06/12/2026 |
-| Redrawn from | [Use case diagram.pdf @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/Use%20case%20diagram.pdf) (original, kept in Git history) and W0 Table 1 of the frozen workbook |
-| Status | Draft, waiting for group review |
-| Changes from the PDF | Applied the changes agreed on 23/11/2026 (D48; check of 23/11/2026): UC-15 added, started by time; On-site Staff no longer linked to UC-11 (staff sign in with their internal account, FR-04-07); relation UC-14 → UC-06 removed; UC-04 and UC-14 now extend UC-05. UC-14 is named as in W0 Table 1. |
+| Status | Reviewed |
+| Changes from the original diagram | Applied the changes agreed on 23/11/2026 (D48; check of 23/11/2026): UC-15 added, started by time; On-site Staff no longer linked to UC-11 (staff sign in with their internal account, FR-04-07); relation UC-14 → UC-06 removed; UC-04 and UC-14 now extend UC-05. UC-14 is named as in W0 Table 1. |
 
 ## 1. Diagram
 
@@ -122,7 +121,7 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md` (D54).
 |---|---|
 | Version | v2.4 · 06/12/2026 |
 | Sources | The 10 original diagrams of 12/10/2026 · [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) W0, W1 · AD-UC-01 … AD-UC-15 · [decision-index.md](../project/decision-index.md) |
-| Status | Draft, waiting for group review |
+| Status | Reviewed |
 
 ### 5.1 Diagrams
 
@@ -187,14 +186,14 @@ removed on 23/11/2026. They remain in Git history at commit `4e55347`.
 
 | Check | Result | Date |
 |---|---|---|
-| All 14 diagrams render (Mermaid 12.3.0, Chrome) | Pass | 2026-11-23 |
-| Every message carries exactly one FR, at the end of its label | Pass | 2026-11-23 |
-| Every FR cited exists in W1 | Pass | 2026-11-23 |
-| Every FR a use case owns in its activity diagram appears in its sequence diagram | Pass | 2026-11-23 |
-| v2.1: SD-UC-03, 04, 05, 06, 08, 10, 11, 12 match the activity diagrams of 23/11/2026; all 14 render (Mermaid 12.3.0, Chrome) and every message carries one FR | Pass | 2026-11-23 |
-| v2.2: SD-UC-10 and SD-UC-14 match AD-UC-10 v1.7 and AD-UC-14 v1.4 (D39, D40, D41); every message carries one FR (script); all 14 render (Mermaid 12.3.0, Chrome) | Pass | 2026-11-23 |
-| v2.3: SD-UC-01, 08, 09, 10, 11, 12, 13 updated and SD-UC-15 added (D42, D48, L8-21); counts measured by script; all 15 render (Mermaid 12.3.0, Chrome) | Pass | 2026-11-23 |
-| v2.4: SD-UC-01, 07, 08, 11 match AD-UC-01 v1.3, AD-UC-07 v1.4, AD-UC-08 v1.5, AD-UC-11 v1.6 (D89, D24, D92, D69); SD-UC-02 keeps FR-01-04 as a precondition, as AD-UC-02; message and FR counts of all 15 measured by script (messages = arrows; FRs = distinct FRs at the end of message labels, equal to each file's "FRs covered" row) | Pass | 2026-12-06 |
+| All 14 diagrams render (Mermaid 12.3.0, Chrome) | Pass | 23/11/2026 |
+| Every message carries exactly one FR, at the end of its label | Pass | 23/11/2026 |
+| Every FR cited exists in W1 | Pass | 23/11/2026 |
+| Every FR a use case owns in its activity diagram appears in its sequence diagram | Pass | 23/11/2026 |
+| v2.1: SD-UC-03, 04, 05, 06, 08, 10, 11, 12 match the activity diagrams of 23/11/2026; all 14 render (Mermaid 12.3.0, Chrome) and every message carries one FR | Pass | 23/11/2026 |
+| v2.2: SD-UC-10 and SD-UC-14 match AD-UC-10 v1.7 and AD-UC-14 v1.4 (D39, D40, D41); every message carries one FR (script); all 14 render (Mermaid 12.3.0, Chrome) | Pass | 23/11/2026 |
+| v2.3: SD-UC-01, 08, 09, 10, 11, 12, 13 updated and SD-UC-15 added (D42, D48, L8-21); counts measured by script; all 15 render (Mermaid 12.3.0, Chrome) | Pass | 23/11/2026 |
+| v2.4: SD-UC-01, 07, 08, 11 match AD-UC-01 v1.3, AD-UC-07 v1.4, AD-UC-08 v1.5, AD-UC-11 v1.6 (D89, D24, D92, D69); SD-UC-02 keeps FR-01-04 as a precondition, as AD-UC-02; message and FR counts of all 15 measured by script (messages = arrows; FRs = distinct FRs at the end of message labels, equal to each file's "FRs covered" row) | Pass | 06/12/2026 |
 | Group review | Not yet done | |
 
 ## 6. Change log

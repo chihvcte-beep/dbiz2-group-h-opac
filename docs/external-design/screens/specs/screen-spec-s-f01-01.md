@@ -9,7 +9,7 @@
 | Feature | `F-01` |
 | Activity diagrams | `AD-UC-01`, `AD-UC-12` (Save action) |
 | Mockup image | [s-f01-01.png](../img/s-f01-01/s-f01-01.png) |
-| Status | Draft |
+| Status | Reviewed |
 | Frame width | 360px (export at 3x = 1080px) |
 | Wireframe source | [s-f01-01.html](../src/s-f01-01.html) (rebuilt 23/11/2026 from the exported images; updated 04/12/2026 for UI Conventions v0.16; 06/12/2026: MSG-06 as a warning Banner (D95), Skeleton in the shape of the content) |
 | Wireframe notes | [s-f01-01-notes.md](../notes/s-f01-01-notes.md) (same element numbers as section 3) |

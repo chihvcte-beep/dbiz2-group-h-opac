@@ -1,6 +1,6 @@
 # Wireframe notes: S-F03-06 AI Chatbot Book Search
 
-Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v0.16 (numbers, names and component types match the screen spec and the HTML, 06/12/2026) · Author: Trieu
+Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v0.16 (numbers, names and component types match the screen spec and the HTML, 06/12/2026) · Author: Triệu
 
 ## Elements
 

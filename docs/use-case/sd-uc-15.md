@@ -11,8 +11,7 @@
 | Preconditions | The connection to the Library Internal System is set up. The digital floor plan exists (FR-01-04). |
 | FRs covered | FR-01-05, FR-04-09, FR-04-10, FR-04-11, FR-04-12 |
 | Activity diagram | [AD-UC-15](../activity/ad-uc-15.md) |
-| Redrawn from | New on 23/11/2026 (no original diagram; D48) |
-| Version / status | v1.2 · Draft |
+| Version / status | v1.2 · Reviewed |
 
 ## 1. Diagram
 

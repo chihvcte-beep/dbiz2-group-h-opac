@@ -9,11 +9,11 @@
 | Feature | `F-04` (shared sign-in; screen IDs `S-F00-nn`) |
 | Activity diagrams | [AD-UC-11](../../../activity/ad-uc-11.md) |
 | Mockup image | [s-f00-01.png](../img/s-f00-01/s-f00-01.png) |
-| Status | Draft |
+| Status | Reviewed |
 | Frame width | 360px, export 3x = 1080px |
 | Wireframe source | [s-f00-01.html](../src/s-f00-01.html) · modal M-F00-01: [m-f00-01.html](../src/m-f00-01.html) |
 | Wireframe notes | [s-f00-01-notes.md](../notes/s-f00-01-notes.md), [m-f00-01-notes.md](../notes/m-f00-01-notes.md) (same element numbers as section 3) |
-| Author | Ha |
+| Author | Hà |
 | UI conventions | v0.16, 04/12/2026 |
 | Sequence diagram | [SD-UC-11](../../../use-case/sd-uc-11.md) |
 | Use case | UC-11, [use-case inventory](../../../use-case/use-case-diagram.md) |

@@ -5,7 +5,7 @@ The Library Core System is a web-based add-on to the National Library of Vietnam
 | Field | Value |
 |---|---|
 | Version | v1.7 · 06/12/2026 |
-| Status | Draft — aligned with D55–D59 and D60–D76; the CVCA and the six ADR files are synchronised |
+| Status | Reviewed — aligned with D55–D59 and D60–D76; the CVCA and the six ADR files are synchronised |
 | Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
 | Detailed requirements | [Function List](../function-list/w1-function-list.md); [Scope and data functions](../function-list/w0-scope.md) |
 | Design basis | [Sequence diagrams](../use-case/use-case-diagram.md#5-sequence-diagrams); [Decision index](../project/decision-index.md) |

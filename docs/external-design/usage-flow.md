@@ -4,7 +4,7 @@
 |---|---|
 | Product | Group H Library Core System |
 | Version | v1.3 |
-| Date | 2026-12-06 (v1.2 2026-12-03, v1.1 2026-11-23, v1.0 2026-11-08); v1.3 removes the stale note that UC-15 still had to be added to the use case diagram (done on 23/11/2026); v1.2 adds the D88 sign-in link to the UC-11 → UC-04 path, diagrams unchanged |
+| Date | 06/12/2026 (v1.2 03/12/2026, v1.1 23/11/2026, v1.0 08/11/2026); v1.3 removes the stale note that UC-15 still had to be added to the use case diagram (done on 23/11/2026); v1.2 adds the D88 sign-in link to the UC-11 → UC-04 path, diagrams unchanged |
 | Sources | W0 Table 1 (use case inventory); Use Case Diagram; Context Diagram; [activity-index.md](../activity/activity-index.md) and [ad-uc-01.md](../activity/ad-uc-01.md) to [ad-uc-14.md](../activity/ad-uc-14.md) |
 
 The product is an add-on to the library's existing OPAC. Existing OPAC pages (catalogue and search
@@ -203,7 +203,7 @@ that readers send in UC-14 (flow "Reader: read and review a book"; AD-UC-13 prec
 - [x] No box is a click or a screen; no box tells two use cases. Every box is one `UC-xx` with its
       W0 name; the only diamonds are the reader's or the staff's choice between use cases.
 - [x] Every flow renders on mermaid.live. All 4 diagrams were parsed without error by Mermaid
-      11.4.1 (the engine behind mermaid.live; re-run 2026-11-22), and rendered again with Mermaid 12.3.0 in Chrome on 2026-11-23 after the v1.1 edits; every label is in double quotes and
+      11.4.1 (the engine behind mermaid.live; re-run 22/11/2026), and rendered again with Mermaid 12.3.0 in Chrome on 23/11/2026 after the v1.1 edits; every label is in double quotes and
       no node is named `end`.
 - [x] After Block 2: every step has at least one screen, and every screen in the screen list
       appears in some step. All 15 screens appear: S-F00-01 and S-F00-02 (UC-11), S-F00-03 (UC-10,

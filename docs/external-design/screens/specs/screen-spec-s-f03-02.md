@@ -13,8 +13,8 @@
 | Wireframe source | [s-f03-02.html](../src/s-f03-02.html) (updated 06/12/2026: Status badge icon 20px, Load more button, Count text and Hint text) |
 | Wireframe notes | [s-f03-02-notes.md](../notes/s-f03-02-notes.md) (same element numbers as section 3) |
 | Mockup image | [s-f03-02.png](../img/s-f03-02/s-f03-02.png) |
-| Author | Trieu |
-| Status | Draft |
+| Author | Triệu |
+| Status | Reviewed |
 | UI conventions | v0.16 |
 
 ---

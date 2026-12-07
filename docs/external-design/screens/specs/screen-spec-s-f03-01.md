@@ -9,7 +9,7 @@
 | Feature | `F-03` Discovery, Reading History & Recommendation |
 | Activity diagrams | `AD-UC-03` (v1.2) |
 | Mockup image | [s-f03-01.png](../img/s-f03-01/s-f03-01.png) |
-| Status | Draft |
+| Status | Reviewed |
 | Frame width | 360px (exported at 3x = 1080px) |
 | Wireframe source | [s-f03-01.html](../src/s-f03-01.html) (rebuilt 23/11/2026; updated 06/12/2026; the images are exported from it) |
 | Wireframe notes | [s-f03-01-notes.md](../notes/s-f03-01-notes.md) (same element numbers as section 3) |

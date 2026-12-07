@@ -11,8 +11,7 @@
 | Preconditions | The reader holds a library card. Whether the card can be used is checked in the flow (FR-04-22, D79). |
 | FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22 |
 | Activity diagram | [AD-UC-11](../activity/ad-uc-11.md) |
-| Redrawn from | `Library Sign-In OTP Pipeline-2026-10-12-035036.pdf` |
-| Version / status | v2.5 · Draft |
+| Version / status | v2.5 · Reviewed |
 
 ## 1. Diagram
 

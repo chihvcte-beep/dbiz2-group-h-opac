@@ -9,7 +9,7 @@
 | Feature | `F-04` (shared sign-in; screen IDs `S-F00-nn`, see [screen-list.md](../../screen-list.md)) |
 | Activity diagrams | [AD-UC-10](../../../activity/ad-uc-10.md), [AD-UC-13](../../../activity/ad-uc-13.md) |
 | Mockup image | [s-f00-03.png](../img/s-f00-03/s-f00-03.png) |
-| Status | Draft |
+| Status | Reviewed |
 | Frame width | 1280px |
 | Wireframe source | [s-f00-03.html](../src/s-f00-03.html) (centred Sign-in card, D29; replaces the S-F00-03 page of the draw.io wireframe, removed 03/12/2026, D67) |
 | Wireframe notes | [s-f00-03-notes.md](../notes/s-f00-03-notes.md) (same element numbers as section 3) |

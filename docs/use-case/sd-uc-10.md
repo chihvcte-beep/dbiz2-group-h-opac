@@ -11,8 +11,7 @@
 | Preconditions | Staff have an internal library account (FR-04-07). The catalogue is synced daily (FR-04-09). |
 | FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Activity diagram | [AD-UC-10](../activity/ad-uc-10.md) |
-| Redrawn from | `QR Code Label Printing-2026-10-12-033525.png` |
-| Version / status | v2.6 · Draft |
+| Version / status | v2.6 · Reviewed |
 
 ## 1. Diagram
 

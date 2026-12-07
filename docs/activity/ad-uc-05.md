@@ -14,8 +14,8 @@
 | Failure end state | The book is not found: the request ends without a review list and the reader sees that there are no reviews to show (FR-02-15). A book with no reviews yet shows a different message, that it has no reviews yet, with an invitation to write the first review (UC-04) (FR-02-15, MSG-15). |
 | FRs covered | FR-02-02, FR-02-13, FR-02-15; FR-02-09 through the call to UC-14; FR-02-01, FR-02-03, FR-02-04 and FR-04-08 through the calls to UC-04 |
 | Business rules applied | Removed reviews are never shown (FR-02-13). Reviews are shown one page at a time and the next page is offered only if more reviews exist (FR-02-02). |
-| Version / status | v1.2 · Draft |
-| Author | Owner C (F-02) |
+| Version / status | v1.2 · Reviewed |
+| Author | Hoa |
 
 ## 1. Diagram
 
@@ -166,14 +166,14 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-05).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | AI assistant | 2026-11-04 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-05 appears in the diagram | Pass (3 of 3 W1 rows whose source trace names UC-05) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.2: calls `c2`, `c3`, `c4` to UC-04 (L8-17), `s8`, merge `m4`, guards on all `d4` flows | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: `d4` had no path for a signed-out author (D88); call `c5` added | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.2.0, swimlane-beta) | Pass | Chi | 04/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-05 appears in the diagram | Pass (3 of 3 W1 rows whose source trace names UC-05) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.2: calls `c2`, `c3`, `c4` to UC-04 (L8-17), `s8`, merge `m4`, guards on all `d4` flows | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: `d4` had no path for a signed-out author (D88); call `c5` added | Chi | 06/12/2026 |

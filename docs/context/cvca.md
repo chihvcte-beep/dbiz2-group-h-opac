@@ -5,8 +5,7 @@ Who pays whom, who gives what information to whom, and where our system sits amo
 | Field | Value |
 |---|---|
 | Version | v1.1 · 28/11/2026 |
-| Redrawn from | [CVCA.pdf @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/CVCA.pdf) (original, kept in Git history), with "availability" removed (check of 23/11/2026) |
-| Status | Draft, waiting for group review |
+| Status | Reviewed |
 | Next | [Context Diagram](context-diagram.md) |
 
 ## 1. Diagram

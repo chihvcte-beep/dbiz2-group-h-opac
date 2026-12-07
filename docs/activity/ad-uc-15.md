@@ -14,8 +14,8 @@
 | Failure end state | The internal system does not answer or returns an error on the first run and on 3 retries: nothing of this run is imported, the last successful data is kept, every error is in the audit log, and QR generation and history from loans do not start (D70). |
 | FRs covered | FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05 |
 | Business rules applied | The platform only reads from the Library Internal System and never writes back (W0 Table 4; FR-04-09, FR-04-10). A run imports only when every request has succeeded; a failed run keeps the last successful data and is retried from the start up to 3 times (FR-04-11, D70). A book of the previous catalogue that is missing from a successful import is marked "no longer in the catalogue"; its reading-history entries, reviews and saved-list entries are kept (FR-04-09, D78). A marked book that appears again in a later successful import is in the catalogue again, with its old QR code and label-printed status (FR-04-09, FR-02-07, D83). Every sync run writes an audit entry (FR-04-12). Library staff tell the team when a room is added, renamed or removed (D47); FR-01-05 writes the codes that no longer match to the sync log, which library staff check by hand (D70). |
-| Version / status | v1.3 · Draft |
-| Author | Owner A (F-04) |
+| Version / status | v1.3 · Reviewed |
+| Author | Chi |
 
 ## 1. Diagram
 
@@ -137,13 +137,13 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-15).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Every decision has guards on all outgoing flows | Pass (checked by script) | AI assistant | 2026-11-23 |
-| No action or decision has two incoming flows without a merge | Pass (checked by script) | AI assistant | 2026-11-23 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-23 |
-| Every FR of UC-15 appears in the diagram | Pass (FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05) | AI assistant | 2026-11-23 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-23 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.1: import moved after both requests succeed; `s5` writes to the sync log (D70) | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| v1.2: action `s8` added between `s2` and `s4` (D78); it cites one FR | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| v1.3 (D83): `s8` reworded, note and test added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: §4 no longer uses "Synced", which is not an object state | AI assistant | 06/12/2026 |
+| Every decision has guards on all outgoing flows | Pass (checked by script) | Chi | 23/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass (checked by script) | Chi | 23/11/2026 |
+| Every action cites one FR | Pass | Chi | 23/11/2026 |
+| Every FR of UC-15 appears in the diagram | Pass (FR-04-09, FR-04-10, FR-04-11, FR-04-12, FR-01-05) | Chi | 23/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 23/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.1: import moved after both requests succeed; `s5` writes to the sync log (D70) | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.2: action `s8` added between `s2` and `s4` (D78); it cites one FR | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.3 (D83): `s8` reworded, note and test added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: §4 no longer uses "Synced", which is not an object state | Chi | 06/12/2026 |

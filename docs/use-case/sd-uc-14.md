@@ -11,8 +11,7 @@
 | Preconditions | The review is on public display. The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08 |
 | Activity diagram | [AD-UC-14](../activity/ad-uc-14.md) |
-| Redrawn from | `User Review Reporting Flow-2026-10-12-035252.pdf` |
-| Version / status | v2.3 · Draft |
+| Version / status | v2.3 · Reviewed |
 
 ## 1. Diagram
 

@@ -9,11 +9,11 @@
 | Feature | F-02 Reviews & QR |
 | Activity diagrams | [AD-UC-10](../../../activity/ad-uc-10.md) |
 | Mockup image | [s-f02-03.png](../img/s-f02-03/s-f02-03.png) |
-| Status | Draft |
+| Status | Reviewed |
 | Frame width | 1280px, export 1x |
 | Wireframe source | [s-f02-03.html](../src/s-f02-03.html) · modal M-F02-03-01: states `#modal`, `#partial`, `#modal-reprint`, `#modal-multipage`, `#modal-multipage-page-2` of the same file |
 | Wireframe notes | [s-f02-03-notes.md](../notes/s-f02-03-notes.md), [m-f02-03-01-notes.md](../notes/m-f02-03-01-notes.md) (same element numbers as section 3) |
-| Author | Ha |
+| Author | Hà |
 | UI conventions | v0.16, 04/12/2026 |
 | Sequence diagram | [SD-UC-10](../../../use-case/sd-uc-10.md) |
 | Use case | UC-10, [use-case inventory](../../../use-case/use-case-diagram.md) |

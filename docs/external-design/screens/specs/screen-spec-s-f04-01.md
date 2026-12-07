@@ -9,7 +9,7 @@
 | Feature | `F-04` |
 | Activity diagrams | [AD-UC-10](../../../activity/ad-uc-10.md), [AD-UC-13](../../../activity/ad-uc-13.md) |
 | Mockup image | [s-f04-01.png](../img/s-f04-01/s-f04-01.png) |
-| Status | Draft |
+| Status | Reviewed |
 | Frame width | 1280px (Staff, export 1x) |
 | Wireframe source | [s-f04-01.html](../src/s-f04-01.html) |
 | Wireframe notes | [s-f04-01-notes.md](../notes/s-f04-01-notes.md) (same element numbers as section 3) |

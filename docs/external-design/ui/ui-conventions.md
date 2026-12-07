@@ -440,7 +440,7 @@ stacks under these rules.
 | v0.5 | 13/11/2026 | Reviewer name = full name as registered on the library card |
 | v0.6 | 14/11/2026 | OTP attempts left; FR-02-22, FR-04-19, FR-04-20 added (MSG-04) |
 | v0.7 | 14/11/2026 | Tokens `colour/brand-red` and `colour/error-red` split; Inline error style; Primary button without icon; OTP of 6 digits; MSG-06 wording |
-| v0.8 | 21/11/2026 | 19/11 review applied: missing components and Vietnamese labels, modal naming, token and size notes |
+| v0.8 | 21/11/2026 | 19/11/2026 review applied: missing components and Vietnamese labels, modal naming, token and size notes |
 | v0.9 | 22/11/2026 | D1–D16 applied: section 6.1 Responsive layout; Screen header exceptions and staff «Đăng xuất»; Pagination, Trend tag, Selection counter; Label sheet and «Đã in xong»; MSG-10, MSG-11 |
 | v0.9 | 22/11/2026 | D17–D18 applied: «Đã in xong» is a Secondary button and the one-Primary rule has no exception; ticks kept after «Đóng». Modal titles filled from the modal notes. Decisions, consistency review and new-FR notes moved to [decision-index.md](../../project/decision-index.md#ui-conventions) |
 | v0.9 | 22/11/2026 | D21, D23, D24, D27 applied: Book row also on S-F02-01, S-F02-02 (no Format label); MSG-07 limited to the map opened from a book; MSG-12 (map unavailable, opened from the OPAC menu); MSG-13 (empty reading history); Shelf location lists the primary location first |

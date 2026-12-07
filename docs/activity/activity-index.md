@@ -26,21 +26,21 @@ states it.
 
 | Use case | Name | Feature | Priority | Activity diagram | Status | Reason if not needed |
 |---|---|---|---|---|---|---|
-| UC-01 | View book shelf location | F-01 | Must (FR-01-01) | [ad-uc-01.md](ad-uc-01.md) | Draft | |
-| UC-02 | Browse interactive digital library map | F-01 | Must (FR-01-02) | [ad-uc-02.md](ad-uc-02.md) | Draft | |
-| UC-03 | Filter books by access format (online, physical or both) | F-03 | Should (FR-03-12) | [ad-uc-03.md](ad-uc-03.md) | Draft | |
-| UC-04 | Write, edit and delete own book reviews | F-02 | Must (FR-02-01) | [ad-uc-04.md](ad-uc-04.md) | Draft | |
-| UC-05 | View book reviews | F-02 | Must (FR-02-02) | [ad-uc-05.md](ad-uc-05.md) | Draft | |
-| UC-06 | Access book information and reviews via QR code | F-02 | Must (FR-02-05) | [ad-uc-06.md](ad-uc-06.md) | Draft | |
-| UC-07 | Update and view personal reading history and preferences | F-03 | Should (FR-03-01) | [ad-uc-07.md](ad-uc-07.md) | Draft | |
-| UC-08 | AI-based conversational book search | F-03 | Could (FR-03-09) | [ad-uc-08.md](ad-uc-08.md) | Draft | |
-| UC-09 | Automatic personalised book recommendations | F-03 | Could (FR-03-11) | [ad-uc-09.md](ad-uc-09.md) | Draft | |
-| UC-10 | Print QR code labels for physical books (QR codes are generated automatically) | F-02 | Must (FR-02-08) | [ad-uc-10.md](ad-uc-10.md) | Draft | |
-| UC-11 | Register and sign in (library card with email OTP) | F-04 | Must (FR-04-01) | [ad-uc-11.md](ad-uc-11.md) | Draft | |
-| UC-12 | Save physical books to a personal list, and remove them | F-03 | Should (FR-03-06) | [ad-uc-12.md](ad-uc-12.md) | Draft | |
-| UC-13 | Remove reviews that violate rules | F-02 | Could (FR-02-10) | [ad-uc-13.md](ad-uc-13.md) | Draft | |
-| UC-14 | Report a review that violates rules | F-02 | Could (FR-02-09) | [ad-uc-14.md](ad-uc-14.md) | Draft | |
-| UC-15 | Sync data from the library internal system (started by time, D48) | F-04 | Must (FR-04-09) | [ad-uc-15.md](ad-uc-15.md) | Draft | |
+| UC-01 | View book shelf location | F-01 | Must (FR-01-01) | [ad-uc-01.md](ad-uc-01.md) | Reviewed | |
+| UC-02 | Browse interactive digital library map | F-01 | Must (FR-01-02) | [ad-uc-02.md](ad-uc-02.md) | Reviewed | |
+| UC-03 | Filter books by access format (online, physical or both) | F-03 | Should (FR-03-12) | [ad-uc-03.md](ad-uc-03.md) | Reviewed | |
+| UC-04 | Write, edit and delete own book reviews | F-02 | Must (FR-02-01) | [ad-uc-04.md](ad-uc-04.md) | Reviewed | |
+| UC-05 | View book reviews | F-02 | Must (FR-02-02) | [ad-uc-05.md](ad-uc-05.md) | Reviewed | |
+| UC-06 | Access book information and reviews via QR code | F-02 | Must (FR-02-05) | [ad-uc-06.md](ad-uc-06.md) | Reviewed | |
+| UC-07 | Update and view personal reading history and preferences | F-03 | Should (FR-03-01) | [ad-uc-07.md](ad-uc-07.md) | Reviewed | |
+| UC-08 | AI-based conversational book search | F-03 | Could (FR-03-09) | [ad-uc-08.md](ad-uc-08.md) | Reviewed | |
+| UC-09 | Automatic personalised book recommendations | F-03 | Could (FR-03-11) | [ad-uc-09.md](ad-uc-09.md) | Reviewed | |
+| UC-10 | Print QR code labels for physical books (QR codes are generated automatically) | F-02 | Must (FR-02-08) | [ad-uc-10.md](ad-uc-10.md) | Reviewed | |
+| UC-11 | Register and sign in (library card with email OTP) | F-04 | Must (FR-04-01) | [ad-uc-11.md](ad-uc-11.md) | Reviewed | |
+| UC-12 | Save physical books to a personal list, and remove them | F-03 | Should (FR-03-06) | [ad-uc-12.md](ad-uc-12.md) | Reviewed | |
+| UC-13 | Remove reviews that violate rules | F-02 | Could (FR-02-10) | [ad-uc-13.md](ad-uc-13.md) | Reviewed | |
+| UC-14 | Report a review that violates rules | F-02 | Could (FR-02-09) | [ad-uc-14.md](ad-uc-14.md) | Reviewed | |
+| UC-15 | Sync data from the library internal system (started by time, D48) | F-04 | Must (FR-04-09) | [ad-uc-15.md](ad-uc-15.md) | Reviewed | |
 
 Decisions on the open questions of the AD files and on the Lesson 8 questions (L8-01 … L8-22): see
 [decision-index.md](../project/decision-index.md#activity-index).

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-26 |
+| Date | 26/11/2026 |
 
 ## Context
 

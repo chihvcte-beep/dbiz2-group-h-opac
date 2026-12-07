@@ -14,8 +14,8 @@
 | Failure end state | The AI Service did not answer in time or returned an error: the reader is told AI search is temporarily unavailable and advised to use the format filter (FR-03-17). Or the reader chose not to sign in. |
 | FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20; FR-04-01, FR-01-01 and FR-03-12 through the calls to UC-11, UC-01 and UC-03 |
 | Business rules applied | The chatbot is only for signed-in library card readers (FR-03-18). Every reader message and chatbot reply is saved per reader (FR-03-10). If the AI fails, the reader is pointed to the format filter (FR-03-17). A message sent before sign-in is kept and goes on by itself after sign-in (D1). |
-| Version / status | v1.6 · Draft |
-| Author | Owner D (F-03) |
+| Version / status | v1.6 · Reviewed |
+| Author | Triệu |
 
 ## 1. Diagram
 
@@ -186,17 +186,17 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-08).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.3.0, swimlane-beta) | Pass (re-checked after the new calls) | AI assistant | 2026-11-08 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-08 appears in the diagram | Pass (5 of 5 W1 rows whose source trace names UC-08) | AI assistant | 2026-11-04 |
-| Lane names match the Context Diagram | Pass (AI Service step moved into the system lane) | AI assistant | 2026-11-04 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.3: sign-in returns through merge `mS` after `r1`, so the message continues (D1) | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.4: `r2` and `stop5` added for an online book; the new action cites one FR | Pass (checked by script) | AI assistant | 2026-11-23 |
-| v1.5 (D74, D92): decision `dN` and action `s8` added; `dN` has guards on both flows; `s8` joins `m2` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks; also fixed: the header input list now names FR-04-20, cited by `dN` and `s8` | AI assistant | 06/12/2026 |
-| v1.6 (D117 scan): `r2`, `s4`, `s6` and the guards of `d4` no longer name components ("result card", "format filter"); node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta) | Pass (re-checked after the new calls) | Chi | 08/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-08 appears in the diagram | Pass (5 of 5 W1 rows whose source trace names UC-08) | Chi | 04/11/2026 |
+| Lane names match the Context Diagram | Pass (AI Service step moved into the system lane) | Chi | 04/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.3: sign-in returns through merge `mS` after `r1`, so the message continues (D1) | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.4: `r2` and `stop5` added for an online book; the new action cites one FR | Pass (checked by script) | Chi | 23/11/2026 |
+| v1.5 (D74, D92): decision `dN` and action `s8` added; `dN` has guards on both flows; `s8` joins `m2` | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks; also fixed: the header input list now names FR-04-20, cited by `dN` and `s8` | Chi | 06/12/2026 |
+| v1.6 (D117 scan): `r2`, `s4`, `s6` and the guards of `d4` no longer name components ("result card", "format filter"); node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |

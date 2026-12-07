@@ -11,8 +11,7 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session and shows a sign-in prompt (FR-03-21). |
 | FRs covered | FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08 |
 | Activity diagram | [AD-UC-09](../activity/ad-uc-09.md) |
-| Redrawn from | `Reader Interaction Flow-2026-10-12-031246.png` |
-| Version / status | v2.2 · Draft |
+| Version / status | v2.2 · Reviewed |
 
 ## 1. Diagram
 

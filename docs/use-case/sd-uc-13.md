@@ -11,8 +11,7 @@
 | Preconditions | Staff have an internal library account (FR-04-07). Readers have reported reviews through UC-14. |
 | FRs covered | FR-02-10, FR-02-14, FR-02-19, FR-02-20, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Activity diagram | [AD-UC-13](../activity/ad-uc-13.md) |
-| Redrawn from | `User Review Reporting Flow-2026-10-12-035252.pdf` |
-| Version / status | v2.5 · Draft |
+| Version / status | v2.5 · Reviewed |
 
 ## 1. Diagram
 

@@ -11,8 +11,7 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | FRs covered | FR-01-07, FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-03-26, FR-04-08 |
 | Activity diagram | [AD-UC-12](../activity/ad-uc-12.md) |
-| Redrawn from | `Reader API Saved List-2026-10-12-033031.png` |
-| Version / status | v2.4 · Draft |
+| Version / status | v2.4 · Reviewed |
 
 ## 1. Diagram
 

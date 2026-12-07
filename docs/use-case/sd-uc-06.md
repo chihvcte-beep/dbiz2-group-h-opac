@@ -11,8 +11,7 @@
 | Preconditions | The book has a QR code (FR-02-07) and a printed label (UC-10). No sign-in is needed to view the page. |
 | FRs covered | FR-02-02, FR-02-05, FR-02-06, FR-02-16, FR-02-22 |
 | Activity diagram | [AD-UC-06](../activity/ad-uc-06.md) |
-| Redrawn from | `Book Review API Interaction-2026-10-12-032039.png` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.1 · Reviewed |
 
 ## 1. Diagram
 

@@ -11,8 +11,7 @@
 | Preconditions | None: no sign-in is needed to read reviews (W0 Table 1). |
 | FRs covered | FR-02-02, FR-02-13, FR-02-15 |
 | Activity diagram | [AD-UC-05](../activity/ad-uc-05.md) |
-| Redrawn from | `User Review Interaction Flow-2026-10-12-032334.png` |
-| Version / status | v2.1 · Draft |
+| Version / status | v2.1 · Reviewed |
 
 ## 1. Diagram
 

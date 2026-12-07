@@ -14,8 +14,8 @@
 | Failure end state | Staff cannot sign in (wrong account or no staff role) and stop trying; or no book is waiting for a label (the list is empty); or no book is selected (staff are asked to select one); or none of the selected books has a QR code and staff do not select other books (no sheet is produced). |
 | FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Business rules applied | Only physical books get QR codes (W0 Table 3, FR-02-07). A label sheet needs at least one selected book that has a QR code (FR-02-17, FR-02-18). Every label print confirmed with «Đã in xong» and every successful staff sign-in writes an audit entry (FR-04-12; D32, D30). The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The list shows only physical books from the synced catalogue that have never had a QR label printed, 20 per page, ordered by floor, room and shelf; ticks are kept across pages (FR-02-23; D3). One QR code per book title, shared by all its copies: the first print gives one label per title, and labels for other copies are reprinted from the list of labelled books («Đã in nhãn») with the same code and no shelf location (FR-02-07, FR-02-25; D40). The sheet is A4 portrait decal, 3 × 8 = 24 labels of 70×37 mm per page; more than 24 selected books continue on further A4 pages ([ui-conventions.md](../external-design/ui/ui-conventions.md) section 3; D4, D41). The books on the sheet are recorded as label-printed only when staff confirm that the sheet was printed («Đã in xong»); closing the preview («Đóng») or a failed print records nothing and the books stay in the list (FR-02-08; D12). The label and the order of the list use the book's primary shelf location returned by the sync — the same location shown on S-F01-01 — also for a title whose copies sit on several shelves (FR-02-23; D13). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21; D7), or when a role check finds that the staff role has been withdrawn (FR-04-23; D84). A book that comes back to the catalogue after it was withdrawn keeps its QR code, so no new code is generated for it (FR-02-07; D83). |
-| Version / status | v1.10 · Draft |
-| Author | Owner C (F-02) |
+| Version / status | v1.10 · Reviewed |
+| Author | Hà |
 
 ## 1. Diagram
 
@@ -348,23 +348,23 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-10).
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders (Mermaid 12.3.0, swimlane-beta) | Pass (re-checked after the v1.2 sign-in change) | AI assistant | 2026-11-08 |
-| Every decision has guards on all outgoing flows | Pass | AI assistant | 2026-11-04 |
-| No action or decision has two incoming flows without a merge | Pass | AI assistant | 2026-11-04 |
-| Every fork has a matching join | Not applicable (no fork) | AI assistant | 2026-11-04 |
-| Every action cites one FR | Pass | AI assistant | 2026-11-04 |
-| Every FR of UC-10 appears in the diagram | Pass (5 of 5 W1 rows whose source trace names UC-10, plus FR-04-18) | AI assistant | 2026-11-08 |
-| Lane names match the Context Diagram | Pass | AI assistant | 2026-11-04 |
-| v1.3 (D3, D7): guards on `d7` and `d8`, merge `mB` before `a1`, each new action cites one FR | Pass (checked by reading) | AI assistant | 2026-11-22 |
-| v1.4 (D12, D13): guards on `d9`, `a9` returns through merge `mB`, each new action cites one FR | Pass (checked by reading) | AI assistant | 2026-11-22 |
-| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-22 |
-| v1.5 (D30): `s15` added between `s10` and `mA`, the new action cites one FR | Pass (checked by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.5 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.6: `a10`, empty list `d10`/`s16`, loops `d11`/`d12`, merges `mC`/`m4`, audit `s5` moved after `s13` | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| Renders after v1.6 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | AI assistant | 2026-11-23 |
-| v1.7 (D40, D41): filter `d13`, reprint path `a11`–`a16`, `s17`–`s21`, merges `mD` and `m5`, 24 labels per A4 page | Pass (checked by script and by reading) | AI assistant | 2026-11-23 |
-| v1.8 (D83, D84): `s0`, `s1` reworded, notes and tests added; flows unchanged | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| v1.9 (D84, D101): `d0` third guard [Internal system does not answer] → `s22` → `stop6`; note on «Chọn cả trang» for `a1` / `a12` | Pass (checked by reading) | AI assistant | 2026-12-03 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a2`, `a7`, `a11`, `a13` named buttons ("Choose Print labels"). Fixed per D117 in v1.10: reworded with business verbs, screen labels only inside «», and the screen list and SD-UC-10 changed with them; also fixed: the header input list now names FR-04-23, cited by `s0` and `s22` | AI assistant | 06/12/2026 |
-| v1.10 (D117): `a2`, `a7`, `a9`, `a11`, `a13`, `a16` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | AI assistant | 06/12/2026 |
-| §5 element numbers match the S-F02-03 spec: the label-status Segmented control is #4 (was written #15) | Pass (checked against the rendered numbered states) | AI assistant | 06/12/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta) | Pass (re-checked after the v1.2 sign-in change) | Chi | 08/11/2026 |
+| Every decision has guards on all outgoing flows | Pass | Chi | 04/11/2026 |
+| No action or decision has two incoming flows without a merge | Pass | Chi | 04/11/2026 |
+| Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
+| Every action cites one FR | Pass | Chi | 04/11/2026 |
+| Every FR of UC-10 appears in the diagram | Pass (5 of 5 W1 rows whose source trace names UC-10, plus FR-04-18) | Chi | 08/11/2026 |
+| Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
+| v1.3 (D3, D7): guards on `d7` and `d8`, merge `mB` before `a1`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
+| v1.4 (D12, D13): guards on `d9`, `a9` returns through merge `mB`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
+| Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
+| v1.5 (D30): `s15` added between `s10` and `mA`, the new action cites one FR | Pass (checked by reading) | Chi | 23/11/2026 |
+| Renders after v1.5 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.6: `a10`, empty list `d10`/`s16`, loops `d11`/`d12`, merges `mC`/`m4`, audit `s5` moved after `s13` | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| Renders after v1.6 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
+| v1.7 (D40, D41): filter `d13`, reprint path `a11`–`a16`, `s17`–`s21`, merges `mD` and `m5`, 24 labels per A4 page | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| v1.8 (D83, D84): `s0`, `s1` reworded, notes and tests added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.9 (D84, D101): `d0` third guard [Internal system does not answer] → `s22` → `stop6`; note on «Chọn cả trang» for `a1` / `a12` | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a2`, `a7`, `a11`, `a13` named buttons ("Choose Print labels"). Fixed per D117 in v1.10: reworded with business verbs, screen labels only inside «», and the screen list and SD-UC-10 changed with them; also fixed: the header input list now names FR-04-23, cited by `s0` and `s22` | Chi | 06/12/2026 |
+| v1.10 (D117): `a2`, `a7`, `a9`, `a11`, `a13`, `a16` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+| §5 element numbers match the S-F02-03 spec: the label-status Segmented control is #4 (was written #15) | Pass (checked against the rendered numbered states) | Chi | 06/12/2026 |

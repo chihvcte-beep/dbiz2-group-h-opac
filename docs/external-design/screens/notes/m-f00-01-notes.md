@@ -1,6 +1,6 @@
 # Wireframe notes: M-F00-01 Sign in to continue?
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v0.16 (numbers match the [screen spec S-F00-01 §3.1](../specs/screen-spec-s-f00-01.md#31-modal-m-f00-01), 06/12/2026) · Author: Ha
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v0.16 (numbers match the [screen spec S-F00-01 §3.1](../specs/screen-spec-s-f00-01.md#31-modal-m-f00-01), 06/12/2026) · Author: Hà
 
 ## Elements
 
