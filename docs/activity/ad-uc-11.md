@@ -14,7 +14,7 @@
 | Failure end state | No session: the reader chooses «Huỷ» on S-F00-01 or S-F00-02; or the card number is not found, or the card is expired, locked or has no declared email, and the reader does not try another; or the OTP is expired or already used; or 5 incorrect attempts were made; or the OTP email could not be sent; and the reader does not ask for a new OTP. |
 | FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22, FR-04-25 |
 | Business rules applied | An OTP expires after 5 minutes and works only once (FR-04-04). A new OTP cancels the previous one (FR-04-04). At most 5 OTPs are generated for one card within 60 minutes; a sixth request makes none and the last OTP stays valid (FR-04-25). An OTP that is expired or already used is rejected before the code is compared, and that attempt is not counted as an incorrect one. After an incorrect code the reader sees how many attempts are left (FR-04-19). After 5 incorrect attempts the OTP is cancelled (FR-04-17). Every card rejection shows the same message MSG-17, which never says whether the card exists (FR-04-22). Every sign-in writes an audit entry (FR-04-01, FR-04-12). Reader accounts are read, never written (W0 Table 4). |
-| Version / status | v1.10 · Reviewed |
+| Version / status | v1.11 · Reviewed |
 | Author | Hà |
 
 ## 1. Diagram
@@ -202,6 +202,8 @@ Reading notes:
 | d6 [Request a new OTP] → d2 [No] | an OTP was sent to card 0012345 two minutes ago, and the Email Service now cannot send the email | the reader asks for a new OTP | the old OTP is cancelled, a message says the code could not be sent, and the reader may ask for a new OTP again (`d5`) |
 | d5 [No] | the sign-in was rejected | the reader does not ask for a new OTP | the activity ends without a session |
 | d9 [No] | 5 OTPs were generated for card 0012345 between 09:00 and 09:20; the last one, sent at 09:20, is still unused | at 09:22 the reader asks for a new OTP | no OTP is generated or sent, MSG-21 is shown, and the code sent at 09:20 still signs the reader in |
+| d9 [No] → d3 [Expired or already used] | 5 OTPs were generated for card 0012345 between 09:00 and 09:20; MSG-21 was shown at 09:22 | at 09:27 the reader submits the code sent at 09:20 | the sign-in is rejected with the expired-or-used message; asking for a new OTP before 10:00 shows MSG-21 again and generates none |
+| d4 [No] → d9 [No] | 5 OTPs were generated for card 0012345 between 09:00 and 09:20, and the reader then made 5 incorrect attempts on the last one | at 09:25 the reader asks for a new OTP | no OTP is generated or sent and MSG-21 is shown; the cancelled OTP stays cancelled, so the reader waits until 10:00 |
 | d9 [Yes] | 5 OTPs were generated for card 0012345 between 09:00 and 09:20 | at 10:05 the reader asks for a new OTP | fewer than 5 OTPs fall within the last 60 minutes, so a new OTP is generated and emailed |
 
 ## 4. Object states used
@@ -253,6 +255,7 @@ None.
 | v1.9: decision `d9` and action `s15` (FR-04-25) added after `m1`; `d9` has guards on both flows; `m2` gathers `s15` with `e2` and `s13`; every action cites one FR | Pass (checked by reading) | Chi | 07/12/2026 |
 | v1.10: `s12` moved from `r3` → `m1` to `d9 [Yes]` → `s12` → `s3`, so a refused request no longer invalidates the last OTP; `r3` → `m1`; no node ID added, changed or reused; every action still cites one FR | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 | Renders after v1.10 (Mermaid 11 from jsdelivr, swimlane-beta, headless Chromium) | Pass | Chi | 07/12/2026 |
+| v1.11: two test rows for the limit when the last OTP no longer works (`error-2`, `error-3` and `error-7` of [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md)); no node or flow changed | Pass (checked by reading) | Claude | 07/12/2026 |
 
 ## 8. Decisions
 

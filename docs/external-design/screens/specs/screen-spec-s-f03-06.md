@@ -15,7 +15,7 @@
 | Mockup image | [s-f03-06.png](../img/s-f03-06/s-f03-06.png) |
 | Author | Triệu |
 | Status | Reviewed |
-| UI conventions | v1.4 |
+| UI conventions | v1.5 |
 
 ---
 
@@ -102,7 +102,7 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 | 4 | Gửi button (#9) [signed out] | Tap “Gửi” (or press Enter) without active session | Intercepts submission; opens sign-in prompt modal with `MSG-02`; preserves entered text. «Để sau» keeps the current screen and draft. The next valid send prompts again. After sign-in via `S-F00-01` → `S-F00-02`, returns to `S-F03-06` and sends inquiry | `M-F00-01` (variant `MSG-02`; see [screen-spec-s-f00-01.md](screen-spec-s-f00-01.md) §3.1) |
 | 5 | Xem chi tiết sách (#7) | Tap link on any book result card | Navigates to Book Detail on current OPAC, allowing reader to view full details or shelf location (`UC-01`) | Existing OPAC Book Detail (`exit`, leading to `S-F01-01`) |
 | 6 | Lọc theo hình thức (#13) | Tap fallback link in error banner | Navigates directly to Access-format filter screen | `S-F03-01` (`UC-03`) |
-| 7 | Thử lại (#15) | Tap “Thử lại” in the network error banner | Resends the last inquiry with the same send ID; shows Loading (#10). A question the system already saved is not saved again; a reply it already saved is shown without asking the AI Service again | `stays` (`FR-04-20`, `FR-03-10`) |
+| 7 | Thử lại (#15) | Tap “Thử lại” in the network error banner | Resends the last inquiry with the same send ID; shows Loading (#10). A question the system already saved is not saved again; a reply it already saved is shown without asking the AI Service again; a question still being answered is waited for, not sent to the AI Service again | `stays` (`FR-04-20`, `FR-03-10`) |
 
 ---
 
@@ -119,7 +119,7 @@ Exported from the [HTML mockup](../src/s-f03-06.html) using the [image conventio
 | SR-F03-06-007 | Book result cards embedded in assistant replies must display access format labels with SVG icons and provide a text link to the OPAC Book Detail. | `FR-03-09`, [ui-conventions.md](../../ui/ui-conventions.md) §3 |
 | SR-F03-06-008 | The message composer is fixed at the viewport bottom and contains exactly one Primary button labeled “Gửi” while idle. Validate before requesting sign-in or sending the question. | [ui-conventions.md](../../ui/ui-conventions.md) §1, §3 |
 | SR-F03-06-009 | Out of scope per W0 Table 3: floating chatbot widgets across other pages, voice input, file/image attachments, thumbs up/down rating, and conversation management dashboards. | `W0 Table 3` |
-| SR-F03-06-010 | Each new question carries a send ID; «Thử lại» (#15) resends the same ID. The Library Core System saves a question and its reply only once per send ID: a resend of a question already saved does not save it again, and a resend whose reply is already saved shows that reply without asking the AI Service again. | `FR-03-10`, `FR-04-20`, `AD-UC-08 d6, s10` |
+| SR-F03-06-010 | Each new question carries a send ID; «Thử lại» (#15) resends the same ID. The Library Core System saves a question and its reply only once per send ID: a resend of a question already saved does not save it again, and a resend whose reply is already saved shows that reply without asking the AI Service again, and a resend that arrives while the first request is still being answered waits for that answer (up to 10 seconds) and shows it, or the AI-unavailable banner if the first request failed, without asking the AI Service a second time. | `FR-03-10`, `FR-04-20`, `AD-UC-08 d6, s10, s11, s12, d7` |
 | SR-F03-06-011 | The blank-question check (#16) is a screen check under `FR-03-09`, with no FR of its own: it runs before sign-in is asked and before anything is sent. | `FR-03-09`, `AD-UC-08 d5, s9` |
 
 ---

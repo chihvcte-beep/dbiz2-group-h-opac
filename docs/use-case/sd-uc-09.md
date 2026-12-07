@@ -11,7 +11,7 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session and shows a sign-in prompt (FR-03-21). |
 | FRs covered | FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08 |
 | Activity diagram | [AD-UC-09](../activity/ad-uc-09.md) |
-| Version / status | v2.4 · Reviewed |
+| Version / status | v2.5 · Reviewed |
 
 ## 1. Diagram
 
@@ -64,7 +64,7 @@ sequenceDiagram
   else No personalised, trending or popular book was found
     W-->>R: Display that no book can be recommended yet (FR-03-11)
   end
-  Note over R,B: ref Open a physical book (UC-01, SD-UC-01), open an online book on the OPAC, or set preferences (UC-07, SD-UC-07).<br/>After UC-07 the request starts again from the session check (message 3, AD-UC-09 c3 to m0) and the list is built again with the new preferences
+  Note over R,B: When the list holds a book: ref Open a physical book (UC-01, SD-UC-01) or open an online book on the OPAC. In every case: set preferences (UC-07, SD-UC-07).<br/>After UC-07 the request starts again from the session check (message 3, AD-UC-09 c3 to m0) and the list is built again with the new preferences
 ```
 
 ## 2. Changes from the original diagram
@@ -78,3 +78,5 @@ sequenceDiagram
   in AD-UC-09.
 - v2.4 (07/12/2026): the top-up adds the trending books that exist, so a list can hold fewer than three books;
   a list with no book shows that no book can be recommended yet, as `d5`, `s6` in AD-UC-09 v1.6.
+- v2.5 (07/12/2026): a book is opened only when the list holds one; after "no book can be recommended yet" the
+  reader can only set preferences, as the guards of `d4` in AD-UC-09 v1.7.

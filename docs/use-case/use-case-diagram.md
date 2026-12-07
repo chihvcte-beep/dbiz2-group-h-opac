@@ -4,7 +4,7 @@ Who uses the system for what, and the full list of use cases with links to their
 
 | Field | Value |
 |---|---|
-| Version | v1.9 · 07/12/2026 |
+| Version | v1.10 · 07/12/2026 |
 | Status | Reviewed |
 | Changes from the original diagram | Applied the changes agreed on 23/11/2026 (check of 23/11/2026): UC-15 added, started by time; On-site Staff no longer linked to UC-11 (staff sign in with their internal account, FR-04-07); relation UC-14 → UC-06 removed; UC-04 and UC-14 now extend UC-05. UC-14 is named as in W0 Table 1. |
 
@@ -123,7 +123,7 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 
 | Field | Value |
 |---|---|
-| Version | v2.10 · 07/12/2026 |
+| Version | v2.11 · 07/12/2026 |
 | Sources | The 10 original diagrams of 12/10/2026 · [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) W0, W1 · AD-UC-01 … AD-UC-15 |
 | Status | Reviewed |
 
@@ -138,7 +138,7 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 | [SD-UC-05](sd-uc-05.md) | UC-05 | View book reviews | 18 | 3 |
 | [SD-UC-06](sd-uc-06.md) | UC-06 | Access book information and reviews via QR code (physical books; reviews via UC-04) | 19 | 5 |
 | [SD-UC-07](sd-uc-07.md) | UC-07 | Update and view personal reading history and preferences | 32 | 7 |
-| [SD-UC-08](sd-uc-08.md) | UC-08 | AI-based conversational book search | 24 | 7 |
+| [SD-UC-08](sd-uc-08.md) | UC-08 | AI-based conversational book search | 30 | 7 |
 | [SD-UC-09](sd-uc-09.md) | UC-09 | Automatic personalised book recommendations | 21 | 5 |
 | [SD-UC-10](sd-uc-10.md) | UC-10 | Print QR code labels for physical books (QR codes are generated automatically) | 85 | 12 |
 | [SD-UC-11](sd-uc-11.md) | UC-11 | Register and sign in (library card with email OTP) | 44 | 9 |
@@ -190,6 +190,7 @@ automated tests, with no actor and no message between participants. They are tra
 | v2.7: SD-UC-11 matches AD-UC-11 v1.9 (OTP limit `d9`, `s15`, FR-04-25, before the first and every new OTP; masked email); 44 messages and 8 FRs counted by script, every message carries one FR at the end of its label | Pass | 07/12/2026 |
 | v2.8: SD-UC-11 cites FR-04-24 for the return to the starting screen after sign-in and after «Huỷ», as AD-UC-11 does; 44 messages and 9 FRs counted by script; renders (Mermaid 11, headless Chrome) | Pass | 07/12/2026 |
 | v2.10: SD-UC-08, 09 and 15 match AD-UC-08 v1.9, AD-UC-09 v1.6 and AD-UC-15 v1.5; messages and FRs counted by script (SD-UC-08 24 and 7, SD-UC-09 21 and 5, SD-UC-15 11 and 5), every message carries one FR at the end of its label; the three diagrams render (Mermaid 11, headless Chrome) | Pass | 07/12/2026 |
+| v2.11: SD-UC-08 and SD-UC-09 match AD-UC-08 v1.10 (a resend that finds its message being answered waits and does not ask the AI Service again) and AD-UC-09 v1.7 (a book is opened only when the list holds one); messages and FRs counted by script (SD-UC-08 30 and 7, SD-UC-09 21 and 5), every message carries one FR at the end of its label; both diagrams render (Mermaid 11, headless Chromium) | Pass | 07/12/2026 |
 
 ## 6. Change log
 
@@ -204,6 +205,7 @@ automated tests, with no actor and no message between participants. They are tra
 | v1.7 | 07/12/2026 | Section 5 v2.8: SD-UC-11 cites FR-04-24, now 44 messages and 9 FRs. |
 | v1.8 | 07/12/2026 | Section 5 v2.9: states that FR-04-13 and FR-04-14 have no sequence diagram on purpose (no use case, no actor). |
 | v1.9 | 07/12/2026 | Section 5 v2.10: SD-UC-08 (blank question, send ID on «Thử lại», now 24 messages), SD-UC-09 (empty list, now 21 messages) and SD-UC-15 (loan steps only if FR-04-10 is built) match AD-UC-08 v1.9, AD-UC-09 v1.6 and AD-UC-15 v1.5. |
+| v1.10 | 07/12/2026 | Section 5 v2.11: SD-UC-08 (a resend while the message is being answered, now 30 messages) and SD-UC-09 (book opened only from a list that holds one) match AD-UC-08 v1.10 and AD-UC-09 v1.7. |
 
 ## 7. Decisions
 

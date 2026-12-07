@@ -1,6 +1,6 @@
 # Wireframe notes: S-F00-02 Verify email OTP
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.4 (numbers match the [screen spec](../specs/screen-spec-s-f00-02.md), 06/12/2026) · Author: Hà
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.5 (numbers match the [screen spec](../specs/screen-spec-s-f00-02.md), 06/12/2026) · Author: Hà
 
 ## Elements
 
@@ -35,7 +35,7 @@ One number per element, the same on every state image of [s-f00-02.html](../src/
 | Error-4 — code not sent | [s-f00-02-error-4.png](../img/s-f00-02/s-f00-02-error-4.png), [s-f00-02-error-4-numbered.png](../img/s-f00-02/s-f00-02-error-4-numbered.png) | «Không gửi được mã. Hãy bấm Gửi mã mới để thử lại.» No email line and no validity line. Buttons as Error-2. | FR-04-16 |
 | Error-5 — sending failed | [s-f00-02-error-5.png](../img/s-f00-02/s-f00-02-error-5.png), [s-f00-02-error-5-numbered.png](../img/s-f00-02/s-f00-02-error-5-numbered.png) | MSG-20 with «Thử lại»; the entered code is kept. | FR-04-20 |
 | Error-6 — code format | [s-f00-02-error-6.png](../img/s-f00-02/s-f00-02-error-6.png), [s-f00-02-error-6-numbered.png](../img/s-f00-02/s-f00-02-error-6-numbered.png) | Inline error «Mã xác thực gồm 6 chữ số. Bạn kiểm tra lại nhé.» after pressing «Đăng nhập» with a blank or malformed code; no attempt is used. | FR-04-04 |
-| Error-7 — too many codes | [s-f00-02-error-7.png](../img/s-f00-02/s-f00-02-error-7.png), [s-f00-02-error-7-numbered.png](../img/s-f00-02/s-f00-02-error-7-numbered.png) | MSG-21 with the time from which a new code can be requested (sample 10:00); no new code is sent; «Gửi mã mới» is a disabled Secondary until that time; the code field and «Đăng nhập» stay usable for the last code. | FR-04-25 |
+| Error-7 — too many codes | [s-f00-02-error-7.png](../img/s-f00-02/s-f00-02-error-7.png), [s-f00-02-error-7-numbered.png](../img/s-f00-02/s-f00-02-error-7-numbered.png) | MSG-21 with the time from which a new code can be requested (sample 10:00); no new code is sent; «Gửi mã mới» is a disabled Secondary until that time; the code field and «Đăng nhập» stay usable for the last code. The same state shows when the last code no longer works: «Đăng nhập» then leads to Error-3 or Error-2, and «Gửi mã mới» there back to this state. | FR-04-25 |
 | Success — new code | [s-f00-02-success.png](../img/s-f00-02/s-f00-02-success.png), [s-f00-02-success-numbered.png](../img/s-f00-02/s-f00-02-success-numbered.png) | Toast «Đã gửi mã mới.» A fresh code replaces the old one. | FR-04-04 |
 | Success — accepted | Return transition | Resume the requested action at its origin. | FR-04-01, FR-04-24 |
 

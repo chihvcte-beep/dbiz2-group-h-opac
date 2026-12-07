@@ -1,6 +1,6 @@
 # Wireframe notes: S-F02-03 QR code label printing
 
-Actor: On-site Staff · Frame: 1280px (exported at 1x) · UI conventions: v1.4 (numbers match the [screen spec](../specs/screen-spec-s-f02-03.md), 06/12/2026) · Author: Hà
+Actor: On-site Staff · Frame: 1280px (exported at 1x) · UI conventions: v1.5 (numbers match the [screen spec](../specs/screen-spec-s-f02-03.md), 06/12/2026) · Author: Hà
 
 Source: [s-f02-03.html](../src/s-f02-03.html). Specification: [S-F02-03](../specs/screen-spec-s-f02-03.md).
 

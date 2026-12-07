@@ -271,7 +271,7 @@
       </main>
     </section>
 
-    <!-- ===================== ERROR 7: sixth OTP request within 60 minutes, MSG-21; the last code still works (FR-04-25) ===================== -->
+    <!-- ===================== ERROR 7: sixth OTP request within 60 minutes, MSG-21; the last code still works if it has not expired (FR-04-25) ===================== -->
     <section data-state="error-7">
       <header class="screen-header">
         <button class="back has-num" aria-label="Quay lại"><span class="num">1</span><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -279,7 +279,7 @@
       </header>
       <main class="screen-body">
         <form class="reader-form" onsubmit="return false">
-          <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Bạn đã yêu cầu quá nhiều mã. Hãy dùng mã gần nhất đã gửi tới email của bạn, hoặc yêu cầu mã mới sau 10:00.</span></div></div>
+          <div class="banner error has-num" role="alert"><span class="num">10</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div class="banner-body"><span>Bạn đã yêu cầu quá nhiều mã. Nếu mã gần nhất còn hạn, bạn vẫn dùng được mã đó; mã mới yêu cầu được từ 10:00.</span></div></div>
           <div class="code-hints">
             <p class="field-hint hint-line has-num"><span class="num">3</span><span class="hint-text">Mã đã được gửi tới b•••c@example.com.</span></p>
           </div>
@@ -331,6 +331,16 @@
         location.hash = 'error-6' + numbered;
         var field = document.querySelector('[data-state="error-6"] .code-input');
         if (field) field.value = typed;
+      });
+    })();
+    // Enter in the code or card field works as pressing the form's Primary button (ui-conventions section 5).
+    (function () {
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || !e.target.matches('.text-input, .code-input')) return;
+        var form = e.target.closest('form');
+        var button = form && form.querySelector('.primary-button');
+        e.preventDefault();
+        if (button && !button.disabled) button.click();
       });
     })();
   </script>

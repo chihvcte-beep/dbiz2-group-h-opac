@@ -15,7 +15,7 @@
 | Wireframe notes | [s-f04-01-notes.md](../notes/s-f04-01-notes.md) (same element numbers as section 3) |
 | Wireframe author | Ha |
 | Screen spec author | Linh |
-| UI conventions | v1.4 |
+| UI conventions | v1.5 |
 
 ## 1. Purpose
 
@@ -41,7 +41,7 @@
 
 ## 3. Element inventory
 
-One number per element, the same on every state image of [s-f04-01.html](../src/s-f04-01.html) and in [s-f04-01-notes.md](../notes/s-f04-01-notes.md). #1–#3 show in every state; #4–#5 only in Default; #6 only in Loading; #7–#8 only in Error. #3 `Đăng xuất` follows FR-04-21. Component names follow UI Conventions v1.4 §3.
+One number per element, the same on every state image of [s-f04-01.html](../src/s-f04-01.html) and in [s-f04-01-notes.md](../notes/s-f04-01-notes.md). #1–#3 show in every state; #4–#5 only in Default; #6 only in Loading; #7–#8 only in Error. #3 `Đăng xuất` follows FR-04-21. Component names follow UI Conventions v1.5 §3.
 
 | # | Element | Type | Content / data source | Required | Validation / visibility |
 |---|---|---|---|---|---|
@@ -85,7 +85,7 @@ One number per element, the same on every state image of [s-f04-01.html](../src/
 | SR-004 | `Đánh giá bị báo cáo` is always shown; it navigates to `S-F02-04`. | FR-02-14 |
 | SR-005 | Loading uses `MSG-05` Skeleton; a load failure, or no answer to the staff-role check, uses `MSG-04` Banner and `Thử lại`. | FR-04-08, FR-04-20, FR-04-23; UI Conventions §4 |
 | SR-006 | `Đăng xuất` in the header ends the staff session and opens `S-F00-03`. The staff session does not time out; it stays valid until the staff member signs out. Do not add other unapproved staff actions. | FR-04-21 |
-| SR-007 | Keep component names, labels, colours, and layout consistent with UI Conventions v1.4. | UI Conventions §§1, 3–6 |
+| SR-007 | Keep component names, labels, colours, and layout consistent with UI Conventions v1.5. | UI Conventions §§1, 3–6 |
 | SR-008 | Each time this page opens and before each staff task opens, the staff account and role are checked again in the Library Internal System. If the role has been withdrawn, the staff session ends and `S-F00-03` opens; if the internal system does not answer, the `MSG-04` Error state shows and the session is kept. | FR-04-23 |
 
 ## 7. Linked requirements
@@ -104,7 +104,7 @@ One number per element, the same on every state image of [s-f04-01.html](../src/
 
 - **Frame:** Staff 1280px wide; export at 1x (1280px).
 - **Narrower screens:** Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui/ui-conventions.md), Responsive section).
-- **Typography and tokens:** Use UI Conventions v1.4 §6, including the agreed title/body fonts, brand-red and neutral surfaces. No arbitrary Draw.io colours.
+- **Typography and tokens:** Use UI Conventions v1.5 §6, including the agreed title/body fonts, brand-red and neutral surfaces. No arbitrary Draw.io colours.
 - **Keyboard:** Both Menu tiles, `Đăng xuất` and `Thử lại` must be keyboard accessible, with a visible 2px focus ring and clear accessible names.
 - **Contrast:** At least 4.5:1 for normal text and 3:1 for meaningful control boundaries. Do not rely on colour alone to communicate errors or selection.
 - **Staff controls:** Apply the v1.4 Staff sizing and spacing tokens; preserve legible text and visible focus.

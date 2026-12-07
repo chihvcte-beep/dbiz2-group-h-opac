@@ -1,6 +1,6 @@
 # Wireframe notes: S-F03-06 AI Chatbot Book Search
 
-Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.4 (numbers, names and component types match the screen spec and the HTML, 06/12/2026) · Author: Triệu
+Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.5 (numbers, names and component types match the screen spec and the HTML, 06/12/2026) · Author: Triệu
 
 ## Elements
 
@@ -47,7 +47,7 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.4 (numb
 | Lọc theo hình thức | Tap link in error banner | S-F03-01 (Access-format filter screen, UC-03) |
 | Message composer input | Type inquiry text | stays; accepts up to 500 characters |
 | Send message (empty question) | Submit an empty or whitespace-only question | stays; red field border and Inline error «Bạn chưa nhập câu hỏi.» (#16); nothing is sent |
-| Thử lại (on MSG-20) | Tap «Thử lại» in the network error banner | stays; resends the last inquiry with the same send ID and shows Loading; a question already saved is not saved again, and a reply already saved is shown without asking the AI Service again (FR-04-20, FR-03-10) |
+| Thử lại (on MSG-20) | Tap «Thử lại» in the network error banner | stays; resends the last inquiry with the same send ID and shows Loading; a question already saved is not saved again, a reply already saved is shown without asking the AI Service again, and a question still being answered is waited for, not sent to the AI Service again (FR-04-20, FR-03-10) |
 
 ## Submission rules
 
