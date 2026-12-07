@@ -47,13 +47,14 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.2 (numb
 | Lọc theo hình thức | Tap link in error banner | S-F03-01 (Access-format filter screen, UC-03) |
 | Message composer input | Type inquiry text | stays; accepts up to 500 characters |
 | Send message (empty question) | Submit an empty or whitespace-only question | stays; red field border and Inline error «Bạn chưa nhập câu hỏi.» (#16); nothing is sent |
-| Thử lại (on MSG-20) | Tap «Thử lại» in the network error banner | stays; resends the last inquiry and shows Loading (FR-04-20) |
+| Thử lại (on MSG-20) | Tap «Thử lại» in the network error banner | stays; resends the last inquiry with the same send ID and shows Loading; a question already saved is not saved again, and a reply already saved is shown without asking the AI Service again (FR-04-20, FR-03-10) |
 
 ## Submission rules
 
 - The idle «Gửi» button stays enabled. An empty or whitespace-only submission shows «Bạn chưa nhập câu hỏi.» below the field. The question is limited to 500 characters.
 - «Để sau» keeps the chat and the question. The next valid send opens the sign-in prompt again.
-- A failed send keeps the question in the composer. «Thử lại» resends it.
+- A failed send keeps the question in the composer. «Thử lại» resends it with the same send ID, so the conversation history never holds the same question twice.
+- The empty-question check runs before sign-in is asked and before anything is sent; it has no FR of its own (FR-03-09).
 
 ## Open questions
 

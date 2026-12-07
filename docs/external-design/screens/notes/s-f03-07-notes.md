@@ -8,7 +8,7 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.2 (numb
 |---|---|---|---|---|
 | 1 | Back navigation | Screen header | Returns to existing OPAC main menu | — |
 | 2 | Screen title | Screen header | “Sách gợi ý cho bạn” | — |
-| 3 | Preferences shortcut | Secondary button | “Sở thích” at the right of the header, in every signed-in state (Default, Cold-start, Topped-up, Loading, Error); opens S-F03-02 any time | — |
+| 3 | Preferences shortcut | Secondary button | “Sở thích” at the right of the header, in every signed-in state (Default, Cold-start, Topped-up, Loading, Error, Empty); opens S-F03-02 any time | — |
 | 4 | Section subtitle | Hint text | Small muted text: “Gợi ý được cá nhân hoá dựa trên lịch sử đọc và chủ đề bạn quan tâm.” (displayed in Default and Topped-up states) | FR-03-11 |
 | 5 | Recommended book row | Book row | Book catalogue › title, author, book cover image; format label (“Bản giấy” / “Trực tuyến”) with icon. Tapping entire row opens Book Detail on OPAC | FR-01-01, FR-03-11 |
 | 6 | Cold-start notice banner | Banner | Info Banner: “Bạn chưa có lịch sử đọc hoặc sở thích. Dưới đây là các sách được bạn đọc quan tâm nhiều nhất qua mã QR.” | FR-03-19 |
@@ -21,6 +21,7 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.2 (numb
 | 13 | Page-level load error | Banner | Error Banner MSG-04: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” with “Thử lại” button | FR-04-20 |
 | 14 | Sign-in required message | Empty state | MSG-03 body “Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.” with lock icon | FR-03-21 |
 | 15 | Sign-in button | Primary button | «Đăng nhập» reopens the sign-in prompt M-F00-01 | FR-03-21 |
+| 16 | No recommendation message | Empty state | Book icon and «Chưa có sách nào để gợi ý cho bạn lúc này. Bạn chọn chủ đề quan tâm ở nút Sở thích hoặc quay lại sau nhé.»; the next step is the «Sở thích» button (#3) | FR-03-19, FR-03-20 |
 
 ## States drawn
 
@@ -28,11 +29,11 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.2 (numb
 |---|---|---|---|---|
 | Default | [s-f03-07.png](../img/s-f03-07/s-f03-07.png) | [s-f03-07-numbered.png](../img/s-f03-07/s-f03-07-numbered.png) | Header with «Sở thích» button; personalised recommendation list (displays up to 10 books; wireframe illustrates representative sample) with format labels. Entire book row is tappable. Numbered image shows #1–#5. | FR-03-11 |
 | Cold-start | [s-f03-07-cold-start.png](../img/s-f03-07/s-f03-07-cold-start.png) | [s-f03-07-cold-start-numbered.png](../img/s-f03-07/s-f03-07-cold-start-numbered.png) | Reader has no history/preferences: header with «Sở thích» button, info Banner with “Thiết lập sở thích đọc ngay” text link, followed by popular books list. | FR-03-19 |
-| Topped-up | [s-f03-07-topped-up.png](../img/s-f03-07/s-f03-07-topped-up.png) | [s-f03-07-topped-up-numbered.png](../img/s-f03-07/s-f03-07-topped-up-numbered.png) | Fewer than 3 personalised matches: shows personalized books supplemented by trending books in the same subject from the last 30 days; each trending book carries the Trend tag «Xu hướng». | FR-03-20 |
+| Topped-up | [s-f03-07-topped-up.png](../img/s-f03-07/s-f03-07-topped-up.png) | [s-f03-07-topped-up-numbered.png](../img/s-f03-07/s-f03-07-topped-up-numbered.png) | Fewer than 3 personalised matches: shows personalized books supplemented by trending books in the same subject from the last 30 days; each trending book carries the Trend tag «Xu hướng». When too few trending books exist, only the books found are shown, even 1 or 2. | FR-03-20 |
 | Loading | [s-f03-07-loading.png](../img/s-f03-07/s-f03-07-loading.png) | [s-f03-07-loading-numbered.png](../img/s-f03-07/s-f03-07-loading-numbered.png) | Header with «Sở thích» button; Book-row-shaped Skeleton (#12) during recommendation calculation; no loading text. | MSG-05 |
 | Error — load failed (`MSG-04`) | [s-f03-07-error.png](../img/s-f03-07/s-f03-07-error.png) | [s-f03-07-error-numbered.png](../img/s-f03-07/s-f03-07-error-numbered.png) | Header with «Sở thích» button; MSG-04 error Banner with “Thử lại” action button. | FR-04-20 |
 | Sign-in required | [s-f03-07-sign-in-required.png](../img/s-f03-07/s-f03-07-sign-in-required.png) | [s-f03-07-sign-in-required-numbered.png](../img/s-f03-07/s-f03-07-sign-in-required-numbered.png) | Header has only Back and title. The body shows MSG-03 (#14) and «Đăng nhập» (#15). | FR-03-21 |
-| Empty | *Not applicable* | — | Without personal reading data the system shows the most popular books instead (Cold-start), so the screen is never empty. | FR-03-19 |
+| Empty | [s-f03-07-empty.png](../img/s-f03-07/s-f03-07-empty.png) | [s-f03-07-empty-numbered.png](../img/s-f03-07/s-f03-07-empty-numbered.png) | The built list holds no book (no personalised match and no trending book, or no popular book with a QR scan): header with «Sở thích» (#3) and the Empty state (#16) in place of the list. | FR-03-19, FR-03-20 |
 | Success | *Not applicable* | — | The screen shows the result list directly; there is no confirmation Toast. | FR-03-11 |
 
 ## Actions and where they go

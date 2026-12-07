@@ -86,7 +86,7 @@ Messages the system shows (errors, empty lists, no results, confirmations, denie
 | "No reported reviews waiting" | Empty state of S-F02-04 (FR-02-19; AD-UC-13 s3) |
 | Review removed / report dismissed, list refreshed | Success states of S-F02-04 (FR-02-10, FR-02-20; AD-UC-13 s5, s7) |
 | "No books found, choose another format" | Empty state of S-F03-01 (FR-03-23; AD-UC-03 s3) |
-| Status, progress or preference update rejected (saved data kept) | Error state of S-F03-02 (FR-03-22; AD-UC-07 s10) |
+| Status, progress or preference update rejected (saved data kept) | Error — invalid progress and Error — invalid preferences states of S-F03-02 (FR-03-22; AD-UC-07 s10) |
 | Updated history or preferences shown | Success state of S-F03-02 (FR-03-01, FR-03-05; AD-UC-07 s6, s9) |
 | "No books saved yet" | Empty state of S-F03-03 (FR-03-25; AD-UC-12 s5) |
 | "Shelf location unavailable, ask library staff" for one saved book (MSG-06) | Warning state of that row of S-F03-03, a Row notice (FR-01-07; AD-UC-12 s6) |
@@ -97,6 +97,8 @@ Messages the system shows (errors, empty lists, no results, confirmations, denie
 | "AI search temporarily unavailable, use the format filter" | Error state of S-F03-06 with a link to S-F03-01 (FR-03-17; AD-UC-08 s4) |
 | Popular books with "Set your reading preferences" prompt | State of S-F03-07 with a link to S-F03-02 (FR-03-19; AD-UC-09 s3) |
 | Trending books added to a short list | Content rule of S-F03-07 (FR-03-20; AD-UC-09 s4) |
+| "No book can be recommended yet" | Empty state of S-F03-07 (FR-03-11; AD-UC-09 s6) |
+| Chatbot question left blank | Error — empty question state of S-F03-06 (FR-03-09; AD-UC-08 s9) |
 | Existing OPAC catalogue / search results, Book Detail, main menu, personal area | Existing OPAC pages outside the product: entry points only. The product adds links to them (S-F01-01, S-F01-02, S-F02-01, S-F03-01, S-F03-02, S-F03-03, S-F03-06, S-F03-07, S-F00-01) |
 | Online book page and PDF download | Existing current-OPAC page: an exit from S-F03-01 (AD-UC-03 r3) |
 | Phone camera and the browser print dialog | Belong to the phone and the browser, not to the product (AD-UC-06 r1, AD-UC-10 a5) |
@@ -141,6 +143,7 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-02 | d4 | What does the reader do next? | S-F01-02 |
 | AD-UC-02 | r2 | Request to view another floor | S-F01-02 |
 | AD-UC-02 | r3 | Select a reading room on the map | S-F01-02 |
+| AD-UC-02 | d6 | What does the reader do next? (no floor plan shown) | S-F01-02 (Warning — selected floor unavailable) |
 | AD-UC-03 | r1 | Ask to filter books by access format | S-F03-01 (from the OPAC catalogue / search results link) |
 | AD-UC-03 | r2 | Choose an access format: Online, Physical or Both | S-F03-01 |
 | AD-UC-03 | d2 | What does the reader do next? | S-F03-01 |
@@ -189,6 +192,7 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-08 | c2 | View book shelf location (UC-01) | S-F03-06 → existing OPAC Book Detail → S-F01-01 |
 | AD-UC-08 | c3 | Filter books by access format (UC-03) | S-F03-06 → S-F03-01 |
 | AD-UC-08 | r2 | Open an online book from the reply on the OPAC | S-F03-06 → existing OPAC Book Detail (exit) |
+| AD-UC-08 | r3 | Send the same question again («Thử lại») | S-F03-06 (Error — send failed, MSG-20 with «Thử lại») |
 | AD-UC-09 | r1 | Open the recommendations section | S-F03-07 (from the OPAC main menu link) |
 | AD-UC-09 | d1 | Sign in now? | M-F00-01 |
 | AD-UC-09 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F03-07 |
@@ -213,6 +217,9 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-10 | d11 | Print another sheet? | S-F02-03 |
 | AD-UC-10 | d12 | Select other books? | S-F02-03 (warning state) |
 | AD-UC-10 | d13 | Which books does the staff member want? | S-F02-03 (Segmented control «Chưa in nhãn» / «Đã in nhãn») |
+| AD-UC-10 | d17 | Show the books already labelled instead? Asked on the empty list | S-F02-03 (Empty state MSG-11; Segmented control «Đã in nhãn») |
+| AD-UC-10 | d18 | Show the books awaiting a label instead? Asked on the empty «Đã in nhãn» list | S-F02-03 (Empty state of «Đã in nhãn»; Segmented control «Chưa in nhãn») |
+| AD-UC-10 | d19 | Which books does the staff member want? Asked on the «Đã in nhãn» list that has books | S-F02-03 (Segmented control «Chưa in nhãn» / «Đã in nhãn») |
 | AD-UC-10 | a11 | Ask to see the books whose label is already printed («Đã in nhãn») | S-F02-03 |
 | AD-UC-10 | a12 | Select the books to reprint, on any page of the list | S-F02-03 |
 | AD-UC-10 | a13 | Ask to reprint labels for the selected books («In lại nhãn») | S-F02-03 |
@@ -251,8 +258,10 @@ Every node in the Reader and On-site Staff lanes of AD-UC-01 to AD-UC-14: action
 | AD-UC-14 | d1 | Sign in now? | M-F00-01 |
 | AD-UC-14 | c1 | Sign in (UC-11) | S-F00-01 → S-F00-02 → back to S-F02-01 |
 | AD-UC-14 | r2 | Submit the report for the selected review | M-F02-01-02 |
+| AD-UC-14 | d4 | Confirm the report? | M-F02-01-02 |
+| AD-UC-14 | r3 | Cancel the report («Huỷ») | M-F02-01-02 («Huỷ») → back to S-F02-01 |
 
-Total: 120 actor-lane nodes in 14 activity diagrams (recounted by script on 06/12/2026: AD-UC-11 d7, in the diagram since AD-UC-11 v1.5, was missing from this table and is now mapped; AD-UC-05 c5 and AD-UC-06 c4, the sign-in link for an own review, were added to the activity diagrams on 06/12/2026; the merge `mD` removed from AD-UC-06 was never a row). Before that: 117 (5 added on 03/12/2026: AD-UC-01 d6, c2; AD-UC-04 r8, d10, c2). Before that: 112 (AD-UC-15 has no person lane), all on a listed screen or modal (recounted by script on 23/11/2026: 92 before that day's changes, the earlier figure 89 was a miscount; 10 added on 23/11/2026: AD-UC-01 c1, AD-UC-03 r4, AD-UC-04 r6, r7, AD-UC-05 c2, c3, c4, AD-UC-10 a10, d11, d12; 8 added for the reprint: AD-UC-10 d13, a11, a12, a13, a14, d16, a15, a16; later on 23/11/2026: AD-UC-08 r2, AD-UC-09 r3 and AD-UC-11 d6 added, AD-UC-12 r1 removed).
+Total: 127 actor-lane nodes in 14 activity diagrams (recounted by script on 07/12/2026: AD-UC-02 d6, AD-UC-08 r3, AD-UC-10 d17, d18, d19, AD-UC-14 d4 and r3 were in the diagrams but missing from this table and are now mapped. Recounted on 06/12/2026: AD-UC-11 d7, in the diagram since AD-UC-11 v1.5, was missing from this table and is now mapped; AD-UC-05 c5 and AD-UC-06 c4, the sign-in link for an own review, were added to the activity diagrams on 06/12/2026; the merge `mD` removed from AD-UC-06 was never a row). Before that: 117 (5 added on 03/12/2026: AD-UC-01 d6, c2; AD-UC-04 r8, d10, c2). Before that: 112 (AD-UC-15 has no person lane), all on a listed screen or modal (recounted by script on 23/11/2026: 92 before that day's changes, the earlier figure 89 was a miscount; 10 added on 23/11/2026: AD-UC-01 c1, AD-UC-03 r4, AD-UC-04 r6, r7, AD-UC-05 c2, c3, c4, AD-UC-10 a10, d11, d12; 8 added for the reprint: AD-UC-10 d13, a11, a12, a13, a14, d16, a15, a16; later on 23/11/2026: AD-UC-08 r2, AD-UC-09 r3 and AD-UC-11 d6 added, AD-UC-12 r1 removed).
 
 ## Checks before you save
 
@@ -264,7 +273,7 @@ Total: 120 actor-lane nodes in 14 activity diagrams (recounted by script on 06/1
       (for example a time-triggered activity).
       Must UCs UC-01 (S-F01-01, S-F01-02), UC-02 (S-F01-02), UC-04 (S-F02-01, S-F02-02), UC-05 (S-F02-01), UC-06 (S-F02-02), UC-10 (S-F04-01, S-F02-03, S-F00-03) and UC-11 (S-F00-01, S-F00-02) all have screens. The time-triggered QR generation of UC-10 has a no-UI note. UC-15 (Must, FR-04-09) is started by time and has no user interface (AD-UC-15).
 - [x] Every actor action in the activity diagrams maps to a screen in this list.
-      120 of 120 Reader and On-site Staff lane nodes of AD-UC-01 to AD-UC-14 are mapped to a listed screen or modal (section above).
+      127 of 127 Reader and On-site Staff lane nodes of AD-UC-01 to AD-UC-14 are mapped to a listed screen or modal (section above).
 - [x] Every screen serves at least one FR. A screen that serves none is out of scope or a missing FR.
       Every row cites at least one W1 FR of its own use case, and the FRs of every row equal the FR table of the screen's spec (06/12/2026).
 
@@ -280,6 +289,7 @@ Total: 120 actor-lane nodes in 14 activity diagrams (recounted by script on 06/1
 | v1.5 | 07/12/2026 | The Email Service lane of AD-UC-11 (e1, e2) is named with the Library Internal System lane as an outside system without a screen ([ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md)). Screens and the count of 120 nodes unchanged. |
 | v1.6 | 07/12/2026 | Purpose of M-F02-03-01 reworded into whole sentences; the label of «Modern Business Ethics» in the mockup shows the same shelf location as the list; the decision row names who decided. |
 | v1.7 | 07/12/2026 | Priorities of 07/12/2026 ([W4](../function-list/w4-priorities.md#decisions)): S-F02-04 Should, S-F03-02 Could; the note on Could parts follows. FR-04-24 and FR-04-25 on S-F00-01 and S-F00-02. |
+| v1.8 | 07/12/2026 | Message states: the Empty state of S-F03-07 (AD-UC-09 s6), the empty-question state of S-F03-06 (AD-UC-08 s9) and the separate invalid-preferences state of S-F03-02. The new nodes are in the system lane, so the count of actor-lane nodes is unchanged. Seven actor-lane nodes that were in the diagrams but not in the table are mapped (AD-UC-02 d6, AD-UC-08 r3, AD-UC-10 d17, d18, d19, AD-UC-14 d4, r3): 127 of 127 nodes. |
 
 ## Decisions
 

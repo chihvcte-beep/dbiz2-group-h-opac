@@ -29,6 +29,7 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.2 (numb
 | 21 | Sign-in button | Primary button | «Đăng nhập» reopens the sign-in prompt M-F00-01 | FR-04-08 |
 | 22 | Show more history | Load more button | «Xem thêm» appends the next 20 rows | FR-03-01 |
 | 23 | Save failure | Banner | Error Banner MSG-20: “Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.” with Secondary button «Thử lại», which resends the same save using the retained draft | FR-04-20 |
+| 24 | Invalid preferences error | Inline error | Directly under the subject chips (#13), “!” icon and text: «Có chủ đề không còn trong danh mục nên sở thích chưa được lưu. Bạn chọn lại rồi bấm Lưu thay đổi. Sở thích đã lưu trước đó được giữ nguyên.»; no red border, because the chips are a group, not one field | FR-03-22 |
 
 ## States drawn
 
@@ -37,9 +38,10 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.2 (numb
 | Default | [s-f03-02.png](../img/s-f03-02/s-f03-02.png) | [s-f03-02-numbered.png](../img/s-f03-02/s-f03-02-numbered.png) | Reading history list showing 3 books with format labels, status badges, progress bars, and update triggers. Below is the subject preferences section with subject chips. | FR-03-01, FR-03-04 (Could), FR-03-05 |
 | Empty | [s-f03-02-empty.png](../img/s-f03-02/s-f03-02-empty.png) | [s-f03-02-empty-numbered.png](../img/s-f03-02/s-f03-02-empty-numbered.png) | Empty state for reading history with clock icon and MSG-13; preferences section remains visible and editable. | FR-03-01* |
 | Loading | [s-f03-02-loading.png](../img/s-f03-02/s-f03-02-loading.png) | [s-f03-02-loading-numbered.png](../img/s-f03-02/s-f03-02-loading-numbered.png) | Skeleton (#19) in the shape of the history rows and the preferences card while data are being retrieved. | MSG-05 |
-| Error — invalid progress | [s-f03-02-error.png](../img/s-f03-02/s-f03-02-error.png) | [s-f03-02-error-numbered.png](../img/s-f03-02/s-f03-02-error-numbered.png) | User entered invalid progress (e.g. 120%); 2px `colour/error-red` border on the input, Inline error with “!” directly under it, previous value (20%) is retained. Also handles invalid subject preferences (AD-UC-07 d4 [No]). | FR-03-22 |
+| Error — invalid progress | [s-f03-02-error.png](../img/s-f03-02/s-f03-02-error.png) | [s-f03-02-error-numbered.png](../img/s-f03-02/s-f03-02-error-numbered.png) | User entered invalid progress (e.g. 120%); 2px `colour/error-red` border on the input, Inline error with “!” directly under it, previous value (20%) is retained. | FR-03-22 |
 | Error — page load (`MSG-04`) | [s-f03-02-error-2.png](../img/s-f03-02/s-f03-02-error-2.png) | [s-f03-02-error-2-numbered.png](../img/s-f03-02/s-f03-02-error-2-numbered.png) | Error Banner with MSG-04 and the “Thử lại” Secondary button. | FR-04-20 |
 | Error — save failed (`MSG-20`) | [s-f03-02-error-3.png](../img/s-f03-02/s-f03-02-error-3.png) | [s-f03-02-error-3-numbered.png](../img/s-f03-02/s-f03-02-error-3-numbered.png) | Error Banner MSG-20 and «Thử lại» appear above the preserved edit. | FR-04-20 |
+| Error — invalid preferences | [s-f03-02-error-4.png](../img/s-f03-02/s-f03-02-error-4.png) | [s-f03-02-error-4-numbered.png](../img/s-f03-02/s-f03-02-error-4-numbered.png) | The reader saved preferences with a subject that left the catalogue («Khoa học»): the subject list is read again, so «Khoa học» is gone; «Kinh tế» and «Marketing» stay selected; the Inline error (#24) shows under the chips; the saved preferences are unchanged. | FR-03-22 |
 | Longer history | [s-f03-02-multipage.png](../img/s-f03-02/s-f03-02-multipage.png) | [s-f03-02-multipage-numbered.png](../img/s-f03-02/s-f03-02-multipage-numbered.png) | «Xem thêm» (#22) appears after the first batch of 20 history rows. | FR-03-01 |
 | Sign-in required | [s-f03-02-sign-in-required.png](../img/s-f03-02/s-f03-02-sign-in-required.png) | [s-f03-02-sign-in-required-numbered.png](../img/s-f03-02/s-f03-02-sign-in-required-numbered.png) | Header #1–#2; MSG-01 body (#20) and «Đăng nhập» (#21), which reopens the sign-in prompt. | FR-04-08 |
 | Success | [s-f03-02-success.png](../img/s-f03-02/s-f03-02-success.png) | [s-f03-02-success-numbered.png](../img/s-f03-02/s-f03-02-success-numbered.png) | Updated progress (e.g. 65%) reflected in list with floating Toast “Đã cập nhật tiến độ đọc.”. | FR-03-01, FR-03-04 (Could) |
@@ -55,7 +57,8 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.2 (numb
 | Lưu thay đổi (invalid >100% / <0%) | Submit invalid progress | stays; rejects update, retains saved data, displays inline error with “!” on S-F03-02 (FR-03-22) |
 | Huỷ inline edit | Tap “Huỷ” button | stays; collapses edit panel on S-F03-02 with unchanged values |
 | Subject chips | Tap a chip | stays; toggles the selected state of that subject on S-F03-02 |
-| Lưu thay đổi | Submit selected subjects | stays; validates and saves preferences, displays floating toast on S-F03-02 (feeds future recommendations in S-F03-07) |
+| Lưu thay đổi (all subjects valid) | Submit selected subjects | stays; validates and saves preferences, displays floating toast on S-F03-02 (feeds future recommendations in S-F03-07) |
+| Lưu thay đổi (a subject no longer in the catalogue) | Submit selected subjects | stays; rejects the update, keeps the saved preferences, reads the subject list again and displays the Inline error #24 (FR-03-22) |
 | Thử lại (on MSG-04 error) | Tap “Thử lại” button | stays; retries loading reading history and preferences on S-F03-02 |
 | Xem thêm (#22) | Tap while more history is available | stays; appends the next 20 rows and keeps the scroll position |
 | Thử lại (on MSG-20 error) | Tap «Thử lại» after a save failure | stays; resends the same save using the retained draft |

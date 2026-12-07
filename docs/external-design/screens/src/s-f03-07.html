@@ -11,8 +11,8 @@
     -  «Sở thích» Secondary button in the header in every signed-in state (incl. Cold-start)
     -  no recommendation-reason text on book rows
   States (URL hash; add "-numbered" to show element numbers):
-    #default  #cold-start  #topped-up  #loading  #error  #sign-in-required
-  Element numbers follow screen-spec-s-f03-07.md section 3 (#1–#15).
+    #default  #cold-start  #topped-up  #loading  #error  #sign-in-required  #empty (no book to recommend, added 07/12/2026)
+  Element numbers follow screen-spec-s-f03-07.md section 3 (#1–#16).
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
 <html lang="vi">
@@ -356,6 +356,31 @@
             <span>Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.</span>
             <button class="secondary-button" type="button">Thử lại</button>
           </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ========================================================
+         STATE: EMPTY (NO BOOK TO RECOMMEND: NO PERSONALISED, TRENDING OR POPULAR BOOK)
+         ======================================================== -->
+    <section data-state="empty">
+      <header class="screen-header">
+        <div class="recommendations-header">
+          <div class="header-left">
+            <button class="back has-num" aria-label="Quay lại"><span class="num">1</span>
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="title-wrap has-num"><span class="num">2</span><h1 class="screen-title">Sách gợi ý cho bạn</h1></div>
+          </div>
+          <button class="secondary-button pref-button has-num" type="button"><span class="num">3</span>Sở thích</button>
+        </div>
+      </header>
+
+      <main class="screen-body">
+        <div class="empty-state has-num">
+          <span class="num">16</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>
+          <p>Chưa có sách nào để gợi ý cho bạn lúc này. Bạn chọn chủ đề quan tâm ở nút Sở thích hoặc quay lại sau nhé.</p>
         </div>
       </main>
     </section>

@@ -10,7 +10,7 @@
 | Priority | Could |
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Activity diagrams | `AD-UC-09` |
-| Wireframe source | [s-f03-07.html](../src/s-f03-07.html) (updated 06/12/2026: Hint text class for #4) |
+| Wireframe source | [s-f03-07.html](../src/s-f03-07.html) (updated 07/12/2026: state `empty`, Empty state #16) |
 | Wireframe notes | [s-f03-07-notes.md](../notes/s-f03-07-notes.md) (same element numbers as section 3) |
 | Mockup image | [s-f03-07.png](../img/s-f03-07/s-f03-07.png) |
 | Author | Triệu |
@@ -47,6 +47,7 @@
 | Loading | [s-f03-07-loading.png](../img/s-f03-07/s-f03-07-loading.png) | [s-f03-07-loading-numbered.png](../img/s-f03-07/s-f03-07-loading-numbered.png) |
 | Error — load failed (`MSG-04`) | [s-f03-07-error.png](../img/s-f03-07/s-f03-07-error.png) | [s-f03-07-error-numbered.png](../img/s-f03-07/s-f03-07-error-numbered.png) |
 | Sign-in required | [s-f03-07-sign-in-required.png](../img/s-f03-07/s-f03-07-sign-in-required.png) | [s-f03-07-sign-in-required-numbered.png](../img/s-f03-07/s-f03-07-sign-in-required-numbered.png) |
+| Empty | [s-f03-07-empty.png](../img/s-f03-07/s-f03-07-empty.png) | [s-f03-07-empty-numbered.png](../img/s-f03-07/s-f03-07-empty-numbered.png) |
 | States board | [s-f03-07-states.png](../img/s-f03-07/s-f03-07-states.png) | — |
 
 Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventions](../../ui/ui-conventions.md#8-images).
@@ -59,7 +60,7 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
 |---|---|---|---|---|---|
 | 1 | Back navigation | Screen header | Icon button `<` (Quay lại); returns to existing OPAC main menu | Yes | none |
 | 2 | Screen title | Screen header | Static text: “Sách gợi ý cho bạn” | Yes | none |
-| 3 | Preferences shortcut | Secondary button | Static text: “Sở thích”; 44px Secondary button at the right of the screen header, shown in every signed-in state (Default, Cold-start, Topped-up, Loading, Error); opens `S-F03-02` | Yes | none |
+| 3 | Preferences shortcut | Secondary button | Static text: “Sở thích”; 44px Secondary button at the right of the screen header, shown in every signed-in state (Default, Cold-start, Topped-up, Loading, Error, Empty); opens `S-F03-02` | Yes | none |
 | 4 | Section subtitle | Hint text | Small muted static text: “Gợi ý được cá nhân hoá dựa trên lịch sử đọc và chủ đề bạn quan tâm.” (displayed in Default and Topped-up states) | Yes | none |
 | 5 | Recommended book row | Book row | Book catalogue › title, author, book cover image; format label (“Bản giấy” / “Trực tuyến”) with icon. Whole row is tappable | Yes | none |
 | 6 | Cold-start notice banner | Banner | Info Banner, static text: “Bạn chưa có lịch sử đọc hoặc sở thích. Dưới đây là các sách được bạn đọc quan tâm nhiều nhất qua mã QR.” | Yes | none |
@@ -72,6 +73,7 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
 | 13 | Page-level load error | Banner | Error Banner, static text: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” (`MSG-04`) with secondary button “Thử lại” | Yes | none |
 | 14 | Sign-in required message | Empty state | `MSG-03` body: “Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.” with lock icon; shown only in the Sign-in required state | Conditional | none |
 | 15 | Sign-in button | Primary button | Static text: “Đăng nhập”; opens `M-F00-01` again | Conditional | none |
+| 16 | No recommendation message | Empty state | Book icon and the text «Chưa có sách nào để gợi ý cho bạn lúc này. Bạn chọn chủ đề quan tâm ở nút Sở thích hoặc quay lại sau nhé.»; the next step is the «Sở thích» button (#3) in the header; shown only in the Empty state | Conditional | none |
 
 ---
 
@@ -81,11 +83,11 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
 |---|---|---|
 | Default | Personalized recommendation list (displays up to 10 books; wireframe illustrates representative entries) with format labels. Entire book row is tappable. | Reader opens S-F03-07 with active session and >= 3 personalized matches (`FR-03-11`). |
 | Cold-start | Header with `#3` «Sở thích» button, info banner (#6) with guidance and “Thiết lập sở thích đọc ngay” text link (#7), followed by section "Sách phổ biến" ranking books by QR scan count. | Signed-in reader has no reading history, no subject preferences and no chatbot conversation (`FR-03-19`). |
-| Topped-up | Personalized books followed by trending books (#10) from the same subject categories borrowed within the last 30 days; each trending book carries the Trend tag «Xu hướng» (#11). No recommendation-reason text on any row. | Number of personalized matches is fewer than 3, including 0 (`FR-03-20`). With 0 matches the whole list is trending books. |
+| Topped-up | Personalized books followed by trending books (#10) from the same subject categories borrowed within the last 30 days; each trending book carries the Trend tag «Xu hướng» (#11). No recommendation-reason text on any row. When too few trending books exist, the list shows only the books found, even 1 or 2, with no extra message. | Number of personalized matches is fewer than 3, including 0 (`FR-03-20`). With 0 matches the whole list is trending books. |
 | Loading | Five Book-row-shaped Skeleton placeholders (#12; cover block and two text lines each, `aria-busy="true"`); no loading text. | Screen initial load or recommendation computation in progress (`MSG-05`). |
 | Error — load failed (`MSG-04`) | Error Banner (#13) with text `MSG-04` and Secondary button “Thử lại”. | Network failure or recommendation service unavailable (`FR-04-20`). |
 | Sign-in required | Header `#1`–`#2`, without «Sở thích» (#3); body shows `#14` and the Primary button `#15` «Đăng nhập». No book is shown. | The reader chose «Để sau» in `M-F00-01`. |
-| Empty (no data) | *Not applicable* | Without personal reading data the system shows the most popular books instead (Cold-start, `FR-03-19`), so the screen is never empty. |
+| Empty (no book to recommend) | Header with the «Sở thích» button (#3); in place of the list, the Empty state (#16) with a book icon and its text. No banner, no section title. | The built list holds no book: no personalised match and no trending book (`FR-03-20`), or, for a reader without data, no popular book with a QR scan (`FR-03-19`). |
 | Success / confirmation | *Not applicable* | The screen shows the result list directly; there is no confirmation Toast (`FR-03-11`). |
 
 ---
@@ -110,13 +112,14 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
 |---|---|---|
 | SR-F03-07-001 | Viewing personalized recommendations strictly requires reader authentication (`FR-03-21`). Unauthenticated entry triggers modal `M-F00-01` with message `MSG-03` (“Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.”). Successful login via `S-F00-01` → `S-F00-02` returns directly to `S-F03-07`. «Để sau» or «Huỷ» leaves the reader on `S-F03-07` in the Sign-in required state. | `FR-03-21`, `FR-04-08`, `AD-UC-09 d1, c1`, [ui-conventions.md](../../ui/ui-conventions.md) §4 |
 | SR-F03-07-002 | The recommendation list displays a maximum of 10 books. | `BR-20` |
-| SR-F03-07-003 | If personalized matches are fewer than 3 (including 0), the system automatically supplements the list with trending books in the same subject category borrowed within the last 30 days until at least 3 books are displayed (up to 10 total). Every book in the list, personalised, popular or trending, is still in the library catalogue; a book no longer in the library catalogue is never recommended. | `FR-03-20`, `BR-20` |
+| SR-F03-07-003 | If personalized matches are fewer than 3 (including 0), the system automatically supplements the list with trending books in the same subject category borrowed within the last 30 days, up to 10 books in total. The top-up does not promise 3 books: when fewer trending books exist, the list shows only the books found, even 1 or 2. Trending books come from the synced loan records, so without the Could FR-04-10 nothing is added. Every book in the list, personalised, popular or trending, is still in the library catalogue; a book no longer in the library catalogue is never recommended. | `FR-03-20`, `BR-20` |
 | SR-F03-07-004 | In cold-start condition (reader has no reading history, no preferences and no chatbot conversation), the system presents popular books still in the catalogue, ranked by QR scan count, accompanied by a cold-start banner linking to `S-F03-02`. | `FR-03-19` |
 | SR-F03-07-005 | Every book row is tappable in its entirety and opens the existing OPAC Book Detail. There is no in-scope online reader or download mechanism on this screen. | `W0 Table 3`, [screen-transition.md](../../screen-transition.md) |
 | SR-F03-07-007 | All book rows must display an access format label with an SVG icon and text ("Bản giấy" / "Trực tuyến"). | [ui-conventions.md](../../ui/ui-conventions.md) §5 |
 | SR-F03-07-008 | Books added to a short list from trending titles carry the Trend tag «Xu hướng» (`#11`, icon + text, info colours) below the format label; personalised matches and cold-start popular books carry no tag. No star ratings or other badges. | `FR-03-20` |
-| SR-F03-07-009 | The «Sở thích» Secondary button (`#3`) is shown in the header in every signed-in state (not in Sign-in required), including Cold-start, Loading and Error; it opens `S-F03-02` at any time. | `AD-UC-09` d4 |
+| SR-F03-07-009 | The «Sở thích» Secondary button (`#3`) is shown in the header in every signed-in state (not in Sign-in required), including Cold-start, Loading, Error and Empty; it opens `S-F03-02` at any time. | `AD-UC-09` d4 |
 | SR-F03-07-010 | Book rows show no recommendation-reason text (e.g. “vì bạn đã đọc X”, “Khớp sở thích: …”) in release 1. | §10 Decisions |
+| SR-F03-07-011 | A list that holds no book, personalised, trending or popular, shows the Empty state (#16) in place of the list; the «Sở thích» button (#3) stays in the header. | `FR-03-19`, `FR-03-20`, `AD-UC-09 d5` |
 
 ---
 
@@ -124,7 +127,7 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
 
 | FR ID | What this screen does for it |
 |---|---|
-| FR-03-11 | Generates and displays personalized book recommendations based on reading history, preferences, and chatbot inquiry topics. |
+| FR-03-11 | Generates and displays personalized book recommendations based on reading history, preferences, and chatbot inquiry topics; a list that holds no book shows the Empty state (#16). |
 | FR-03-19 | Displays popular books ranked by QR code scans and presents a setup callout when no reader data exists. |
 | FR-03-20 | Automatically supplements personalized recommendations with trending books in the same subject category from the last 30 days when matches < 3, marking each added book with the Trend tag «Xu hướng» (`#11`). |
 | FR-03-21 | Requires reader library card sign-in before accessing the personalized book recommendations screen. |
@@ -158,9 +161,9 @@ None.
 ## Completion checklist
 
 - [x] The mockup is a separate cropped image file, named with the Screen ID ([s-f03-07.png](../img/s-f03-07/s-f03-07.png)).
-- [x] Every visible element in the mockup appears in the element inventory (#1 to #15).
+- [x] Every visible element in the mockup appears in the element inventory (#1 to #16).
 - [x] Every input element has a validation rule or an explicit "none".
-- [x] All six applicable states are specified and illustrated.
+- [x] All seven applicable states are specified and illustrated.
 - [x] Every navigation target is a Screen ID that exists in the Screen List (`M-F00-01`, `S-F03-02`, `stays`, OPAC Book Detail `exit`).
 - [x] Every element that displays data names the field it displays.
 - [x] Every linked FR exists in the Function List, and every action of this screen in an activity diagram is covered by an interaction row.
@@ -174,3 +177,4 @@ None.
 | DEC-01 | Do books added from trending titles carry a tag? | Yes: books added from trending titles (FR-03-20) carry the Trend tag «Xu hướng». Decided by the group. | 22/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 3 Trend tag |
 | DEC-02 | When is «Sở thích» shown? | Always, as a Secondary button in the header in every signed-in state, so S-F03-07 → S-F03-02 is possible at any time. Decided by the group. | 22/11/2026 | [screen-transition.md](../../screen-transition.md) |
 | DEC-03 | Does each recommendation show a reason text? | No, not in release 1; no new FR. Decided by the group. | 22/11/2026 | Recommendation cards of this screen |
+| DEC-04 | The list cannot always reach 3 books, and can be empty (no trending book, no popular book with a QR scan). What does the screen show? | The books found, even 1 or 2, with no extra message; a list with no book shows the Empty state (#16) «Chưa có sách nào để gợi ý cho bạn lúc này. Bạn chọn chủ đề quan tâm ở nút Sở thích hoặc quay lại sau nhé.», with the «Sở thích» button in the header as the next step. The screen is no longer "never empty". Proposed by Claude, chosen by Chi. | 07/12/2026 | Sections 3, 4, 6, 7; [s-f03-07.html](../src/s-f03-07.html) `#empty`; [s-f03-07-notes.md](../notes/s-f03-07-notes.md) #16; [ad-uc-09.md](../../../activity/ad-uc-09.md) `d5`, `s6` |
