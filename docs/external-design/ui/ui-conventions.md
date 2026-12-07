@@ -6,7 +6,7 @@ One page. It keeps screens consistent with each other when different members, or
 tools, draw them. In DBIZ3 the coding agent reads this file before it builds any screen.
 -->
 
-Version v1.0 · 07/12/2026 · Owner: Linh · Reviewer: Chi · Applies to the 15 screens and 5 modals in [screen-list.md](../screen-list.md).
+Version v1.1 · 07/12/2026 (v1.0 07/12/2026) · Owner: Linh · Reviewer: Chi · Applies to the 15 screens and 5 modals in [screen-list.md](../screen-list.md).
 Version rule: this file reaches v1.0 when every PNG has been re-exported from its HTML and checked against
 [W1](../../function-list/w1-function-list.md); until then it stays v0.x.
 A picture of every component: [ui-components.png](ui-components.png) (from [ui-components.html](ui-components.html)).
@@ -456,7 +456,7 @@ stacks under these rules.
 | v0.16 | 03/12/2026 | Screen review. Sign-in link for own review. MSG-19, MSG-20. Toast texts share one image. Check on press, not disabled. Confirm or act at once. "Already done" Toast, column "Kind" in the shared-wording table. Focus «Huỷ» in delete modals, Esc, Enter. Values aligned with ui-tokens.css (header 64/56px, staff modal 540px, modal title 18px, Toast 24px, marker −14px, Banner 5px edge, radius 8/4px, Selection counter muted). Labels «Lưu thay đổi», «Cập nhật tiến độ», «Huỷ» in place. Sort orders, «Xem thêm» for reader lists. Icon set, cut review text, chatbot 500 characters, «Vừa cập nhật», scrolling, reader session, catalogue capitalisation, accents. «Chọn cả trang» and shelf location on S-F02-03. Component Row notice. A Primary under a modal overlay does not count |
 | v0.17 | 06/12/2026 | A modal taller than the viewport sits 32px below the top edge on Reader and Staff widths (was "16px / 32px"). Count text also on S-F02-03 (label preview M-F02-03-01). «Thử lại» belongs to MSG-04 and MSG-20. Brand header on S-F00-03 sits at the top of the Sign-in card. Icons: Status badge, Format label and Trend tag icons 20px (was 16px for the last two), never smaller; «Đang đọc» with the clock icon. Staff modal width stays 540px. Version rule stated under the version line; no workbook check is pending. The 4-line cut applies to S-F02-01 and S-F02-02; S-F02-04 queue cards show a one-line snippet |
 | v1.0 | 07/12/2026 | Every PNG checked against its HTML: every state of every screen and modal, plain and numbered, and ui-components.html rendered with `?mockup=1` and compared pixel by pixel with the committed PNG; 252 of 263 match up to anti-aliasing, the 11 that differed (centred short modals, M-F02-03-01 page 2, S-F03-06 Success, ui-components captions) and 14 new state images exported. The HTML files show grey frames for the logo and the book covers ([mockup-assets.js](mockup-assets.js), section 8). States boards of S-F01-01, S-F02-01 to S-F02-04, S-F03-03, S-F03-06 and their modals redrawn at half scale |
-| v1.0 | 07/12/2026 | Number markers: one number per element, the same on every state image, one element table per screen. S-F00-01, S-F00-02, S-F02-03 and M-F02-03-01 renumbered and their numbered images re-exported; the circle of the loading Skeleton on S-F02-03, S-F03-02 and S-F03-07 moved inside the frame |
+| v1.1 | 07/12/2026 | Number markers: one number per element, the same on every state image, one element table per screen. S-F00-01, S-F00-02, S-F02-03 and M-F02-03-01 renumbered and their numbered images re-exported; the circle of the loading Skeleton on S-F02-03, S-F03-02 and S-F03-07 moved inside the frame |
 
 ## 8. Images
 

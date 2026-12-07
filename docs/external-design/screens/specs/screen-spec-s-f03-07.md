@@ -15,7 +15,7 @@
 | Mockup image | [s-f03-07.png](../img/s-f03-07/s-f03-07.png) |
 | Author | Triệu |
 | Status | Reviewed |
-| UI conventions | v1.0 |
+| UI conventions | v1.1 |
 
 ---
 

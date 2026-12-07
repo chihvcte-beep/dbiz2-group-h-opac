@@ -1,6 +1,6 @@
 # Wireframe notes: S-F03-01 Access-format filter and results
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.0 (numbers, names and component types match the screen spec, 06/12/2026) · Author: Nhi
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.1 (numbers, names and component types match the screen spec, 06/12/2026) · Author: Nhi
 
 ## Elements
 

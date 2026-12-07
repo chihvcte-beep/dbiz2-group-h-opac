@@ -14,7 +14,7 @@
 | Wireframe source | [s-f00-02.html](../src/s-f00-02.html) |
 | Wireframe notes | [s-f00-02-notes.md](../notes/s-f00-02-notes.md) (same element numbers as section 3) |
 | Author | Hà |
-| UI conventions | v1.0, 07/12/2026 |
+| UI conventions | v1.1, 07/12/2026 |
 | Sequence diagram | [SD-UC-11](../../../use-case/sd-uc-11.md) |
 | Use case | UC-11, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
@@ -114,7 +114,7 @@ One number per element, the same on every state image of [s-f00-02.html](../src/
 | FR-04-20 | MSG-20, retained code and «Thử lại» after a failed send. |
 | FR-04-12 | Sign-in audit entry. |
 
-Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.0](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
+Trace: [UC-11](../../../use-case/use-case-diagram.md) → [AD-UC-11](../../../activity/ad-uc-11.md) → [SD-UC-11](../../../use-case/sd-uc-11.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.1](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 ## 8. Responsive and accessibility notes
 

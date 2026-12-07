@@ -1,6 +1,6 @@
 # Wireframe notes: S-F03-07 Book Recommendations
 
-Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.0 (numbers, names and component types match the screen spec and the HTML, 06/12/2026) · Author: Triệu
+Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.1 (numbers, names and component types match the screen spec and the HTML, 06/12/2026) · Author: Triệu
 
 ## Elements
 

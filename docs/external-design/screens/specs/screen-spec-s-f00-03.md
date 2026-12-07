@@ -15,7 +15,7 @@
 | Wireframe notes | [s-f00-03-notes.md](../notes/s-f00-03-notes.md) (same element numbers as section 3) |
 | Wireframe author | Ha |
 | Screen spec author | Linh |
-| UI conventions | v1.0 |
+| UI conventions | v1.1 |
 
 ## 1. Purpose
 
@@ -38,7 +38,7 @@
 | Error-2 — sending failed (MSG-20) | [s-f00-03-error-2.png](../img/s-f00-03/s-f00-03-error-2.png); [s-f00-03-error-2-numbered.png](../img/s-f00-03/s-f00-03-error-2-numbered.png) |
 | Success | `S-F04-01` (navigation outcome; no separate success screen) |
 
-Use [ui-conventions.md](../../ui/ui-conventions.md) v1.0 §§3–6 for components, labels, messages, and design tokens. Staff frame: 1280px, exported at 1x.
+Use [ui-conventions.md](../../ui/ui-conventions.md) v1.1 §§3–6 for components, labels, messages, and design tokens. Staff frame: 1280px, exported at 1x.
 
 **All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f00-03-error-2-numbered](../img/s-f00-03/s-f00-03-error-2-numbered.png) · [s-f00-03-error-2](../img/s-f00-03/s-f00-03-error-2.png) · [s-f00-03-error-numbered](../img/s-f00-03/s-f00-03-error-numbered.png) · [s-f00-03-error](../img/s-f00-03/s-f00-03-error.png) · [s-f00-03-loading-numbered](../img/s-f00-03/s-f00-03-loading-numbered.png) · [s-f00-03-loading](../img/s-f00-03/s-f00-03-loading.png) · [s-f00-03-numbered](../img/s-f00-03/s-f00-03-numbered.png) · [s-f00-03-states](../img/s-f00-03/s-f00-03-states.png) · [s-f00-03](../img/s-f00-03/s-f00-03.png)
 
@@ -113,7 +113,7 @@ The wireframe uses `staff.lan` and a non-empty sample password as synthetic prev
 - Password visibility must be communicated through the `Hiện` / `Ẩn` text control, not colour alone.
 - Provide a visible 2px focus ring on every interactive element; staff must be able to use the keyboard.
 - Text contrast: at least 4.5:1; input/control borders: at least 3:1.
-- Staff input and control height: 40px; labels and button text: 14px; title: 24px, per [ui-conventions.md](../../ui/ui-conventions.md) v1.0 §6. Primary button uses solid `colour/brand-red` (#8B0000) with white text; error Banner uses `colour/error-red` (#C62828) with light error background and icon. Do not use unlisted Draw.io colours.
+- Staff input and control height: 40px; labels and button text: 14px; title: 24px, per [ui-conventions.md](../../ui/ui-conventions.md) v1.1 §6. Primary button uses solid `colour/brand-red` (#8B0000) with white text; error Banner uses `colour/error-red` (#C62828) with light error background and icon. Do not use unlisted Draw.io colours.
 
 ## 9. Open questions
 

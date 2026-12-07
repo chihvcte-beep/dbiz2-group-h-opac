@@ -1,6 +1,6 @@
 # Wireframe notes: S-F04-01 Staff page
 
-Actor: On-site Staff · Frame: 1280px (exported at 1x) · UI conventions: v1.0 (numbers match the [screen spec](../specs/screen-spec-s-f04-01.md), 06/12/2026) · Author: Hà
+Actor: On-site Staff · Frame: 1280px (exported at 1x) · UI conventions: v1.1 (numbers match the [screen spec](../specs/screen-spec-s-f04-01.md), 06/12/2026) · Author: Hà
 
 ## Elements
 
