@@ -14,7 +14,7 @@
 | Failure end state | The AI Service did not answer in time or returned an error: the reader is told AI search is temporarily unavailable and advised to use the format filter (FR-03-17). Or the reader chose not to sign in. |
 | FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20; FR-04-01, FR-01-01 and FR-03-12 through the calls to UC-11, UC-01 and UC-03 |
 | Business rules applied | The chatbot is only for signed-in library card readers (FR-03-18). Every reader message and chatbot reply is saved per reader (FR-03-10). If the AI fails, the reader is pointed to the format filter (FR-03-17). A message sent before sign-in is kept and goes on by itself after sign-in. |
-| Version / status | v1.6 · Reviewed |
+| Version / status | v1.7 · Reviewed |
 | Author | Triệu |
 
 ## 1. Diagram
@@ -45,6 +45,7 @@ swimlane-beta TB
     c2[["View book shelf location (UC-01) (FR-01-01)"]]
     c3[["Filter books by access format (UC-03) (FR-03-12)"]]
     r2("Open an online book from the reply on the OPAC (FR-03-09)")
+    r3("Send the same question again («Thử lại») (FR-04-20)")
     stop5@{ shape: fr-circ }
     stop1@{ shape: fr-circ }
     stop2@{ shape: fr-circ }
@@ -85,6 +86,7 @@ swimlane-beta TB
   d3 -->|"[No]"| s7 --> m2
   m2 --> d4
   d4 -->|"[Send another message]"| m0
+  d4 -->|"[Try again after a failed send]"| r3 --> mS
   d4 -->|"[Open a physical book from the reply]"| c2 --> stop3
   d4 -->|"[Filter by access format]"| c3 --> stop4
   d4 -->|"[Open an online book from the reply]"| r2 --> stop5
@@ -111,6 +113,10 @@ Reading notes:
   screen keeps the typed question and shows MSG-20 with «Thử lại» (FR-04-20); nothing is saved. This is not the
   AI-unavailable message `s4`, which is only for a failure of the AI Service itself (FR-03-17). The reader then
   chooses again in `d4` («Thử lại» is "[Send another message]" with the same text).
+- v1.7 (07/12/2026): «Thử lại» has its own branch of `d4`, `[Try again after a failed send]`, offered only after
+  `s8`. The reader action `r3` sends the kept question again and re-enters at `mS`, as after sign-in, so the reader
+  does not type it again. This replaces the reading of «Thử lại» as "[Send another message]" in the v1.5 note.
+  The message is saved (`s2`) only once it has reached the system and the session is valid.
 
 ## 2. Node trace
 
@@ -134,7 +140,8 @@ Reading notes:
 | d3 | Decision | Are there matching catalogue books? | FR-03-16 |
 | s6 | Action | Display the reply with the matching books | FR-03-09 |
 | s7 | Action | Display that no results were found and suggest alternative search terms or subjects | FR-03-16 |
-| d4 | Decision (Reader) | What does the reader do next? | FR-03-09, FR-01-01, FR-03-17 |
+| d4 | Decision (Reader) | What does the reader do next? | FR-03-09, FR-01-01, FR-03-17, FR-04-20 |
+| r3 | Action (Reader) | Send the same question again («Thử lại») | FR-04-20 |
 | c2 | Call (Reader) | View book shelf location (UC-01) | FR-01-01 |
 | c3 | Call (Reader) | Filter books by access format (UC-03) | FR-03-12 |
 | r2 | Action (Reader) | Open an online book from the reply on the OPAC | FR-03-09 |
@@ -151,6 +158,7 @@ Reading notes:
 | d2 [Yes] → d3 [Yes] | the catalogue holds 4 books on supply chains | the reader sends "books about supply chains" | message and reply are saved; the reply shows 4 book cards |
 | d3 [No] | the catalogue holds no book on "underwater basket weaving" | the reader sends that inquiry | message and reply are saved; the reply says no results were found and suggests other terms or subjects |
 | d4 [Send another message] | a reply is shown | the reader sends another message | the flow starts again from `r1` |
+| d4 [Try again after a failed send] → r3 | "books about supply chains" could not be sent and MSG-20 shows; the connection is back | the reader chooses «Thử lại» | the same question is sent without typing it again; the session is checked, the message is saved and the reply shows |
 | d4 [Open a physical book from the reply] | the reply shows 4 book cards | the reader opens the card of a physical book | the book opens on the existing OPAC Book Detail and UC-01 starts (shelf location) |
 | d4 [Open an online book from the reply] | the reply shows a card of an online book | the reader chooses «Xem chi tiết sách» on it | the book opens on the existing OPAC Book Detail; the activity ends |
 | d4 [Filter by access format] | the notice says AI search is temporarily unavailable | the reader follows the advice to use the format filter | the access-format filter opens and UC-03 starts |
@@ -177,6 +185,7 @@ Filled in during Lesson 8, from the Screen List.
 | See the reply with the matching books (s6) | S-F03-06 (book result cards) |
 | See that no results were found (s7) | S-F03-06 (no-results state) |
 | See that AI search is temporarily unavailable (s4) | S-F03-06 (error state, link «Lọc theo hình thức» to S-F03-01) |
+| See that the question could not be sent (s8), Send the same question again (r3) | S-F03-06 (Error — send failed, MSG-20 with «Thử lại») |
 
 ## 6. Open questions
 
@@ -200,6 +209,8 @@ None.
 | v1.5: decision `dN` and action `s8` added; `dN` has guards on both flows; `s8` joins `m2` | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks; also fixed: the header input list now names FR-04-20, cited by `dN` and `s8` | Chi | 06/12/2026 |
 | v1.6 (action-text scan): `r2`, `s4`, `s6` and the guards of `d4` no longer name components ("result card", "format filter"); node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+| v1.7: new branch `d4 [Try again after a failed send]` with action `r3` (one FR, FR-04-20) into the merge `mS`; every flow out of `d4` has a guard; no other node ID changed | Pass (checked by script and by reading) | Chi | 07/12/2026 |
+| Renders after v1.7 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

@@ -15,7 +15,7 @@
   Image of a state = img/s-f02-01/s-f02-01-<state>.png (default: s-f02-01.png); modals: img/m-f02-01-0x/m-f02-01-0x.png.
   Element numbers follow specs/screen-spec-s-f02-01.md §3 and notes/s-f02-01-notes.md (screen #1-#17) and the
   modal notes (modal #1-#3). Review text is cut after 4 lines with «Xem thêm».
-  Modals sit 32px below the top edge of the frame.
+  Modals are centred vertically and horizontally in the visible frame (ui-conventions §3 Modal).
   Only ui-tokens.css values are used: no colour, size or font is written in this file.
 -->
 <html lang="vi">
@@ -44,8 +44,10 @@
     .skeleton.sk-book { height: calc(var(--space-12) * 3); border-radius: var(--radius); }
     .skeleton.sk-form { height: calc(var(--space-12) * 3 + var(--space-4)); border-radius: var(--radius); }
     .skeleton.sk-review { height: calc(var(--space-12) * 2 + var(--space-4)); border-radius: var(--radius); }
-    /* Modal: centred horizontally, 32px below the top edge of the frame */
-    .modal-backdrop { align-items: flex-start; justify-content: center; padding: var(--space-8) var(--screen-padding) var(--screen-padding); }
+    /* Modal: centred horizontally and vertically in the visible frame (ui-conventions §3 Modal). The dimmed page behind
+       is longer than the frame, so the modal is centred on the first 680px viewport rather than on the whole page. */
+    .modal-backdrop { align-items: flex-start; justify-content: center; }
+    .modal-backdrop .modal { margin-top: calc(50vh - var(--screen-padding)); transform: translateY(-50%); }
     .modal-body { margin: 0; color: var(--colour-text-muted); }
   </style>
 </head>
@@ -808,7 +810,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: MODAL M-F02-01-01 Delete your review? (img/m-f02-01-01/m-f02-01-01.png) - over the dimmed S-F02-01 (also opened from S-F02-02); 32px below the top edge; focus starts on «Huỷ»
+         STATE: MODAL M-F02-01-01 Delete your review? (img/m-f02-01-01/m-f02-01-01.png) - over the dimmed S-F02-01 (also opened from S-F02-02); centred in the frame; focus starts on «Huỷ»
          ======================================================== -->
     <section data-state="m-f02-01-01">
       <header class="screen-header">
@@ -870,7 +872,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: MODAL M-F02-01-02 Report this review? (img/m-f02-01-02/m-f02-01-02.png) - over the dimmed S-F02-01; no reason field; 32px below the top edge
+         STATE: MODAL M-F02-01-02 Report this review? (img/m-f02-01-02/m-f02-01-02.png) - over the dimmed S-F02-01; no reason field; centred in the frame
          ======================================================== -->
     <section data-state="m-f02-01-02">
       <header class="screen-header">

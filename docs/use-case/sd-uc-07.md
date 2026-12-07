@@ -11,7 +11,7 @@
 | Preconditions | (a) The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). (b) Loan records of library card accounts are synced daily (FR-04-10). |
 | FRs covered | FR-03-01, FR-03-02, FR-03-03, FR-03-04, FR-03-05, FR-03-22, FR-04-08 |
 | Activity diagram | [AD-UC-07](../activity/ad-uc-07.md) |
-| Version / status | v2.1 · Reviewed |
+| Version / status | v2.2 · Reviewed |
 
 ## 1. Diagram
 
@@ -36,7 +36,7 @@ sequenceDiagram
   opt No valid session
     B-->>W: Deny the request (FR-04-08)
     W-->>R: Ask "Sign in to continue?" (FR-04-08)
-    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the pending action continues.
+    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). «Để sau» or «Huỷ» in UC-11 stops here (AD-UC-07 d1 [No], c1 [Huỷ]). After sign-in the session is checked again and the pending action continues.
   end
   B->>RDB: Read history with reading status, and preferences (FR-03-01)
   RDB-->>B: Return the entries and preferences (FR-03-01)
@@ -47,34 +47,37 @@ sequenceDiagram
     B-->>W: Return no entries, with the preferences (FR-03-01)
     W-->>R: Display that there is no reading history yet (MSG-13), with the preferences (FR-03-01)
   end
-  rect rgba(120, 160, 220, 0.12)
-    Note over R,B: Reader's choice, repeatable: update status and progress (AD-UC-07 d2)
-    R->>W: Submit the reading status and progress of a book (FR-03-04)
-    W->>B: Save status and progress (FR-03-04)
-    B->>B: Check: Reading or Finished, progress 0 to 100 percent (FR-03-04)
-    alt Update fails the check
-      B-->>W: Reject, keeping the saved data (FR-03-22)
-      W-->>R: Display an error message (FR-03-22)
-    else Update passes the check
-      B->>RDB: Save status and progress (FR-03-04)
-      RDB-->>B: Confirm (FR-03-04)
-      B-->>W: Return the updated history (FR-03-01)
-      W-->>R: Display the updated reading history (FR-03-01)
+  loop Until the reader finishes (AD-UC-07 d2 [Finish])
+    Note over R,B: Each pass is one reader's choice: either blue section, in any order and as often as the reader wants
+    rect rgba(120, 160, 220, 0.12)
+      Note over R,B: Reader's choice: update status and progress (AD-UC-07 d2)
+      R->>W: Submit the reading status and progress of a book (FR-03-04)
+      W->>B: Save status and progress (FR-03-04)
+      B->>B: Check: Reading or Finished, progress 0 to 100 percent (FR-03-04)
+      alt Update fails the check
+        B-->>W: Reject, keeping the saved data (FR-03-22)
+        W-->>R: Display an error message (FR-03-22)
+      else Update passes the check
+        B->>RDB: Save status and progress (FR-03-04)
+        RDB-->>B: Confirm (FR-03-04)
+        B-->>W: Return the updated history (FR-03-01)
+        W-->>R: Display the updated reading history (FR-03-01)
+      end
     end
-  end
-  rect rgba(120, 160, 220, 0.12)
-    Note over R,B: Reader's choice, repeatable: update preferences (AD-UC-07 d2)
-    R->>W: Submit updated reading preferences (FR-03-05)
-    W->>B: Save reading preferences (FR-03-05)
-    B->>B: Validate the preferences (FR-03-05)
-    alt Preferences fail the validation
-      B-->>W: Reject, keeping the saved data (FR-03-22)
-      W-->>R: Display an error message (FR-03-22)
-    else Preferences pass the validation
-      B->>RDB: Save the preferences to the reader's profile (FR-03-05)
-      RDB-->>B: Confirm (FR-03-05)
-      B-->>W: Return the updated preferences (FR-03-05)
-      W-->>R: Display the updated preferences (FR-03-05)
+    rect rgba(120, 160, 220, 0.12)
+      Note over R,B: Reader's choice: update preferences (AD-UC-07 d2)
+      R->>W: Submit updated reading preferences (FR-03-05)
+      W->>B: Save reading preferences (FR-03-05)
+      B->>B: Validate the preferences (FR-03-05)
+      alt Preferences fail the validation
+        B-->>W: Reject, keeping the saved data (FR-03-22)
+        W-->>R: Display an error message (FR-03-22)
+      else Preferences pass the validation
+        B->>RDB: Save the preferences to the reader's profile (FR-03-05)
+        RDB-->>B: Confirm (FR-03-05)
+        B-->>W: Return the updated preferences (FR-03-05)
+        W-->>R: Display the updated preferences (FR-03-05)
+      end
     end
   end
   rect rgba(150, 150, 150, 0.14)
@@ -97,3 +100,6 @@ sequenceDiagram
 - The yellow note on automatic history entries is now two drawn flows. Added the session check and rejected updates (FR-03-22).
 - v2.1 (06/12/2026): a reader with no history entry yet sees the Empty state MSG-13 and can still set preferences,
   as `dH` / `s14` in AD-UC-07 v1.4.
+- v2.2 (07/12/2026): the two blue sections are inside a `loop` that ends when the reader finishes, as the merge `m1`
+  and the decision `d2` in AD-UC-07; either section can come first. The choice itself stays blue, not `alt`. The
+  sign-in note names both exits, «Để sau» and «Huỷ» in UC-11.

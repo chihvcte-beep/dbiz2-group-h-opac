@@ -14,7 +14,7 @@ HTML source: state `m-f02-01-02` of [s-f02-01.html](../src/s-f02-01.html). Spec:
 ## States drawn
 | State | Image | What the user sees | FR |
 |---|---|---|---|
-| Default | [m-f02-01-02.png](../img/m-f02-01-02/m-f02-01-02.png) · [m-f02-01-02-numbered.png](../img/m-f02-01-02/m-f02-01-02-numbered.png) | Confirmation modal (328px wide, centred horizontally, 32px below the top edge) over dimmed S-F02-01 parent showing another reader’s review behind; Primary button on top, «Huỷ» below; no reason input | FR-02-09 |
+| Default | [m-f02-01-02.png](../img/m-f02-01-02/m-f02-01-02.png) · [m-f02-01-02-numbered.png](../img/m-f02-01-02/m-f02-01-02-numbered.png) | Confirmation modal (328px wide, centred vertically and horizontally) over dimmed S-F02-01 parent showing another reader’s review behind; Primary button on top, «Huỷ» below; no reason input | FR-02-09 |
 | Empty | Not applicable: confirmation modal has no list | — | — |
 | Loading | Not applicable: no modal-level loading state is specified | — | — |
 | Error | Not applicable: the informational Toast «Bạn đã báo cáo đánh giá này.» or a failed send (MSG-20) is shown on parent S-F02-01 | — | FR-02-21, FR-04-20 |

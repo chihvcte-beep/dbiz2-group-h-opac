@@ -39,6 +39,7 @@ Each image is exported from the HTML source: state `<state>` of [s-f02-04.html](
 | Empty | [s-f02-04-empty.png](../img/s-f02-04/s-f02-04-empty.png) · [s-f02-04-empty-numbered.png](../img/s-f02-04/s-f02-04-empty-numbered.png) |
 | Loading | [s-f02-04-loading.png](../img/s-f02-04/s-f02-04-loading.png) · [s-f02-04-loading-numbered.png](../img/s-f02-04/s-f02-04-loading-numbered.png) |
 | Error (network / load failure) | [s-f02-04-error.png](../img/s-f02-04/s-f02-04-error.png) · [s-f02-04-error-numbered.png](../img/s-f02-04/s-f02-04-error-numbered.png) |
+| Error-2 (removal or dismissal could not be sent, `MSG-20`) | [s-f02-04-error-2.png](../img/s-f02-04/s-f02-04-error-2.png) · [s-f02-04-error-2-numbered.png](../img/s-f02-04/s-f02-04-error-2-numbered.png) |
 | Success (review removed) | [s-f02-04-success.png](../img/s-f02-04/s-f02-04-success.png) · [s-f02-04-success-numbered.png](../img/s-f02-04/s-f02-04-success-numbered.png) |
 | Success-2 (report dismissed) | [s-f02-04-success-2.png](../img/s-f02-04/s-f02-04-success-2.png) · [s-f02-04-success-2-numbered.png](../img/s-f02-04/s-f02-04-success-2-numbered.png) |
 
@@ -48,7 +49,7 @@ Overview sheet of all states (reference only, not the main image): [s-f02-04-sta
 
 ![M-F02-04-01](../img/m-f02-04-01/m-f02-04-01.png)
 
-Numbered reference image: [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04-01-numbered.png) (element numbers `#1`–`#3` match Section 3.1). Rendered over `S-F02-04` (header with «Đăng xuất» still visible behind the overlay) dimmed by `colour/overlay`; 540px wide (staff), centred horizontally, 32px below the top edge of the screen.
+Numbered reference image: [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04-01-numbered.png) (element numbers `#1`–`#3` match Section 3.1). Rendered over `S-F02-04` (header with «Đăng xuất» still visible behind the overlay) dimmed by `colour/overlay`; 540px wide (staff), centred vertically and horizontally in the frame ([ui-conventions.md](../../ui/ui-conventions.md) §3 Modal).
 
 Overview sheet of the modal states (reference only): [m-f02-04-01-states.png](../img/m-f02-04-01/m-f02-04-01-states.png).
 
@@ -74,7 +75,7 @@ Overview sheet of the modal states (reference only): [m-f02-04-01-states.png](..
 
 | # | Element | Type | Content / data source | Required | Validation |
 |---|---|---|---|---|---|
-| 1 | Removal confirmation dialog | Modal | Title “Gỡ đánh giá?”; body “Đánh giá này sẽ không còn hiển thị công khai. Thao tác này sẽ được ghi nhận.”; short confirmation only: the review text is not quoted, it stays visible behind the dimmed overlay; 540px wide, centred horizontally, 32px below the top edge; focus starts on «Huỷ», Esc closes like «Huỷ» (`FR-02-10`, `FR-04-12`) | Yes | none |
+| 1 | Removal confirmation dialog | Modal | Title “Gỡ đánh giá?”; body “Đánh giá này sẽ không còn hiển thị công khai. Thao tác này sẽ được ghi nhận.”; short confirmation only: the review text is not quoted, it stays visible behind the dimmed overlay; 540px wide, centred vertically and horizontally; focus starts on «Huỷ», Esc closes like «Huỷ» (`FR-02-10`, `FR-04-12`) | Yes | none |
 | 2 | Cancel removal | Secondary button | “Huỷ” (`FR-02-10`) | Yes | none |
 | 3 | Confirm removal | Destructive button | “Gỡ đánh giá” with trash icon before label (`FR-02-10`, `FR-04-12`) | Yes | none |
 
@@ -85,9 +86,10 @@ Overview sheet of the modal states (reference only): [m-f02-04-01-states.png](..
 | Default | `#1` Screen header with `#2` «Đăng xuất» at the right, `#3` left-column queue of `Open` reported reviews (e.g., `#91` selected with active border, `#95` unselected), `#5` right-column full review and report metadata for the selected review, and `#6` “Gỡ đánh giá” + `#7` “Bỏ qua báo cáo” action buttons (`FR-02-14`, `FR-02-10`, `FR-02-20`). | Signed-in On-site Staff open `S-F02-04` when at least one `Open` review report exists (`AD-UC-13` d2 [Yes]). |
 | Empty (no data) | `#1` Screen header with `#2` «Đăng xuất» and `#8` Empty state message (“Không có đánh giá bị báo cáo nào đang chờ xử lý.”); queue, detail panel, and action buttons are hidden (`FR-02-19`). | No review reports are in `Open` status upon initial load (`AD-UC-13` d2 [No]), or after the last open report is removed/dismissed. |
 | Loading | `#1` Screen header with `#2` «Đăng xuất» and `#10` Skeleton blocks replacing the queue and detail panels; no loading text (`MSG-05`). | Initial load of reported reviews, or reloading the queue after removing a review or dismissing a report (`AD-UC-13` m1). |
-| Error | `#1` Screen header with `#2` «Đăng xuất» and `#9` error Banner displaying `MSG-04` (“Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.”) with `#12` Secondary button “Thử lại”; the queue `#3` and detail `#5` already shown stay; no Empty or Toast shown (`FR-04-20`). When a removal or dismissal could not be sent, the same Banner shows `MSG-20` and «Thử lại» repeats the send (same image). | Network or server error occurs while retrieving reported reviews (`MSG-04`) or submitting a remove/dismiss action (`MSG-20`) (`FR-04-20`); the Library Internal System does not answer the staff-role check (`MSG-04`, session kept, `FR-04-23`). |
+| Error | `#1` Screen header with `#2` «Đăng xuất» and `#9` error Banner displaying `MSG-04` (“Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.”) with `#12` Secondary button “Thử lại”; the queue `#3` and detail `#5` already shown stay; no Empty or Toast shown (`FR-04-20`). | Network or server error occurs while retrieving reported reviews (`FR-04-20`); the Library Internal System does not answer the staff-role check (session kept, `FR-04-23`). |
+| Error-2 | `#1` Screen header with `#2` «Đăng xuất» and `#9` error Banner displaying `MSG-20` (“Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.”) with `#12` Secondary button “Thử lại”, which repeats the same removal or dismissal; the queue `#3` and the selected review `#5` stay as they were, the review and its reports are unchanged; no Toast (`FR-04-20`). | Network or server error while sending the removal confirmed in `M-F02-04-01` or the dismissal `#7` “Bỏ qua báo cáo” (`FR-04-20`). |
 | Success / confirmation | **Success (review removed):** `#11` Toast displays “Đã gỡ đánh giá.” for 4 seconds; handled review (e.g., `#91`) is removed from public display (`Removed`) and leaves `#3` queue; next open report (e.g., `#95`) becomes selected in `#5` detail panel (`FR-02-10`, `FR-04-12`).<br>**Success-2 (report dismissed):** `#11` Toast displays “Đã bỏ qua báo cáo.” for 4 seconds; handled review (e.g., `#91`) remains `Published` publicly but leaves `#3` queue; next open report (e.g., `#95`) becomes selected in `#5` detail panel (`FR-02-20`). | Staff confirm removal in `M-F02-04-01` (`AD-UC-13` s5, s6) or click `#7` “Bỏ qua báo cáo” (`AD-UC-13` s7). |
-| M-F02-04-01 › Default | Confirmation modal “Gỡ đánh giá?” (540px, 32px below the top edge) over dimmed `S-F02-04` with body text explaining public removal and audit logging, Secondary button “Huỷ” (left, focused), and Destructive button “Gỡ đánh giá” (right) (`FR-02-10`, `FR-04-12`). | Staff click `#6` “Gỡ đánh giá” on `S-F02-04` (`AD-UC-13` a4). |
+| M-F02-04-01 › Default | Confirmation modal “Gỡ đánh giá?” (540px, centred vertically and horizontally) over dimmed `S-F02-04` with body text explaining public removal and audit logging, Secondary button “Huỷ” (left, focused), and Destructive button “Gỡ đánh giá” (right) (`FR-02-10`, `FR-04-12`). | Staff click `#6` “Gỡ đánh giá” on `S-F02-04` (`AD-UC-13` a4). |
 | M-F02-04-01 › Empty / Loading / Error / Success | Not applicable: `M-F02-04-01` is a confirmation modal with no list; loading, error, and success states appear on parent `S-F02-04` after confirmation. | — |
 
 ## 5. Interactions and navigation
@@ -127,14 +129,14 @@ Overview sheet of the modal states (reference only): [m-f02-04-01-states.png](..
 | `FR-02-19` | Displays Empty state `#8` (“Không có đánh giá bị báo cáo nào đang chờ xử lý.”) when no reported reviews are waiting. |
 | `FR-02-20` | Provides “Bỏ qua báo cáo” (`#7`) to dismiss the report, keep the review publicly visible, remove it from `#3` queue, and show “Đã bỏ qua báo cáo.” (`#11`). |
 | `FR-04-12` | Triggers backend audit entry logging when staff confirm review removal in `M-F02-04-01` (`AD-UC-13` s6). |
-| `FR-04-20` | Displays `MSG-04` error Banner (`#9`) with “Thử lại” (`#12`) when loading or updating reported reviews fails due to a network/server error. |
+| `FR-04-20` | Displays the error Banner `#9` with “Thử lại” (`#12`): `MSG-04` when loading the reported reviews fails, `MSG-20` when a removal or dismissal could not be sent (network/server error); the queue and the selected review stay. |
 | `FR-04-21` | Provides «Đăng xuất» (`#2`) in the screen header; signing out ends the staff session and opens `S-F00-03`. The staff session stays valid until sign-out (no time-out). |
 | `FR-04-23` | Checks the staff role again on opening and on each removal or dismissal; a withdrawn role ends the session and opens `S-F00-03`. |
 
 ## 8. Responsive and accessibility notes
 
 - **Smallest supported width:** 1280px (On-site Staff desktop viewport, exported at 1x = 1280px).
-- **What collapses or stacks on a narrow screen:** At 1280px, `#3` Open report queue (left column) and `#5` Selected review detail (right column) sit side-by-side with 32px screen padding (`space/unit`). Inside `M-F02-04-01` (540px wide, 32px below the top edge), buttons sit horizontally with Secondary button (“Huỷ”) on the left and Destructive button (“Gỡ đánh giá”) on the right ([ui-conventions.md](../../ui/ui-conventions.md) §3).
+- **What collapses or stacks on a narrow screen:** At 1280px, `#3` Open report queue (left column) and `#5` Selected review detail (right column) sit side-by-side with 32px screen padding (`space/unit`). Inside `M-F02-04-01` (540px wide, centred vertically and horizontally), buttons sit horizontally with Secondary button (“Huỷ”) on the left and Destructive button (“Gỡ đánh giá”) on the right ([ui-conventions.md](../../ui/ui-conventions.md) §3).
 - **Information never carried by colour alone:** Selected queue card in `#3` pairs a `colour/brand-red` border with subtle highlight fill and updates `#5` “Đánh giá đang chọn” heading; `#6` Primary button (“Gỡ đánh giá”) uses solid `colour/brand-red` fill while `M-F02-04-01` `#3` Destructive button uses a 2px `colour/error-red` outline + trash icon + text label; `#9` error Banner pairs left border colour with an icon and text ([ui-conventions.md](../../ui/ui-conventions.md) §5).
 - **Text contrast and minimum size:** All text and control borders meet WCAG 2.2 AA (`≥ 4.5:1` for body/labels, `≥ 3:1` for borders and 24px `Plus Jakarta Sans` Staff title) using tokens in [ui-conventions.md](../../ui/ui-conventions.md) §6. Interactive targets (`#1` Back button 44×44px, `#6` Primary button 40px height, `#7` Secondary button 40px height, `#2` «Đăng xuất» Secondary button 40px height, queue cards) exceed the 24×24 CSS px desktop minimum ([ui-conventions.md](../../ui/ui-conventions.md) §5). All interactive elements display a 2px `colour/focus` (`#1074C3`) focus ring with 2px offset for keyboard navigation.
 
@@ -149,7 +151,7 @@ None.
 - [x] The mockup is a separate cropped image file, named with the Screen ID ([s-f02-04.png](../img/s-f02-04/s-f02-04.png), plus [m-f02-04-01.png](../img/m-f02-04-01/m-f02-04-01.png)).
 - [x] Every visible element in the mockup appears in the element inventory (`#1`–`#7` in Default, `#8`–`#12` in non-default states; `#1`–`#3` in `M-F02-04-01`).
 - [x] Every input element has a validation rule or an explicit "none" (no text inputs on `S-F02-04` or `M-F02-04-01`; all elements marked `none`).
-- [x] All five states are filled in, or marked "not applicable" with a reason (`Default`, `Empty`, `Loading`, `Error`, `Success` / `Success-2`, plus modal states).
+- [x] All five states are filled in, or marked "not applicable" with a reason (`Default`, `Empty`, `Loading`, `Error` / `Error-2`, `Success` / `Success-2`, plus modal states).
 - [x] Every navigation target is a Screen ID that exists in the Screen List (`S-F04-01`, `S-F00-03`, `M-F02-04-01`) or `stays`.
 - [x] Every element that displays data names the field it displays (`Book review › review ID/review text/reviewer/posted date`, `Book catalogue › title`, `Review report › status`).
 - [x] Every linked FR exists in the Function List, and every action of this screen in an activity diagram is covered by an interaction row (`AD-UC-13`).

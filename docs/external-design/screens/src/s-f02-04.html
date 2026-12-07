@@ -12,6 +12,7 @@
     #empty      Empty                           -> img/s-f02-04/s-f02-04-empty.png
     #loading    Loading                         -> img/s-f02-04/s-f02-04-loading.png
     #error      Error (MSG-04)                  -> img/s-f02-04/s-f02-04-error.png
+    #error-2    Error-2 (MSG-20, send failed)   -> img/s-f02-04/s-f02-04-error-2.png
     #success    Success (review removed)        -> img/s-f02-04/s-f02-04-success.png
     #success-2  Success-2 (report dismissed)    -> img/s-f02-04/s-f02-04-success-2.png
     #modal      M-F02-04-01 over dimmed S-F02-04 -> img/m-f02-04-01/m-f02-04-01.png
@@ -21,7 +22,7 @@
   detail show the current text and the reports stay open.
   #2 «Đăng xuất» in the header of every state and behind the modal (FR-04-21).
   Queue cards are real buttons (keyboard), sorted oldest reported review first.
-  Modal: 540px wide (staff), centred horizontally, 32px below the top edge of the frame;
+  Modal: 540px wide (staff), centred vertically and horizontally in the frame (ui-conventions §3 Modal);
   «Huỷ» left, «Gỡ đánh giá» right; focus starts on «Huỷ», Esc closes like «Huỷ».
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -78,8 +79,7 @@
     .sk-detail { height: calc(var(--space-12) * 3 + var(--space-2)); margin-top: var(--space-4); }
     .sk-button { height: calc(var(--size-control-staff) + var(--border-width-strong)); width: calc(var(--space-12) * 3 + var(--space-1)); margin-top: var(--space-6); }
 
-    /* Modal M-F02-04-01: staff width 540px from ui-tokens.css; centred horizontally, 32px below the top edge */
-    .modal-backdrop { align-items: flex-start; justify-content: center; padding: var(--space-8) var(--screen-padding) var(--screen-padding); }
+    /* Modal M-F02-04-01: staff width 540px and centring (vertical and horizontal) come from ui-tokens.css */
     .modal .modal-body { margin: 0; font-size: var(--font-size-button-staff); color: var(--colour-text-muted); }
     .banner-body .secondary-button { width: auto; }
 
@@ -204,6 +204,53 @@
           <section class="panel detail has-num" aria-labelledby="detail-title-error"><span class="num">5</span>
             <span class="eyebrow">Đánh giá đang chọn</span>
             <h2 class="detail-title" id="detail-title-error">Đánh giá #91</h2>
+            <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="small muted">15/11/2026</span></div>
+            <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
+            <hr>
+            <span class="info-title">Thông tin báo cáo</span>
+            <span class="info-line">Sách: Principles of Economics · Trạng thái: Đang chờ</span>
+            <div class="actions">
+              <button class="primary-button has-num" type="button"><span class="num">6</span>Gỡ đánh giá</button>
+              <button class="secondary-button has-num" type="button"><span class="num">7</span>Bỏ qua báo cáo</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </section>
+
+    <!-- ========================= ERROR-2 (img/s-f02-04/s-f02-04-error-2.png) - «Gỡ đánh giá» or «Bỏ qua báo cáo» could not be sent: MSG-20 with «Thử lại», which repeats the same send; the queue and the detail stay (FR-04-20) ========================= -->
+    <section data-state="error-2">
+      <header class="screen-header has-num"><span class="num corner">1</span>
+        <button class="back" aria-label="Quay lại"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <h1 class="screen-title">Đánh giá bị báo cáo</h1>
+        <button class="secondary-button header-signout has-num" type="button"><span class="num before">2</span>Đăng xuất</button>
+      </header>
+      <main class="page">
+        <div class="banner error has-num" role="alert"><span class="num">9</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+          <div class="banner-body">
+            <span>Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.</span>
+            <button class="secondary-button has-num" type="button"><span class="num">12</span>Thử lại</button>
+          </div>
+        </div>
+        <div class="columns">
+          <section class="panel queue has-num" aria-labelledby="queue-title-error-2" aria-describedby="queue-order"><span class="num">3</span>
+            <h2 class="queue-title" id="queue-title-error-2">Báo cáo đang chờ xử lý</h2>
+            <button class="report-card is-selected" type="button" aria-current="true">
+              <span class="review-head"><span class="card-title"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Đánh giá #91</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
+              <span class="card-meta">Principles of Economics · 15/11/2026</span>
+              <span class="card-reviewer">Trần Minh Anh · <span class="card-count">3 báo cáo</span></span>
+              <span class="card-snippet">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</span>
+            </button>
+            <button class="report-card" type="button">
+              <span class="review-head"><span class="card-title">Đánh giá #95</span><span class="status-badge pending"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đang chờ</span></span>
+              <span class="card-meta">Principles of Economics · 16/11/2026 · <span class="has-num">Đã sửa<span class="num after">4</span></span></span>
+              <span class="card-reviewer">Nguyễn Văn An · <span class="card-count">1 báo cáo</span></span>
+              <span class="card-snippet">Nội dung bình luận thiếu căn cứ và dùng từ ngữ không phù hợp với người đọc khác.</span>
+            </button>
+          </section>
+          <section class="panel detail has-num" aria-labelledby="detail-title-error-2"><span class="num">5</span>
+            <span class="eyebrow">Đánh giá đang chọn</span>
+            <h2 class="detail-title" id="detail-title-error-2">Đánh giá #91</h2>
             <div class="review-head"><span class="reviewer">Trần Minh Anh</span><span class="small muted">15/11/2026</span></div>
             <p class="review-text">Một số nhận xét trong bài viết có ngôn từ xúc phạm, không phù hợp với quy định cộng đồng.</p>
             <hr>

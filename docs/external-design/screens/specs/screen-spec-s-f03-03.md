@@ -45,6 +45,7 @@ A missing shelf location (`MSG-06`) or a book no longer in the library catalogue
 | Empty | [s-f03-03-empty.png](../img/s-f03-03/s-f03-03-empty.png) | [s-f03-03-empty-numbered.png](../img/s-f03-03/s-f03-03-empty-numbered.png) |
 | Loading | [s-f03-03-loading.png](../img/s-f03-03/s-f03-03-loading.png) | [s-f03-03-loading-numbered.png](../img/s-f03-03/s-f03-03-loading-numbered.png) |
 | Error | [s-f03-03-error.png](../img/s-f03-03/s-f03-03-error.png) | [s-f03-03-error-numbered.png](../img/s-f03-03/s-f03-03-error-numbered.png) |
+| Error-2 — removal could not be sent (`MSG-20`) | [s-f03-03-error-2.png](../img/s-f03-03/s-f03-03-error-2.png) | [s-f03-03-error-2-numbered.png](../img/s-f03-03/s-f03-03-error-2-numbered.png) |
 | Success — removed | [s-f03-03-success.png](../img/s-f03-03/s-f03-03-success.png) | [s-f03-03-success-numbered.png](../img/s-f03-03/s-f03-03-success-numbered.png) |
 | Sign-in required | [s-f03-03-sign-in-required.png](../img/s-f03-03/s-f03-03-sign-in-required.png) | [s-f03-03-sign-in-required-numbered.png](../img/s-f03-03/s-f03-03-sign-in-required-numbered.png) |
 | Warning — shelf location unavailable (`MSG-06`) | [s-f03-03-warning.png](../img/s-f03-03/s-f03-03-warning.png) | [s-f03-03-warning-numbered.png](../img/s-f03-03/s-f03-03-warning-numbered.png) |
@@ -53,7 +54,7 @@ A missing shelf location (`MSG-06`) or a book no longer in the library catalogue
 Overview sheet of all states (reference only, not the main image): [s-f03-03-states.png](../img/s-f03-03/s-f03-03-states.png).
 
 Use UI Conventions v0.16 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
-**All images (exported from the HTML source, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f03-03-empty-numbered](../img/s-f03-03/s-f03-03-empty-numbered.png) · [s-f03-03-empty](../img/s-f03-03/s-f03-03-empty.png) · [s-f03-03-warning-numbered](../img/s-f03-03/s-f03-03-warning-numbered.png) · [s-f03-03-warning](../img/s-f03-03/s-f03-03-warning.png) · [s-f03-03-error-numbered](../img/s-f03-03/s-f03-03-error-numbered.png) · [s-f03-03-error](../img/s-f03-03/s-f03-03-error.png) · [s-f03-03-loading-numbered](../img/s-f03-03/s-f03-03-loading-numbered.png) · [s-f03-03-loading](../img/s-f03-03/s-f03-03-loading.png) · [s-f03-03-numbered](../img/s-f03-03/s-f03-03-numbered.png) · [s-f03-03-sign-in-required-numbered](../img/s-f03-03/s-f03-03-sign-in-required-numbered.png) · [s-f03-03-sign-in-required](../img/s-f03-03/s-f03-03-sign-in-required.png) · [s-f03-03-states](../img/s-f03-03/s-f03-03-states.png) · [s-f03-03-success-numbered](../img/s-f03-03/s-f03-03-success-numbered.png) · [s-f03-03-success](../img/s-f03-03/s-f03-03-success.png) · [s-f03-03-not-in-catalogue-numbered](../img/s-f03-03/s-f03-03-not-in-catalogue-numbered.png) · [s-f03-03-not-in-catalogue](../img/s-f03-03/s-f03-03-not-in-catalogue.png) · [s-f03-03](../img/s-f03-03/s-f03-03.png)
+**All images (exported from the HTML source, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f03-03-empty-numbered](../img/s-f03-03/s-f03-03-empty-numbered.png) · [s-f03-03-empty](../img/s-f03-03/s-f03-03-empty.png) · [s-f03-03-warning-numbered](../img/s-f03-03/s-f03-03-warning-numbered.png) · [s-f03-03-warning](../img/s-f03-03/s-f03-03-warning.png) · [s-f03-03-error-numbered](../img/s-f03-03/s-f03-03-error-numbered.png) · [s-f03-03-error](../img/s-f03-03/s-f03-03-error.png) · [s-f03-03-error-2-numbered](../img/s-f03-03/s-f03-03-error-2-numbered.png) · [s-f03-03-error-2](../img/s-f03-03/s-f03-03-error-2.png) · [s-f03-03-loading-numbered](../img/s-f03-03/s-f03-03-loading-numbered.png) · [s-f03-03-loading](../img/s-f03-03/s-f03-03-loading.png) · [s-f03-03-numbered](../img/s-f03-03/s-f03-03-numbered.png) · [s-f03-03-sign-in-required-numbered](../img/s-f03-03/s-f03-03-sign-in-required-numbered.png) · [s-f03-03-sign-in-required](../img/s-f03-03/s-f03-03-sign-in-required.png) · [s-f03-03-states](../img/s-f03-03/s-f03-03-states.png) · [s-f03-03-success-numbered](../img/s-f03-03/s-f03-03-success-numbered.png) · [s-f03-03-success](../img/s-f03-03/s-f03-03-success.png) · [s-f03-03-not-in-catalogue-numbered](../img/s-f03-03/s-f03-03-not-in-catalogue-numbered.png) · [s-f03-03-not-in-catalogue](../img/s-f03-03/s-f03-03-not-in-catalogue.png) · [s-f03-03](../img/s-f03-03/s-f03-03.png)
 
 ## 3. Element inventory
 
@@ -74,8 +75,8 @@ Numbering follows Nhi's wireframe notes and [s-f03-03-numbered.png](../img/s-f03
 | 11 | Sign-in required message | Empty state | `MSG-01` body: `Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.` with lock icon. | Conditional | Show only in the Sign-in required state. |
 | 12 | Sign-in button | Primary button | `Đăng nhập`; opens `M-F00-01` again. | Conditional | Show only in the Sign-in required state. |
 | 13 | Loading placeholders | Skeleton | Card-shaped skeleton blocks matching a saved book card (one cover block + two text lines per card, `ui-conventions §3 Skeleton`). | Conditional | Show while saved books and shelf locations are being retrieved; omit loading text (`MSG-05`). |
-| 14 | Load error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Show when the saved-books list cannot be loaded. Retain data already shown. |
-| 15 | Retry action | Secondary button | `Thử lại` | Conditional | Retry retrieving the saved-books list after a load error. |
+| 14 | Error message | Banner | Error Banner at the top of the content: `MSG-04` when the list cannot load (`Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.`); `MSG-20` when a removal could not be sent (`Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.`). | Conditional | Show when the saved-books list cannot be loaded or `Bỏ khỏi danh sách` could not be sent. Retain the list already shown. |
+| 15 | Retry action | Secondary button | `Thử lại` inside `#14` | Conditional | After `MSG-04` retries retrieving the saved-books list; after `MSG-20` repeats the same removal. |
 | 16 | Removal success feedback | Toast | `Đã bỏ sách khỏi danh sách.` | Conditional | Show immediately after removal while the refreshed list is displayed. |
 
 ## 4. States
@@ -86,6 +87,7 @@ Numbering follows Nhi's wireframe notes and [s-f03-03-numbered.png](../img/s-f03
 | Empty | `Bạn chưa lưu sách nào. Bấm Lưu vào danh sách ở trang vị trí kệ sách.` | The Reader has no saved books (`FR-03-25`). |
 | Loading | Card-shaped Skeleton placeholders (`#13`, each with a cover placeholder block and two text lines) while saved books and shelf locations are retrieved; no loading text (`MSG-05`). | The saved-books list is being retrieved. |
 | Error | Shared `MSG-04` Banner and `Thử lại` action. Retain any data already shown. | The saved-books list fails to load (`FR-04-20`). |
+| Error-2 — removal could not be sent | `#14` shows shared `MSG-20` (`Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.`) with `#15` `Thử lại` at the top of the content. The current saved list stays as it was, including the book the Reader tried to remove; no Toast. `Thử lại` repeats the same removal. | Sending `Bỏ khỏi danh sách` fails because of a network or server error (`FR-04-20`). |
 | Success — removed | The selected book has been removed immediately (no confirmation modal), the list is refreshed and a short success Toast (`Đã bỏ sách khỏi danh sách.`) appears. If no books remain, show Empty. | Reader selects `Bỏ khỏi danh sách` and the removal succeeds (`FR-03-08`). |
 | Sign-in required | Header `#1` and `#2`; body shows `#11` and the Primary button `#12` `Đăng nhập`. No saved book is shown. | The Reader chose `Để sau` in `M-F00-01`. |
 | Warning — shelf location unavailable (`MSG-06`) | Only the affected book card replaces its shelf-location line with a warning Row notice (`#6`, `MSG-06`, warning icon, no border/fill). All other saved books remain visible and usable. | The affected book's shelf location is missing or inconsistent (`FR-01-07`). Row-level state. |
@@ -101,7 +103,7 @@ Numbering follows Nhi's wireframe notes and [s-f03-03-numbered.png](../img/s-f03
 | 4 | Unavailable shelf location | System finds missing or inconsistent shelf-location data for one saved book. | Show warning Row notice `MSG-06` (`#6`) in place of the shelf-location line on that card; keep other saved books visible. | Stays on `S-F03-03` |
 | 5 | Remove saved book | Reader selects `Bỏ khỏi danh sách`. | Delete the selected entry immediately without a confirmation modal, refresh the list and show the success Toast (`#16`). If no entries remain, show Empty. | Stays on `S-F03-03` |
 | 6 | Load more | Reader selects `Xem thêm` (`#9`). | Load and append the next 20 saved books in newest-saved-first order. | Stays on `S-F03-03` |
-| 7 | Retry | Reader selects `Thử lại` after `MSG-04`. | Retry retrieving the saved-books list. | Stays on `S-F03-03` |
+| 7 | Retry | Reader selects `Thử lại` after `MSG-04` or `MSG-20`. | After `MSG-04`, retry retrieving the saved-books list; after `MSG-20`, repeat the same removal. | Stays on `S-F03-03` |
 | 8 | Save a physical book | Reader saves a physical book from the existing OPAC book display / `S-F01-01` flow. | This is outside `S-F03-03`; after saving, the entry becomes available at the top of this list. | Existing OPAC book display / `S-F01-01` (outside this screen) |
 | 9 | Sign in | Reader selects `Đăng nhập` in the Sign-in required state. | Open the sign-in prompt again. | `M-F00-01` (variant `MSG-01`) |
 | 10 | Book no longer in the catalogue | System finds that a saved book is marked "no longer in the catalogue". | Show informational Row notice `MSG-18` (`#7`) in place of format and shelf location, keeping only `Bỏ khỏi danh sách`; other saved books stay as they are. | Stays on `S-F03-03` |
@@ -120,7 +122,7 @@ Numbering follows Nhi's wireframe notes and [s-f03-03-numbered.png](../img/s-f03
 | SR-006 | If a saved book's shelf location is missing or inconsistent, display exact `MSG-06` as a warning **Row notice** (`#6`, replacing the shelf-location line, no border/fill) on that book's card only; other saved books remain visible. | `FR-01-07`; `AD-UC-12` |
 | SR-007 | If no books have been saved, show the approved empty-list message. | `FR-03-25`; UI Conventions v0.16 |
 | SR-008 | Remove (`Bỏ khỏi danh sách`) deletes the selected saved entry immediately without a confirmation modal, refreshes this screen and shows a short success Toast. If the list becomes empty, show Empty. | `FR-03-08`; `AD-UC-12`; Screen List |
-| SR-009 | A network/load failure uses shared `MSG-04` and `Thử lại`; data already shown is kept. | `FR-04-20`; Screen List notes; UI Conventions v0.16 |
+| SR-009 | A network/load failure uses shared `MSG-04` and `Thử lại`; data already shown is kept. A removal that cannot be sent uses shared `MSG-20` and `Thử lại`, which repeats the same removal; the current saved list stays as it was. | `FR-04-20`; Screen List notes; UI Conventions v0.16 |
 | SR-010 | Saving a physical book is performed from the existing OPAC book display / `S-F01-01`, not from this list screen. | `FR-03-06`; `AD-UC-12`; Screen List |
 | SR-011 | A saved book that is no longer in the catalogue stays in the list until the Reader removes it: title and author, exact `MSG-18` as an informational **Row notice** (`#7`, no border/fill), no format label, no shelf location, `Bỏ khỏi danh sách` only. | `FR-03-26` |
 
@@ -135,7 +137,7 @@ Numbering follows Nhi's wireframe notes and [s-f03-03-numbered.png](../img/s-f03
 | `FR-01-07` | Displays `MSG-06` as a warning Row notice for an affected saved-book card when shelf location is missing or inconsistent. |
 | `FR-03-26` | Displays `MSG-18` as an informational Row notice and only the remove action on the card of a saved book that is no longer in the catalogue. |
 | `FR-04-08` | Enforces the Reader-session requirement before the saved-books request is allowed. |
-| `FR-04-20` | Displays the `MSG-04` network-error Banner with `Thử lại` and keeps data already shown when the saved-books list cannot be loaded. |
+| `FR-04-20` | Displays the `MSG-04` network-error Banner with `Thử lại` when the saved-books list cannot be loaded, and `MSG-20` with `Thử lại` when a removal could not be sent; keeps the list already shown. |
 
 ## 8. Responsive and accessibility notes
 
@@ -158,7 +160,7 @@ None.
 ## Completion checklist
 
 - [x] All 16 numbered elements are accounted for; numbers run in reading order and match the notes and the HTML (renumbered 06/12/2026).
-- [x] Default, Empty, Loading (with card-shaped Skeletons), Error, Success, Sign-in required, Warning (shelf location unavailable) and Not in catalogue states are described.
+- [x] Default, Empty, Loading (with card-shaped Skeletons), Error, Error-2 (removal not sent, `MSG-20`), Success, Sign-in required, Warning (shelf location unavailable) and Not in catalogue states are described.
 - [x] Row notices (`MSG-06` warning, `MSG-18` informational) replace inline banners inside book cards.
 - [x] Newest-saved-first sorting and 20-row pagination with `Xem thêm` are specified.
 - [x] Remove is documented without a confirmation modal.

@@ -44,6 +44,7 @@
 | Loading | [s-f01-01-loading.png](../img/s-f01-01/s-f01-01-loading.png) | [s-f01-01-loading-numbered.png](../img/s-f01-01/s-f01-01-loading-numbered.png) |
 | Warning — shelf location unavailable | [s-f01-01-warning.png](../img/s-f01-01/s-f01-01-warning.png) | [s-f01-01-warning-numbered.png](../img/s-f01-01/s-f01-01-warning-numbered.png) |
 | Error — network/load failure | [s-f01-01-error.png](../img/s-f01-01/s-f01-01-error.png) | [s-f01-01-error-numbered.png](../img/s-f01-01/s-f01-01-error-numbered.png) |
+| Error-2 — save could not be sent (`MSG-20`) | [s-f01-01-error-2.png](../img/s-f01-01/s-f01-01-error-2.png) | [s-f01-01-error-2-numbered.png](../img/s-f01-01/s-f01-01-error-2-numbered.png) |
 | Success — saved | [s-f01-01-success.png](../img/s-f01-01/s-f01-01-success.png) | [s-f01-01-success-numbered.png](../img/s-f01-01/s-f01-01-success-numbered.png) |
 | Success — already saved | [s-f01-01-success-2.png](../img/s-f01-01/s-f01-01-success-2.png) | [s-f01-01-success-2-numbered.png](../img/s-f01-01/s-f01-01-success-2-numbered.png) |
 | Information — online only | [s-f01-01-online-only.png](../img/s-f01-01/s-f01-01-online-only.png) | [s-f01-01-online-only-numbered.png](../img/s-f01-01/s-f01-01-online-only-numbered.png) |
@@ -51,7 +52,7 @@
 Overview sheet of all states (reference only, not the main image): [s-f01-01-states.png](../img/s-f01-01/s-f01-01-states.png).
 
 Use UI Conventions v0.16 for components, labels, messages and design tokens. Reader frame: 360px, target export at 3x (1080px).
-**All images (exported from the HTML source, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f01-01-error-numbered](../img/s-f01-01/s-f01-01-error-numbered.png) · [s-f01-01-error](../img/s-f01-01/s-f01-01-error.png) · [s-f01-01-loading-numbered](../img/s-f01-01/s-f01-01-loading-numbered.png) · [s-f01-01-loading](../img/s-f01-01/s-f01-01-loading.png) · [s-f01-01-numbered](../img/s-f01-01/s-f01-01-numbered.png) · [s-f01-01-online-only-numbered](../img/s-f01-01/s-f01-01-online-only-numbered.png) · [s-f01-01-online-only](../img/s-f01-01/s-f01-01-online-only.png) · [s-f01-01-states](../img/s-f01-01/s-f01-01-states.png) · [s-f01-01-success-2-numbered](../img/s-f01-01/s-f01-01-success-2-numbered.png) · [s-f01-01-success-2](../img/s-f01-01/s-f01-01-success-2.png) · [s-f01-01-success-numbered](../img/s-f01-01/s-f01-01-success-numbered.png) · [s-f01-01-success](../img/s-f01-01/s-f01-01-success.png) · [s-f01-01-warning-numbered](../img/s-f01-01/s-f01-01-warning-numbered.png) · [s-f01-01-warning](../img/s-f01-01/s-f01-01-warning.png) · [s-f01-01](../img/s-f01-01/s-f01-01.png)
+**All images (exported from the HTML source, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f01-01-error-numbered](../img/s-f01-01/s-f01-01-error-numbered.png) · [s-f01-01-error](../img/s-f01-01/s-f01-01-error.png) · [s-f01-01-error-2-numbered](../img/s-f01-01/s-f01-01-error-2-numbered.png) · [s-f01-01-error-2](../img/s-f01-01/s-f01-01-error-2.png) · [s-f01-01-loading-numbered](../img/s-f01-01/s-f01-01-loading-numbered.png) · [s-f01-01-loading](../img/s-f01-01/s-f01-01-loading.png) · [s-f01-01-numbered](../img/s-f01-01/s-f01-01-numbered.png) · [s-f01-01-online-only-numbered](../img/s-f01-01/s-f01-01-online-only-numbered.png) · [s-f01-01-online-only](../img/s-f01-01/s-f01-01-online-only.png) · [s-f01-01-states](../img/s-f01-01/s-f01-01-states.png) · [s-f01-01-success-2-numbered](../img/s-f01-01/s-f01-01-success-2-numbered.png) · [s-f01-01-success-2](../img/s-f01-01/s-f01-01-success-2.png) · [s-f01-01-success-numbered](../img/s-f01-01/s-f01-01-success-numbered.png) · [s-f01-01-success](../img/s-f01-01/s-f01-01-success.png) · [s-f01-01-warning-numbered](../img/s-f01-01/s-f01-01-warning-numbered.png) · [s-f01-01-warning](../img/s-f01-01/s-f01-01-warning.png) · [s-f01-01](../img/s-f01-01/s-f01-01.png)
 
 ## 3. Element inventory
 
@@ -67,8 +68,8 @@ Numbering follows `S-F01-01` wireframe notes. State-only retry behaviour is list
 | 6 | Save to my list | Primary button | `Lưu vào danh sách` | Conditional | Show for physical books, including when shelf location is unavailable. One Primary button is visible at a time. Requires a valid Reader session; otherwise open `M-F00-01`. |
 | 7 | View on map | Secondary button | `Xem trên bản đồ` | Conditional | Show only when a physical copy has a usable room location; omit when shelf location is unavailable. Opens `S-F01-02`. This is a Could-scope action (`FR-01-03`). |
 | 8 | Save confirmation | Toast | `Đã lưu sách vào danh sách của bạn.` | Conditional | Show after a successful save. |
-| 9 | Load error | Banner | `MSG-04` (error Banner): `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Show after a network/load failure; retain data already shown (`FR-04-20`). |
-| 10 | Retry | Secondary button | `Thử lại` inside `#9` | Conditional | Retries the failed request (`FR-04-20`). |
+| 9 | Error message | Banner | Error Banner at the top of the content: `MSG-04` when the page cannot load (`Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.`); `MSG-20` when saving the book could not be sent (`Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.`). | Conditional | Show after a network/load failure or a failed save; retain the book title, author and shelf location already shown (`FR-04-20`). |
+| 10 | Retry | Secondary button | `Thử lại` inside `#9` | Conditional | After `MSG-04` loads the page again; after `MSG-20` repeats the same save (`FR-04-20`). |
 | 11 | Already-saved feedback | Toast | Informational Toast (info icon): `Sách này đã có trong danh sách của bạn.` | Conditional | Show when the book is already saved; do not add a duplicate entry (`FR-03-24`). |
 | 12 | Loading placeholders | Skeleton | Grey blocks in the shape of the content: a title line and a shorter author line, a card with two shelf-location lines (pin-sized block + line), and two button-sized blocks. | Conditional | Show while book and shelf-location data are being retrieved; omit any loading text. |
 
@@ -81,6 +82,7 @@ Numbering follows `S-F01-01` wireframe notes. State-only retry behaviour is list
 | Loading | Skeleton in the shape of the content: title and author lines, a card with two shelf-location lines, two button-sized blocks; no loading text. | System retrieves the book and shelf-location data. |
 | Warning — shelf location unavailable | `MSG-06` appears as a warning Banner in place of shelf-location details while the book title remains visible. Keep **«Lưu vào danh sách»** visible and hide **«Xem trên bản đồ»** because there is no usable room location. | Shelf location is missing or inconsistent (`FR-01-07`). |
 | Error — network/load failure | Shared `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` with `Thử lại`. Keep data already shown. | A network/load request fails (`FR-04-20`). |
+| Error-2 — save could not be sent | `#9` shows shared `MSG-20`: `Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.` with `#10` `Thử lại` at the top of the content. The book title and author, the shelf-location lines and both actions stay as they were; nothing is added to the saved list. `Thử lại` repeats the same save. | Sending `Lưu vào danh sách` fails because of a network or server error (`FR-04-20`). |
 | Success — saved | Keep the Default layout and show `Đã lưu sách vào danh sách của bạn.` as a Toast. | The physical book is added to the Reader's saved list (`FR-03-06`). |
 | Success — already saved | Keep the Default layout and show `Sách này đã có trong danh sách của bạn.` as an informational Toast. No duplicate is added. | The book already exists in the Reader's saved list (`FR-03-24`). |
 | Information — online only | Show `Sách này chỉ có bản trực tuyến, không có vị trí trên kệ.` Do not show shelf location, Save or View on map. | The selected book has no physical copy (`FR-01-06`). |
@@ -95,7 +97,7 @@ Numbering follows `S-F01-01` wireframe notes. State-only retry behaviour is list
 | 4 | Save to my list — signed in | Select `Lưu vào danh sách`. | Check for an existing saved entry. If new, add the physical book and show the save Toast. | Stays on `S-F01-01` |
 | 5 | Save to my list — not signed in | Select `Lưu vào danh sách`. | Ask the Reader to sign in through the shared sign-in modal. | `M-F00-01`; Sign in continues to `S-F00-01` |
 | 6 | Save to my list — already saved | Select `Lưu vào danh sách` when the book is already saved. | Do not add a duplicate; show the already-saved informational Toast. | Stays on `S-F01-01` |
-| 7 | Retry | Select `Thử lại` after `MSG-04`. | Retry the failed request and retain data already shown. | Stays on `S-F01-01` |
+| 7 | Retry | Select `Thử lại` after `MSG-04` or `MSG-20`. | After `MSG-04`, load the page again; after `MSG-20`, repeat the same save. Retain the data already shown. | Stays on `S-F01-01` |
 
 `M-F00-01` is a shared modal and is specified in the shared screen documentation; do not duplicate its content here.
 
@@ -111,7 +113,7 @@ Numbering follows `S-F01-01` wireframe notes. State-only retry behaviour is list
 | SR-006 | Check for an existing saved entry before adding a book; do not create a duplicate. | `FR-03-24`; `AD-UC-12` |
 | SR-007 | `Xem trên bản đồ` is a Could-scope action and is shown only when a physical copy has a usable room location; it is hidden when shelf location is unavailable. | `FR-01-03`; `AD-UC-01` v1.3; Screen List; Nhi wireframe notes |
 | SR-008 | Do not add a link from this screen to the saved-books list. | Nhi wireframe notes |
-| SR-009 | A network/load failure uses shared `MSG-04` and `Thử lại`. | `FR-04-20`; UI Conventions v0.16 |
+| SR-009 | A network/load failure uses shared `MSG-04` and `Thử lại`. A save that cannot be sent uses shared `MSG-20` and `Thử lại`, which repeats the same save; the book information and shelf location stay on the screen. | `FR-04-20`; UI Conventions v0.16 |
 | SR-010 | Do not display copy availability, borrowing status or a list of copies available to borrow. | W0 scope; Nhi wireframe notes |
 
 ## 7. Linked requirements
@@ -124,7 +126,7 @@ Numbering follows `S-F01-01` wireframe notes. State-only retry behaviour is list
 | `FR-01-03` | Provides the conditional `Xem trên bản đồ` entry to `S-F01-02` (Could scope) when a usable room location exists. |
 | `FR-03-06` | Provides the Save action for physical books (including books without a shelf location yet). |
 | `FR-03-24` | Displays already-saved feedback and prevents duplicate entries. |
-| `FR-04-20` | Handles network/load errors with `MSG-04` and `Thử lại`. |
+| `FR-04-20` | Handles network/load errors with `MSG-04` and a save that could not be sent with `MSG-20`, each with `Thử lại`, keeping the book information and shelf location shown. |
 | `FR-04-08` | Requires a valid Reader session for the Save action; sign-in is handled through `M-F00-01`. |
 
 ## 8. Responsive and accessibility notes
@@ -148,7 +150,7 @@ None.
 
 - [x] All numbered elements in Nhi's notes (including `#12` Skeleton) are accounted for.
 - [x] Empty is marked not applicable with a reason.
-- [x] Loading (with numbered export), location-unavailable warning, network-error, saved, already-saved and online-only states are described.
+- [x] Loading (with numbered export), location-unavailable warning, network-error, save-not-sent (`MSG-20`), saved, already-saved and online-only states are described.
 - [x] Navigation targets use existing Screen IDs or existing OPAC destinations.
 - [x] The shared sign-in modal is referenced, not redefined.
 - [x] Success Toast wording and already-saved feedback follow UI Conventions §4.

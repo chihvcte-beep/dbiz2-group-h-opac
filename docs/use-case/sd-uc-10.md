@@ -11,7 +11,7 @@
 | Preconditions | Staff have an internal library account (FR-04-07). The catalogue is synced daily (FR-04-09). |
 | FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Activity diagram | [AD-UC-10](../activity/ad-uc-10.md) |
-| Version / status | v2.6 · Reviewed |
+| Version / status | v2.8 · Reviewed |
 
 ## 1. Diagram
 
@@ -123,7 +123,7 @@ sequenceDiagram
     end
   end
   rect rgba(120, 160, 220, 0.12)
-    Note over S,B: Staff choice: the «Đã in nhãn» filter, to reprint labels for other copies (AD-UC-10 d13)
+    Note over S,B: Staff choice on the list, also on the empty list: the «Đã in nhãn» filter, to reprint labels for other copies (AD-UC-10 d13, d17).<br/>Switching the filter either way clears all ticks. From the «Đã in nhãn» list, empty or not, staff can switch back to «Chưa in nhãn» (AD-UC-10 d18, d19), which gets the books awaiting a QR label again, as after «Open QR label printing»
     S->>W: Ask to see the books whose label is already printed «Đã in nhãn» (FR-02-25)
     W->>B: Get the books that already have a printed label (FR-02-25)
     B->>BDB: Read labelled books, 20 per page, by floor, room, shelf (FR-02-25)
@@ -186,3 +186,7 @@ sequenceDiagram
 - v2.5 (03/12/2026): when the internal system does not answer the role check, the session is kept, the action is not done and MSG-04 shows (FR-04-23; AD-UC-10 v1.9 `s22`).
 - v2.6 (06/12/2026): the staff messages for printing, reprinting, closing the sheet and signing out use the business
   wording of AD-UC-10 v1.10 `a2`, `a7`, `a9`, `a11`, `a13`, `a16`.
+- v2.7 (07/12/2026): the note on the «Đã in nhãn» filter names both places it is offered in AD-UC-10 v1.11: on the
+  list of books awaiting a label (`d13`) and on the empty list (`d17`). No message changed.
+- v2.8 (07/12/2026): the «Đã in nhãn» note says that switching the filter clears all ticks and that staff can go back
+  to «Chưa in nhãn» from the labelled list, empty or not (AD-UC-10 v1.12 `d18`, `d19`). No message changed.

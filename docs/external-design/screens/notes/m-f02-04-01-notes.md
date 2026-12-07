@@ -14,10 +14,10 @@ HTML source: state `modal` of [s-f02-04.html](../src/s-f02-04.html). Spec: [scre
 ## States drawn
 | State | Image | What the user sees | FR |
 |---|---|---|---|
-| Default | [m-f02-04-01.png](../img/m-f02-04-01/m-f02-04-01.png) · [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04-01-numbered.png) | Confirmation modal (540px, centred horizontally, 32px below the top edge) over dimmed S-F02-04 parent showing selected review #91 and the header «Đăng xuất» button behind; «Huỷ» left, «Gỡ đánh giá» right (#1–#3) | FR-02-10 |
+| Default | [m-f02-04-01.png](../img/m-f02-04-01/m-f02-04-01.png) · [m-f02-04-01-numbered.png](../img/m-f02-04-01/m-f02-04-01-numbered.png) | Confirmation modal (540px, centred vertically and horizontally) over dimmed S-F02-04 parent showing selected review #91 and the header «Đăng xuất» button behind; «Huỷ» left, «Gỡ đánh giá» right (#1–#3) | FR-02-10 |
 | Empty | Not applicable: confirmation modal has no list | — | — |
 | Loading | Not applicable: no modal-level loading state is specified | — | — |
-| Error | Not applicable: a removal that could not be sent shows MSG-20 on parent S-F02-04 | — | FR-04-20 |
+| Error | Not applicable: a removal that could not be sent shows MSG-20 on parent S-F02-04 (state Error-2) | — | FR-04-20 |
 | Success | Not applicable: parent S-F02-04 refreshes after confirmation and shows «Đã gỡ đánh giá.»; audit entry is written | — | FR-02-10, FR-04-12 |
 
 ## Actions and where they go
@@ -28,7 +28,7 @@ HTML source: state `modal` of [s-f02-04.html](../src/s-f02-04.html). Spec: [scre
 
 ## Keyboard and focus behavior
 
-- The staff dialog is 540px wide, centred horizontally and placed 32px below the top edge of the dimmed S-F02-04 screen.
+- The staff dialog is 540px wide and centred vertically and horizontally over the dimmed S-F02-04 screen ([ui-conventions.md](../../ui/ui-conventions.md) §3 Modal).
 - When the dialog opens, focus starts on «Huỷ» rather than the destructive «Gỡ đánh giá» action.
 - Pressing Esc closes the dialog in the same way as «Huỷ»; the review remains public and the report stays Open.
 - Focus stays within the modal until it closes, then returns to the control that opened it (ui-conventions §3 Modal).

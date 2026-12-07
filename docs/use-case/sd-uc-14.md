@@ -11,7 +11,7 @@
 | Preconditions | The review is on public display. The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08 |
 | Activity diagram | [AD-UC-14](../activity/ad-uc-14.md) |
-| Version / status | v2.3 · Reviewed |
+| Version / status | v2.4 · Reviewed |
 
 ## 1. Diagram
 
@@ -36,7 +36,7 @@ sequenceDiagram
   opt No valid session
     B-->>W: Deny the request (FR-04-08)
     W-->>R: Ask "Sign in to continue?" (FR-04-08)
-    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the pending action continues.
+    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). «Để sau» or «Huỷ» in UC-11 stops here (AD-UC-14 d1 [No], c1 [Huỷ]). After sign-in the session is checked again and the pending action continues.
   end
   B->>RDB: Read who wrote the review (FR-02-24)
   RDB-->>B: Return the author (FR-02-24)
@@ -46,7 +46,7 @@ sequenceDiagram
   else Another reader's review
     B-->>W: Confirm the session is valid (FR-04-08)
     W-->>R: Ask to confirm the report (FR-02-09)
-    Note over R,B: «Huỷ» stops here and nothing is saved
+    Note over R,B: Reader's choice (AD-UC-14 d4): confirm, or «Huỷ» (r3), which stops here and nothing is saved
     R->>W: Submit the report for the selected review (FR-02-09)
     W->>B: Report the review (FR-02-09)
     B->>RDB: Check whether this reader reported it since its last edit (FR-02-21)
@@ -70,3 +70,5 @@ sequenceDiagram
 - v2.1 (23/11/2026): a reader cannot report their own review, also when the report was requested before sign-in (FR-02-24, AD-UC-14 v1.4).
 - v2.2 (03/12/2026): a reader may report a review again after its author has edited it (FR-02-21, AD-UC-14 v1.5).
 - v2.3 (06/12/2026): the first message uses the business wording of AD-UC-14 v1.6 `r1` ("Ask to report a review").
+- v2.4 (07/12/2026): the confirmation note names the reader's decision `d4` and the «Huỷ» action `r3` of AD-UC-14
+  v1.7; the sign-in note names both exits, «Để sau» and «Huỷ» in UC-11. No message changed.

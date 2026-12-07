@@ -14,7 +14,7 @@ HTML source: state `m-f02-01-01` of [s-f02-01.html](../src/s-f02-01.html). Spec:
 ## States drawn
 | State | Image | What the user sees | FR |
 |---|---|---|---|
-| Default | [m-f02-01-01.png](../img/m-f02-01-01/m-f02-01-01.png) · [m-f02-01-01-numbered.png](../img/m-f02-01-01/m-f02-01-01-numbered.png) | Confirmation modal (328px wide, centred horizontally, 32px below the top edge) over dimmed S-F02-01 parent showing the reader’s own review behind; Destructive button on top, «Huỷ» below; also reused from S-F02-02 | FR-02-04 |
+| Default | [m-f02-01-01.png](../img/m-f02-01-01/m-f02-01-01.png) · [m-f02-01-01-numbered.png](../img/m-f02-01-01/m-f02-01-01-numbered.png) | Confirmation modal (328px wide, centred vertically and horizontally) over dimmed S-F02-01 parent showing the reader’s own review behind; Destructive button on top, «Huỷ» below; also reused from S-F02-02 | FR-02-04 |
 | Empty | Not applicable: a confirmation modal has no list | — | — |
 | Loading | Not applicable: no loading state is defined for this confirmation modal | — | — |
 | Error | Not applicable: no modal-level error state is defined; a failed send (MSG-20) or a review already removed by the library (MSG-19) shows on the parent screen | — | FR-04-20, FR-02-11 |

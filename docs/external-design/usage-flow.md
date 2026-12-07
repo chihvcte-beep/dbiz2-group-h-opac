@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Product | Group H Library Core System |
-| Version | v1.3 |
-| Date | 06/12/2026 (v1.2 03/12/2026, v1.1 23/11/2026, v1.0 08/11/2026); v1.3 removes the stale note that UC-15 still had to be added to the use case diagram (done on 23/11/2026); v1.2 adds the sign-in link for an own review to the UC-11 → UC-04 path, diagrams unchanged |
+| Version | v1.4 |
+| Date | 07/12/2026 (v1.3 06/12/2026, v1.2 03/12/2026, v1.1 23/11/2026, v1.0 08/11/2026); v1.3 removes the stale note that UC-15 still had to be added to the use case diagram (done on 23/11/2026); v1.2 adds the sign-in link for an own review to the UC-11 → UC-04 path, diagrams unchanged |
 | Sources | W0 Table 1 (use case inventory); Use Case Diagram; Context Diagram; [activity-index.md](../activity/activity-index.md) and [ad-uc-01.md](../activity/ad-uc-01.md) to [ad-uc-14.md](../activity/ad-uc-14.md) |
 
 The product is an add-on to the library's existing OPAC. Existing OPAC pages (catalogue and search
@@ -48,7 +48,7 @@ flowchart LR
 | (alt) | UC-03 Filter books by access format (online, physical or both) | [ad-uc-03.md](../activity/ad-uc-03.md) | S-F03-01 |
 | 1 | UC-01 View book shelf location | [ad-uc-01.md](../activity/ad-uc-01.md) | S-F01-01, S-F01-02 |
 | 1 (alt) or 2 | UC-02 Browse interactive digital library map | [ad-uc-02.md](../activity/ad-uc-02.md) | S-F01-02 |
-| (if not signed in) | UC-11 Register and sign in (library card with email OTP) | [ad-uc-11.md](../activity/ad-uc-11.md) | S-F00-01, S-F00-02 (from modal "Sign in to continue?" on S-F01-01 or S-F03-03) |
+| (if not signed in) | UC-11 Register and sign in (library card with email OTP) | [ad-uc-11.md](../activity/ad-uc-11.md) | S-F00-01, S-F00-02 (from modal "Sign in to continue?" on S-F01-01 or S-F03-03, or from «Đăng nhập» on the OPAC main menu) |
 | 1 (alt) or 2 (alt) | UC-12 Save physical books to a personal list for finding them later in the library, and remove them from the list | [ad-uc-12.md](../activity/ad-uc-12.md) | S-F01-01 (Save to my list), S-F03-03 |
 
 One goal, four ways in: the reader comes from the existing OPAC Book Detail page (UC-01 trigger),
@@ -91,11 +91,11 @@ flowchart LR
 
 | Step | Use case | Activity diagram | Screens |
 |---|---|---|---|
-| (if not signed in) | UC-11 Register and sign in (library card with email OTP) | [ad-uc-11.md](../activity/ad-uc-11.md) | S-F00-01, S-F00-02 (from modal "Sign in to continue?" on S-F03-06, S-F03-07 or S-F03-02) |
+| (if not signed in) | UC-11 Register and sign in (library card with email OTP) | [ad-uc-11.md](../activity/ad-uc-11.md) | S-F00-01, S-F00-02 (from modal "Sign in to continue?" on S-F03-06, S-F03-07 or S-F03-02, or from «Đăng nhập» on the OPAC main menu) |
 | 1 | UC-08 AI-based conversational book search | [ad-uc-08.md](../activity/ad-uc-08.md) | S-F03-06 |
 | 1 (alt) | UC-09 Automatic personalised book recommendations | [ad-uc-09.md](../activity/ad-uc-09.md) | S-F03-07 |
 | 1 (alt) or (alt) | UC-07 Update and view personal reading history and preferences | [ad-uc-07.md](../activity/ad-uc-07.md) | S-F03-02 |
-| (alt) | UC-03 Filter books by access format (online, physical or both) | [ad-uc-03.md](../activity/ad-uc-03.md) | S-F03-01 |
+| (alt) | UC-03 Filter books by access format (online, physical or both) | [ad-uc-03.md](../activity/ad-uc-03.md) | S-F03-01 (from the link «Lọc theo hình thức» in the error Banner of S-F03-06) |
 | 2 | UC-01 View book shelf location | [ad-uc-01.md](../activity/ad-uc-01.md) | S-F01-01, S-F01-02 |
 
 The reader opens the chatbot and the suggestions from the OPAC main menu, and the reading history
@@ -107,7 +107,8 @@ through «Sở thích», and by the prompt to set preferences when there is no r
 
 The chatbot checks sign-in after the reader sends the first message (AD-UC-08); the flow shows only
 that sign-in comes before the search can be used. UC-03 is reached when AI search is temporarily
-unavailable (FR-03-17). A book card on S-F03-06, S-F03-07 or S-F03-01 opens the existing OPAC Book
+unavailable (FR-03-17), through the link «Lọc theo hình thức» in the error Banner of S-F03-06; the
+arrow names the situation, not the link. A book card on S-F03-06, S-F03-07 or S-F03-01 opens the existing OPAC Book
 Detail page, where the reader asks for the shelf location (UC-01).
 
 ## Reader: read and review a book
@@ -134,7 +135,7 @@ flowchart LR
 |---|---|---|---|
 | 1 | UC-05 View book reviews | [ad-uc-05.md](../activity/ad-uc-05.md) | S-F02-01 |
 | 1 (alt) | UC-06 Access book information and reviews via QR code (physical books; reviews via UC-04) | [ad-uc-06.md](../activity/ad-uc-06.md) | S-F02-02 |
-| (if not signed in) | UC-11 Register and sign in (library card with email OTP) | [ad-uc-11.md](../activity/ad-uc-11.md) | S-F00-01, S-F00-02 (from modal "Sign in to continue?" on S-F02-01 or S-F02-02; for edit or delete, opened by the link «Đăng nhập để sửa hoặc xoá đánh giá của bạn») |
+| (if not signed in) | UC-11 Register and sign in (library card with email OTP) | [ad-uc-11.md](../activity/ad-uc-11.md) | S-F00-01, S-F00-02 (from modal "Sign in to continue?" on S-F02-01 or S-F02-02; for edit or delete, opened by the link «Đăng nhập để sửa hoặc xoá đánh giá của bạn»; or from «Đăng nhập» on the OPAC main menu) |
 | 2 | UC-04 Write, edit and delete own book reviews | [ad-uc-04.md](../activity/ad-uc-04.md) | S-F02-01, S-F02-02 (modal "Delete your review?") |
 | 2 (alt) | UC-14 Report a review that violates rules | [ad-uc-14.md](../activity/ad-uc-14.md) | S-F02-01 (modal "Report this review?") |
 
@@ -143,7 +144,10 @@ label on the book with a phone camera (UC-06). Report is only offered from UC-05
 Report call. The arrow UC-05 to UC-04 is drawn in AD-UC-05 as the calls `c2`, `c3`, `c4`.
 
 
-UC-11 has no flow of its own: the reader signs in only when a use case needs it (flows above).
+UC-11 has no flow of its own, because a flow with UC-11 alone would be a single use case. The reader
+signs in when a use case needs it (flows above), or chooses «Đăng nhập» on the OPAC main menu with no
+pending action and then returns to the menu (arrows "chooses Sign in" from the OPAC main menu and
+"[OTP accepted]" back to it in [screen-transition.md](screen-transition.md#1-reader)).
 
 ## On-site Staff: keep physical books and reviews in order
 
@@ -166,10 +170,14 @@ flowchart LR
 This flow joins the earlier flows "label new physical books" and "moderate reported reviews", which
 had one use case each. Both
 jobs start from the same staff page S-F04-01 and are often done in the same visit. On-site Staff
-start only these two use cases, so two boxes is the most this flow can have.
+start only these two use cases, so two boxes is the most this flow can have. Going from one job to
+the other passes through the staff page S-F04-01: Back, then the other tile
+([screen-transition.md](screen-transition.md#usage-flow-paths), Usage-flow paths).
 
 Staff sign in once with their internal library account on S-F00-03 before the staff page opens
-(FR-04-07, FR-04-08), not through UC-11, which is the reader sign-in (AD-UC-10, AD-UC-13). The printed
+(FR-04-07, FR-04-08), not through UC-11, which is the reader sign-in (AD-UC-10, AD-UC-13). Staff
+with a valid staff session go straight to S-F04-01; staff without one go to S-F00-03 first
+([screen-transition.md](screen-transition.md#2-on-site-staff)). The printed
 labels are what make UC-06 possible for readers (AD-UC-06 precondition). UC-13 handles the reports
 that readers send in UC-14 (flow "Reader: read and review a book"; AD-UC-13 precondition).
 
@@ -210,6 +218,12 @@ that readers send in UC-14 (flow "Reader: read and review a book"; AD-UC-13 prec
       UC-13), S-F01-01 (UC-01, UC-12), S-F01-02 (UC-01, UC-02), S-F02-01 (UC-05, UC-04, UC-14),
       S-F02-02 (UC-06, UC-04), S-F02-03 (UC-10), S-F02-04 (UC-13), S-F03-01 (UC-03), S-F03-02
       (UC-07), S-F03-03 (UC-12), S-F03-06 (UC-08), S-F03-07 (UC-09), S-F04-01 (UC-10, UC-13).
+
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| v1.4 | 07/12/2026 | Text only, diagrams unchanged. "Choose what to read": the UC-03 Screens cell and the note name the link «Lọc theo hình thức» in the error Banner of S-F03-06. UC-11 Screens cells of the three reader flows add «Đăng nhập» on the OPAC main menu; the note under "read and review" adds the sign-in from the OPAC main menu with no pending action. Staff flow: staff with a valid session go straight to S-F04-01, others to S-F00-03 first; moving between UC-10 and UC-13 passes through S-F04-01. |
 
 ## Decisions
 

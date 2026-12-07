@@ -1,6 +1,6 @@
 # Screen Transition Diagram: Group H Library Core System
 
-Product: Group H Library Core System · Version v1.5 · Date 06/12/2026 (v1.4 03/12/2026, v1.3 23/11/2026, v1.2 23/11/2026, v1.1 22/11/2026, v1.0 08/11/2026) · Screen IDs from [screen-list.md](screen-list.md)
+Product: Group H Library Core System · Version v1.6 · Date 07/12/2026 (v1.5 06/12/2026, v1.4 03/12/2026, v1.3 23/11/2026, v1.2 23/11/2026, v1.1 22/11/2026, v1.0 08/11/2026) · Screen IDs from [screen-list.md](screen-list.md)
 
 One diagram per actor. The Reader sees 11 product screens (fewer than 15), so the Reader has one
 diagram; On-site Staff see 4 screens and have their own diagram.
@@ -210,8 +210,10 @@ Conventions:
       the three "chooses Đăng xuất" arrows and the new S-F03-07 → S-F03-02 label, and on 23/11/2026
       after the two new Reader arrows and the three "[staff session no longer valid]" arrows. Re-checked
       03/12/2026 after the v1.4 label changes; no arrow added or removed.
-      Re-checked 06/12/2026 (v1.5): the usage-flow table now quotes the S-F03-06 → S-F03-01 arrow as drawn
-      («Lọc theo hình thức», as in the S-F03-06 spec); the diagrams are unchanged.
+      Re-checked 06/12/2026 (v1.5) and 07/12/2026 (v1.6); the diagrams are unchanged. The S-F03-06 →
+      S-F03-01 arrow is quoted as drawn («Lọc theo hình thức», as in the S-F03-06 spec) in the UC-03
+      Screens cell and the note of the flow "Reader: choose what to read" in [usage-flow.md](usage-flow.md)
+      since its v1.4 (07/12/2026); the usage-flow arrow itself names the situation "AI search unavailable".
 - [x] Usage-flow paths: all 20 Reader arrows between use cases in [usage-flow.md](usage-flow.md) (3 of them dashed
       "not signed in") and the 2 staff arrows have a path (table below; flows joined).
       UC-03, UC-08 and UC-09 → UC-01 pass through the existing OPAC Book Detail, and UC-07 → UC-09
@@ -250,6 +252,11 @@ Conventions:
 | On-site Staff | UC-10 to UC-13 | S-F02-03 → S-F04-01 ("back") → S-F02-04 ("chooses Reported reviews") |
 | On-site Staff | UC-13 to UC-10 | S-F02-04 → S-F04-01 ("back") → S-F02-03 ("chooses Print QR labels") |
 
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| v1.6 | 07/12/2026 | Check "Every arrow label …": the note about the usage-flow quote of «Lọc theo hình thức» was not true at v1.5; it now says where [usage-flow.md](usage-flow.md) v1.4 quotes the link. Diagrams and the Usage-flow paths table unchanged. |
 
 ## Decisions
 

@@ -11,7 +11,7 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | FRs covered | FR-01-07, FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-03-26, FR-04-08 |
 | Activity diagram | [AD-UC-12](../activity/ad-uc-12.md) |
-| Version / status | v2.4 · Reviewed |
+| Version / status | v2.5 · Reviewed |
 
 ## 1. Diagram
 
@@ -41,7 +41,7 @@ sequenceDiagram
   opt No valid session
     B-->>W: Deny the request (FR-04-08)
     W-->>R: Ask "Sign in to continue?" (FR-04-08)
-    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the action already chosen continues, the reader does not choose again.
+    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). «Để sau» or «Huỷ» in UC-11 stops here (AD-UC-12 d1 [No], c1 [Huỷ]). After sign-in the action already chosen continues, the reader does not choose again.
   end
   alt Requested action: save a physical book
     B->>RDB: Check whether the book is already saved (FR-03-24)
@@ -56,30 +56,31 @@ sequenceDiagram
       W-->>R: Show the book as saved (FR-03-06)
     end
   else Requested action: view the saved list
-    B->>RDB: Read saved books (FR-03-07)
-    RDB-->>B: Return saved books (FR-03-07)
-    alt List is empty
-      B-->>W: Return an empty list (FR-03-25)
-      W-->>R: Display that no books have been saved yet (FR-03-25)
-    else List has books
-      B->>BDB: Read the shelf location of each saved book (FR-03-07)
-      BDB-->>B: Return shelf locations, and which books are no longer in the catalogue (FR-03-07)
-      B-->>W: Return saved books with shelf locations (FR-03-07)
-      W-->>R: Display saved books with shelf locations (FR-03-07)
-      opt A shelf location is missing or inconsistent
-        W-->>R: Show location unavailable and direct the reader to staff (FR-01-07)
-      end
-      opt A saved book is no longer in the catalogue
-        W-->>R: Show MSG-18 on that book, with only «Bỏ khỏi danh sách» (FR-03-26)
-      end
-      rect rgba(120, 160, 220, 0.12)
-        Note over R,B: Reader's choice: remove a saved book (AD-UC-12 d6)
-        R->>W: Ask to remove a book from the saved books list «Bỏ khỏi danh sách» (FR-03-08)
-        W->>B: Remove the book from the saved list (FR-03-08)
-        B->>RDB: Delete the book from the saved list (FR-03-08)
-        RDB-->>B: Confirm (FR-03-08)
-        B-->>W: Return the refreshed list (FR-03-08)
-        W-->>R: Display the updated list (FR-03-08)
+    loop Each pass reads the list again, until it is empty or the reader leaves it (AD-UC-12 m2, d6)
+      B->>RDB: Read saved books (FR-03-07)
+      RDB-->>B: Return saved books (FR-03-07)
+      alt List is empty
+        B-->>W: Return an empty list (FR-03-25)
+        W-->>R: Display that no books have been saved yet (FR-03-25)
+        Note over R,B: The loop ends here, also when the last saved book has just been removed (AD-UC-12 d4 [Yes])
+      else List has books
+        B->>BDB: Read the shelf location of each saved book (FR-03-07)
+        BDB-->>B: Return shelf locations, and which books are no longer in the catalogue (FR-03-07)
+        B-->>W: Return saved books with shelf locations (FR-03-07)
+        W-->>R: Display saved books with shelf locations (FR-03-07)
+        opt A shelf location is missing or inconsistent
+          W-->>R: Show location unavailable and direct the reader to staff (FR-01-07)
+        end
+        opt A saved book is no longer in the catalogue
+          W-->>R: Show MSG-18 on that book, with only «Bỏ khỏi danh sách» (FR-03-26)
+        end
+        rect rgba(120, 160, 220, 0.12)
+          Note over R,B: Reader's choice: remove a saved book (AD-UC-12 d6 [Yes]), which starts the next pass, or leave the list (d6 [No]), which ends the loop
+          R->>W: Ask to remove a book from the saved books list «Bỏ khỏi danh sách» (FR-03-08)
+          W->>B: Remove the book from the saved list (FR-03-08)
+          B->>RDB: Delete the book from the saved list (FR-03-08)
+          RDB-->>B: Confirm (FR-03-08)
+        end
       end
     end
   end
@@ -93,3 +94,7 @@ sequenceDiagram
 - v2.2 (23/11/2026): the first step "Request a saved-books action" is removed, as in AD-UC-12 v1.3.
 - v2.3 (03/12/2026): a saved book that is no longer in the catalogue shows MSG-18 and can only be removed (FR-03-26, AD-UC-12 v1.5).
 - v2.4 (06/12/2026): the reader messages for saving and removing a book use the business wording of AD-UC-12 v1.6 `r2`, `r4`.
+- v2.5 (07/12/2026): after a removal the list is read again and can turn into the empty state: reading the list,
+  the empty-list `alt` and the removal are inside a `loop`, as `s8` → `m2` → `s4` → `d4` in AD-UC-12. The two
+  messages that returned and displayed "the refreshed list" are replaced by the next pass, which reads and displays
+  the list with current shelf locations. The sign-in note names both exits, «Để sau» and «Huỷ» in UC-11.

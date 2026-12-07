@@ -14,7 +14,7 @@
 | Failure end state | No book matches: the reader is told no books were found and may choose another format. |
 | FRs covered | FR-03-12, FR-03-23, FR-03-13, FR-03-02; FR-01-01 through the call to UC-01 |
 | Business rules applied | Three choices only: Online, Physical or Both (FR-03-12). An empty result invites another choice instead of ending the search (FR-03-23). Every online-book read is logged without any reader identity (FR-03-13). Only a signed-in library card reader gets a history entry (FR-03-02). The book itself opens on the current OPAC; this platform builds no viewer or download (W0 Table 3). Results are shown 20 per page; choosing another access format returns to page 1 (FR-03-12). |
-| Version / status | v1.5 · Reviewed |
+| Version / status | v1.6 · Reviewed |
 | Author | Nhi |
 
 ## 1. Diagram
@@ -56,9 +56,10 @@ swimlane-beta TB
     d3{"Is the reader signed in<br/>with a library card?"}
     s5("Add the book to the reader's reading history (FR-03-02)")
     s6("Show that page of the results (FR-03-12)")
+    s7("Display the access-format filter<br/>with no format selected (FR-03-12)")
   end
 
-  start --> r1 --> m1 --> r2 --> s1 --> d1
+  start --> r1 --> s7 --> m1 --> r2 --> s1 --> d1
   d1 -->|"[Yes]"| s2 --> m2
   d1 -->|"[No]"| s3 --> m2
   m2 --> d2
@@ -87,12 +88,16 @@ Reading notes:
   existing OPAC Book Detail and asks for its shelf location, which is UC-01 (drawn once in AD-UC-01,
   not copied here). It backs the usage-flow arrow UC-03 to UC-01.
 - v1.4 adds paging: `r4` → `s6` shows another page of 20 books and comes back through `m2`. Choosing another format goes back through `m1` and starts at page 1.
+- v1.6 (07/12/2026) adds `s7`: after `r1` the system first shows the filter with no format selected and no
+  results, as message 2 of SD-UC-03. Choosing another format goes back through `m1`, after `s7`, so the
+  filter is not shown empty again.
 
 ## 2. Node trace
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | r1 | Action (Reader) | Ask to filter books by access format | FR-03-12 |
+| s7 | Action | Display the access-format filter with no format selected | FR-03-12 |
 | r2 | Action (Reader) | Choose an access format: Online, Physical or Both | FR-03-12 |
 | s1 | Action | Retrieve the books in the selected access format | FR-03-12 |
 | d1 | Decision | Are there matching books? | FR-03-23 |
@@ -136,6 +141,7 @@ Filled in during Lesson 8, from the Screen List.
 | Reader action | Screen ID |
 |---|---|
 | Ask to filter books by access format (r1) | S-F03-01 (from a link on the existing OPAC search results) |
+| See the filter with no format selected (s7) | S-F03-01 (Default state) |
 | Choose an access format: Online, Physical or Both (r2), What does the reader do next? (d2) | S-F03-01 |
 | Open another page of the results (r4), see that page (s6) | S-F03-01 (Pagination) |
 | See that no books were found (s3) | S-F03-01 (empty state) |
@@ -162,6 +168,8 @@ None.
 | Renders after v1.4 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: §4 state of the reading history entry now uses the state word Reading | Chi | 06/12/2026 |
 | v1.5 (action-text scan): `r1` no longer names the filter component; node ID and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+| v1.6: new action `s7` between `r1` and `m1` cites one FR (FR-03-12); no other node ID changed; matches SD-UC-03 message 2 | Pass (checked by script and by reading) | Chi | 07/12/2026 |
+| Renders after v1.6 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

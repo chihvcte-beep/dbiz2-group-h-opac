@@ -77,8 +77,8 @@ Background system actions (not on screen, so not numbered and without a componen
 | Empty (no data) | `Không tìm thấy sách. Hãy chọn hình thức khác.` The selector remains available on this screen. | No books match the selected format (`AD-UC-03 d1 [No]`, `s3`; FR-03-23). |
 | Loading | Skeleton placeholders while the system retrieves books matching the selected format (`MSG-05`; no loading text by default). | Reader selects an access format and matching books are retrieved. |
 | Error | Shared `MSG-04` Banner `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` with `Thử lại`; the selected format and any data already shown are kept ([s-f03-01-error.png](../img/s-f03-01/s-f03-01-error.png)). | Retrieving the books fails because of a network or server error (FR-04-20). |
-| Success / confirmation | Matching books appear with their access-format labels (both labels on a book that has both formats), in catalogue order, 20 per page, with `Trang trước` / `Trang sau` when there is more than one page. This is the results outcome, not a separate toast or confirmation message. | The selected format has matching books (`AD-UC-03 d1 [Yes]`, `s2`; FR-03-12). |
-| Next page | The next or preceding 20 matching books for the same selected format; the selector stays as chosen. | The reader chooses `Trang sau` / `Trang trước`. |
+| Success / confirmation | Matching books appear with their access-format labels (both labels on a book that has both formats), in catalogue order, 20 per page, with `Trang trước` / `Trang sau` when there is more than one page. This is the results outcome, not a separate toast or confirmation message. The mockup shows a shortened sample of 4 rows per page; the product shows 20 rows per page. | The selected format has matching books (`AD-UC-03 d1 [Yes]`, `s2`; FR-03-12). |
+| Next page | The next or preceding 20 matching books for the same selected format; the selector stays as chosen. The mockup shows a shortened sample of 4 rows per page; the product shows 20 rows per page. | The reader chooses `Trang sau` / `Trang trước`. |
 
 ## 5. Interactions and navigation
 

@@ -50,8 +50,9 @@
     .skeleton.sk-book { height: calc(var(--space-12) * 3); border-radius: var(--radius); }
     .skeleton.sk-form { height: calc(var(--space-12) * 3 + var(--space-4)); border-radius: var(--radius); }
     .skeleton.sk-review { height: calc(var(--space-12) * 2 + var(--space-4)); border-radius: var(--radius); }
-    /* Modal: centred horizontally, 32px below the top edge of the frame */
-    .modal-backdrop { align-items: flex-start; justify-content: center; padding: var(--space-8) var(--screen-padding) var(--screen-padding); }
+    /* Modal (drawn in s-f02-01.html): centred horizontally and vertically in the visible frame (ui-conventions §3 Modal) */
+    .modal-backdrop { align-items: flex-start; justify-content: center; }
+    .modal-backdrop .modal { margin-top: calc(50vh - var(--screen-padding)); transform: translateY(-50%); }
     .modal-body { margin: 0; color: var(--colour-text-muted); }
   </style>
 </head>

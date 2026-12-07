@@ -115,6 +115,26 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 </details>
 
 <details>
+<summary>sending — numbers on this state image</summary>
+
+| # | Element | Component | Content / data source | FR |
+| --- | --- | --- | --- | --- |
+| 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | — |
+| 2 | Title | Screen header | «In nhãn mã QR» | FR-02-08 |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | FR-04-21 |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | FR-02-23, FR-02-25 |
+| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | FR-02-08 |
+| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | FR-02-08 |
+| 7 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Essentials of Library Science» — «Đỗ Khánh Linh». The same pattern repeats for every listed title. | FR-02-23 |
+| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | FR-02-23 |
+| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | FR-02-23 |
+| 10 | Page status | Page status | «Trang 1 / 2» | FR-02-23 |
+| 11 | Selection counter | Selection counter | «Đã chọn 2 sách», ticks on all pages. | FR-02-08 |
+| 12 | Print labels | Primary button | Busy button: «Đang gửi…», disabled while the sheet request is sent; no Skeleton. | FR-02-08, FR-04-20 |
+
+</details>
+
+<details>
 <summary>warning — numbers on this state image</summary>
 
 | # | Element | Component | Content / data source | FR |
@@ -320,6 +340,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | error | No selected first-print book: Banner Hãy chọn ít nhất 1 sách bản giấy.; no sheet. |
 | error-2 | All selected books lack a QR code: each affected title has the warning Row notice «Sách này chưa có mã QR nên chưa in được.» in place of its Shelf location line; the warning Banner gives only the count; no sheet (FR-02-18). |
 | error-3 | Submitted sheet request failed: MSG-20 plus Thử lại; retain selections across all pages. |
+| sending | After «In nhãn», while the sheet request is sent: «In nhãn» shows «Đang gửi…» and is disabled (busy button); the list, the ticks on all pages and «Đã chọn <n> sách» stay; no Skeleton (SR-018). |
 | load-error | Opening/reloading the list failed, or the Library Internal System did not answer the staff-role check: MSG-04 plus Thử lại; keep known book data and selection; the session is kept (FR-04-20, FR-04-23). |
 | warning | Some selected titles lack QR: per-book Row notices and summary warning count. The eligible books alone go to the preview. |
 | page-2 | Last page of the sample (five rows); keep ticks from page 1 and count selections across both pages. |
@@ -339,6 +360,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | error | [s-f02-03-error.png](../img/s-f02-03/s-f02-03-error.png), [s-f02-03-error-numbered.png](../img/s-f02-03/s-f02-03-error-numbered.png) |
 | error-2 | [s-f02-03-error-2.png](../img/s-f02-03/s-f02-03-error-2.png), [s-f02-03-error-2-numbered.png](../img/s-f02-03/s-f02-03-error-2-numbered.png) |
 | error-3 | [s-f02-03-error-3.png](../img/s-f02-03/s-f02-03-error-3.png), [s-f02-03-error-3-numbered.png](../img/s-f02-03/s-f02-03-error-3-numbered.png) |
+| sending | [s-f02-03-sending.png](../img/s-f02-03/s-f02-03-sending.png), [s-f02-03-sending-numbered.png](../img/s-f02-03/s-f02-03-sending-numbered.png) |
 | warning | [s-f02-03-warning.png](../img/s-f02-03/s-f02-03-warning.png), [s-f02-03-warning-numbered.png](../img/s-f02-03/s-f02-03-warning-numbered.png) |
 | page-2 | [s-f02-03-page-2.png](../img/s-f02-03/s-f02-03-page-2.png), [s-f02-03-page-2-numbered.png](../img/s-f02-03/s-f02-03-page-2-numbered.png) |
 | reprint | [s-f02-03-reprint.png](../img/s-f02-03/s-f02-03-reprint.png), [s-f02-03-reprint-numbered.png](../img/s-f02-03/s-f02-03-reprint-numbered.png) |

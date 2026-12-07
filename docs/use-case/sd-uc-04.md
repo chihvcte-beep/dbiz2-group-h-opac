@@ -11,7 +11,7 @@
 | Preconditions | The book is in the synced catalogue. The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | FRs covered | FR-02-01, FR-02-03, FR-02-04, FR-02-11, FR-02-12, FR-02-22, FR-04-08 |
 | Activity diagram | [AD-UC-04](../activity/ad-uc-04.md) |
-| Version / status | v2.3 · Reviewed |
+| Version / status | v2.4 · Reviewed |
 
 ## 1. Diagram
 
@@ -44,7 +44,7 @@ sequenceDiagram
   opt No valid session
     B-->>W: Deny the request (FR-04-08)
     W-->>R: Ask "Sign in to continue?" (FR-04-08)
-    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the action already chosen continues, the reader does not choose or type again.
+    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). «Để sau» or «Huỷ» in UC-11 stops here (AD-UC-04 d1 [No], c1 [Huỷ], or d10 [No], c2 [Huỷ] for the sign-in link). After sign-in the action already chosen continues, the reader does not choose or type again.
   end
   alt Requested action: write
     B->>B: Check: not empty, max 2,000 characters, plain text (FR-02-01)
@@ -117,3 +117,5 @@ sequenceDiagram
 - v2.1 (23/11/2026): the system then follows the requested action (`alt`, AD-UC-04 `d8`) and sets the name shown on the review (FR-02-22).
 - v2.2 (03/12/2026): editing a reported review keeps its reports open and marks it as edited; a removed review cannot be edited; deleting closes the open reports (AD-UC-04 v1.4).
 - v2.3 (03/12/2026): an edit or delete of the reader's own review that staff removed gets its own answer, MSG-19. The sign-in link for a signed-out author needs no message here: it is the "Sign in to continue?" prompt and SD-UC-11.
+- v2.4 (07/12/2026): the sign-in note names both exits, «Để sau» and «Huỷ» in UC-11, as every activity diagram
+  draws them (`c1 [Huỷ]`). No message changed.
