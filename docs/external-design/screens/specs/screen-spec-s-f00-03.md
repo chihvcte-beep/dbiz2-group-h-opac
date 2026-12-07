@@ -38,9 +38,9 @@
 | Error-2 — sending failed (MSG-20) | [s-f00-03-error-2.png](../img/s-f00-03/s-f00-03-error-2.png); [s-f00-03-error-2-numbered.png](../img/s-f00-03/s-f00-03-error-2-numbered.png) |
 | Success | `S-F04-01` (navigation outcome; no separate success screen) |
 
-Use [ui-conventions.md](../../ui-conventions.md) v0.16 §§3–6 for components, labels, messages, and design tokens. Staff frame: 1280px, exported at 1x.
+Use [ui-conventions.md](../../ui/ui-conventions.md) v0.16 §§3–6 for components, labels, messages, and design tokens. Staff frame: 1280px, exported at 1x.
 
-**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f00-03-error-2-numbered](../img/s-f00-03/s-f00-03-error-2-numbered.png) · [s-f00-03-error-2](../img/s-f00-03/s-f00-03-error-2.png) · [s-f00-03-error-numbered](../img/s-f00-03/s-f00-03-error-numbered.png) · [s-f00-03-error](../img/s-f00-03/s-f00-03-error.png) · [s-f00-03-loading-numbered](../img/s-f00-03/s-f00-03-loading-numbered.png) · [s-f00-03-loading](../img/s-f00-03/s-f00-03-loading.png) · [s-f00-03-numbered](../img/s-f00-03/s-f00-03-numbered.png) · [s-f00-03-states](../img/s-f00-03/s-f00-03-states.png) · [s-f00-03](../img/s-f00-03/s-f00-03.png)
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f00-03-error-2-numbered](../img/s-f00-03/s-f00-03-error-2-numbered.png) · [s-f00-03-error-2](../img/s-f00-03/s-f00-03-error-2.png) · [s-f00-03-error-numbered](../img/s-f00-03/s-f00-03-error-numbered.png) · [s-f00-03-error](../img/s-f00-03/s-f00-03-error.png) · [s-f00-03-loading-numbered](../img/s-f00-03/s-f00-03-loading-numbered.png) · [s-f00-03-loading](../img/s-f00-03/s-f00-03-loading.png) · [s-f00-03-numbered](../img/s-f00-03/s-f00-03-numbered.png) · [s-f00-03-states](../img/s-f00-03/s-f00-03-states.png) · [s-f00-03](../img/s-f00-03/s-f00-03.png)
 
 ## 3. Element inventory
 
@@ -48,7 +48,7 @@ One number per element, the same on every state image of [s-f00-03.html](../src/
 
 | # | Element | Type | Content / data source | Required | Validation |
 |---|---|---|---|---|---|
-| 1 | Client logo | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, at the top of the Sign-in card, centred; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
+| 1 | Client logo | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../../ui/assets/logo-nlv.png)), 32px high, at the top of the Sign-in card, centred; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
 | 2 | Title | Sign-in card | `Đăng nhập nhân viên` | Yes | Static text, centred at the top of the Sign-in card; no Screen header bar on this screen (D29). |
 | 3 | Staff account | Text input | `Staff accounts` › staff account name; sample account shown in the wireframe: `staff.lan`. | Yes | Required. Authenticate against the internal library staff accounts; no additional client-side format rule is specified. |
 | 4 | Password | Password input | Internal library account password (masked). | Yes | Required. Verify against the internal library account; no additional client-side format rule is specified. |
@@ -87,8 +87,8 @@ The wireframe uses `staff.lan` and a non-empty sample password as synthetic prev
 | SR-002 | A staff session is created only after the internal account is accepted and the staff role is verified. | FR-04-07; FR-04-08 |
 | SR-003 | A wrong account and an account without the staff role must produce the same user-facing rejection message; do not disclose which condition failed. | FR-04-18; AD-UC-10 `d1`; AD-UC-13 `d1`; L8-03 |
 | SR-004 | The user may retry after rejection. | FR-04-18; AD-UC-10 `d1`; AD-UC-13 `d1` |
-| SR-005 | A failed submission uses the shared `MSG-20` wording and `Thử lại` action; retain the entered account and password. | FR-04-20; [ui-conventions.md](../../ui-conventions.md) §4; S-F00-03 wireframe notes |
-| SR-006 | While credentials and role are being checked, show `Đang gửi…` on the disabled Primary button; do not show a Skeleton. | FR-04-07; [ui-conventions.md](../../ui-conventions.md) §4 |
+| SR-005 | A failed submission uses the shared `MSG-20` wording and `Thử lại` action; retain the entered account and password. | FR-04-20; [ui-conventions.md](../../ui/ui-conventions.md) §4; S-F00-03 wireframe notes |
+| SR-006 | While credentials and role are being checked, show `Đang gửi…` on the disabled Primary button; do not show a Skeleton. | FR-04-07; [ui-conventions.md](../../ui/ui-conventions.md) §4 |
 | SR-007 | Do not add Forgot password, Remember me, registration, or other unrequested controls. | FR-04-07; W0 Table 3 (online accounts cut) |
 | SR-008 | After sign-in the staff session does not time out: staff stay signed in until they choose `Đăng xuất` on a staff screen, which ends the session and opens this screen. This screen also opens when a later role check finds that the staff role has been withdrawn; the session has then ended. | FR-04-21; FR-04-23; D7; D84 |
 | SR-009 | A successful staff sign-in writes an audit entry with actor, action and time, right after the staff session starts. This has no user interface. A rejected sign-in writes no audit entry. | FR-04-12; AD-UC-10 `s15`; AD-UC-13 `s12`; D30 |
@@ -107,13 +107,13 @@ The wireframe uses `staff.lan` and a non-empty sample password as synthetic prev
 
 ## 8. Responsive and accessibility notes
 
-- Design/export frame: 1280px for Staff (1x). Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui-conventions.md), Responsive section; D45).
+- Design/export frame: 1280px for Staff (1x). Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui/ui-conventions.md), Responsive section; D45).
 - Staff frame: 1280px, exported at 1x. The Sign-in card (max 400px) stays centred horizontally and vertically at every supported width (D29).
 - Keep visible labels above both input fields; placeholder text must not replace a label.
 - Password visibility must be communicated through the `Hiện` / `Ẩn` text control, not colour alone.
 - Provide a visible 2px focus ring on every interactive element; staff must be able to use the keyboard.
 - Text contrast: at least 4.5:1; input/control borders: at least 3:1.
-- Staff input and control height: 40px; labels and button text: 14px; title: 24px, per [ui-conventions.md](../../ui-conventions.md) v0.16 §6. Primary button uses solid `colour/brand-red` (#8B0000) with white text; error Banner uses `colour/error-red` (#C62828) with light error background and icon. Do not use unlisted Draw.io colours.
+- Staff input and control height: 40px; labels and button text: 14px; title: 24px, per [ui-conventions.md](../../ui/ui-conventions.md) v0.16 §6. Primary button uses solid `colour/brand-red` (#8B0000) with white text; error Banner uses `colour/error-red` (#C62828) with light error background and icon. Do not use unlisted Draw.io colours.
 
 ## 9. Open questions
 

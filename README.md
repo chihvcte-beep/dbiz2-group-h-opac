@@ -52,23 +52,25 @@ docs/
   function-list/             Lessons 5-6   w0-scope.md, w1-function-list.md, w2-cost.md,
                                            w4-priorities.md, w5-handover.md, w6-cash-flow.md
   activity/                  Lesson 7      activity-index.md, ad-uc-<nn>.md
-  external-design/           Lesson 8      usage-flow.md, screen-list.md, screen-transition.md,
-                                           ui-conventions.md
+  external-design/           Lesson 8      usage-flow.md, screen-list.md, screen-transition.md
+    ui/                      Lesson 8      shared UI of every screen: ui-conventions.md, ui-tokens.css,
+                                           ui-template.html, ui-components.html, ui-components.png
+      assets/                Lesson 8      logo-nlv.png (client logo), covers/ (book covers),
+                                           qr-sample.svg
     screens/
       specs/                 Lesson 8      screen-spec-<screen-id>.md (a modal is specified in the
                                            spec of its parent screen)
       notes/                 Lesson 8      <screen-id>-notes.md, for every screen and modal
-      src/                   Lesson 8      <screen-id>.html (mockup source), ui-tokens.css,
-                                           ui-template.html, ui-components.html, covers/, qr-sample.svg
+      src/                   Lesson 8      <screen-id>.html (mockup source)
       img/                   Lesson 8      <screen-id>/<screen-id>.png, <screen-id>-numbered.png,
-                                           <screen-id>-<state>.png, <screen-id>-states.png;
-                                           brand/ (client logo), ui-components.png
+                                           <screen-id>-<state>.png, <screen-id>-states.png
 ```
 
 Folders: [docs/project/](docs/project/), [docs/context/](docs/context/), [docs/use-case/](docs/use-case/),
 [docs/architecture/](docs/architecture/) with [adr/](docs/architecture/adr/),
 [docs/function-list/](docs/function-list/), [docs/activity/](docs/activity/),
-[docs/external-design/](docs/external-design/) with [screens/specs/](docs/external-design/screens/specs/),
+[docs/external-design/](docs/external-design/) with [ui/](docs/external-design/ui/) and
+[ui/assets/](docs/external-design/ui/assets/), [screens/specs/](docs/external-design/screens/specs/),
 [screens/notes/](docs/external-design/screens/notes/), [screens/src/](docs/external-design/screens/src/) and
 [screens/img/](docs/external-design/screens/img/). Settings: [.claude/settings.json](.claude/settings.json).
 
@@ -95,7 +97,7 @@ Folders: [docs/project/](docs/project/), [docs/context/](docs/context/), [docs/u
 | Order in which an actor uses the use cases | [usage-flow.md](docs/external-design/usage-flow.md) | screen transitions |
 | Screens `S-Fxx-nn` and modals `M-…` | [screen-list.md](docs/external-design/screen-list.md) | everything about screens |
 | Navigation between screens | [screen-transition.md](docs/external-design/screen-transition.md) | Screen Spec section 5 |
-| Language, formats, components, messages `MSG-nn`, design tokens, image rules | [ui-conventions.md](docs/external-design/ui-conventions.md) (tokens copied exactly into [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css)) | every screen |
+| Language, formats, components, messages `MSG-nn`, design tokens, image rules | [ui-conventions.md](docs/external-design/ui/ui-conventions.md) (tokens copied exactly into [ui-tokens.css](docs/external-design/ui/ui-tokens.css)) | every screen |
 | One screen: elements, states, interactions, rules `SR-…` | its spec in [screens/specs/](docs/external-design/screens/specs/) | build and test |
 | The elements of each drawn state of a screen or modal | its notes in [screens/notes/](docs/external-design/screens/notes/) (same numbers as the spec) | mockup images |
 | How a screen looks | its HTML in [screens/src/](docs/external-design/screens/src/), exported to [screens/img/](docs/external-design/screens/img/) | Screen Spec section 2 |
@@ -120,7 +122,7 @@ Folders: [docs/project/](docs/project/), [docs/context/](docs/context/), [docs/u
 | Screen | `S-F<feature>-<nn>`; `S-F00-nn` is the shared sign-in (part of F-04) | S-F01-02 | [screen-list.md](docs/external-design/screen-list.md) |
 | Modal | `M-F00-<nn>` (shared) or `M-<screen>-<nn>` | M-F02-03-01 | [screen-list.md](docs/external-design/screen-list.md#modals-and-overlays) |
 | Screen rule | `SR-…`, local to one Screen Spec | SR-F03-07-004 | Screen Spec section 6 |
-| Standard message | `MSG-nn` | MSG-04 | [ui-conventions.md §4](docs/external-design/ui-conventions.md#4-messages) |
+| Standard message | `MSG-nn` | MSG-04 | [ui-conventions.md §4](docs/external-design/ui/ui-conventions.md#4-messages) |
 | Decision | `D<n>`, `UI Q<n>`, `L8-<nn>`, or `<document> Q<n>` | D12 | [decision-index.md](docs/project/decision-index.md) |
 
 IDs keep their upper-case form inside documents. File names are the same ID in lower case, joined by hyphens
@@ -156,20 +158,20 @@ with its feature), then its functions in W1, then its activity and sequence diag
 **Add or change a screen.** Add the row to [screen-list.md](docs/external-design/screen-list.md), the node and arrows
 to [screen-transition.md](docs/external-design/screen-transition.md), the screen to the matching usage-flow step, and
 the Screen ID to section 5 "Screens touched" of each AD it serves. Draw it in its HTML file in
-[screens/src/](docs/external-design/screens/src/) with the classes of [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css)
-and [ui-components.html](docs/external-design/screens/src/ui-components.html), one `<section data-state="…">` per
+[screens/src/](docs/external-design/screens/src/) with the classes of [ui-tokens.css](docs/external-design/ui/ui-tokens.css)
+and [ui-components.html](docs/external-design/ui/ui-components.html), one `<section data-state="…">` per
 state. Write the Screen Spec with [screen-spec-s-f01-02.md](docs/external-design/screens/specs/screen-spec-s-f01-02.md)
 as the model, and the notes with the same numbered elements. List the images to export
-([ui-conventions.md](docs/external-design/ui-conventions.md) section 8).
+([ui-conventions.md](docs/external-design/ui/ui-conventions.md) section 8).
 
-**Change wording on a screen.** Change it in [ui-conventions.md](docs/external-design/ui-conventions.md) section 4 if
+**Change wording on a screen.** Change it in [ui-conventions.md](docs/external-design/ui/ui-conventions.md) section 4 if
 it is a standard message, then in the spec, the notes and the HTML; re-export the images.
 
 **Change a decision.** Add a new row with a new ID to [decision-index.md](docs/project/decision-index.md) that
 supersedes the old one, then change the documents. Never change a requirement without that row.
 
 **Build a screen (DBIZ3).** Read in this order: the Screen Spec, the FRs in its section 7, the BRs its rules cite, the
-AD whose actions it covers, [ui-conventions.md](docs/external-design/ui-conventions.md), then the HTML source and the
+AD whose actions it covers, [ui-conventions.md](docs/external-design/ui/ui-conventions.md), then the HTML source and the
 images. Build every state in section 4. The acceptance tests are the EARS criteria of the FRs and the branches in
 section 3 of the AD. Build Must and Should first; Could only as D109 allows.
 
@@ -185,7 +187,7 @@ files while checking.
 
 Checks of this group on top of A–E: every number on a `-numbered` image matches a row of the spec's element table
 and of the notes, with the same name and component type; every component type is one of
-[ui-conventions.md](docs/external-design/ui-conventions.md) section 3; every link in the repository resolves.
+[ui-conventions.md](docs/external-design/ui/ui-conventions.md) section 3; every link in the repository resolves.
 
 ## 6. Notation
 
@@ -197,7 +199,7 @@ and of the notes, with the same name and component type; every component type is
 - Documents are in English. Interface text is in Vietnamese with full diacritics; there is no language switch
   (UI Q1). Text on a screen is quoted as «…».
 - Dates `dd/MM/yyyy`, times `HH:mm` (24-hour); numbers on screens use Vietnamese separators (`1.250`)
-  ([ui-conventions.md](docs/external-design/ui-conventions.md) section 2). Some older rows of the decision index
+  ([ui-conventions.md](docs/external-design/ui/ui-conventions.md) section 2). Some older rows of the decision index
   write dates as `yyyy-MM-dd`.
 - Effort is in person-hours (p-h). Work-item sizes are S = 4, M = 8, L = 16 base hours (W1). Money is in VND. The
   benefit figures in W6 are team estimates (D113).
@@ -215,7 +217,7 @@ The package is complete in structure. A few things are left open on purpose; an 
 - **Release 1 is Must + Should (D109).** Could functions are fully designed and are built only if hours remain, in the
   order UC-13, UC-14, UC-08, UC-09.
 - **Status lines say "Draft"** in the specs, notes and diagrams until Chi approves the review (D114).
-  [ui-conventions.md](docs/external-design/ui-conventions.md) reaches v1.0 when every PNG has been re-exported from its
+  [ui-conventions.md](docs/external-design/ui/ui-conventions.md) reaches v1.0 when every PNG has been re-exported from its
   HTML and checked against W1 (D114).
 - **Benefit estimates** in W6 are to be checked with the library after one semester of use (D113).
 - Every open question in the AD files, specs and notes has its answer in
@@ -269,7 +271,7 @@ Older rows of the decision index cite its sheets. They now mean:
 | 10 | L6 | [w6-cash-flow.md](docs/function-list/w6-cash-flow.md) | Cash flow, NPV, IRR, payback for the three scenarios |
 | 11 | L7 | [activity-index.md](docs/activity/activity-index.md), [ad-uc-01.md](docs/activity/ad-uc-01.md) … [ad-uc-15.md](docs/activity/ad-uc-15.md) | Inputs check against L3-L4, then activity diagrams |
 | 12 | L8 | [usage-flow.md](docs/external-design/usage-flow.md) | One usage flow per actor, linked to activity diagrams and screens |
-| 13 | L8 | [screen-list.md](docs/external-design/screen-list.md), [screen-transition.md](docs/external-design/screen-transition.md), [ui-conventions.md](docs/external-design/ui-conventions.md) | Screens, how users move, shared conventions and design tokens |
+| 13 | L8 | [screen-list.md](docs/external-design/screen-list.md), [screen-transition.md](docs/external-design/screen-transition.md), [ui-conventions.md](docs/external-design/ui/ui-conventions.md) | Screens, how users move, shared conventions and design tokens |
 | 14 | L8 | [screens/specs/](docs/external-design/screens/specs/), for example [screen-spec-s-f01-02.md](docs/external-design/screens/specs/screen-spec-s-f01-02.md) | One Screen Spec per screen: one image per state, numbered images |
 | all | all | [decision-index.md](docs/project/decision-index.md) | Why something was decided; search for the ID a document cites, for example `D7` or `L8-01` |
 | all | all | [ai-log.md](docs/project/ai-log.md) | Where AI suggested something wrong, and what the team did |

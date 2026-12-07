@@ -27,7 +27,7 @@
 
 Numbered reference image: [s-f02-04-numbered.png](../img/s-f02-04/s-f02-04-numbered.png) (element numbers `#1`–`#7` match Section 3; feedback elements `#8`–`#12` appear in non-default states).
 
-Visual styling, spacing, typography, and colour tokens follow [ui-conventions.md#6-design-tokens](../../ui-conventions.md#6-design-tokens).
+Visual styling, spacing, typography, and colour tokens follow [ui-conventions.md#6-design-tokens](../../ui/ui-conventions.md#6-design-tokens).
 
 ### State → Image
 
@@ -134,9 +134,9 @@ Overview sheet of the modal states (reference only): [m-f02-04-01-states.png](..
 ## 8. Responsive and accessibility notes
 
 - **Smallest supported width:** 1280px (On-site Staff desktop viewport, exported at 1x = 1280px).
-- **What collapses or stacks on a narrow screen:** At 1280px, `#3` Open report queue (left column) and `#5` Selected review detail (right column) sit side-by-side with 32px screen padding (`space/unit`). Inside `M-F02-04-01` (540px wide, 32px below the top edge, D104), buttons sit horizontally with Secondary button (“Huỷ”) on the left and Destructive button (“Gỡ đánh giá”) on the right ([ui-conventions.md](../../ui-conventions.md) §3).
-- **Information never carried by colour alone:** Selected queue card in `#3` pairs a `colour/brand-red` border with subtle highlight fill and updates `#5` “Đánh giá đang chọn” heading; `#6` Primary button (“Gỡ đánh giá”) uses solid `colour/brand-red` fill while `M-F02-04-01` `#3` Destructive button uses a 2px `colour/error-red` outline + trash icon + text label; `#9` error Banner pairs left border colour with an icon and text ([ui-conventions.md](../../ui-conventions.md) §5).
-- **Text contrast and minimum size:** All text and control borders meet WCAG 2.2 AA (`≥ 4.5:1` for body/labels, `≥ 3:1` for borders and 24px `Plus Jakarta Sans` Staff title) using tokens in [ui-conventions.md](../../ui-conventions.md) §6. Interactive targets (`#1` Back button 44×44px, `#6` Primary button 40px height, `#7` Secondary button 40px height, `#2` «Đăng xuất» Secondary button 40px height, queue cards) exceed the 24×24 CSS px desktop minimum ([ui-conventions.md](../../ui-conventions.md) §5). All interactive elements display a 2px `colour/focus` (`#1074C3`) focus ring with 2px offset for keyboard navigation.
+- **What collapses or stacks on a narrow screen:** At 1280px, `#3` Open report queue (left column) and `#5` Selected review detail (right column) sit side-by-side with 32px screen padding (`space/unit`). Inside `M-F02-04-01` (540px wide, 32px below the top edge, D104), buttons sit horizontally with Secondary button (“Huỷ”) on the left and Destructive button (“Gỡ đánh giá”) on the right ([ui-conventions.md](../../ui/ui-conventions.md) §3).
+- **Information never carried by colour alone:** Selected queue card in `#3` pairs a `colour/brand-red` border with subtle highlight fill and updates `#5` “Đánh giá đang chọn” heading; `#6` Primary button (“Gỡ đánh giá”) uses solid `colour/brand-red` fill while `M-F02-04-01` `#3` Destructive button uses a 2px `colour/error-red` outline + trash icon + text label; `#9` error Banner pairs left border colour with an icon and text ([ui-conventions.md](../../ui/ui-conventions.md) §5).
+- **Text contrast and minimum size:** All text and control borders meet WCAG 2.2 AA (`≥ 4.5:1` for body/labels, `≥ 3:1` for borders and 24px `Plus Jakarta Sans` Staff title) using tokens in [ui-conventions.md](../../ui/ui-conventions.md) §6. Interactive targets (`#1` Back button 44×44px, `#6` Primary button 40px height, `#7` Secondary button 40px height, `#2` «Đăng xuất» Secondary button 40px height, queue cards) exceed the 24×24 CSS px desktop minimum ([ui-conventions.md](../../ui/ui-conventions.md) §5). All interactive elements display a 2px `colour/focus` (`#1074C3`) focus ring with 2px offset for keyboard navigation.
 
 ## 9. Open questions
 

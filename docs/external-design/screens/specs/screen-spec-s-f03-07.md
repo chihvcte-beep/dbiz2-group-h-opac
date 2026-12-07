@@ -49,7 +49,7 @@
 | Sign-in required | [s-f03-07-sign-in-required.png](../img/s-f03-07/s-f03-07-sign-in-required.png) | [s-f03-07-sign-in-required-numbered.png](../img/s-f03-07/s-f03-07-sign-in-required-numbered.png) |
 | States board | [s-f03-07-states.png](../img/s-f03-07/s-f03-07-states.png) | — |
 
-Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventions](../../ui-conventions.md#8-images).
+Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventions](../../ui/ui-conventions.md#8-images).
 
 ---
 
@@ -108,12 +108,12 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-F03-07-001 | Viewing personalized recommendations strictly requires reader authentication (`FR-03-21`). Unauthenticated entry triggers modal `M-F00-01` with message `MSG-03` (“Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.”). Successful login via `S-F00-01` → `S-F00-02` returns directly to `S-F03-07`. «Để sau» or «Huỷ» leaves the reader on `S-F03-07` in the Sign-in required state (D64, D68). | `FR-03-21`, `FR-04-08`, `AD-UC-09 d1, c1`, [ui-conventions.md](../../ui-conventions.md) §4 |
+| SR-F03-07-001 | Viewing personalized recommendations strictly requires reader authentication (`FR-03-21`). Unauthenticated entry triggers modal `M-F00-01` with message `MSG-03` (“Gợi ý riêng cho bạn cần tài khoản thẻ thư viện. Hãy đăng nhập để xem.”). Successful login via `S-F00-01` → `S-F00-02` returns directly to `S-F03-07`. «Để sau» or «Huỷ» leaves the reader on `S-F03-07` in the Sign-in required state (D64, D68). | `FR-03-21`, `FR-04-08`, `AD-UC-09 d1, c1`, [ui-conventions.md](../../ui/ui-conventions.md) §4 |
 | SR-F03-07-002 | The recommendation list displays a maximum of 10 books. | `AD-UC-09 Q3` |
 | SR-F03-07-003 | If personalized matches are fewer than 3 (including 0, D61), the system automatically supplements the list with trending books in the same subject category borrowed within the last 30 days until at least 3 books are displayed (up to 10 total). Every book in the list, personalised, popular or trending, is still in the library catalogue; a book no longer in the library catalogue is never recommended. | `FR-03-20`, `AD-UC-09 Q2`, D87 |
 | SR-F03-07-004 | In cold-start condition (reader has no reading history, no preferences and no chatbot conversation), the system presents popular books still in the catalogue, ranked by QR scan count, accompanied by a cold-start banner linking to `S-F03-02`. | `FR-03-19`, D61 |
 | SR-F03-07-005 | Every book row is tappable in its entirety and opens the existing OPAC Book Detail. There is no in-scope online reader or download mechanism on this screen. | `W0 Table 3`, [screen-transition.md](../../screen-transition.md) |
-| SR-F03-07-007 | All book rows must display an access format label with an SVG icon and text ("Bản giấy" / "Trực tuyến"). | [ui-conventions.md](../../ui-conventions.md) §5 |
+| SR-F03-07-007 | All book rows must display an access format label with an SVG icon and text ("Bản giấy" / "Trực tuyến"). | [ui-conventions.md](../../ui/ui-conventions.md) §5 |
 | SR-F03-07-008 | Books added to a short list from trending titles carry the Trend tag «Xu hướng» (`#11`, icon + text, info colours) below the format label; personalised matches and cold-start popular books carry no tag. No star ratings or other badges. | `FR-03-20`, D10a |
 | SR-F03-07-009 | The «Sở thích» Secondary button (`#3`) is shown in the header in every signed-in state (not in Sign-in required), including Cold-start, Loading and Error; it opens `S-F03-02` at any time. | `AD-UC-09` d4, D10b |
 | SR-F03-07-010 | Book rows show no recommendation-reason text (e.g. “vì bạn đã đọc X”, “Khớp sở thích: …”) in release 1. | D11 |
@@ -145,7 +145,7 @@ Exported from the [HTML mockup](../src/s-f03-07.html) using the [image conventio
   - Screen title: `font/heading` (Plus Jakarta Sans) 20px; section title «Sách phổ biến» 18px.
   - Book title and author: `font/body` (Inter) 16px, line height 1.5; the Hint text (#4) small 12px `colour/text-muted`, meeting WCAG AA 4.5:1 contrast.
   - Touch targets: every row and button at least 44×44px (`size/control`), with the full row clickable; the «Sở thích» button is 44px high.
-  - Every control shows the 2px `colour/focus` ring with 2px offset ([ui-conventions.md](../../ui-conventions.md) §5).
+  - Every control shows the 2px `colour/focus` ring with 2px offset ([ui-conventions.md](../../ui/ui-conventions.md) §5).
 
 ---
 

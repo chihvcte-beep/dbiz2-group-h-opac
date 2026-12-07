@@ -50,7 +50,7 @@
 | Success | [s-f03-02-success.png](../img/s-f03-02/s-f03-02-success.png) | [s-f03-02-success-numbered.png](../img/s-f03-02/s-f03-02-success-numbered.png) |
 | States board | [s-f03-02-states.png](../img/s-f03-02/s-f03-02-states.png) | — |
 
-Exported from the [HTML mockup](../src/s-f03-02.html) using the [image conventions](../../ui-conventions.md#8-images).
+Exported from the [HTML mockup](../src/s-f03-02.html) using the [image conventions](../../ui/ui-conventions.md#8-images).
 
 ---
 
@@ -72,7 +72,7 @@ Exported from the [HTML mockup](../src/s-f03-02.html) using the [image conventio
 | 12 | Preferences section title | Section title | Static text: “Sở thích đọc sách” with the Hint text “Chọn các chủ đề từ danh mục để hệ thống gợi ý sách phù hợp.” | Yes | none |
 | 13 | Subject selector | Multi-select chips | One chip per active catalogue subject: “Kinh tế”, “Marketing”, “Công nghệ thông tin”, “Kỹ năng mềm”, “Văn học”, “Khoa học”; each chip toggles on its own (selected = fill + check icon) (S-F03-02 Q5) | No | Must be valid active subjects in synced catalogue (`FR-03-05`) |
 | 14 | Save preferences button | Secondary button | Static text: “Lưu thay đổi”; validates and saves selected subjects | Yes | none |
-| 15 | Empty history message | Empty state | `MSG-13`: “Chưa có lịch sử đọc nào. Sách bạn mượn hoặc đọc trực tuyến sẽ tự động xuất hiện tại đây.” with clock icon ([ui-conventions.md](../../ui-conventions.md) §4; D24) | Yes | none |
+| 15 | Empty history message | Empty state | `MSG-13`: “Chưa có lịch sử đọc nào. Sách bạn mượn hoặc đọc trực tuyến sẽ tự động xuất hiện tại đây.” with clock icon ([ui-conventions.md](../../ui/ui-conventions.md) §4; D24) | Yes | none |
 | 16 | Invalid progress error | Inline error | 2px `colour/error-red` border on the progress field (#8), “!” icon, and static text: “Tiến độ đọc phải từ 0% đến 100%. Dữ liệu đã lưu trước đó được giữ nguyên.” | Yes | none |
 | 17 | Page-level load error | Banner | Error Banner, static text: “Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.” (`MSG-04`) with secondary button “Thử lại” | Yes | none |
 | 18 | Success confirmation | Toast | Success Toast (check icon): “Đã cập nhật tiến độ đọc.” after #9, or “Đã lưu sở thích đọc.” after #14; the second text shares the one Toast image (D91) | Yes | none |
@@ -123,14 +123,14 @@ Exported from the [HTML mockup](../src/s-f03-02.html) using the [image conventio
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-F03-02-001 | Unauthenticated access strictly opens modal `M-F00-01` with message `MSG-01` (“Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.”). «Để sau» or «Huỷ» leaves the reader on `S-F03-02` in the Sign-in required state (D64, D68). Successful login via `S-F00-01` → `S-F00-02` returns directly to `S-F03-02`. | `FR-04-08`, `AD-UC-07 d1, c1`, [ui-conventions.md](../../ui-conventions.md) §4 |
+| SR-F03-02-001 | Unauthenticated access strictly opens modal `M-F00-01` with message `MSG-01` (“Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.”). «Để sau» or «Huỷ» leaves the reader on `S-F03-02` in the Sign-in required state (D64, D68). Successful login via `S-F00-01` → `S-F00-02` returns directly to `S-F03-02`. | `FR-04-08`, `AD-UC-07 d1, c1`, [ui-conventions.md](../../ui/ui-conventions.md) §4 |
 | SR-F03-02-002 | Reading progress must be an integer constrained from 0 through 100 inclusive. | `FR-03-04`, `AD-UC-07 r2` |
 | SR-F03-02-003 | If validation of reading progress or reading preferences fails, the system must retain previously saved data without data loss or corruption. | `FR-03-22`, `AD-UC-07 d3 [No]` |
 | SR-F03-02-004 | Reading status and reading progress are decoupled inputs: a reader can mark a book as "Đã đọc xong" (Finished) even if progress is recorded at less than 100%. | `AD-UC-07 Q4` |
 | SR-F03-02-005 | Reading history entries are populated automatically via daily loan sync (`FR-03-03`) or online book access (`FR-03-02`). There is no manual "Add book to history" button. Each borrow transaction creates a discrete history row. | `W0 Table 3`, `AD-UC-07 Q2` |
 | SR-F03-02-006 | Reading preferences subjects must only be selected from active subjects synced from the library catalogue. | `FR-03-05`, `AD-UC-07 Q3` |
-| SR-F03-02-007 | Only one Primary button is permitted on the screen at any time: “Lưu thay đổi” (#9) is Primary; “Lưu thay đổi” (#14) is Secondary. | [ui-conventions.md](../../ui-conventions.md) §3 |
-| SR-F03-02-008 | Information must never be conveyed by colour alone: format labels include distinct SVG icons and text; reading status badges include icons and text; inline error includes warning icon `!`. | [ui-conventions.md](../../ui-conventions.md) §5 |
+| SR-F03-02-007 | Only one Primary button is permitted on the screen at any time: “Lưu thay đổi” (#9) is Primary; “Lưu thay đổi” (#14) is Secondary. | [ui-conventions.md](../../ui/ui-conventions.md) §3 |
+| SR-F03-02-008 | Information must never be conveyed by colour alone: format labels include distinct SVG icons and text; reading status badges include icons and text; inline error includes warning icon `!`. | [ui-conventions.md](../../ui/ui-conventions.md) §5 |
 
 ---
 
@@ -161,7 +161,7 @@ Exported from the [HTML mockup](../src/s-f03-02.html) using the [image conventio
   - Screen title: `font/heading` (Plus Jakarta Sans) 20px; section titles 18px.
   - Body text: `font/body` (Inter) 16px, line height 1.5; Count text and Hint text small 12px `colour/text-muted`.
   - Interactive touch targets: buttons and inputs 48px high (`size/control`), every target at least 44×44px.
-  - Every control shows the 2px `colour/focus` ring with 2px offset ([ui-conventions.md](../../ui-conventions.md) §5).
+  - Every control shows the 2px `colour/focus` ring with 2px offset ([ui-conventions.md](../../ui/ui-conventions.md) §5).
 
 ---
 

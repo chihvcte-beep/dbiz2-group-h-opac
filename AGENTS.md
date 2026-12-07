@@ -26,8 +26,8 @@ loads this file.
    expensive kind of error.
 7. **Screens follow the external design exactly.** Elements, states and navigation come from the Screen Spec in
    [screens/specs/](docs/external-design/screens/specs/); colours, fonts, spacing, corners and frame widths come only
-   from the design tokens in [ui-conventions.md](docs/external-design/ui-conventions.md) section 6, copied in
-   [ui-tokens.css](docs/external-design/screens/src/ui-tokens.css). The Element names in section 3 of a Screen Spec
+   from the design tokens in [ui-conventions.md](docs/external-design/ui/ui-conventions.md) section 6, copied in
+   [ui-tokens.css](docs/external-design/ui/ui-tokens.css). The Element names in section 3 of a Screen Spec
    are the component names; the numbers on `*-numbered.png` match its `#` column and the notes.
 8. **Do not edit history.** Accepted ADRs are not rewritten: a new ADR supersedes an old one. A decision is changed
    by a new row in [decision-index.md](docs/project/decision-index.md) that supersedes the old row. Change log rows,

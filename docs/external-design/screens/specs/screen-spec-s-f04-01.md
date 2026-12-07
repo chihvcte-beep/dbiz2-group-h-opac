@@ -37,7 +37,7 @@
 | Error (load failed, or no answer to the staff-role check) | [s-f04-01-error.png](../img/s-f04-01/s-f04-01-error.png), [s-f04-01-error-numbered.png](../img/s-f04-01/s-f04-01-error-numbered.png) |
 | Success | N/A — opening the menu is the Default state; tile actions navigate to their target screens |
 
-**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui-conventions.md) §8):** [s-f04-01-error-numbered](../img/s-f04-01/s-f04-01-error-numbered.png) · [s-f04-01-error](../img/s-f04-01/s-f04-01-error.png) · [s-f04-01-loading-numbered](../img/s-f04-01/s-f04-01-loading-numbered.png) · [s-f04-01-loading](../img/s-f04-01/s-f04-01-loading.png) · [s-f04-01-numbered](../img/s-f04-01/s-f04-01-numbered.png) · [s-f04-01-states](../img/s-f04-01/s-f04-01-states.png) · [s-f04-01](../img/s-f04-01/s-f04-01.png)
+**All images (exported from the HTML source on 03/12/2026, [ui-conventions.md](../../ui/ui-conventions.md) §8):** [s-f04-01-error-numbered](../img/s-f04-01/s-f04-01-error-numbered.png) · [s-f04-01-error](../img/s-f04-01/s-f04-01-error.png) · [s-f04-01-loading-numbered](../img/s-f04-01/s-f04-01-loading-numbered.png) · [s-f04-01-loading](../img/s-f04-01/s-f04-01-loading.png) · [s-f04-01-numbered](../img/s-f04-01/s-f04-01-numbered.png) · [s-f04-01-states](../img/s-f04-01/s-f04-01-states.png) · [s-f04-01](../img/s-f04-01/s-f04-01.png)
 
 ## 3. Element inventory
 
@@ -45,7 +45,7 @@ One number per element, the same on every state image of [s-f04-01.html](../src/
 
 | # | Element | Type | Content / data source | Required | Validation / visibility |
 |---|---|---|---|---|---|
-| 1 | Client logo | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../img/brand/logo-nlv.png)), 32px high, left of the screen title in the header; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
+| 1 | Client logo | Brand header | Logo of the National Library of Vietnam ([logo-nlv.png](../../ui/assets/logo-nlv.png)), 32px high, left of the screen title in the header; alt text «Thư viện Quốc gia Việt Nam» (D67) | Yes | none |
 | 2 | Title | Screen header | `Trang nhân viên` (static title) | Yes | Show only after staff-session access check; no extra controls invented. |
 | 3 | Sign out | Secondary button | `Đăng xuất`, in the Screen header (FR-04-21) | Yes | Shown in every state where the staff menu is shown; ends the staff session and opens `S-F00-03`. |
 | 4 | Print QR labels | Menu tile | `In nhãn mã QR` — `Chọn sách bản giấy để in nhãn.` | Yes | Selecting opens `S-F02-03`; requires a valid staff session. |
@@ -103,7 +103,7 @@ One number per element, the same on every state image of [s-f04-01.html](../src/
 ## 8. Responsive and accessibility notes
 
 - **Frame:** Staff 1280px wide; export at 1x (1280px).
-- **Narrower screens:** Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui-conventions.md), Responsive section; D45).
+- **Narrower screens:** Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui/ui-conventions.md), Responsive section; D45).
 - **Typography and tokens:** Use UI Conventions v0.16 §6, including the agreed title/body fonts, brand-red and neutral surfaces. No arbitrary Draw.io colours.
 - **Keyboard:** Both Menu tiles, `Đăng xuất` and `Thử lại` must be keyboard accessible, with a visible 2px focus ring and clear accessible names.
 - **Contrast:** At least 4.5:1 for normal text and 3:1 for meaningful control boundaries. Do not rely on colour alone to communicate errors or selection.

@@ -5,7 +5,7 @@ Actor: On-site Staff · Frame: 1280px · UI conventions: v0.16 · Author: Hoa
 HTML source: [s-f02-04.html](../src/s-f02-04.html) (also holds M-F02-04-01 as state `modal`). Spec:
 [screen-spec-s-f02-04.md](../specs/screen-spec-s-f02-04.md).
 
-Layout: 32px staff screen padding on all four sides ([ui-conventions.md](../../ui-conventions.md) §6, space/unit).
+Layout: 32px staff screen padding on all four sides ([ui-conventions.md](../../ui/ui-conventions.md) §6, space/unit).
 
 ## Elements
 | # | Element | Component | Content / data source | FR |

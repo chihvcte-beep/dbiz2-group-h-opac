@@ -448,7 +448,7 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 </details>
 
-Staff preview is 32px from the top (D104), with internal scrolling and visible actions; it is wider than the 540px staff modal (D97) because it shows an A4 page ([UI conventions v0.16 §3 Modal](../../ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
+Staff preview is 32px from the top (D104), with internal scrolling and visible actions; it is wider than the 540px staff modal (D97) because it shows an A4 page ([UI conventions v0.16 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
 
 ## 4. States
 
@@ -541,12 +541,12 @@ Staff preview is 32px from the top (D104), with internal scrolling and visible a
 | FR-04-12 | Print audit entry, written when staff choose «Đã in xong» (D32). |
 | FR-04-20 | Retain data and retry. |
 
-Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
+Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 ## 8. Responsive and accessibility notes
 
-- Staff screen: designed at 1280px. Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui-conventions.md), Responsive section; D45).
-- Use the shared token fonts with the staff sizes: inputs and controls 40px high, labels and button text 14px, body 16px, small text at least 12px ([ui-conventions.md](../../ui-conventions.md) §6.1). Staff targets are at least 40 × 40px. Text contrast must meet ui-conventions §5.
+- Staff screen: designed at 1280px. Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui/ui-conventions.md), Responsive section; D45).
+- Use the shared token fonts with the staff sizes: inputs and controls 40px high, labels and button text 14px, body 16px, small text at least 12px ([ui-conventions.md](../../ui/ui-conventions.md) §6.1). Staff targets are at least 40 × 40px. Text contrast must meet ui-conventions §5.
 - Error feedback has a message, icon and error styling. Use visible labels, keyboard focus rings and DOM order matching the inventory. Loading disables duplicate submissions.
 - Modal focus enters the dialog, remains within it while open, and returns to its trigger on dismissal. Print is a browser-controlled exit. After closing the preview, return focus to In nhãn.
 

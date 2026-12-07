@@ -215,7 +215,7 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 | Reader return flow | After successful sign-in return to the initiating screen and continue its pending action | [Decision index](../project/decision-index.md) D1 |
 | Staff sessions | No inactivity timeout; «Đăng xuất» terminates the session; a withdrawn staff role ends it at the next role check | [Decision index](../project/decision-index.md) D7, D84; FR-04-21, FR-04-23 |
 | Privacy | Anonymous online-read events contain book and time, not identity, so no privacy notice is needed; the product deletes no entries and the library applies its own record-keeping policy | FR-03-13; [Decision index](../project/decision-index.md#group-decisions-03122026) D81 |
-| Reader and Staff UI | Reader screens designed and supported at 360px; Staff at 1280px; smaller widths unsupported | D44, D45; [UI conventions](../external-design/ui-conventions.md) |
+| Reader and Staff UI | Reader screens designed and supported at 360px; Staff at 1280px; smaller widths unsupported | D44, D45; [UI conventions](../external-design/ui/ui-conventions.md) |
 | Network errors | Retain already displayed or typed information, show MSG-04 (loading failed) or MSG-20 (sending failed) and allow «Thử lại» | FR-04-20; D92 |
 | Automated tests | Run unit/integration tests for changes | FR-04-14 (Must; D50) |
 | Deployment | Build and deploy merges to `main` only after tests pass | FR-04-13 |

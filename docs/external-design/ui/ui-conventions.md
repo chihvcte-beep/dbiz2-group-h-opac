@@ -6,15 +6,15 @@ One page. It keeps screens consistent with each other when different members, or
 tools, draw them. In DBIZ3 the coding agent reads this file before it builds any screen.
 -->
 
-Version v0.17 · 06/12/2026 · Owner: Linh · Reviewer: Chi · Applies to the 15 screens and 5 modals in [screen-list.md](screen-list.md).
+Version v0.17 · 06/12/2026 · Owner: Linh · Reviewer: Chi · Applies to the 15 screens and 5 modals in [screen-list.md](../screen-list.md).
 Version rule (D114): this file reaches v1.0 when every PNG has been re-exported from its HTML and checked against
-[W1](../function-list/w1-function-list.md); until then it stays v0.x.
-A picture of every component: [ui-components.png](screens/img/ui-components.png) (from [ui-components.html](screens/src/ui-components.html)).
+[W1](../../function-list/w1-function-list.md); until then it stays v0.x.
+A picture of every component: [ui-components.png](ui-components.png) (from [ui-components.html](ui-components.html)).
 
 Every mockup, notes file and screen spec follows this file. A value (colour, size, wording pattern) is defined
-once, here; [ui-tokens.css](screens/src/ui-tokens.css) copies section 6 exactly. Sections 1–5 follow `ui-conventions-template.md`;
+once, here; [ui-tokens.css](ui-tokens.css) copies section 6 exactly. Sections 1–5 follow `ui-conventions-template.md`;
 section 6 follows the teacher's LabDesk example; section 7 is added by the Lesson 8 guide. The decisions behind
-these values (`UI Q1` … and the group decisions `D1` …) are recorded in [decision-index.md](../project/decision-index.md#ui-conventions).
+these values (`UI Q1` … and the group decisions `D1` …) are recorded in [decision-index.md](../../project/decision-index.md#ui-conventions).
 
 ## 1. Language and tone
 
@@ -71,7 +71,7 @@ these values (`UI Q1` … and the group decisions `D1` …) are recorded in [dec
 - One action, one name, on every screen: "Lưu vào danh sách" is never also "Thêm" or "Đánh dấu"; "Bỏ khỏi danh sách"
   (saved book) is never "Xoá"; "Xoá đánh giá" (reader, own review) and "Gỡ đánh giá" (staff, FR-02-10) stay different
   because they are different actions.
-- Screen titles: Vietnamese title per screen, same meaning as the "Screen name" column of [screen-list.md](screen-list.md):
+- Screen titles: Vietnamese title per screen, same meaning as the "Screen name" column of [screen-list.md](../screen-list.md):
 
 | Screen | Title | Screen | Title |
 |---|---|---|---|
@@ -88,11 +88,11 @@ Modal titles and actions (use the screen/modal notes as the source of truth; do 
 
 | Modal | Title | Actions / labels | Source |
 |---|---|---|---|
-| M-F00-01 | Đăng nhập để tiếp tục? | Đăng nhập (Primary) · Để sau (Secondary) | MSG-01; [m-f00-01-notes.md](screens/notes/m-f00-01-notes.md) |
-| M-F02-01-01 | Xoá đánh giá? | Xoá đánh giá (Destructive) · Huỷ (Secondary) | [m-f02-01-01-notes.md](screens/notes/m-f02-01-01-notes.md); UI Q17 |
-| M-F02-01-02 | Báo cáo đánh giá? | Báo cáo đánh giá (Primary) · Huỷ (Secondary) | [m-f02-01-02-notes.md](screens/notes/m-f02-01-02-notes.md); UI Q17 |
-| M-F02-03-01 | Xem trước trang nhãn mã QR | In (Primary) · Đã in xong (Secondary) · Đóng (Secondary) | [m-f02-03-01-notes.md](screens/notes/m-f02-03-01-notes.md); D12, D17; UI Q17 |
-| M-F02-04-01 | Gỡ đánh giá? | Gỡ đánh giá (Destructive) · Huỷ (Secondary) | [m-f02-04-01-notes.md](screens/notes/m-f02-04-01-notes.md); UI Q17 |
+| M-F00-01 | Đăng nhập để tiếp tục? | Đăng nhập (Primary) · Để sau (Secondary) | MSG-01; [m-f00-01-notes.md](../screens/notes/m-f00-01-notes.md) |
+| M-F02-01-01 | Xoá đánh giá? | Xoá đánh giá (Destructive) · Huỷ (Secondary) | [m-f02-01-01-notes.md](../screens/notes/m-f02-01-01-notes.md); UI Q17 |
+| M-F02-01-02 | Báo cáo đánh giá? | Báo cáo đánh giá (Primary) · Huỷ (Secondary) | [m-f02-01-02-notes.md](../screens/notes/m-f02-01-02-notes.md); UI Q17 |
+| M-F02-03-01 | Xem trước trang nhãn mã QR | In (Primary) · Đã in xong (Secondary) · Đóng (Secondary) | [m-f02-03-01-notes.md](../screens/notes/m-f02-03-01-notes.md); D12, D17; UI Q17 |
+| M-F02-04-01 | Gỡ đánh giá? | Gỡ đánh giá (Destructive) · Huỷ (Secondary) | [m-f02-04-01-notes.md](../screens/notes/m-f02-04-01-notes.md); UI Q17 |
 
 - Sentence case: only the first word and proper names are capitalised ("Sách đã lưu", not "Sách Đã Lưu").
   Codes keep their case (OPAC, QR, R-204). Book titles and author names keep the capitalisation of the catalogue (D100).
@@ -161,20 +161,20 @@ The template's generic "List item" is split into the product's own list items: B
 | Book row | one book in a list: cover image (D67), title, author, Format label | S-F03-01, S-F03-03, S-F03-07, S-F02-03; S-F02-01, S-F02-02 (book block at the top, no Format label; D21) | Book cover image on the left (Book cover component; D67). Whole row tappable when it opens a page; disabled state only if an unavailable action is explicitly required, otherwise N/A |
 | Book card | compact book inside a chatbot reply | S-F03-06 | Title, author, Format label, Text link to the book; no cover, to keep the reply short |
 | Format label | Trực tuyến / Bản giấy tag | S-F03-01, S-F03-03, S-F03-06, S-F03-07, S-F02-03 | Icon + word, outline style, never colour alone (section 5). A book with both formats shows both labels side by side, «Bản giấy» and «Trực tuyến» (D9) |
-| Trend tag | marks a book added from trending titles (FR-03-20) | S-F03-07 | Text «Xu hướng», always shown (never colour or icon alone); pill (radius 999px), `colour/info-bg` fill, 1px `colour/info-border` border, `colour/info-text` small text; optional 20px icon before the text. Passive display: no focus, hover or disabled state. CSS `.trend-tag` (in [ui-tokens.css](screens/src/ui-tokens.css)). D10a |
+| Trend tag | marks a book added from trending titles (FR-03-20) | S-F03-07 | Text «Xu hướng», always shown (never colour or icon alone); pill (radius 999px), `colour/info-bg` fill, 1px `colour/info-border` border, `colour/info-text` small text; optional 20px icon before the text. Passive display: no focus, hover or disabled state. CSS `.trend-tag` (in [ui-tokens.css](ui-tokens.css)). D10a |
 | Shelf location line | one line "Floor · Room · Shelf" for one copy | S-F01-01, S-F01-02, S-F03-03, M-F02-03-01 | Format in section 2; map-pin icon before it |
 | Floor plan | block plan of one floor, one tile per room | S-F01-02 | Neutral surface; no real library drawing (UI Q4) |
 | Room tile | one room on the Floor plan | S-F01-02 | States: default (white, `colour/border`), selected (`colour/brand-red` fill, white text), highlighted = book's room (`colour/highlight` fill + 3px `colour/highlight-border` + "Sách của bạn ở đây" label) |
 | Review item | one review: reviewer name or "Bạn đọc ẩn danh", date, text, actions | S-F02-01, S-F02-02, S-F02-04 | Own review: Edit, Delete review. Others' review: Report review (S-F02-01 only). Text buttons |
 | Load more button | next page of reviews; next rows of a reader list | S-F02-01, S-F02-02; S-F03-02, S-F03-03 | Secondary button style, full width. Reviews: "Xem thêm đánh giá" (FR-02-02), 10 per page, shown while more published reviews remain (D6). Reading history and saved books: «Xem thêm», 20 rows at a time (D99). The rows already shown stay in place. States: default, hover, focus, disabled while loading |
-| Pagination | move between pages of a long list | S-F02-03, S-F03-01 | 20 rows per page (D3c, D9). Two Secondary buttons under the list, «Trang trước» and «Trang sau»; «Trang trước» disabled on the first page, «Trang sau» disabled on the last page. On S-F02-03 ticks are kept across pages and «Đã chọn `<n>` sách» shows next to «In nhãn» (D3b). Changing page scrolls to the top of the list (D100). States: default, hover, focus, disabled. CSS `.pagination` (in [ui-tokens.css](screens/src/ui-tokens.css)) |
-| Selection counter | passive text next to a bulk action, counting the items ticked on all pages | S-F02-03 («Đã chọn `<n>` sách» next to «In nhãn») | Format in section 2 (Selected books count). Counts ticks on every page of the list, not only the page shown. Passive display: not a button, no focus, hover or disabled state; button-size text, weight 500, `colour/text-muted` (D97). CSS `.selection-counter` (in [ui-tokens.css](screens/src/ui-tokens.css)). D16 |
+| Pagination | move between pages of a long list | S-F02-03, S-F03-01 | 20 rows per page (D3c, D9). Two Secondary buttons under the list, «Trang trước» and «Trang sau»; «Trang trước» disabled on the first page, «Trang sau» disabled on the last page. On S-F02-03 ticks are kept across pages and «Đã chọn `<n>` sách» shows next to «In nhãn» (D3b). Changing page scrolls to the top of the list (D100). States: default, hover, focus, disabled. CSS `.pagination` (in [ui-tokens.css](ui-tokens.css)) |
+| Selection counter | passive text next to a bulk action, counting the items ticked on all pages | S-F02-03 («Đã chọn `<n>` sách» next to «In nhãn») | Format in section 2 (Selected books count). Counts ticks on every page of the list, not only the page shown. Passive display: not a button, no focus, hover or disabled state; button-size text, weight 500, `colour/text-muted` (D97). CSS `.selection-counter` (in [ui-tokens.css](ui-tokens.css)). D16 |
 | Chat bubble | reader message / chatbot reply | S-F03-06 | Reader: right, `colour/info-bg`; chatbot: left, `colour/surface`. Text always `colour/text` |
 | Message composer | type and send a chatbot message | S-F03-06 | Text input + Primary button "Gửi" (auto width here, the one exception to a full-width Primary at 360px), fixed at the bottom; the only fixed area of any screen; a Toast floats above it (D100). «Gửi» is never disabled because the field is empty (D93) |
 | Menu tile | big task choice on the staff page | S-F04-01 | Icon + title + one-line description; whole tile clickable; 2 tiles |
 | Banner | non-blocking message that stays on the screen | many screens | 4 kinds: info, success, warning, error. Each = its own icon (info, check, warning triangle, alert «!») + text + 5px left border in the kind's colour (section 6; D97). The kind of every shared message is fixed in section 4. Top of the content. Text in normal weight; no separate bold title line. Never used to show content that is not a message (e.g. room details) |
 | Inline error | validation error of one field | forms | Directly under the field in error: light `colour/error-red-bg` background, 1px `colour/error-red` border, `colour/error-red` text, always a "!" icon. The field itself gets a 2px `colour/error-red` border; the message text is required, never the border colour alone |
-| Modal | confirm or cancel ONE action | the 5 modals in [screen-list.md](screen-list.md) | Always centred vertically and horizontally; a modal taller than the frame (the label preview M-F02-03-01) is placed 32px below the top edge of the viewport on Reader and Staff widths (D104) and scrolls inside; width 328px (Reader) / 540px (Staff, D97), except the label preview M-F02-03-01; title `font/heading` 18px (section title size, D97); Esc closes it like «Huỷ» / «Đóng» (D96); focus moves into the modal and stays there until it closes. Never for navigation, except «Đăng nhập» in M-F00-01, which opens S-F00-01 (rules below); no new modals. Parent screen dimmed by `colour/overlay`. Buttons: Primary/Destructive right, Secondary left (Staff); stacked, primary on top (Reader) |
+| Modal | confirm or cancel ONE action | the 5 modals in [screen-list.md](../screen-list.md) | Always centred vertically and horizontally; a modal taller than the frame (the label preview M-F02-03-01) is placed 32px below the top edge of the viewport on Reader and Staff widths (D104) and scrolls inside; width 328px (Reader) / 540px (Staff, D97), except the label preview M-F02-03-01; title `font/heading` 18px (section title size, D97); Esc closes it like «Huỷ» / «Đóng» (D96); focus moves into the modal and stays there until it closes. Never for navigation, except «Đăng nhập» in M-F00-01, which opens S-F00-01 (rules below); no new modals. Parent screen dimmed by `colour/overlay`. Buttons: Primary/Destructive right, Secondary left (Staff); stacked, primary on top (Reader) |
 | Toast | short confirmation after success; "already done" (D95) | e.g. "Đã đăng đánh giá.", "Đã gửi báo cáo.", "Sách này đã có trong danh sách của bạn." | Floating, bottom centre, 24px above the frame edge (D97), never inside the page flow; check icon (success) or info icon (informational, also for "already done") before the text; max width = frame width minus the screen padding on both sides, at most 2 lines; `colour/text` background, white text, disappears after 4 seconds; states: success and informational (not two identical default examples); never the only place an error is shown |
 | Empty state | why the list is empty + next step | many screens | Icon + one sentence + optional Text link or Secondary button; centred in the list area, no grey box around it. The icon fits the cause: book (no books), speech bubble (no reviews), clock (no history), flag (no reports), lock (sign-in required) |
 | Skeleton | grey blocks while loading | Loading state of every screen | `colour/skeleton`, radius 4px; same shape as the content it replaces (rooms as tiles on S-F01-02, Book rows as a cover block plus two lines). Listed as an element row in the spec and numbered on the loading image. Only while a page or list loads; while a form is being sent, the Primary button shows «Đang gửi…» and is disabled instead (busy button), with no skeleton |
@@ -184,8 +184,8 @@ The template's generic "List item" is split into the product's own list items: B
 | Text button | in-place text action (e.g. review Edit/Delete) | S-F02-01, S-F02-02, S-F02-04, S-F00-03 | Does not navigate; states: default, hover, focus, disabled; `.danger` variant uses `colour/error-red` only for an action that deletes or removes (Xoá đánh giá). «Báo cáo đánh giá» is not destructive and uses the default style |
 | Status badge | displays a status, not an action | S-F03-02 (reading), S-F02-04 (report), S-F02-01 / S-F02-02 (own review) | Fixed set, always icon + text, pill, small text, passive (no focus/disabled state): «Đang đọc» info colours, clock icon · «Đã đọc xong» success colours, check icon · «Đang chờ» warning colours, clock icon (report) · «Đánh giá của bạn» info colours, person icon. The icon is 20px or 24px (`size/control`), never smaller; «Đang đọc» always uses the clock icon, never the book icon. No other badge text without a row here |
 | Progress bar & label | display reading progress | S-F03-02 | 0–100% with a visible numeric percentage; track and fill must be distinguishable without colour alone; passive display, not an editable slider |
-| Brand header | the client's logo at the top of the screens a reader or staff member can land on first | S-F00-01, S-F00-03, S-F02-02, S-F04-01 | National Library of Vietnam wordmark from `screens/img/brand/` (D67), never redrawn or recoloured. Reader: above the Screen header, 32px high, centred, 16px clear space. Staff: left of the header title, 32px high; on **S-F00-03**, which has no header bar, the logo sits at the top of the Sign-in card, centred above the title, 32px high. Alt text «Thư viện Quốc gia Việt Nam». No logo on the other screens: they open from the OPAC, which already shows it |
-| Book cover | the cover image of a book | Book row (also the book block of S-F02-01, S-F02-02) | Real cover image, ratio 2:3, `radius` 4px, 1px `colour/border-light`, 48×72px (D67); files in [screens/src/covers/](screens/src/covers/). No cover in the catalogue: `colour/surface` block of the same size with the book icon only; its accessible name is «Chưa có ảnh bìa» (the block is too small for readable text). Alt text of a cover = book title |
+| Brand header | the client's logo at the top of the screens a reader or staff member can land on first | S-F00-01, S-F00-03, S-F02-02, S-F04-01 | National Library of Vietnam wordmark from `ui/assets/` (D67), never redrawn or recoloured. Reader: above the Screen header, 32px high, centred, 16px clear space. Staff: left of the header title, 32px high; on **S-F00-03**, which has no header bar, the logo sits at the top of the Sign-in card, centred above the title, 32px high. Alt text «Thư viện Quốc gia Việt Nam». No logo on the other screens: they open from the OPAC, which already shows it |
+| Book cover | the cover image of a book | Book row (also the book block of S-F02-01, S-F02-02) | Real cover image, ratio 2:3, `radius` 4px, 1px `colour/border-light`, 48×72px (D67); files in [ui/assets/covers/](assets/covers/). No cover in the catalogue: `colour/surface` block of the same size with the book icon only; its accessible name is «Chưa có ảnh bìa» (the block is too small for readable text). Alt text of a cover = book title |
 | Sign-in required state | what a screen that shows only the reader's own data shows after «Để sau» in M-F00-01 | S-F03-02, S-F03-03, S-F03-07 | Screen header as usual; body = Empty state with a lock icon, the body sentence of the M-F00-01 variant of that screen (MSG-01 or MSG-03) and the Primary button «Đăng nhập», which opens M-F00-01 again (D68) |
 | Data list (staff) | a long list of records on a staff screen | S-F02-03 | One card holding Book rows with a Checkbox on the left and the book's Shelf location line, 20 per page, sorted by the primary shelf location (D13, D101); the Checkbox «Chọn cả trang» above the rows ticks or unticks the page shown; Pagination, Page status and Selection counter under the card |
 | Count text | number of items next to a section title | S-F03-02 («3 cuốn»), S-F02-04 («3 báo cáo»), S-F02-03 (number of labels in the label preview M-F02-03-01, «3 nhãn») | Small `colour/text-muted` text after the title, passive |
@@ -198,8 +198,8 @@ Rules:
 - **One Primary button** visible on a screen at a time, with no exception. In M-F02-03-01 «In» is the Primary button;
   «Đã in xong» and «Đóng» are Secondary buttons (D17). The rule counts only buttons the user can press: a Primary
   button of the screen behind an open modal, under the overlay, does not count and is not hidden (D103).
-- **A modal never navigates.** It only confirms or cancels one action. The 5 modals of [screen-list.md](screen-list.md) are the only modals.
-  One exception: «Đăng nhập» in M-F00-01 opens S-F00-01 ([screen-list.md](screen-list.md), L8-01). After the code is accepted the reader
+- **A modal never navigates.** It only confirms or cancels one action. The 5 modals of [screen-list.md](../screen-list.md) are the only modals.
+  One exception: «Đăng nhập» in M-F00-01 opens S-F00-01 ([screen-list.md](../screen-list.md), L8-01). After the code is accepted the reader
   returns to the starting screen and the pending action continues by itself; «Huỷ» on S-F00-01 / S-F00-02 returns to the
   starting screen with the pending action still waiting, and nothing on that screen is lost (D1).
 - **Staff sign-out.** Every staff screen (S-F04-01, S-F02-03, S-F02-04) has «Đăng xuất» in the header; it ends the staff
@@ -350,7 +350,7 @@ reason is written in the "From OPAC" column.
 | colour/highlight | #FDE9A8 | — | fill of the room that holds the book |
 | colour/highlight-border | #8A5A00 | — | 3px border of that room |
 | colour/focus | #1074C3 | `--secondary-blue-color` | 2px focus ring (blue, so it shows on red buttons too) |
-| colour/overlay | rgba(0, 0, 0, 0.5) | — | dimmed screen behind a modal; translucent hover treatment on Primary button when specified by [ui-tokens.css](screens/src/ui-tokens.css) |
+| colour/overlay | rgba(0, 0, 0, 0.5) | — | dimmed screen behind a modal; translucent hover treatment on Primary button when specified by [ui-tokens.css](ui-tokens.css) |
 | font/heading | Plus Jakarta Sans, fallback Inter, Arial, sans-serif | Google Fonts (D28) | screen titles, modal titles, section titles, Menu tile title |
 | font/body | Inter, fallback Arial, sans-serif | — | all other text: body, labels, buttons, inputs, messages |
 | font/size | title 20px (Reader) / 24px (Staff), section title and modal title 18px, body 16px, label and button 16px (Reader) / 14px (Staff), small 12px; book author 16px (Reader) / 14px (Staff) | |
@@ -359,7 +359,7 @@ reason is written in the "From OPAC" column.
 | space/unit | 4px; all spacing is a multiple of 4. Screen padding 16px (Reader) / 32px (Staff); gap inside a group 8–16px; between groups 24px | |
 | size/control | height 48px (Reader), 40px (Staff); icon 20px / 24px; Reader minimum target 44×44px | buttons, inputs, interactive targets |
 | size/border | 1px default hairline, 2px focus and error, 3px highlighted room, 5px Banner left edge (D97) | strokes in components |
-| space/scale | 4px unit; scale `space-1` through `space-12` means 4px through 48px in increments of 4px | CSS spacing variables; check against [ui-tokens.css](screens/src/ui-tokens.css) |
+| space/scale | 4px unit; scale `space-1` through `space-12` means 4px through 48px in increments of 4px | CSS spacing variables; check against [ui-tokens.css](ui-tokens.css) |
 | radius | 8px for buttons, inputs, cards, banners, room tiles, modals; 4px for small parts (Book cover, Checkbox, Skeleton); 999px for Format label, Trend tag, Status badge | two levels plus the pill (D97) |
 | frame/width | 360px (Reader, export 3x = 1080px); 1280px (Staff, export 1x); other widths: section 6.1 | every mockup |
 | shadow/modal | 0 16px 24px -3px rgba(0, 0, 0, 0.1) | OPAC `--shadow-lg` | modal panel, Sign-in card |
@@ -442,9 +442,9 @@ stacks under these rules.
 | v0.7 | 14/11/2026 | Tokens `colour/brand-red` and `colour/error-red` split; Inline error style; Primary button without icon; OTP of 6 digits; MSG-06 wording |
 | v0.8 | 21/11/2026 | 19/11 review applied: missing components and Vietnamese labels, modal naming, token and size notes |
 | v0.9 | 22/11/2026 | D1–D16 applied: section 6.1 Responsive layout; Screen header exceptions and staff «Đăng xuất»; Pagination, Trend tag, Selection counter; Label sheet and «Đã in xong»; MSG-10, MSG-11 |
-| v0.9 | 22/11/2026 | D17–D18 applied: «Đã in xong» is a Secondary button and the one-Primary rule has no exception; ticks kept after «Đóng». Modal titles filled from the modal notes. Decisions, consistency review and new-FR notes moved to [decision-index.md](../project/decision-index.md#ui-conventions) |
+| v0.9 | 22/11/2026 | D17–D18 applied: «Đã in xong» is a Secondary button and the one-Primary rule has no exception; ticks kept after «Đóng». Modal titles filled from the modal notes. Decisions, consistency review and new-FR notes moved to [decision-index.md](../../project/decision-index.md#ui-conventions) |
 | v0.9 | 22/11/2026 | D21, D23, D24, D27 applied: Book row also on S-F02-01, S-F02-02 (no Format label); MSG-07 limited to the map opened from a book; MSG-12 (map unavailable, opened from the OPAC menu); MSG-13 (empty reading history); Shelf location lists the primary location first |
-| v0.9 | 22/11/2026 | D28: title font Plus Jakarta Sans (Google Fonts) replaces SVN-Gilroy. D29: new component Sign-in card — the staff sign-in form is centred in the frame; S-F00-03 redrawn in HTML ([s-f00-03.html](screens/src/s-f00-03.html)) and re-exported; token `size/sign-in-card` |
+| v0.9 | 22/11/2026 | D28: title font Plus Jakarta Sans (Google Fonts) replaces SVN-Gilroy. D29: new component Sign-in card — the staff sign-in form is centred in the frame; S-F00-03 redrawn in HTML ([s-f00-03.html](../screens/src/s-f00-03.html)) and re-exported; token `size/sign-in-card` |
 | v0.9 | 22/11/2026 | D20 applied: no review-guideline link; MSG-14 hint line under the review field (Text area with counter) on S-F02-01, S-F02-02 |
 | v0.9 | 23/11/2026 | D31: MSG-10 is not shown in the send-failure state of S-F00-02 (Error-4) |
 | v0.10 | 23/11/2026 | D40–D41 applied: Segmented control on S-F02-03, «In lại nhãn», reprinted label without Shelf location line, label sheet of several A4 pages |
@@ -458,12 +458,12 @@ stacks under these rules.
 
 ## 8. Images
 
-Rules for the PNG files in [screens/img/](screens/img/). Every image is exported from the screen's HTML file in
-[screens/src/](screens/src/) and is never edited by hand.
+Rules for the PNG files in [screens/img/](../screens/img/). Every image is exported from the screen's HTML file in
+[screens/src/](../screens/src/) and is never edited by hand.
 
 | Item | Rule |
 |---|---|
-| Folder | `screens/img/<screen-id>/`, one folder per screen or modal; the logo in `screens/img/brand/` |
+| Folder | `screens/img/<screen-id>/`, one folder per screen or modal; the logo in `ui/assets/` |
 | Default image | `<screen-id>.png` |
 | State image | `<screen-id>-<state>.png`. States: `empty`, `loading`, `success`, `error`, `warning`; a second case of the same state adds `-2`, `-3` (`error-2`); a named case only when no state fits (`cold-start`, `topped-up`, `online-only`, `reprint`, `reprint-empty`, `page-2`, `multipage`, `partial`, `sign-in-required`, `selected-room`, `error-menu`, `no-match`) |
 | Toast texts | A state that shows a new element or layout gets its own image. Further Toast texts of a screen share the one Toast image and are listed in the spec's States table (D91) |

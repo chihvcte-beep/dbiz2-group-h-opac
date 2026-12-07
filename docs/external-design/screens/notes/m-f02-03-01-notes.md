@@ -102,7 +102,7 @@ Numbers restart at 1 on each state image, in reading order, as in the modal stat
 
 ## Actions and where they go
 
-In opens the browser print dialog; it never records success by itself. Đã in xong records the titles on every A4 page and an audit entry; on first print they leave Chưa in nhãn, on reprint they stay in Đã in nhãn. Đóng/Esc records nothing and keeps the previous selection. Preview starts 32px from the top (D104) and scrolls internally; it is wider than the 540px staff modal because it shows an A4 page (ui-conventions §3 Modal, D97). See [ui-conventions.md](../../ui-conventions.md#3-components-use-these-names-in-every-screen-spec). First-print labels show floor, then the unbroken room phrase on the next line; reprints omit location.
+In opens the browser print dialog; it never records success by itself. Đã in xong records the titles on every A4 page and an audit entry; on first print they leave Chưa in nhãn, on reprint they stay in Đã in nhãn. Đóng/Esc records nothing and keeps the previous selection. Preview starts 32px from the top (D104) and scrolls internally; it is wider than the 540px staff modal because it shows an A4 page (ui-conventions §3 Modal, D97). See [ui-conventions.md](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec). First-print labels show floor, then the unbroken room phrase on the next line; reprints omit location.
 
 These files are design mockups. They call no backend; «In» opens the browser print dialog, «Đóng» and Esc close the preview.
 
