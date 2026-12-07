@@ -138,7 +138,7 @@ Filled in during Lesson 8, from the Screen List.
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-02).
+None.
 
 ## 7. Verification log
 
@@ -153,3 +153,10 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-02).
 | Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Which floor is shown first when the map is opened from the menu? | The ground floor (lowest floor number). | 04/11/2026 | `s5`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |
+| DEC-02 | When the selected floor's plan cannot be read (`d5 [No]`), does the previous floor's map stay on screen? | Yes; the message is shown above the previous floor's map. | 04/11/2026 | `s7`; [screen-spec-s-f01-02.md](../external-design/screens/specs/screen-spec-s-f01-02.md) |

@@ -7,9 +7,9 @@
   ui-conventions version: v0.16
   Author / date: Hà (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi) · states aligned with the spec 06/12/2026
 
-  No Back button: «Huỷ» returns to the starting screen and the pending action is kept (D1).
-  States: #default #loading (busy button «Đang gửi…») #error (MSG-17: every card rejection, D79/D82, FR-04-22)
-          #error-2 (card format) #error-3 (sending failed, MSG-20, D92).
+  No Back button: «Huỷ» returns to the starting screen and the pending action is kept.
+  States: #default #loading (busy button «Đang gửi…») #error (MSG-17: every card rejection, FR-04-22)
+          #error-2 (card format) #error-3 (sending failed, MSG-20).
   Numbers: restart at 1 on each state, in reading order; they match the per-state tables of
   specs/screen-spec-s-f00-01.md §3 and notes/s-f00-01-notes.md.
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
@@ -56,7 +56,7 @@
       </main>
     </section>
 
-    <!-- ===================== LOADING: busy button «Đang gửi…», no Skeleton (D92, D93) ===================== -->
+    <!-- ===================== LOADING: busy button «Đang gửi…», no Skeleton ===================== -->
     <section data-state="loading">
       <div class="brand-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
       <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>
@@ -74,7 +74,7 @@
       </main>
     </section>
 
-    <!-- ===================== ERROR: every card rejection, MSG-17 (FR-04-01, FR-04-22; D79, D82) ===================== -->
+    <!-- ===================== ERROR: every card rejection, MSG-17 (FR-04-01, FR-04-22) ===================== -->
     <section data-state="error">
       <div class="brand-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
       <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>
@@ -112,7 +112,7 @@
       </main>
     </section>
 
-    <!-- ===================== ERROR 3: sending failed, MSG-20 + «Thử lại»; card number kept (FR-04-20; D92) ===================== -->
+    <!-- ===================== ERROR 3: sending failed, MSG-20 + «Thử lại»; card number kept (FR-04-20) ===================== -->
     <section data-state="error-3">
       <div class="brand-header"><span class="has-num"><span class="num">1</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
       <header class="screen-header"><span class="title-wrap has-num"><h1 class="screen-title">Đăng nhập</h1><span class="num after">2</span></span></header>

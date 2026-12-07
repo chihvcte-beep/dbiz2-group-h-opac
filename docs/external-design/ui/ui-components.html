@@ -6,7 +6,7 @@
   Updated 04/12/2026 for v0.16: staff Screen header with «Đăng xuất», Text button, Section title, Multi-select chips,
   Status badge, Progress bar & label, Trend tag, Pagination, Selection counter, both Format labels,
   Toast success + informational, Label sheet A4 3 × 8 (70×37 mm).
-  Updated 06/12/2026 for v0.17: staff modal 540px (D97); Status badge «Đang đọc» with the clock icon, all four
+  Updated 06/12/2026 for v0.17: staff modal 540px; Status badge «Đang đọc» with the clock icon, all four
   badges, icons 20px; QR code sample drawn as an image (qr-sample.svg) so that it shows in the exported PNG.
   Reader components are drawn inside a 360px reader frame; staff components inside the staff frame.
   This page writes no colour, size or font of its own: the <style> below only arranges the
@@ -182,7 +182,7 @@
         <div class="state"><span class="cap">default + selected</span><div class="reader-box" data-frame="reader"><div class="segmented-control" role="group" aria-label="Hình thức"><button aria-pressed="true"><svg class="icon check"><use href="#i-check"/></svg>Trực tuyến</button><button aria-pressed="false"><svg class="icon check"><use href="#i-check"/></svg>Bản giấy</button><button aria-pressed="false"><svg class="icon check"><use href="#i-check"/></svg>Cả hai</button></div></div></div>
         <div class="state"><span class="cap">focus</span><div class="reader-box" data-frame="reader"><div class="segmented-control"><button aria-pressed="false"><svg class="icon check"><use href="#i-check"/></svg>Tầng 1</button><button aria-pressed="true"><svg class="icon check"><use href="#i-check"/></svg>Tầng 2</button><button aria-pressed="false" class="is-focus"><svg class="icon check"><use href="#i-check"/></svg>Tầng 3</button></div></div></div>
         <div class="state"><span class="cap">disabled</span><div class="reader-box" data-frame="reader"><div class="segmented-control"><button disabled>Trực tuyến</button><button disabled>Bản giấy</button><button disabled>Cả hai</button></div></div></div>
-        <div class="state"><span class="cap">staff, S-F02-03 label status (D40)</span><div class="segmented-control"><button aria-pressed="true"><svg class="icon check"><use href="#i-check"/></svg>Chưa in nhãn</button><button aria-pressed="false"><svg class="icon check"><use href="#i-check"/></svg>Đã in nhãn</button></div></div>
+        <div class="state"><span class="cap">staff, S-F02-03 label status</span><div class="segmented-control"><button aria-pressed="true"><svg class="icon check"><use href="#i-check"/></svg>Chưa in nhãn</button><button aria-pressed="false"><svg class="icon check"><use href="#i-check"/></svg>Đã in nhãn</button></div></div>
       </div></div>
 
     <!-- Multi-select chips -->
@@ -367,7 +367,7 @@
             <div class="screen-body"><span class="shelf-location-line"><svg class="icon"><use href="#i-pin"/></svg>Tầng 2 · Phòng R-204 · Kệ S-12</span></div>
             <div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true"><h2 class="modal-title">Đăng nhập để tiếp tục?</h2><p style="margin:0">Bạn cần đăng nhập bằng thẻ thư viện để làm việc này.</p><div class="modal-actions"><button class="primary-button">Đăng nhập</button><button class="secondary-button">Để sau</button></div></div></div>
           </div></div>
-        <div class="state"><span class="cap">M-F02-04-01 (staff, 540px, D97)</span>
+        <div class="state"><span class="cap">M-F02-04-01 (staff, 540px)</span>
           <div class="modal" role="dialog" style="width:calc(var(--frame-width-reader) * 1.5)"><h2 class="modal-title">Gỡ đánh giá?</h2><p style="margin:0">Đánh giá sẽ không còn hiển thị công khai.</p><div class="modal-actions"><button class="destructive-button"><svg class="icon"><use href="#i-trash"/></svg>Gỡ đánh giá</button><button class="secondary-button">Huỷ</button></div></div></div>
       </div></div>
 
@@ -430,8 +430,8 @@
           <div class="label"></div>
           <div class="label"></div>
         </div></div>
-        <div class="state"><span class="cap">modal actions: one Primary «In»; «Đã in xong» and «Đóng» Secondary (D17)</span><div style="display:flex;gap:var(--space-3)"><button class="secondary-button">Đóng</button><button class="secondary-button">Đã in xong</button><button class="primary-button">In</button></div></div>
-        <div class="state"><span class="cap">reprinted label: shared QR code, no shelf location (D40); more than 24 labels continue on further A4 pages (D41)</span><div class="label-sheet a4"><div class="label"><span class="qr" role="img" aria-label="Mã QR"><img src="assets/qr-sample.svg" alt=""></span><div class="label-text"><strong class="label-title">Microeconomics in Practice</strong><span class="muted">Quét để xem thông tin và đánh giá</span></div></div></div></div>
+        <div class="state"><span class="cap">modal actions: one Primary «In»; «Đã in xong» and «Đóng» Secondary</span><div style="display:flex;gap:var(--space-3)"><button class="secondary-button">Đóng</button><button class="secondary-button">Đã in xong</button><button class="primary-button">In</button></div></div>
+        <div class="state"><span class="cap">reprinted label: shared QR code, no shelf location; more than 24 labels continue on further A4 pages</span><div class="label-sheet a4"><div class="label"><span class="qr" role="img" aria-label="Mã QR"><img src="assets/qr-sample.svg" alt=""></span><div class="label-text"><strong class="label-title">Microeconomics in Practice</strong><span class="muted">Quét để xem thông tin và đánh giá</span></div></div></div></div>
       </div></div>
 
   </div>

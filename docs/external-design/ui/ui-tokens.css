@@ -194,7 +194,7 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-he
 /* ===================== Text link ===================== */
 .text-link { color: var(--colour-link); text-decoration: underline; cursor: pointer; }
 .banner.info .text-link { color: var(--colour-info-text); }
-.banner.error .text-link { color: var(--colour-error-red); }   /* colour/link is 4.26:1 on the error Banner; error-red is 4.92:1 (D46) */
+.banner.error .text-link { color: var(--colour-error-red); }   /* colour/link is 4.26:1 on the error Banner; error-red is 4.92:1 */
 
 /* ===================== Inputs ===================== */
 .field { display: flex; flex-direction: column; gap: var(--space-1); }
@@ -374,7 +374,7 @@ img.cover { object-fit: cover; background: var(--colour-surface); border: var(--
 .sign-in-card .primary-button { width: 100%; }
 .sign-in-card .banner { font-size: var(--font-size-button); }
 
-/* ===================== Brand header (ui-conventions §3, D67) ===================== */
+/* ===================== Brand header (ui-conventions §3) ===================== */
 .brand-header { display: flex; justify-content: center; padding: var(--space-4) var(--screen-padding) 0; background: var(--colour-card); }
 .brand-logo { display: block; height: var(--space-8); width: auto; }
 .screen-header .brand-logo { margin-right: var(--space-3); }
@@ -387,7 +387,7 @@ img.cover { object-fit: cover; background: var(--colour-surface); border: var(--
 body.numbered .num { display: block; }
 .has-num { position: relative; }
 
-/* D102: passive row-level notice; no border or background. */
+/* Row notice: passive row-level notice; no border or background. */
 .row-notice { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-small); line-height: var(--line-height-body); }
 .row-notice .icon { width: var(--size-icon-small); height: var(--size-icon-small); flex: none; }
 .row-notice.warning { color: var(--colour-warning-text); }

@@ -7,17 +7,17 @@ HTML source: state `m-f02-01-02` of [s-f02-01.html](../src/s-f02-01.html). Spec:
 ## Elements
 | # | Element | Component | Content / data source | FR |
 |---|---|---|---|---|
-| 1 | Report confirmation dialog | Modal | “Báo cáo đánh giá?” · “Bạn muốn báo cáo đánh giá này với thư viện?”, no reason field; the review text is not quoted, it stays visible behind the dimmed overlay (D22) | FR-02-09 |
+| 1 | Report confirmation dialog | Modal | “Báo cáo đánh giá?” · “Bạn muốn báo cáo đánh giá này với thư viện?”, no reason field; the review text is not quoted, it stays visible behind the dimmed overlay | FR-02-09 |
 | 2 | Submit report | Primary button | “Báo cáo đánh giá” | FR-02-09, FR-02-21 |
 | 3 | Cancel report | Secondary button | “Huỷ”; closes modal without saving report | FR-02-09 |
 
 ## States drawn
 | State | Image | What the user sees | FR |
 |---|---|---|---|
-| Default | [m-f02-01-02.png](../img/m-f02-01-02/m-f02-01-02.png) · [m-f02-01-02-numbered.png](../img/m-f02-01-02/m-f02-01-02-numbered.png) | Confirmation modal (328px wide, centred horizontally, 32px below the top edge, D104) over dimmed S-F02-01 parent showing another reader’s review behind; Primary button on top, «Huỷ» below; no reason input | FR-02-09 |
+| Default | [m-f02-01-02.png](../img/m-f02-01-02/m-f02-01-02.png) · [m-f02-01-02-numbered.png](../img/m-f02-01-02/m-f02-01-02-numbered.png) | Confirmation modal (328px wide, centred horizontally, 32px below the top edge) over dimmed S-F02-01 parent showing another reader’s review behind; Primary button on top, «Huỷ» below; no reason input | FR-02-09 |
 | Empty | Not applicable: confirmation modal has no list | — | — |
 | Loading | Not applicable: no modal-level loading state is specified | — | — |
-| Error | Not applicable: the informational Toast «Bạn đã báo cáo đánh giá này.» (D95) or a failed send (MSG-20) is shown on parent S-F02-01 | — | FR-02-21, FR-04-20 |
+| Error | Not applicable: the informational Toast «Bạn đã báo cáo đánh giá này.» or a failed send (MSG-20) is shown on parent S-F02-01 | — | FR-02-21, FR-04-20 |
 | Success | Not applicable: the Toast «Đã gửi báo cáo.» appears on parent S-F02-01 after the modal closes | — | FR-02-09 |
 
 ## Actions and where they go
@@ -32,4 +32,4 @@ HTML source: state `m-f02-01-02` of [s-f02-01.html](../src/s-f02-01.html). Spec:
 
 ## Open questions
 
-None. Decisions: see [decision-index.md](../../../project/decision-index.md#m-f02-01-02).
+None.

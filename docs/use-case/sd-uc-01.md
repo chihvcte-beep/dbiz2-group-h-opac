@@ -41,7 +41,7 @@ sequenceDiagram
   else Floor, room or shelf code missing or inconsistent
     B-->>W: Return that the location is unavailable (FR-01-07)
     W-->>R: Display location unavailable and direct the reader to staff (FR-01-07)
-    Note over R,B: ref Reader's choice: save the book anyway (UC-12), see SD-UC-12 (FR-03-06). The saved list shows MSG-06 on its row. The map is not offered, because the room is not known (AD-UC-01 d6, D89).
+    Note over R,B: ref Reader's choice: save the book anyway (UC-12), see SD-UC-12 (FR-03-06). The saved list shows MSG-06 on its row. The map is not offered, because the room is not known (AD-UC-01 d6).
   else Codes complete and consistent
     B-->>W: Return floor, room and shelf code (FR-01-01)
     W-->>R: Display floor, room and shelf code (FR-01-01)
@@ -67,10 +67,10 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- Split from the combined UC-01 + UC-02 image (Inputs check 4). The map browsing is now in SD-UC-02.
-- The optional map link is a reader's choice, so it is a marked section instead of `opt` (Inputs check 5).
+- Split from the combined UC-01 + UC-02 image. The map browsing is now in SD-UC-02.
+- The optional map link is a reader's choice, so it is a marked section instead of `opt`.
 - The floor plan is loaded by the Backend, not read from the Book database: W0 Table 4 says the drawing is a fixed asset.
 - Added the edge cases of AD-UC-01: FR-01-06, FR-01-07, FR-01-09, FR-01-10.
 - v2.1 (23/11/2026): the call to UC-12 (save the book), as `c1` in AD-UC-01.
 - v2.2 (06/12/2026): a book whose shelf location is unavailable can still be saved (UC-12), as `d6` / `c2` in
-  AD-UC-01 v1.3 (D89).
+  AD-UC-01 v1.3.

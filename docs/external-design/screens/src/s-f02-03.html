@@ -8,13 +8,13 @@
   ui-conventions version: v0.16
   Author / date: Hà (wireframe) · HTML redraw from the Draw.io source 23/11/2026 (Chi)
 
-  States: #default #empty #loading #error #error-2 (no QR code, Row notices, D102) #error-3 (MSG-20) #load-error (MSG-04)
+  States: #default #empty #loading #error #error-2 (no QR code, Row notices) #error-3 (MSG-20) #load-error (MSG-04)
           #warning #page-2 #success #partial-success #multipage-success
-          #reprint #reprint-empty #reprint-error #reprint-success = filter «Đã in nhãn» (D40)
+          #reprint #reprint-empty #reprint-error #reprint-success = filter «Đã in nhãn»
           M-F02-03-01: #modal over the dimmed list; #partial = two labels, one omitted; #modal-reprint = reprint sheet,
-          no shelf location (D40); #modal-multipage, #modal-multipage-page-2 = 25 labels on two A4 pages (D41).
+          no shelf location; #modal-multipage, #modal-multipage-page-2 = 25 labels on two A4 pages.
           Exported as m-f02-03-01.png, -partial, -reprint, -multipage, -multipage-page-2.
-  Sample rows are in floor -> room -> shelf order (D3d, D13). A real page holds 20 rows (D3c); the frame shows four.
+  Sample rows are in floor -> room -> shelf order. A real page holds 20 rows; the frame shows four.
   Numbers: local to each visible state, in reading order, a floating Toast last; they match the per-state tables of
   specs/screen-spec-s-f02-03.md §3 / §3.1, notes/s-f02-03-notes.md and notes/m-f02-03-01-notes.md.
   Add "-numbered" to a state (e.g. #error-numbered) to show the element numbers.
@@ -72,7 +72,7 @@
 .modal-title.has-num, .modal-body.has-num { padding-top:var(--space-2); }
 .brand-header { padding-top:var(--space-4); }
 
-/* Row notice (D102) comes from ui-tokens.css: .row-notice.warning. */
+/* Row notice comes from ui-tokens.css: .row-notice.warning. */
 .book-list { max-height:calc(var(--space-12) * 10); overflow-y:auto; padding:var(--space-4); }
 .book-list .shelf-location-line { font-size:var(--font-size-small); }
 .book-list .book-row { align-items:flex-start; }
@@ -1029,7 +1029,7 @@ document.addEventListener('change',e=>{
 </div>
 </div>
 </section>
-<!-- ===================== REPRINT: filter «Đã in nhãn» (D40) ===================== -->
+<!-- ===================== REPRINT: filter «Đã in nhãn» ===================== -->
 <section data-state="reprint">
 <header class="screen-header">
 <button aria-label="Quay lại" class="back has-num" data-component="Screen header" data-content="Quay lại"><span aria-hidden="true" class="num">1</span><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
@@ -1147,7 +1147,7 @@ document.addEventListener('change',e=>{
 </div>
 </main>
 </section>
-<!-- ===================== M-F02-03-01: reprint, no shelf location (D40) ===================== -->
+<!-- ===================== M-F02-03-01: reprint, no shelf location ===================== -->
 <section data-state="modal-reprint">
 <header class="screen-header">
 <button aria-label="Quay lại" class="back"><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>
@@ -1284,7 +1284,7 @@ document.addEventListener('change',e=>{
 </div>
 </div>
 </section>
-<!-- ===================== M-F02-03-01: first A4 page of 25 labels (D41) ===================== -->
+<!-- ===================== M-F02-03-01: first A4 page of 25 labels ===================== -->
 <section data-selected-books='["Principles of Economics", "Kinh tế học Vi mô", "Marketing Căn bản", "Quản trị học", "Tài chính Doanh nghiệp", "Kế toán Quản trị", "Luật Kinh tế", "Thống kê Ứng dụng", "Quản trị Chuỗi Cung ứng Toàn cầu", "Logistics và Quản lý Chuỗi Cung ứng", "Nguyên lý Vận hành Chuỗi Cung ứng", "Thực hành Kinh tế Vĩ mô", "Tài chính Doanh nghiệp Ứng dụng", "Phương pháp Tư duy Khoa học", "Kinh tế học Phát triển", "Kinh tế Vĩ mô Thực tiễn", "Phân tích Báo cáo Tài chính", "Introduction to Public Policy", "Modern Business Ethics", "Essentials of Library Science", "Financial Management", "The Economics of Money, Banking and Financial Markets", "Accounting Principles", "Business Research Methods", "Organizational Behavior"]' data-state="modal-multipage">
 <header class="screen-header">
 <button aria-label="Quay lại" class="back"><svg class="icon icon-lg" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button>

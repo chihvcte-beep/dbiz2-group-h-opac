@@ -47,7 +47,7 @@
 | Empty | Not applicable: map view, not a list. | — |
 | Loading | [s-f01-02-loading.png](../img/s-f01-02/s-f01-02-loading.png) | [s-f01-02-loading-numbered.png](../img/s-f01-02/s-f01-02-loading-numbered.png) |
 | Warning — map unavailable, opened from a book (`MSG-07`) | [s-f01-02-warning.png](../img/s-f01-02/s-f01-02-warning.png) | [s-f01-02-warning-numbered.png](../img/s-f01-02/s-f01-02-warning-numbered.png) |
-| Error — map unavailable, opened from the OPAC menu (`MSG-12`, D23) | [s-f01-02-error-menu.png](../img/s-f01-02/s-f01-02-error-menu.png) | [s-f01-02-error-menu-numbered.png](../img/s-f01-02/s-f01-02-error-menu-numbered.png) |
+| Error — map unavailable, opened from the OPAC menu (`MSG-12`) | [s-f01-02-error-menu.png](../img/s-f01-02/s-f01-02-error-menu.png) | [s-f01-02-error-menu-numbered.png](../img/s-f01-02/s-f01-02-error-menu-numbered.png) |
 | Warning — room cannot be identified (`MSG-08`) | [s-f01-02-warning-2.png](../img/s-f01-02/s-f01-02-warning-2.png) | [s-f01-02-warning-2-numbered.png](../img/s-f01-02/s-f01-02-warning-2-numbered.png) |
 | Warning — selected floor unavailable (`MSG-07`) | [s-f01-02-warning-3.png](../img/s-f01-02/s-f01-02-warning-3.png) | [s-f01-02-warning-3-numbered.png](../img/s-f01-02/s-f01-02-warning-3-numbered.png) |
 | Error — network/load failure (`MSG-04`) | [s-f01-02-error.png](../img/s-f01-02/s-f01-02-error.png) | [s-f01-02-error-numbered.png](../img/s-f01-02/s-f01-02-error-numbered.png) |
@@ -71,8 +71,8 @@ Numbering follows Nhi's wireframe notes and [s-f01-02-numbered.png](../img/s-f01
 | 4 | Floor plan | Floor plan | Simple block plan for one floor, with one tile per room. Data comes from synced floor and room data. | Yes | Do not draw or imply a verified real-library floor plan when geometry is not supplied. |
 | 5 | Room tile | Room tile | Interactive button (`<button type="button">`) with room code on each tile. Default: white with border. Selected: brand-red fill, white text, check icon and `Đã chọn` label. Book room: highlight fill, 3px highlight border and `Sách của bạn ở đây` label. | Yes | Keyboard-focusable button with the visible 2px `colour/focus` ring of `ui-tokens.css`; room state must not be communicated by colour alone. |
 | 6 | Shelf location details | Shelf location line | `Tầng <n> · Phòng <code> · Kệ <code>` | Conditional | Shown only when opened from `S-F01-01`; retain the book's shelf details above the map. |
-| 7 | Map unavailable message | Banner | Opened from a book: warning Banner `MSG-07`: `Bản đồ tạm thời không hiển thị được. Thông tin vị trí kệ vẫn ở phía trên.` Opened from the OPAC menu: error Banner `MSG-12`: `Bản đồ tạm thời không hiển thị được. Bạn thử lại sau nhé.` (D23). | Conditional | Show when the required floor plan cannot be read. Do not render the floor plan; if opened from a book, show `MSG-07` (warning, D95) and keep shelf details visible; if opened from the OPAC menu, show `MSG-12`. |
-| 8 | Room not found message | Banner | Warning Banner `MSG-08`: `Không tìm thấy phòng này trên bản đồ. Thông tin vị trí kệ vẫn ở phía trên.` | Conditional | Show as a warning Banner (D95) when the book's room code is not found on the retrieved floor plan. |
+| 7 | Map unavailable message | Banner | Opened from a book: warning Banner `MSG-07`: `Bản đồ tạm thời không hiển thị được. Thông tin vị trí kệ vẫn ở phía trên.` Opened from the OPAC menu: error Banner `MSG-12`: `Bản đồ tạm thời không hiển thị được. Bạn thử lại sau nhé.`. | Conditional | Show when the required floor plan cannot be read. Do not render the floor plan; if opened from a book, show `MSG-07` (warning) and keep shelf details visible; if opened from the OPAC menu, show `MSG-12`. |
+| 8 | Room not found message | Banner | Warning Banner `MSG-08`: `Không tìm thấy phòng này trên bản đồ. Thông tin vị trí kệ vẫn ở phía trên.` | Conditional | Show as a warning Banner when the book's room code is not found on the retrieved floor plan. |
 | 9 | Selected-room details | Section title | `<room name> (<room code>), Tầng <n>` (format «Room on the map», ui-conventions §2). Example: `Phòng đọc A (R-204), Tầng 2`. | Conditional | Show under the Floor plan, in a white card container (not a Banner, per ui-conventions §3 Banner), after the Reader selects a room tile. |
 | 10 | Network/load error | Banner | `MSG-04`: `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` | Conditional | Show when loading floor/room data fails due to a network/load error (`FR-04-20`). |
 | 11 | Retry | Secondary button | `Thử lại` inside `#10` | Conditional | Retries the failed data load request (`FR-04-20`). |
@@ -86,9 +86,9 @@ Numbering follows Nhi's wireframe notes and [s-f01-02-numbered.png](../img/s-f01
 | Default — opened from a book | The book's floor is selected, the book's shelf-location details remain visible above the map, and its room is highlighted if its room code exists on the plan. | Reader selects `Xem trên bản đồ` on `S-F01-01` (`UC-01`). |
 | Empty | Not applicable: this is a map view, not a list. A missing or unreadable floor plan is a Warning or Error state, never an empty map. | — |
 | Loading | Room-tile-shaped Skeleton placeholders (`#12`) in the floor-plan grid while synced floor/room data are retrieved. | Reader opens the map or switches floors and the required data is being retrieved. |
-| Warning / Error — map unavailable | Opened from a book: show warning Banner `MSG-07` (`#7`, D95) and keep shelf-location details visible; do not render the floor plan. Opened from the OPAC menu: show `MSG-12` (D23) and do not render the floor plan. | The requested floor plan is missing or cannot be read (`FR-01-10`). |
-| Warning — room cannot be identified (`MSG-08`) | Show warning Banner `MSG-08` (`#8`, D95), then display the plain map with available floors and rooms. Keep shelf-location details visible. Example missing room code: `R-299`. | The book's room code is not found on the retrieved floor plan (`FR-01-09`). |
-| Warning — selected floor unavailable (`MSG-07`) | Show warning Banner `MSG-07` (`#7`, D95) when opened from a book (or `MSG-12` when opened from the OPAC menu), keep shelf-location details visible, and omit the unreadable floor plan (`#4`). | Reader switches to a floor whose plan cannot be read (`FR-01-10`). |
+| Warning / Error — map unavailable | Opened from a book: show warning Banner `MSG-07` (`#7`) and keep shelf-location details visible; do not render the floor plan. Opened from the OPAC menu: show `MSG-12` and do not render the floor plan. | The requested floor plan is missing or cannot be read (`FR-01-10`). |
+| Warning — room cannot be identified (`MSG-08`) | Show warning Banner `MSG-08` (`#8`), then display the plain map with available floors and rooms. Keep shelf-location details visible. Example missing room code: `R-299`. | The book's room code is not found on the retrieved floor plan (`FR-01-09`). |
+| Warning — selected floor unavailable (`MSG-07`) | Show warning Banner `MSG-07` (`#7`) when opened from a book (or `MSG-12` when opened from the OPAC menu), keep shelf-location details visible, and omit the unreadable floor plan (`#4`). | Reader switches to a floor whose plan cannot be read (`FR-01-10`). |
 | Error — network/load failure (`MSG-04`) | Shared error Banner `MSG-04` (`#10`): `Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.` with `Thử lại` (`#11`). Retain any data already loaded. | A network/load request fails (`FR-04-20`). |
 | Success — book room highlighted | Display the book's floor plan with its room highlighted. Keep shelf-location details visible. Use highlight fill, a 3px border and `Sách của bạn ở đây` label. | Map opened from `S-F01-01` and the room code exists on the plan (`FR-01-03`). |
 | Success — selected room | Highlight the selected room tile (brand-red fill, check icon, `Đã chọn` label) and display its room name, room code and floor as a Section title in a card container (`#9`), e.g. `Phòng đọc A (R-204), Tầng 2`. | Reader selects a room tile (`FR-01-11`). |
@@ -115,8 +115,8 @@ Numbering follows Nhi's wireframe notes and [s-f01-02-numbered.png](../img/s-f01
 | SR-002 | When opened from the OPAC menu, select the lowest floor number by default and do not highlight a room. | `AD-UC-02`; Nhi wireframe notes |
 | SR-003 | When opened from `S-F01-01`, select the book's floor, keep shelf-location details visible and highlight the book's room if its room code exists on the plan. | `FR-01-03`; `AD-UC-01` |
 | SR-004 | Floor switching and room selection remain on `S-F01-02`; they do not open another screen. | `AD-UC-02` |
-| SR-005 | If the room code is not found, show exact `MSG-08` as a warning Banner and retain shelf-location details. | `FR-01-09`; UI Conventions v0.16; D95 |
-| SR-006 | If a floor plan cannot be read, show exact `MSG-07` as a warning Banner when opened from a book (retaining shelf-location details), or exact `MSG-12` when opened from the OPAC menu; do not render the unreadable floor plan. | `FR-01-10`; UI Conventions §4; D23; D95 |
+| SR-005 | If the room code is not found, show exact `MSG-08` as a warning Banner and retain shelf-location details. | `FR-01-09`; UI Conventions v0.16 |
+| SR-006 | If a floor plan cannot be read, show exact `MSG-07` as a warning Banner when opened from a book (retaining shelf-location details), or exact `MSG-12` when opened from the OPAC menu; do not render the unreadable floor plan. | `FR-01-10`; UI Conventions §4 |
 | SR-007 | Each room tile is an interactive keyboard-accessible button with a visible 2px focus ring; selected tiles display fill, a check icon and `Đã chọn`. | UI Conventions §5 |
 | SR-008 | The book's room highlight uses fill, a 3px border and the text label `Sách của bạn ở đây`; do not rely on colour alone. | `FR-01-03`; Nhi wireframe notes |
 | SR-009 | Selected-room details (room name, room code and floor) are displayed as a Section title in a card container (`#9`), not a Banner. | `FR-01-11`; UI Conventions §3 Banner |
@@ -148,7 +148,7 @@ Numbering follows Nhi's wireframe notes and [s-f01-02-numbered.png](../img/s-f01
 
 ## 9. Open questions
 
-None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f01-02).
+None.
 
 ---
 

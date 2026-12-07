@@ -4,7 +4,7 @@
   Screen name: Book information and reviews (QR landing page)
   Vietnamese title: Thông tin và đánh giá sách
   Frame: reader (360px, export 3x = 1080px)
-  ui-conventions version: v0.16 (with D104)
+  ui-conventions version: v0.16
   Author / date: Hoa (drawing, states of 05/12/2026) · HTML aligned with the spec and notes on 06/12/2026
 
   States (URL hash; add "-numbered" to show the element numbers):
@@ -12,10 +12,10 @@
     #error  #error-2  #error-3  #error-5  #success
   Image of a state = img/s-f02-02/s-f02-02-<state>.png (default: s-f02-02.png).
   Element numbers follow specs/screen-spec-s-f02-02.md §3 and notes/s-f02-02-notes.md (#1-#20).
-  Same review panel as S-F02-01 (L8-07), without «Báo cáo đánh giá». Delete confirmation reuses M-F02-01-01 from
+  Same review panel as S-F02-01, without «Báo cáo đánh giá». Delete confirmation reuses M-F02-01-01 from
   S-F02-01 (#m-f02-01-01 there); the modal markup is not duplicated here.
-  No Back button (D5); «Xem thêm đánh giá» Load more button #10 (D6); invalid QR code: Banner #17 with the Text link
-  «Về OPAC» #16 to the OPAC main menu (D37). Review text is cut after 4 lines with «Xem thêm» (D100).
+  No Back button; «Xem thêm đánh giá» Load more button #10; invalid QR code: Banner #17 with the Text link
+  «Về OPAC» #16 to the OPAC main menu. Review text is cut after 4 lines with «Xem thêm».
   Only ui-tokens.css values are used: no colour, size or font is written in this file.
 -->
 <html lang="vi">
@@ -41,7 +41,7 @@
     .review-list { display: flex; flex-direction: column; }
     .reviewer-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
     .review-date { flex: none; font-size: var(--font-size-small); color: var(--colour-text-muted); }
-    /* Review text in a list: cut after 4 lines with "…" and the Text button «Xem thêm» (ui-conventions §2, D100) */
+    /* Review text in a list: cut after 4 lines with "…" and the Text button «Xem thêm» (ui-conventions §2) */
     .review-text { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; }
     .review-text.is-expanded { display: block; overflow: visible; }
     .review-expand { align-self: flex-start; }
@@ -50,7 +50,7 @@
     .skeleton.sk-book { height: calc(var(--space-12) * 3); border-radius: var(--radius); }
     .skeleton.sk-form { height: calc(var(--space-12) * 3 + var(--space-4)); border-radius: var(--radius); }
     .skeleton.sk-review { height: calc(var(--space-12) * 2 + var(--space-4)); border-radius: var(--radius); }
-    /* Modal: centred horizontally, 32px below the top edge of the frame (D104) */
+    /* Modal: centred horizontally, 32px below the top edge of the frame */
     .modal-backdrop { align-items: flex-start; justify-content: center; padding: var(--space-8) var(--screen-padding) var(--screen-padding); }
     .modal-body { margin: 0; color: var(--colour-text-muted); }
   </style>
@@ -59,7 +59,7 @@
   <div class="frame">
 
     <!-- ========================================================
-         STATE: DEFAULT  (img/s-f02-02/s-f02-02.png) - signed-in reader; 10 reviews, newest first; «Xem thêm đánh giá» while more remain (D6)
+         STATE: DEFAULT  (img/s-f02-02/s-f02-02.png) - signed-in reader; 10 reviews, newest first; «Xem thêm đánh giá» while more remain
          ======================================================== -->
     <section data-state="default">
       <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
@@ -147,7 +147,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: UNAUTHENTICATED - signed-out reader: every review looks like someone else's (D65); the Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn» sits under the review editor (D88; AD-UC-04 r8, d10, c2)
+         STATE: UNAUTHENTICATED - signed-out reader: every review looks like someone else's; the Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn» sits under the review editor (AD-UC-04 r8, d10, c2)
          ======================================================== -->
     <section data-state="unauthenticated">
       <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
@@ -295,7 +295,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: SENDING - busy button: «Đang gửi…» disabled while the review is sent; no Skeleton (ui-conventions §3, D93)
+         STATE: SENDING - busy button: «Đang gửi…» disabled while the review is sent; no Skeleton (ui-conventions §3)
          ======================================================== -->
     <section data-state="sending">
       <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
@@ -409,7 +409,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: ERROR  - invalid QR code: no book is linked (FR-02-16); Banner with «Về OPAC» to the OPAC main menu (D37)
+         STATE: ERROR  - invalid QR code: no book is linked (FR-02-16); Banner with «Về OPAC» to the OPAC main menu
          ======================================================== -->
     <section data-state="error">
       <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
@@ -428,7 +428,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: ERROR-2 - sending the review failed: MSG-20 with «Thử lại»; the typed text stays (D92)
+         STATE: ERROR-2 - sending the review failed: MSG-20 with «Thử lại»; the typed text stays
          ======================================================== -->
     <section data-state="error-2">
       <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
@@ -542,7 +542,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: ERROR-5 - the own review was removed by the library: MSG-19; the refreshed list no longer shows it (D77, D90)
+         STATE: ERROR-5 - the own review was removed by the library: MSG-19; the refreshed list no longer shows it
          ======================================================== -->
     <section data-state="error-5">
       <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
@@ -600,7 +600,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: SUCCESS - Toast after a review action; the list is refreshed (FR-02-12, D91)
+         STATE: SUCCESS - Toast after a review action; the list is refreshed (FR-02-12)
          ======================================================== -->
     <section data-state="success">
       <div class="brand-header"><span class="has-num"><span class="num">18</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span></div>
@@ -698,7 +698,7 @@
         var frame = document.querySelector('.frame');
         document.documentElement.setAttribute('data-content-height', frame.scrollHeight);
       }
-      // «Xem thêm» shows only under a review text that is cut after 4 lines (D100).
+      // «Xem thêm» shows only under a review text that is cut after 4 lines.
       function setupReviewExpansion() {
         document.querySelectorAll('[data-state].is-active .review-text').forEach(function (node) {
           var button = node.nextElementSibling;
@@ -725,12 +725,12 @@
         document.body.classList.toggle('numbered', numbered);
         setupReviewExpansion();
         measure();
-        // D96: in the delete modal focus starts on «Huỷ»
+        // In the delete modal focus starts on «Huỷ»
         var first = document.querySelector('[data-state].is-active .modal button[autofocus]') ||
                     document.querySelector('[data-state].is-active .modal button');
         if (first) first.focus();
       }
-      // Esc closes a modal like «Huỷ» (D96)
+      // Esc closes a modal like «Huỷ»
       window.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && document.querySelector('[data-state].is-active .modal')) location.hash = 'default';
       });

@@ -41,7 +41,7 @@ sequenceDiagram
   opt No valid session
     B-->>W: Deny the request (FR-04-08)
     W-->>R: Ask "Sign in to continue?" (FR-04-08)
-    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the action already chosen continues, the reader does not choose again (D1).
+    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the action already chosen continues, the reader does not choose again.
   end
   alt Requested action: save a physical book
     B->>RDB: Check whether the book is already saved (FR-03-24)
@@ -88,8 +88,8 @@ sequenceDiagram
 ## 2. Changes from the original diagram
 
 - Added the session check, already saved (FR-03-24), empty list (FR-03-25) and missing shelf location (FR-01-07).
-- Removing a book is a reader's choice, so it is a marked section instead of `opt` (Inputs check 5).
-- v2.1 (23/11/2026): the reader chooses the action before the session check, so it continues by itself after sign-in (D1, AD-UC-12 v1.2).
-- v2.2 (23/11/2026): the first step "Request a saved-books action" is removed, as in AD-UC-12 v1.3 (L8-21).
-- v2.3 (03/12/2026): a saved book that is no longer in the catalogue shows MSG-18 and can only be removed (FR-03-26, D78, AD-UC-12 v1.5).
-- v2.4 (06/12/2026): the reader messages for saving and removing a book use the business wording of AD-UC-12 v1.6 `r2`, `r4` (D117).
+- Removing a book is a reader's choice, so it is a marked section instead of `opt`.
+- v2.1 (23/11/2026): the reader chooses the action before the session check, so it continues by itself after sign-in (AD-UC-12 v1.2).
+- v2.2 (23/11/2026): the first step "Request a saved-books action" is removed, as in AD-UC-12 v1.3.
+- v2.3 (03/12/2026): a saved book that is no longer in the catalogue shows MSG-18 and can only be removed (FR-03-26, AD-UC-12 v1.5).
+- v2.4 (06/12/2026): the reader messages for saving and removing a book use the business wording of AD-UC-12 v1.6 `r2`, `r4`.

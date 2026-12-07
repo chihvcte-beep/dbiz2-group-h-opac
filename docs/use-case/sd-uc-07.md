@@ -36,7 +36,7 @@ sequenceDiagram
   opt No valid session
     B-->>W: Deny the request (FR-04-08)
     W-->>R: Ask "Sign in to continue?" (FR-04-08)
-    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the pending action continues (D1).
+    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the pending action continues.
   end
   B->>RDB: Read history with reading status, and preferences (FR-03-01)
   RDB-->>B: Return the entries and preferences (FR-03-01)
@@ -92,8 +92,8 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- Split from the combined UC-07 + UC-09 image (Inputs check 4). Recommendations are now in SD-UC-09.
-- Viewing history and setting preferences are reader's choices, so they are no longer `alt` (Inputs check 5).
+- Split from the combined UC-07 + UC-09 image. Recommendations are now in SD-UC-09.
+- Viewing history and setting preferences are reader's choices, so they are no longer `alt`.
 - The yellow note on automatic history entries is now two drawn flows. Added the session check and rejected updates (FR-03-22).
 - v2.1 (06/12/2026): a reader with no history entry yet sees the Empty state MSG-13 and can still set preferences,
-  as `dH` / `s14` in AD-UC-07 v1.4 (D24).
+  as `dH` / `s14` in AD-UC-07 v1.4.

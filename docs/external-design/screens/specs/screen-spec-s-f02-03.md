@@ -20,13 +20,13 @@
 
 ## 1. Purpose
 
-**Shown when:** Signed-in On-site Staff choose Print QR labels on S-F04-01. The screen opens on the filter «Chưa in nhãn»; «Đã in nhãn» lists the books whose label can be reprinted for another copy (D40).
+**Shown when:** Signed-in On-site Staff choose Print QR labels on S-F04-01. The screen opens on the filter «Chưa in nhãn»; «Đã in nhãn» lists the books whose label can be reprinted for another copy.
 
 **The user leaves this screen when:** Back opens S-F04-01. «Đăng xuất» ends the staff session and opens S-F00-03 (FR-04-21). Producing a label sheet opens the existing M-F02-03-01 overlay; choosing «Đã in xong» or «Đóng» in it keeps staff on S-F02-03.
 
-**Which books are listed (D3):** the physical books in the synced catalogue that have never had a QR label printed. Books added since the last catalogue sync appear here and stay until their label is printed (FR-02-23). A book counts as label-printed only when staff choose «Đã in xong» in M-F02-03-01; «Đóng» or a failed print records nothing and the books stay listed (D12).
+**Which books are listed:** the physical books in the synced catalogue that have never had a QR label printed. Books added since the last catalogue sync appear here and stay until their label is printed (FR-02-23). A book counts as label-printed only when staff choose «Đã in xong» in M-F02-03-01; «Đóng» or a failed print records nothing and the books stay listed.
 
-**Which books are listed under «Đã in nhãn» (D40):** the physical books already recorded as label-printed. All copies of a title share one QR code, so a reprint generates no new code and the label carries no shelf location (FR-02-07, FR-02-25).
+**Which books are listed under «Đã in nhãn»:** the physical books already recorded as label-printed. All copies of a title share one QR code, so a reprint generates no new code and the label carries no shelf location (FR-02-07, FR-02-25).
 
 **25-label sample fixture:** reuse all 17 physical-book titles available in the other screen fixtures, plus eight physical-book titles already present in Ha’s existing fixtures, to obtain 25 distinct titles. Online-only titles are excluded. All 20 rows on the first list page are ticked; the other five selected titles are stored on list page 2. The sheet contains exactly the same 25 titles, 24 on A4 page 1 and one on A4 page 2. These are design sample records, not a claim about the live library catalogue.
 
@@ -77,16 +77,16 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
-| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
+| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages. |
 | 7 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Essentials of Library Science» — «Đỗ Khánh Linh». The same pattern repeats for every listed title. | Yes | none |
-| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
-| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
+| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 10 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 11 | Selection counter | Selection counter | «Đã chọn 0 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 12 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 11 | Selection counter | Selection counter | «Đã chọn 0 sách», ticks on all pages. | Yes | none |
+| 12 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press. | Yes | none |
 
 <details>
 <summary>empty — numbers on this state image</summary>
@@ -95,8 +95,8 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
 | 5 | Empty list | Empty state | MSG-11: «Tất cả sách bản giấy đã được in nhãn. Sách mới sẽ hiện ở đây sau lần đồng bộ danh mục tiếp theo.» | Yes | none |
 
 </details>
@@ -108,8 +108,8 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
 | 5 | List loading | Skeleton | MSG-05: Book-row-shaped blocks (cover block + two lines), no text. | Yes | none |
 
 </details>
@@ -121,17 +121,17 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
 | 5 | Message | Banner | Error: «Hãy chọn ít nhất 1 sách bản giấy.» | No | none |
-| 6 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 7 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 6 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 7 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages. |
 | 8 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Essentials of Library Science» — «Đỗ Khánh Linh». The same pattern repeats for every listed title. | Yes | none |
-| 9 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
-| 10 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 9 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
+| 10 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 11 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 12 | Selection counter | Selection counter | «Đã chọn 0 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 13 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 12 | Selection counter | Selection counter | «Đã chọn 0 sách», ticks on all pages. | Yes | none |
+| 13 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press. | Yes | none |
 
 </details>
 
@@ -142,18 +142,18 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
 | 5 | Message | Banner | Warning: «2 sách chưa có mã QR nên chưa in được.» | No | none |
-| 6 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 7 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 6 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 7 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages. |
 | 8 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Essentials of Library Science» — «Đỗ Khánh Linh». The same pattern repeats for every listed title. | Yes | none |
-| 9 | No QR code | Row notice | Warning: «Sách này chưa có mã QR nên chưa in được.» In place of the Shelf location line of that row: 20px warning icon + small `colour/warning-text` text, no box (D102). | No | none |
-| 10 | No QR code | Row notice | Warning: «Sách này chưa có mã QR nên chưa in được.» In place of the Shelf location line of that row: 20px warning icon + small `colour/warning-text` text, no box (D102). | No | none |
-| 11 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 9 | No QR code | Row notice | Warning: «Sách này chưa có mã QR nên chưa in được.» In place of the Shelf location line of that row: 20px warning icon + small `colour/warning-text` text, no box. | No | none |
+| 10 | No QR code | Row notice | Warning: «Sách này chưa có mã QR nên chưa in được.» In place of the Shelf location line of that row: 20px warning icon + small `colour/warning-text` text, no box. | No | none |
+| 11 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 12 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 13 | Selection counter | Selection counter | «Đã chọn 2 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 14 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 13 | Selection counter | Selection counter | «Đã chọn 2 sách», ticks on all pages. | Yes | none |
+| 14 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press. | Yes | none |
 
 </details>
 
@@ -164,18 +164,18 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
 | 5 | Message | Banner | Error, MSG-20: «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.» | No | none |
 | 6 | Try again | Secondary button | «Thử lại» inside the Banner; repeats the same request. | Yes | none |
-| 7 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 8 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 7 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 8 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages. |
 | 9 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Essentials of Library Science» — «Đỗ Khánh Linh». The same pattern repeats for every listed title. | Yes | none |
-| 10 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
-| 11 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 10 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
+| 11 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 12 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 13 | Selection counter | Selection counter | «Đã chọn 2 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 14 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 13 | Selection counter | Selection counter | «Đã chọn 2 sách», ticks on all pages. | Yes | none |
+| 14 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press. | Yes | none |
 
 </details>
 
@@ -186,18 +186,18 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
 | 5 | Message | Banner | Warning: «1 sách chưa có mã QR nên chưa in được.» | No | none |
-| 6 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 7 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 6 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 7 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages. |
 | 8 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Essentials of Library Science» — «Đỗ Khánh Linh». The same pattern repeats for every listed title. | Yes | none |
-| 9 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
-| 10 | No QR code | Row notice | Warning: «Sách này chưa có mã QR nên chưa in được.» In place of the Shelf location line of that row: 20px warning icon + small `colour/warning-text` text, no box (D102). | No | none |
-| 11 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 9 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
+| 10 | No QR code | Row notice | Warning: «Sách này chưa có mã QR nên chưa in được.» In place of the Shelf location line of that row: 20px warning icon + small `colour/warning-text` text, no box. | No | none |
+| 11 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 12 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 13 | Selection counter | Selection counter | «Đã chọn 3 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 14 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 13 | Selection counter | Selection counter | «Đã chọn 3 sách», ticks on all pages. | Yes | none |
+| 14 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press. | Yes | none |
 
 </details>
 
@@ -208,16 +208,16 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
-| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Good to Great». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
+| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Good to Great». One per row. | Yes | Ticks are kept across pages. |
 | 7 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Good to Great» — «Jim Collins». The same pattern repeats for every listed title. | Yes | none |
-| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 3 · Phòng R-301 · Kệ S-21». | Yes | none |
-| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 3 · Phòng R-301 · Kệ S-21». | Yes | none |
+| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 10 | Page status | Page status | «Trang 2 / 2» | Yes | none |
-| 11 | Selection counter | Selection counter | «Đã chọn 2 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 12 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 11 | Selection counter | Selection counter | «Đã chọn 2 sách», ticks on all pages. | Yes | none |
+| 12 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press. | Yes | none |
 
 </details>
 
@@ -228,16 +228,16 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Đã in nhãn» selected (D40). | Yes | none |
-| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Applied Corporate Finance». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Đã in nhãn» selected. | Yes | none |
+| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Applied Corporate Finance». One per row. | Yes | Ticks are kept across pages. |
 | 7 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Applied Corporate Finance» — «Hoàng Văn Nam». The same pattern repeats for every listed title. | Yes | none |
-| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
-| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
+| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 10 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 11 | Selection counter | Selection counter | «Đã chọn 1 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 12 | Reprint labels | Primary button | «In lại nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 11 | Selection counter | Selection counter | «Đã chọn 1 sách», ticks on all pages. | Yes | none |
+| 12 | Reprint labels | Primary button | «In lại nhãn»; enabled even with no tick, checked on press. | Yes | none |
 
 </details>
 
@@ -248,8 +248,8 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Đã in nhãn» selected (D40). | Yes | none |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Đã in nhãn» selected. | Yes | none |
 | 5 | Empty list | Empty state | «Chưa có sách nào được in nhãn. Hãy chọn Chưa in nhãn để in nhãn lần đầu.» | Yes | none |
 
 </details>
@@ -261,16 +261,16 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
-| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
+| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages. |
 | 7 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Essentials of Library Science» — «Đỗ Khánh Linh». The same pattern repeats for every listed title. | Yes | none |
-| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
-| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
+| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 10 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 11 | Selection counter | Selection counter | «Đã chọn 0 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 12 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 11 | Selection counter | Selection counter | «Đã chọn 0 sách», ticks on all pages. | Yes | none |
+| 12 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press. | Yes | none |
 | 13 | Done | Toast | Success: «Đã ghi nhận in nhãn cho 3 sách.» Floating, numbered last. | No | none |
 
 </details>
@@ -282,17 +282,17 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Đã in nhãn» selected (D40). | Yes | none |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Đã in nhãn» selected. | Yes | none |
 | 5 | Message | Banner | Error: «Hãy chọn ít nhất 1 sách bản giấy.» | No | none |
-| 6 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 7 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Applied Corporate Finance». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 6 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 7 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Applied Corporate Finance». One per row. | Yes | Ticks are kept across pages. |
 | 8 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Applied Corporate Finance» — «Hoàng Văn Nam». The same pattern repeats for every listed title. | Yes | none |
-| 9 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
-| 10 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 9 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
+| 10 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 11 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 12 | Selection counter | Selection counter | «Đã chọn 1 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 13 | Reprint labels | Primary button | «In lại nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 12 | Selection counter | Selection counter | «Đã chọn 1 sách», ticks on all pages. | Yes | none |
+| 13 | Reprint labels | Primary button | «In lại nhãn»; enabled even with no tick, checked on press. | Yes | none |
 
 </details>
 
@@ -303,18 +303,18 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
 | 5 | Message | Banner | Error, MSG-04: «Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.» | No | none |
 | 6 | Try again | Secondary button | «Thử lại» inside the Banner; repeats the same request. | Yes | none |
-| 7 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 8 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 7 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 8 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages. |
 | 9 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Essentials of Library Science» — «Đỗ Khánh Linh». The same pattern repeats for every listed title. | Yes | none |
-| 10 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
-| 11 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 10 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
+| 11 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 12 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 13 | Selection counter | Selection counter | «Đã chọn 2 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 14 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 13 | Selection counter | Selection counter | «Đã chọn 2 sách», ticks on all pages. | Yes | none |
+| 14 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press. | Yes | none |
 
 </details>
 
@@ -325,16 +325,16 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Đã in nhãn» selected (D40). | Yes | none |
-| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Applied Corporate Finance». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Đã in nhãn» selected. | Yes | none |
+| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Applied Corporate Finance». One per row. | Yes | Ticks are kept across pages. |
 | 7 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Applied Corporate Finance» — «Hoàng Văn Nam». The same pattern repeats for every listed title. | Yes | none |
-| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
-| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
+| 9 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 10 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 11 | Selection counter | Selection counter | «Đã chọn 0 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 12 | Reprint labels | Primary button | «In lại nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 11 | Selection counter | Selection counter | «Đã chọn 0 sách», ticks on all pages. | Yes | none |
+| 12 | Reprint labels | Primary button | «In lại nhãn»; enabled even with no tick, checked on press. | Yes | none |
 | 13 | Done | Toast | Success: «Đã ghi nhận in lại nhãn cho 1 sách.» Floating, numbered last. | No | none |
 
 </details>
@@ -346,17 +346,17 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
-| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only (D101). | Yes | Affects only the page shown; ticks on other pages are kept. |
-| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages (D3b). |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
+| 5 | Select page | Checkbox | «Chọn cả trang»: ticks or unticks the rows of the page shown only. | Yes | Affects only the page shown; ticks on other pages are kept. |
+| 6 | Select book | Checkbox | Row checkbox; accessible name = book title, sample «Essentials of Library Science». One per row. | Yes | Ticks are kept across pages. |
 | 7 | Physical book | Book row | Book catalogue › cover, title, author, Format label «Bản giấy». Sample «Essentials of Library Science» — «Đỗ Khánh Linh». The same pattern repeats for every listed title. | Yes | none |
-| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync (D13, D101); sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
-| 9 | No QR code | Row notice | Warning: «Sách này chưa có mã QR nên chưa in được.» In place of the Shelf location line of that row: 20px warning icon + small `colour/warning-text` text, no box (D102). | No | none |
-| 10 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page (D3c); «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
+| 8 | Shelf location | Shelf location line | Primary shelf location returned by the sync; sample «Tầng 1 · Phòng R-101 · Kệ S-05». | Yes | none |
+| 9 | No QR code | Row notice | Warning: «Sách này chưa có mã QR nên chưa in được.» In place of the Shelf location line of that row: 20px warning icon + small `colour/warning-text` text, no box. | No | none |
+| 10 | Pagination | Pagination | «Trang trước» / «Trang sau», 20 rows per page; «Trang trước» disabled on page 1, «Trang sau» on the last page. | Yes | none |
 | 11 | Page status | Page status | «Trang 1 / 2» | Yes | none |
-| 12 | Selection counter | Selection counter | «Đã chọn 1 sách», ticks on all pages (D3b, D16). | Yes | none |
-| 13 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press (D93). | Yes | none |
+| 12 | Selection counter | Selection counter | «Đã chọn 1 sách», ticks on all pages. | Yes | none |
+| 13 | Print labels | Primary button | «In nhãn»; enabled even with no tick, checked on press. | Yes | none |
 | 14 | Done | Toast | Success: «Đã ghi nhận in nhãn cho 2 sách.» Floating, numbered last. | No | none |
 
 </details>
@@ -368,8 +368,8 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 | --- | --- | --- | --- | --- | --- |
 | 1 | Back | Screen header | Chevron icon, accessible name «Quay lại»; opens S-F04-01. | Yes | none |
 | 2 | Title | Screen header | «In nhãn mã QR» | Yes | none |
-| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header (D7). | Yes | none |
-| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected (D40). | Yes | none |
+| 3 | Sign out | Secondary button | «Đăng xuất» on the right of the Screen header. | Yes | none |
+| 4 | Label status filter | Segmented control | «Chưa in nhãn» / «Đã in nhãn»; «Chưa in nhãn» selected. | Yes | none |
 | 5 | Empty list | Empty state | MSG-11: «Tất cả sách bản giấy đã được in nhãn. Sách mới sẽ hiện ở đây sau lần đồng bộ danh mục tiếp theo.» | Yes | none |
 | 6 | Done | Toast | Success: «Đã ghi nhận in nhãn cho 25 sách.» Floating, numbered last. | No | none |
 
@@ -379,27 +379,27 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside (D104). | Yes | none |
+| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside. | Yes | none |
 | 2 | Sheet page | Page status | «Trang 1 / 1»: A4 page of the sheet shown. | Yes | none |
 | 3 | Label count | Count text | «3 nhãn»: labels on the sheet, all A4 pages. | Yes | none |
-| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line (D13) and «Quét để xem thông tin và đánh giá»; one label per title (D4). A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | Yes | none |
-| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept (D12, D18, D96). | Yes | none |
-| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry (D12, D32). | Yes | none |
-| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself (D17). | Yes | none |
+| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line and «Quét để xem thông tin và đánh giá»; one label per title. A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | Yes | none |
+| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept. | Yes | none |
+| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry. | Yes | none |
+| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself. | Yes | none |
 
 <details>
 <summary>partial — numbers on this state image</summary>
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside (D104). | Yes | none |
+| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside. | Yes | none |
 | 2 | Sheet page | Page status | «Trang 1 / 1»: A4 page of the sheet shown. | Yes | none |
 | 3 | Label count | Count text | «2 nhãn»: labels on the sheet, all A4 pages. | Yes | none |
 | 4 | Left out | Banner | Warning: «1 sách chưa có mã QR nên chưa in được.» The title is named by its Row notice on S-F02-03. | No | none |
-| 5 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line (D13) and «Quét để xem thông tin và đánh giá»; one label per title (D4). A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | Yes | none |
-| 6 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept (D12, D18, D96). | Yes | none |
-| 7 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry (D12, D32). | Yes | none |
-| 8 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself (D17). | Yes | none |
+| 5 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line and «Quét để xem thông tin và đánh giá»; one label per title. A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | Yes | none |
+| 6 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept. | Yes | none |
+| 7 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry. | Yes | none |
+| 8 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself. | Yes | none |
 
 </details>
 
@@ -408,13 +408,13 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside (D104). | Yes | none |
+| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside. | Yes | none |
 | 2 | Sheet page | Page status | «Trang 1 / 1»: A4 page of the sheet shown. | Yes | none |
 | 3 | Label count | Count text | «1 nhãn»: labels on the sheet, all A4 pages. | Yes | none |
-| 4 | A4 preview | Label sheet | Reprint: existing QR code, title and «Quét để xem thông tin và đánh giá»; no shelf location (D40). A4 portrait, 3 × 8 labels of 70 × 37 mm. | Yes | none |
-| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept (D12, D18, D96). | Yes | none |
-| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry (D12, D32). | Yes | none |
-| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself (D17). | Yes | none |
+| 4 | A4 preview | Label sheet | Reprint: existing QR code, title and «Quét để xem thông tin và đánh giá»; no shelf location. A4 portrait, 3 × 8 labels of 70 × 37 mm. | Yes | none |
+| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept. | Yes | none |
+| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry. | Yes | none |
+| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself. | Yes | none |
 
 </details>
 
@@ -423,13 +423,13 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside (D104). | Yes | none |
+| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside. | Yes | none |
 | 2 | Sheet page | Page status | «Trang 1 / 2»: A4 page of the sheet shown. | Yes | none |
 | 3 | Label count | Count text | «25 nhãn»: labels on the sheet, all A4 pages. | Yes | none |
-| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line (D13) and «Quét để xem thông tin và đánh giá»; one label per title (D4). A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | Yes | none |
-| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept (D12, D18, D96). | Yes | none |
-| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry (D12, D32). | Yes | none |
-| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself (D17). | Yes | none |
+| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line and «Quét để xem thông tin và đánh giá»; one label per title. A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | Yes | none |
+| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept. | Yes | none |
+| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry. | Yes | none |
+| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself. | Yes | none |
 
 </details>
 
@@ -438,17 +438,17 @@ Numbers restart at 1 on each state image and follow visual reading order (top to
 
 | # | Element | Type | Content / data source | Required | Validation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside (D104). | Yes | none |
+| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside. | Yes | none |
 | 2 | Sheet page | Page status | «Trang 2 / 2»: A4 page of the sheet shown. | Yes | none |
 | 3 | Label count | Count text | «25 nhãn»: labels on the sheet, all A4 pages. | Yes | none |
-| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line (D13) and «Quét để xem thông tin và đánh giá»; one label per title (D4). A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | Yes | none |
-| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept (D12, D18, D96). | Yes | none |
-| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry (D12, D32). | Yes | none |
-| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself (D17). | Yes | none |
+| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line and «Quét để xem thông tin và đánh giá»; one label per title. A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | Yes | none |
+| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept. | Yes | none |
+| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry. | Yes | none |
+| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself. | Yes | none |
 
 </details>
 
-Staff preview is 32px from the top (D104), with internal scrolling and visible actions; it is wider than the 540px staff modal (D97) because it shows an A4 page ([UI conventions v0.16 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
+Staff preview is 32px from the top, with internal scrolling and visible actions; it is wider than the 540px staff modal because it shows an A4 page ([UI conventions v0.16 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
 
 ## 4. States
 
@@ -458,7 +458,7 @@ Staff preview is 32px from the top (D104), with internal scrolling and visible a
 | empty | No physical books awaiting a first label; explain that new books arrive after catalogue sync. |
 | loading | Book-row shaped Skeleton while the list loads; not used for form sending. |
 | error | No selected first-print book: Banner Hãy chọn ít nhất 1 sách bản giấy.; no sheet. |
-| error-2 | All selected books lack a QR code: each affected title has the warning Row notice «Sách này chưa có mã QR nên chưa in được.» in place of its Shelf location line (D102); the warning Banner gives only the count; no sheet (FR-02-18). |
+| error-2 | All selected books lack a QR code: each affected title has the warning Row notice «Sách này chưa có mã QR nên chưa in được.» in place of its Shelf location line; the warning Banner gives only the count; no sheet (FR-02-18). |
 | error-3 | Submitted sheet request failed: MSG-20 plus Thử lại; retain selections across all pages. |
 | load-error | Opening/reloading the list failed, or the Library Internal System did not answer the staff-role check: MSG-04 plus Thử lại; keep known book data and selection; the session is kept (FR-04-20, FR-04-23). |
 | warning | Some selected titles lack QR: per-book Row notices and summary warning count. The eligible books alone go to the preview. |
@@ -477,7 +477,7 @@ Staff preview is 32px from the top (D104), with internal scrolling and visible a
 | --- | --- |
 | modal | Three first-print labels on A4; Page status «Trang 1 / 1» and Count text «3 nhãn» are separate; «Đóng» / «Đã in xong» / «In» actions. |
 | partial | Three titles ticked, one without a QR code: two labels, warning Banner with the count; the omitted title keeps its Row notice on S-F02-03 (FR-02-18). Nothing is recorded yet. |
-| modal-reprint | Existing QR and book title, no shelf location (D40). |
+| modal-reprint | Existing QR and book title, no shelf location. |
 | modal-multipage | 25 labels; two actual A4 sheets with 24 + 1 filled slots; Trang 1 / 2 and 25 nhãn. |
 | modal-multipage-page-2 | Same two-sheet preview scrolled to the second A4 page, containing the 25th label; Trang 2 / 2. |
 | Empty | Not applicable: no sheet is produced without eligible selected books. |
@@ -488,17 +488,17 @@ Staff preview is 32px from the top (D104), with internal scrolling and visible a
 | # | Element | User action | System response | Goes to screen |
 | --- | --- | --- | --- | --- |
 | 1 | S-F02-03 › Back | Return to the staff page. | Return to the linked preceding screen. | S-F04-01 |
-| 2 | S-F02-03 › Select physical books | Check or uncheck books (AD-UC-10 a1). | Update the selected physical books, keep ticks made on other pages and update «Đã chọn <n> sách» with the total across all pages (D3b). | stays |
-| 3 | S-F02-03 › Pagination | Move between pages of physical books. | Show the next or preceding 20 books awaiting a label, in floor → room → shelf order; keep all ticks (FR-02-23; D3b–D3d). | stays |
-| 4 | S-F02-03 › Print labels | Build a sheet with Print labels (AD-UC-10 a2). Include only eligible checked books (from every page) and show omitted titles with Row notices. | Recheck the staff session/role. Require selection, omit books without QR codes and show their titles with Row notices. If eligible books remain, build the sheet (one label per book title) and open M-F02-03-01; otherwise stay. Nothing is recorded as label-printed and no audit entry is written at this point (FR-02-08; D12, D32). | M-F02-03-01 / stays |
+| 2 | S-F02-03 › Select physical books | Check or uncheck books (AD-UC-10 a1). | Update the selected physical books, keep ticks made on other pages and update «Đã chọn <n> sách» with the total across all pages. | stays |
+| 3 | S-F02-03 › Pagination | Move between pages of physical books. | Show the next or preceding 20 books awaiting a label, in floor → room → shelf order; keep all ticks (FR-02-23). | stays |
+| 4 | S-F02-03 › Print labels | Build a sheet with Print labels (AD-UC-10 a2). Include only eligible checked books (from every page) and show omitted titles with Row notices. | Recheck the staff session/role. Require selection, omit books without QR codes and show their titles with Row notices. If eligible books remain, build the sheet (one label per book title) and open M-F02-03-01; otherwise stay. Nothing is recorded as label-printed and no audit entry is written at this point (FR-02-08). | M-F02-03-01 / stays |
 | 5 | S-F02-03 › Print labels | Recheck staff session before creating a sheet (FR-04-08). | If the staff session is no longer valid, produce no sheet and open staff sign-in. | S-F00-03 |
 | 6 | S-F02-03 › Try again | Retry after a network failure. | Retry the failed request while retaining displayed data and entered values (FR-04-20). | stays |
 | 7 | M-F02-03-01 › Print | Open the browser print dialog (AD-UC-10 a5). | Open the browser print dialog for the A4 3 × 8 decal sheet (AD-UC-10 a5). | Browser print dialog (exit) |
-| 8 | M-F02-03-01 › Close | Dismiss the preview without confirming, e.g. after a failed print (AD-UC-10 a9). | Dismiss the preview and restore the exact origin list, active filter, current page and all-page selection. Đóng and Esc have the same effect. Record nothing: the books on the sheet stay in the list, their ticks are kept and «Đã chọn <n> sách» is unchanged, so staff can print again (D12, D18). | S-F02-03 |
-| 9 | S-F02-03 › Sign out | Choose «Đăng xuất» in the header. | End the staff session and open the staff sign-in screen (FR-04-21; D7). | S-F00-03 |
-| 10 | M-F02-03-01 › Printed | Choose «Đã in xong» after the labels came out of the printer (AD-UC-10 a8). | Record that a label has been printed for each book on the sheet, write the print audit entry (FR-04-12; D32), close the preview and restore S-F02-03: those books no longer appear in the list, their ticks are cleared and «Đã chọn <n> sách» is updated (FR-02-08; D12). On a reprint: write the audit entry only; the books stay in the «Đã in nhãn» list (FR-02-25; D40). | S-F02-03 |
-| 11 | S-F02-03 › Label status filter | Choose «Chưa in nhãn» or «Đã in nhãn» (AD-UC-10 d13, a11). | Show that list from page 1 and clear the ticks (FR-02-23, FR-02-25; D40). | stays |
-| 12 | S-F02-03 › In lại nhãn | Build a reprint sheet from the ticked labelled books (AD-UC-10 a13). | Recheck the staff session/role and require at least one book (FR-02-17). Build the sheet from the existing QR codes, with no new code and no shelf location, and open M-F02-03-01 (FR-02-25; D40). | M-F02-03-01 / stays |
+| 8 | M-F02-03-01 › Close | Dismiss the preview without confirming, e.g. after a failed print (AD-UC-10 a9). | Dismiss the preview and restore the exact origin list, active filter, current page and all-page selection. Đóng and Esc have the same effect. Record nothing: the books on the sheet stay in the list, their ticks are kept and «Đã chọn <n> sách» is unchanged, so staff can print again. | S-F02-03 |
+| 9 | S-F02-03 › Sign out | Choose «Đăng xuất» in the header. | End the staff session and open the staff sign-in screen (FR-04-21). | S-F00-03 |
+| 10 | M-F02-03-01 › Printed | Choose «Đã in xong» after the labels came out of the printer (AD-UC-10 a8). | Record that a label has been printed for each book on the sheet, write the print audit entry (FR-04-12), close the preview and restore S-F02-03: those books no longer appear in the list, their ticks are cleared and «Đã chọn <n> sách» is updated (FR-02-08). On a reprint: write the audit entry only; the books stay in the «Đã in nhãn» list (FR-02-25). | S-F02-03 |
+| 11 | S-F02-03 › Label status filter | Choose «Chưa in nhãn» or «Đã in nhãn» (AD-UC-10 d13, a11). | Show that list from page 1 and clear the ticks (FR-02-23, FR-02-25). | stays |
+| 12 | S-F02-03 › In lại nhãn | Build a reprint sheet from the ticked labelled books (AD-UC-10 a13). | Recheck the staff session/role and require at least one book (FR-02-17). Build the sheet from the existing QR codes, with no new code and no shelf location, and open M-F02-03-01 (FR-02-25). | M-F02-03-01 / stays |
 | 13 | S-F02-03 › Chọn cả trang | Tick or untick the current page. | Affect up to 20 physical books on this page only; preserve ticks on other pages and update the all-page count; mixed state if only some rows are selected. | stays |
 
 ## 6. Screen-level rules
@@ -509,47 +509,55 @@ Staff preview is 32px from the top (D104), with internal scrolling and visible a
 | SR-002 | Print labels with no selection produces no sheet and shows “Hãy chọn ít nhất 1 sách bản giấy.” | FR-02-17 |
 | SR-003 | List the title of every selected book without a QR code and omit it. If none are eligible, produce no sheet. | FR-02-18; AD-UC-10 d3, d4 |
 | SR-004 | With three selected books and one missing QR code, the preview contains two labels and names the omitted book. | AD-UC-10 acceptance test d3 [No] → d4 [Yes] |
-| SR-005 | Produce the printable sheet before the preview is shown. Producing the sheet does not record any book as label-printed and writes no audit entry. The audit entry (actor, action, time) is written when staff choose «Đã in xong» (see SR-012). | FR-02-08, FR-04-12; AD-UC-10 s4, s13, s5; D3, D12, D32 |
-| SR-006 | List only the physical books in the synced catalogue that have never had a QR label printed, 20 per page, ordered by floor, then room code, then shelf code (the walking order along the shelves). For a title whose copies sit on several shelves, use the book's primary shelf location returned by the sync — the same location shown on S-F01-01. Books new since the last sync stay listed until their label is recorded as printed. | FR-02-23; D3, D3c, D3d, D13 |
-| SR-007 | Sheet: A4 portrait decal sheet, 3 columns × 8 rows = 24 labels of 70×37 mm. One label per book title, not per copy. Each label: QR code on the left; on the right the title (max 2 lines, cut with “…”), «Tầng n · Phòng code · Kệ code» (the book's primary shelf location returned by the sync, D13) and the small line “Quét để xem thông tin và đánh giá”. | FR-02-08; D4, D13 |
-| SR-008 | In in M-F02-03-01 opens the browser print dialog. «Đã in xong» and «Đóng» both return to the selection screen. «In» is the only Primary button in M-F02-03-01; «Đã in xong» and «Đóng» are Secondary buttons. | FR-02-08; AD-UC-10 a4, a5, a8, a9; D17 |
+| SR-005 | Produce the printable sheet before the preview is shown. Producing the sheet does not record any book as label-printed and writes no audit entry. The audit entry (actor, action, time) is written when staff choose «Đã in xong» (see SR-012). | FR-02-08, FR-04-12; AD-UC-10 s4, s13, s5 |
+| SR-006 | List only the physical books in the synced catalogue that have never had a QR label printed, 20 per page, ordered by floor, then room code, then shelf code (the walking order along the shelves). For a title whose copies sit on several shelves, use the book's primary shelf location returned by the sync — the same location shown on S-F01-01. Books new since the last sync stay listed until their label is recorded as printed. | FR-02-23 |
+| SR-007 | Sheet: A4 portrait decal sheet, 3 columns × 8 rows = 24 labels of 70×37 mm. One label per book title, not per copy. Each label: QR code on the left; on the right the title (max 2 lines, cut with “…”), «Tầng n · Phòng code · Kệ code» (the book's primary shelf location returned by the sync) and the small line “Quét để xem thông tin và đánh giá”. | FR-02-08 |
+| SR-008 | In in M-F02-03-01 opens the browser print dialog. «Đã in xong» and «Đóng» both return to the selection screen. «In» is the only Primary button in M-F02-03-01; «Đã in xong» and «Đóng» are Secondary buttons. | FR-02-08; AD-UC-10 a4, a5, a8, a9 |
 | SR-009 | Keep existing selections and displayed book data when a request fails; offer retry. | FR-04-20 |
-| SR-010 | Ticks are kept when staff change pages; «Đã chọn <n> sách» next to «In nhãn» shows the total ticked on all pages, and In nhãn uses all of them. | D3b |
-| SR-011 | The staff session stays valid until the staff member chooses «Đăng xuất» (no time-out). «Đăng xuất» ends the session and opens S-F00-03. The role checks of SR-001 and of every print, reprint and «Đã in xong» ask the Library Internal System again: a withdrawn role produces no sheet and records nothing, ends the session and opens S-F00-03; no answer from the internal system does not perform the action, shows MSG-04 with «Thử lại» (as in load-error) and keeps the session, ticks and sheet (FR-04-23). A send that fails on the network (the request never reached the system) shows MSG-20 instead (FR-04-20, D92). | FR-04-20; FR-04-21; FR-04-23; D7; D84; D92 |
-| SR-012 | A book is recorded as label-printed only when staff choose «Đã in xong» in M-F02-03-01; the record covers each book on that sheet. «Đóng» — including after a failed print — records nothing: the books stay in the list with their ticks kept. | FR-02-08; AD-UC-10 d9, a8, s13; D12, D18 |
-| SR-013 | One QR code per book title, shared by all its copies. A reprint uses the existing code, generates no new code, prints no shelf location and does not change the book's label status. Its «Đã in xong» writes the audit entry. | FR-02-07, FR-02-25, FR-04-12; D40 |
-| SR-014 | A sheet holds 24 labels per A4 page. More than 24 eligible books continue on further A4 pages; «Đã in xong» records every book on all pages. | FR-02-08; D41 |
-| SR-015 | A title removed from and later returned to the synced catalogue retains its QR code and label-printed status. It enters Chưa in nhãn only if it has never been printed. | D83 |
-| SR-016 | Chọn cả trang affects only the page shown (up to 20 rows). Preserve all other-page selections. A filter change clears ticks and returns to page 1. | D101; D3b; D40 |
-| SR-017 | A no-QR Row notice replaces that title’s shelf-location line, using a warning triangle and no box/background. The warning Banner contains only the omitted count. If no eligible title remains, do not build a sheet. | D102; FR-02-18 |
-| SR-018 | Preparing/confirming a sheet is a submitted action: use a disabled busy Đang gửi… control and MSG-20 on send failure. MSG-04 is only a page/list-load failure. Preserve the selection/sheet for retry. | D92; D93; FR-04-20 |
+| SR-010 | Ticks are kept when staff change pages; «Đã chọn <n> sách» next to «In nhãn» shows the total ticked on all pages, and In nhãn uses all of them. | §10 Decisions |
+| SR-011 | The staff session stays valid until the staff member chooses «Đăng xuất» (no time-out). «Đăng xuất» ends the session and opens S-F00-03. The role checks of SR-001 and of every print, reprint and «Đã in xong» ask the Library Internal System again: a withdrawn role produces no sheet and records nothing, ends the session and opens S-F00-03; no answer from the internal system does not perform the action, shows MSG-04 with «Thử lại» (as in load-error) and keeps the session, ticks and sheet (FR-04-23). A send that fails on the network (the request never reached the system) shows MSG-20 instead (FR-04-20). | FR-04-20; FR-04-21; FR-04-23 |
+| SR-012 | A book is recorded as label-printed only when staff choose «Đã in xong» in M-F02-03-01; the record covers each book on that sheet. «Đóng» — including after a failed print — records nothing: the books stay in the list with their ticks kept. | FR-02-08; AD-UC-10 d9, a8, s13 |
+| SR-013 | One QR code per book title, shared by all its copies. A reprint uses the existing code, generates no new code, prints no shelf location and does not change the book's label status. Its «Đã in xong» writes the audit entry. | FR-02-07, FR-02-25, FR-04-12 |
+| SR-014 | A sheet holds 24 labels per A4 page. More than 24 eligible books continue on further A4 pages; «Đã in xong» records every book on all pages. | FR-02-08 |
+| SR-015 | A title removed from and later returned to the synced catalogue retains its QR code and label-printed status. It enters Chưa in nhãn only if it has never been printed. | ADR-004; BR-21 |
+| SR-016 | Chọn cả trang affects only the page shown (up to 20 rows). Preserve all other-page selections. A filter change clears ticks and returns to page 1. | §10 Decisions |
+| SR-017 | A no-QR Row notice replaces that title’s shelf-location line, using a warning triangle and no box/background. The warning Banner contains only the omitted count. If no eligible title remains, do not build a sheet. | FR-02-18 |
+| SR-018 | Preparing/confirming a sheet is a submitted action: use a disabled busy Đang gửi… control and MSG-20 on send failure. MSG-04 is only a page/list-load failure. Preserve the selection/sheet for retry. | FR-04-20 |
 | SR-019 | Start the room phrase on the next line in a first-print QR label; keep Phòng and its room code together. Keep title and scan hint readable, and use token line heights. | UI conventions §3 Label sheet; requested layout refinement |
-| SR-020 | partial is an unconfirmed preview. success is the list after Đã in xong: remove printed titles, clear their ticks, update total and show a success Toast. A reprint confirmation keeps titles in Đã in nhãn and clears ticks. | D12; D40; FR-02-08, FR-02-25 |
+| SR-020 | partial is an unconfirmed preview. success is the list after Đã in xong: remove printed titles, clear their ticks, update total and show a success Toast. A reprint confirmation keeps titles in Đã in nhãn and clears ticks. | FR-02-08, FR-02-25 |
 
 ## 7. Linked requirements
 
 | FR ID | What this screen does for it |
 | --- | --- |
-| FR-02-08 | Select, prepare, preview and print QR labels; when staff confirm that the sheet was printed («Đã in xong»), record that a label has been printed for each book on the sheet (D12). |
-| FR-02-23 | List physical books awaiting a QR label, 20 per page, ordered by floor, room and shelf code of the book's primary shelf location returned by the sync (new FR; D3, D13). |
-| FR-02-25 | List labelled books under «Đã in nhãn» and reprint their existing QR code with no shelf location (new FR; D40). |
+| FR-02-08 | Select, prepare, preview and print QR labels; when staff confirm that the sheet was printed («Đã in xong»), record that a label has been printed for each book on the sheet. |
+| FR-02-23 | List physical books awaiting a QR label, 20 per page, ordered by floor, room and shelf code of the book's primary shelf location returned by the sync (new FR). |
+| FR-02-25 | List labelled books under «Đã in nhãn» and reprint their existing QR code with no shelf location (new FR). |
 | FR-02-17 | Require selection. |
 | FR-02-18 | Omit and list books without QR codes. |
 | FR-04-08 | Staff role/session check. |
-| FR-04-21 | «Đăng xuất» ends the staff session and opens S-F00-03; the session stays valid until then (new FR, D7). |
-| FR-04-23 | Staff role checked again before every print, reprint and «Đã in xong»; a withdrawn role ends the session (new FR, D84). |
-| FR-04-12 | Print audit entry, written when staff choose «Đã in xong» (D32). |
+| FR-04-21 | «Đăng xuất» ends the staff session and opens S-F00-03; the session stays valid until then (new FR). |
+| FR-04-23 | Staff role checked again before every print, reprint and «Đã in xong»; a withdrawn role ends the session (new FR). |
+| FR-04-12 | Print audit entry, written when staff choose «Đã in xong». |
 | FR-04-20 | Retain data and retry. |
 
 Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v0.16](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 ## 8. Responsive and accessibility notes
 
-- Staff screen: designed at 1280px. Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui/ui-conventions.md), Responsive section; D45).
+- Staff screen: designed at 1280px. Staff screens are supported from 1280px, the design frame; narrower widths, tablets and phones are not supported ([ui-conventions.md](../../ui/ui-conventions.md), Responsive section).
 - Use the shared token fonts with the staff sizes: inputs and controls 40px high, labels and button text 14px, body 16px, small text at least 12px ([ui-conventions.md](../../ui/ui-conventions.md) §6.1). Staff targets are at least 40 × 40px. Text contrast must meet ui-conventions §5.
 - Error feedback has a message, icon and error styling. Use visible labels, keyboard focus rings and DOM order matching the inventory. Loading disables duplicate submissions.
 - Modal focus enters the dialog, remains within it while open, and returns to its trigger on dismissal. Print is a browser-controlled exit. After closing the preview, return focus to In nhãn.
 
 ## 9. Open questions
 
-None. Decisions: see [decision-index.md](../../../project/decision-index.md#s-f02-03).
+None.
+
+## 10. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Which books does S-F02-03 list, in what order, and how are ticks kept? | The physical books in the synced catalogue that have never had a QR label printed; books new since the last sync appear and stay until printed. 20 rows per page, sorted floor → room → shelf (the walking order along the shelves). Ticks are kept across pages, and «Đã chọn <n> sách» next to «In nhãn» counts the ticks on all pages. Decided by the group. | 22/11/2026 | FR-02-23; [ad-uc-10.md](../../../activity/ad-uc-10.md); [s-f02-03-notes.md](../notes/s-f02-03-notes.md) |
+| DEC-02 | Are the ticks kept after «Đóng» in M-F02-03-01? | Yes, so staff can print again straight away. Decided by the group. | 22/11/2026 | [m-f02-03-01-notes.md](../notes/m-f02-03-01-notes.md) |
+| DEC-03 | Printing a full page needs one tick per book, and the list is sorted by shelf location without showing it. | The Checkbox «Chọn cả trang» above the list ticks or unticks the 20 rows of the page shown (ticks on other pages are kept), and each row shows the book's primary Shelf location line. Proposed by Claude, chosen by Chi. | 03/12/2026 | FR-02-23, FR-02-08; [ad-uc-10.md](../../../activity/ad-uc-10.md) `a1`, `a12` |

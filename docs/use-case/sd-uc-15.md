@@ -57,7 +57,7 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- New diagram for UC-15, which gives the daily sync its own use case (Inputs check 3, L8-20, D48).
+- New diagram for UC-15, which gives the daily sync its own use case.
 - Nothing is written back to the Library Internal System (W0 Table 4).
-- v1.1 (03/12/2026): both requests run first and the import starts only when both have answered without error, as in AD-UC-15 v1.1 (D70); books missing from the import are marked "no longer in the catalogue" (D78, AD-UC-15 v1.2 `s8`).
-- v1.2 (03/12/2026): a withdrawn book that is back in the import is in the catalogue again with its old QR code (D83, AD-UC-15 v1.3).
+- v1.1 (03/12/2026): both requests run first and the import starts only when both have answered without error, as in AD-UC-15 v1.1; books missing from the import are marked "no longer in the catalogue" (AD-UC-15 v1.2 `s8`).
+- v1.2 (03/12/2026): a withdrawn book that is back in the import is in the catalogue again with its old QR code (AD-UC-15 v1.3).

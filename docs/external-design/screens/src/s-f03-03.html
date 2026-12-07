@@ -5,11 +5,11 @@
   Vietnamese title: Sách đã lưu
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
-  Author / date: Nhi (screen) · Updated 04/12/2026 (D99, D102) · 06/12/2026: numbers renumbered in reading order, Load more button, skeleton cover .skeleton.block, states #warning and #not-in-catalogue
+  Author / date: Nhi (screen) · Updated 04/12/2026 · 06/12/2026: numbers renumbered in reading order, Load more button, skeleton cover .skeleton.block, states #warning and #not-in-catalogue
   States (URL hash; add "-numbered" to show element numbers):
     #default #empty #sign-in-required #loading #error #success (Kinh tế học Vi mô removed)
-    #warning (row-level Row notice MSG-06 on Quản trị học only; D102)
-    #not-in-catalogue (Quản trị học is no longer in the library catalogue: Row notice MSG-18, remove only; D78, D102, FR-03-26)
+    #warning (row-level Row notice MSG-06 on Quản trị học only)
+    #not-in-catalogue (Quản trị học is no longer in the library catalogue: Row notice MSG-18, remove only; FR-03-26)
   Element numbers follow screen-spec-s-f03-03.md section 3.
   Colours, sizes and fonts come only from ui-tokens.css.
 -->
@@ -124,7 +124,7 @@
       <main class="screen-body">
         <span class="hint-text has-num"><span class="num">2</span>Danh sách sách bản giấy bạn đã lưu</span>
         <div class="card saved-card"><div class="book-row"><img class="cover" src="../../ui/assets/covers/principles-of-economics.jpg" alt="Principles of Economics"><div class="book-meta"><span class="book-title">Principles of Economics</span><span class="book-author">N. Gregory Mankiw</span><span class="format-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6"/></svg>Bản giấy</span></div></div><div class="shelf-location-line"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tầng 2 · Phòng R-204 · Kệ S-12</span></div><button class="secondary-button" type="button">Bỏ khỏi danh sách</button></div>
-        <!-- D78 / FR-03-26: the book is no longer in the library catalogue (daily sync). Title and author kept; no format label, no shelf location; remove is the only action. -->
+        <!-- FR-03-26: the book is no longer in the library catalogue (daily sync). Title and author kept; no format label, no shelf location; remove is the only action. -->
         <div class="card saved-card"><div class="book-row"><div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div><div class="book-meta"><span class="book-title">Quản trị học</span><span class="book-author">Nguyễn Hữu Thân</span></div></div><div class="row-notice info has-num" role="status"><span class="num">7</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Sách này không còn trong danh mục của thư viện.</span></div><button class="secondary-button has-num" type="button"><span class="num">8</span>Bỏ khỏi danh sách</button></div>
       </main>
     </section>

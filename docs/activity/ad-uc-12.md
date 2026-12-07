@@ -13,7 +13,7 @@
 | Success end state | The book is added to the saved list and the save Toast is shown on S-F01-01; or the saved list is shown on S-F03-03 with the shelf location of each book, after any removals, and the reader leaves the list. |
 | Failure end state | The book is already saved (FR-03-24), or the list is empty (FR-03-25), or the reader chose not to sign in. |
 | FRs covered | FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-03-26, FR-01-07, FR-04-08; FR-04-01 through the call to UC-11 |
-| Business rules applied | Only physical books can be saved (UC-12 name, FR-03-06). A book appears in the list only once (FR-03-24). A missing or inconsistent shelf location is shown as unavailable, with the same rule as UC-01 (FR-01-07). A saved book that is no longer in the catalogue stays in the list with its title, MSG-18 and only «Bỏ khỏi danh sách» (FR-03-26, D78). A save or an open-list request made before sign-in is kept and continues by itself after sign-in (D1). |
+| Business rules applied | Only physical books can be saved (UC-12 name, FR-03-06). A book appears in the list only once (FR-03-24). A missing or inconsistent shelf location is shown as unavailable, with the same rule as UC-01 (FR-01-07). A saved book that is no longer in the catalogue stays in the list with its title, MSG-18 and only «Bỏ khỏi danh sách» (FR-03-26). A save or an open-list request made before sign-in is kept and continues by itself after sign-in. |
 | Version / status | v1.6 · Reviewed |
 | Author | Nhi |
 
@@ -102,23 +102,23 @@ swimlane-beta TB
 
 Reading notes:
 
-- v1.4 (D75): the loop is split by screen. Saving happens on S-F01-01 and ends there, with the save
+- v1.4: the loop is split by screen. Saving happens on S-F01-01 and ends there, with the save
   Toast `s9` or the already-saved Toast `s2`. Viewing and removing happen on S-F03-03: after a removal
   the list reloads through `m2`, and the reader can remove again until they leave the list. The old
   merge `m1` sent a reader on S-F03-03 back to a choice that offered Save, which S-F03-03 does not have.
 - The reader chooses the action before the session is checked. After sign-in the flow re-enters at
   `m0` and the system decision `d7` takes the action already chosen, so the book is saved or the
-  list opens without the reader choosing again (D1).
+  list opens without the reader choosing again.
 - After a removal the list is loaded again through `m2`, so the reader always sees the current list
   with current shelf locations.
 - `m3` gathers the two shelf-location cases before the list is displayed. `d5` looks only at books still in the
   catalogue: a book no longer in it shows MSG-18 instead of a shelf location (`s10`, FR-03-26), never the
   "shelf location unavailable" message as well.
-- v1.5 (D78): `d8` / `s10` handle a saved book the daily sync no longer finds in the catalogue; its
+- v1.5: `d8` / `s10` handle a saved book the daily sync no longer finds in the catalogue; its
   entry is kept with its title, shows MSG-18 instead of a shelf location and can only be removed. `m4`
   gathers both cases before `s7`.
 - v1.3: the first step `r1` "Request a saved-books action" is removed. It was the same click as `r2`
-  (Save) or `r3` (open the list) (L8-21).
+  (Save) or `r3` (open the list).
 
 ## 2. Node trace
 
@@ -128,8 +128,8 @@ Reading notes:
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny access | FR-04-08 |
 | d1 | Decision (Reader) | Sign in now? | FR-04-08 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
-| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F01-01 / S-F03-03, the action is not done and is not asked again (D64) | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F01-01 / S-F03-03, the action is not done and is not asked again | FR-04-01 |
 | d2 | Decision (Reader) | Which action? | FR-03-06, FR-03-07 |
 | d7 | Decision | Which action was requested? | FR-03-06, FR-03-07 |
 | r2 | Action (Reader) | Ask to save a physical book to the saved books list | FR-03-06 |
@@ -154,7 +154,7 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| c1 [Huỷ] → stopC | the reader is not signed in | they choose «Lưu vào danh sách» on S-F01-01, then «Huỷ» on S-F00-01 | they are back on S-F01-01, nothing is saved and the modal does not show again by itself (D64) |
+| c1 [Huỷ] → stopC | the reader is not signed in | they choose «Lưu vào danh sách» on S-F01-01, then «Huỷ» on S-F00-01 | they are back on S-F01-01, nothing is saved and the modal does not show again by itself |
 | d0 [No] → d1 [No] | the reader is not signed in | they select Save and decline to sign in | access is denied; nothing is saved |
 | d0 [No] → d1 [Yes] | the reader is not signed in | they select Save and sign in with card 0012345 | the session is checked again and the book is saved without selecting Save again |
 | d7 [Save a book] → d3 [Yes] | "Principles of Economics" is already in the reader's list | they select Save on it | nothing is added; the Toast «Sách này đã có trong danh sách của bạn.» is shown and the activity ends on S-F01-01 |
@@ -162,7 +162,7 @@ Reading notes:
 | d7 [View saved books] → d4 [Yes] | the reader's list is empty | they open the saved books list | a message says no books have been saved yet |
 | d4 [No] → d5 [No] | the list holds 2 books, both with complete shelf codes | the reader opens the list | both books are shown with floor, room and shelf code |
 | d5 [Yes] | 1 of 3 saved books has no room code | the reader opens the list | that book shows "shelf location unavailable, ask library staff"; the other 2 show their shelf codes |
-| d8 [Yes] | "Quản trị học" was withdrawn by the library and is missing from last night's sync | the reader opens the list | it shows its title, «Sách này không còn trong danh mục của thư viện.» and only «Bỏ khỏi danh sách»; the other books are unchanged (D78) |
+| d8 [Yes] | "Quản trị học" was withdrawn by the library and is missing from last night's sync | the reader opens the list | it shows its title, «Sách này không còn trong danh mục của thư viện.» and only «Bỏ khỏi danh sách»; the other books are unchanged |
 | d6 [Yes] | the list holds 3 books | the reader selects Remove on one | the book is deleted and the list reloads with 2 books |
 | d6 [No: leave the list] | the list is shown | the reader leaves the list without removing a book | the activity ends |
 
@@ -181,7 +181,7 @@ Filled in during Lesson 8, from the Screen List.
 |---|---|
 | Which action? (d2) | S-F01-01 ("Save to my list") or the "Saved books" link in the existing OPAC personal area → S-F03-03 |
 | Sign in now? (d1) | S-F01-01 / S-F03-03 (modal M-F00-01 "Sign in to continue?") |
-| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F01-01 / S-F03-03; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
+| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F01-01 / S-F03-03; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`) |
 | Ask to save a physical book to the saved books list (r2) | S-F01-01 |
 | See the save Toast (s9), or that the book is already saved (s2) | S-F01-01 (success state / already-saved state) |
 | Open the saved books list (r3), Remove a saved book? (d6), Ask to remove a book from the saved books list (r4) | S-F03-03 («Bỏ khỏi danh sách») |
@@ -191,7 +191,7 @@ Filled in during Lesson 8, from the Screen List.
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-12).
+None.
 
 ## 7. Verification log
 
@@ -203,13 +203,21 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-12).
 | Every fork has a matching join | Not applicable (no fork) | Chi | 04/11/2026 |
 | Every action cites one FR | Pass | Chi | 04/11/2026 |
 | Every FR of UC-12 appears in the diagram | Pass (6 of 6 W1 rows whose source trace names UC-12; 7 of 7 with FR-03-26 since v1.5) | Chi | 04/11/2026 |
-| v1.4: merge `m1` removed, loop split by screen, `s9` and finals `stop3`–`stop5` added (D75); every decision keeps guards on all flows | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.4: merge `m1` removed, loop split by screen, `s9` and finals `stop3`–`stop5` added; every decision keeps guards on all flows | Pass (checked by reading) | Chi | 03/12/2026 |
 | Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
-| v1.2: action chosen before the session check so it continues after sign-in (D1), `d7` | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| v1.2: action chosen before the session check so it continues after sign-in, `d7` | Pass (checked by script and by reading) | Chi | 23/11/2026 |
 | Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
-| v1.3: `r1` removed (L8-21); `start` goes to `m1` | Pass (checked by script) | Chi | 23/11/2026 |
-| v1.5: decision `d8`, action `s10`, merge `m4` added (D78); `d8` has guards on both flows | Pass (checked by reading) | Chi | 03/12/2026 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d5` now looks only at books still in the catalogue (FR-03-26); `s9` no longer names the Toast component; `r2` / `r4` ("Select Save / Remove") named buttons: fixed per D117 in v1.6, reworded with business verbs, with the screen list and SD-UC-12 | Chi | 06/12/2026 |
-| v1.6 (D117): `r2`, `r4` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+| v1.3: `r1` removed; `start` goes to `m1` | Pass (checked by script) | Chi | 23/11/2026 |
+| v1.5: decision `d8`, action `s10`, merge `m4` added; `d8` has guards on both flows | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d5` now looks only at books still in the catalogue (FR-03-26); `s9` no longer names the Toast component; `r2` / `r4` ("Select Save / Remove") named buttons: fixed in v1.6, reworded with business verbs, with the screen list and SD-UC-12 | Chi | 06/12/2026 |
+| v1.6: `r2`, `r4` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
 | Every guard has a §3 row with the same guard text (`d6 [No: leave the list]`) | Pass (checked by script) | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Is there a limit on how many books a reader can save? | No limit. | 04/11/2026 | `s3` |
+| DEC-02 | If a request to save an online-only book reaches the system, is it rejected? | Save is offered only on physical books; no server-side check is drawn. | 04/11/2026 | `r2`; [screen-spec-s-f01-01.md](../external-design/screens/specs/screen-spec-s-f01-01.md) |
+| DEC-03 | The diagram looped back to a decision that offered saving while the reader was on S-F03-03, which has no Save. | The loop is split by screen: saving happens on S-F01-01 and ends with the Toast «Đã lưu sách vào danh sách của bạn.»; viewing and removing happen on S-F03-03. Decided by Chi. | 03/12/2026 | [screen-spec-s-f01-01.md](../external-design/screens/specs/screen-spec-s-f01-01.md), [screen-spec-s-f03-03.md](../external-design/screens/specs/screen-spec-s-f03-03.md); [sd-uc-12.md](../use-case/sd-uc-12.md) |

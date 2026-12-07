@@ -38,7 +38,7 @@ sequenceDiagram
   opt No valid session
     B-->>W: Deny the request (FR-03-21)
     W-->>R: Show that recommendations require a library card account (FR-03-21)
-    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the pending action continues (D1).
+    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the pending action continues.
   end
   B->>RDB: Retrieve history, preferences and chatbot conversations (FR-03-11)
   RDB-->>B: Return the reader data (FR-03-11)
@@ -65,7 +65,7 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- Split from the combined UC-07 + UC-09 image (Inputs check 4).
+- Split from the combined UC-07 + UC-09 image.
 - Added the sign-in prompt (FR-03-21), popular books when there is no reader data (FR-03-19) and the top-up (FR-03-20).
 - v2.1 (23/11/2026): a recommended online book opens on the OPAC (AD-UC-09 v1.3).
-- v2.2 (03/12/2026): every list holds only books still in the catalogue (D87, AD-UC-09 v1.4).
+- v2.2 (03/12/2026): every list holds only books still in the catalogue (AD-UC-09 v1.4).

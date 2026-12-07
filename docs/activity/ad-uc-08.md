@@ -7,13 +7,13 @@
 | Feature | F-03 Discovery, Reading History & Recommendation |
 | Primary actor | Reader |
 | Lanes | Reader · Library Core System (the AI Service step sits inside this lane) |
-| Inputs (L3-L5) | Context Diagram (Reader flows "Chatbot questions", "Recommendations & chatbot answers"; system function "AI chatbot & recommendations") · Use Case Diagram (UC-08, includes Sign in UC-11) · Sequence: [SD-UC-08](../use-case/sd-uc-08.md) · W0 Table 1 (login required), Table 4 (Chatbot conversations, ILF) · W1 rows FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20 (D74, D92) |
+| Inputs (L3-L5) | Context Diagram (Reader flows "Chatbot questions", "Recommendations & chatbot answers"; system function "AI chatbot & recommendations") · Use Case Diagram (UC-08, includes Sign in UC-11) · Sequence: [SD-UC-08](../use-case/sd-uc-08.md) · W0 Table 1 (login required), Table 4 (Chatbot conversations, ILF) · W1 rows FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20 |
 | Trigger | The reader sends an inquiry message to the chatbot |
 | Preconditions | The reader may not be signed in yet: the flow checks the session and prompts sign-in with a library card (FR-03-18). |
 | Success end state | Each message got a reply: book result cards, or a no-results message with other search terms. The reader message and the chatbot reply are saved in that reader's conversation history (FR-03-10). |
 | Failure end state | The AI Service did not answer in time or returned an error: the reader is told AI search is temporarily unavailable and advised to use the format filter (FR-03-17). Or the reader chose not to sign in. |
 | FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20; FR-04-01, FR-01-01 and FR-03-12 through the calls to UC-11, UC-01 and UC-03 |
-| Business rules applied | The chatbot is only for signed-in library card readers (FR-03-18). Every reader message and chatbot reply is saved per reader (FR-03-10). If the AI fails, the reader is pointed to the format filter (FR-03-17). A message sent before sign-in is kept and goes on by itself after sign-in (D1). |
+| Business rules applied | The chatbot is only for signed-in library card readers (FR-03-18). Every reader message and chatbot reply is saved per reader (FR-03-10). If the AI fails, the reader is pointed to the format filter (FR-03-17). A message sent before sign-in is kept and goes on by itself after sign-in. |
 | Version / status | v1.6 · Reviewed |
 | Author | Triệu |
 
@@ -99,15 +99,15 @@ Reading notes:
   system lane; `swimlane-beta` does not draw nested lanes.
 - `m0` is the merge the reader comes back through for each new message. After sign-in the flow
   re-enters at `mS`, after `r1`: the message already sent goes on by itself, and the reader does
-  not send it again (D1).
+  not send it again.
 - When the AI fails (`d2 [No]`), the reader message is already saved (`s2`) but no reply is saved.
 - v1.2 turns `d4` into the reader's next choice and adds two calls: `c2` opens a physical book from
   a result card on the existing OPAC Book Detail and asks for its shelf location (UC-01, drawn in
   AD-UC-01); `c3` follows the advice of `s4` and opens the format filter (UC-03, drawn in AD-UC-03).
   They back the usage-flow arrows UC-08 to UC-01 and UC-08 to UC-03.
 - v1.4 adds `r2`: a card of an online book opens the book on the existing OPAC Book Detail, where the
-  reader opens or downloads it. The platform does not see that step (D42).
-- v1.5 adds `dN` / `s8` (D74, D92): when the message cannot reach the system (network or server failure), the
+  reader opens or downloads it. The platform does not see that step.
+- v1.5 adds `dN` / `s8`: when the message cannot reach the system (network or server failure), the
   screen keeps the typed question and shows MSG-20 with «Thử lại» (FR-04-20); nothing is saved. This is not the
   AI-unavailable message `s4`, which is only for a failure of the AI Service itself (FR-03-17). The reader then
   chooses again in `d4` («Thử lại» is "[Send another message]" with the same text).
@@ -123,8 +123,8 @@ Reading notes:
 | d0 | Decision | Valid signed-in session? | FR-03-18, FR-04-08 |
 | s1 | Action | Deny the request and prompt the reader to sign in with a library card | FR-03-18 |
 | d1 | Decision (Reader) | Sign in now? | FR-03-18 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
-| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-06, the action is not done and is not asked again (D64) | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-06, the action is not done and is not asked again | FR-04-01 |
 | s2 | Action | Save the reader message to the conversation history | FR-03-10 |
 | s3 | Action | Forward the message and reader context to the AI Service | FR-03-09 |
 | a1 | Action (AI Service, in the system) | Find matching catalogue books and compose the reply | FR-03-09 |
@@ -143,8 +143,8 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| c1 [Huỷ] → stopC | the reader is not signed in | they send a chatbot message, choose «Đăng nhập», then «Huỷ» on S-F00-01 | they are back on S-F03-06 with the typed message kept; the modal does not show again by itself (D64) |
-| dN [No: network or server failure] | the reader's phone has lost its connection | the signed-in reader sends "books about supply chains" | nothing is saved; the question stays in the field and MSG-20 shows with «Thử lại» (D74, D92) |
+| c1 [Huỷ] → stopC | the reader is not signed in | they send a chatbot message, choose «Đăng nhập», then «Huỷ» on S-F00-01 | they are back on S-F03-06 with the typed message kept; the modal does not show again by itself |
+| dN [No: network or server failure] | the reader's phone has lost its connection | the signed-in reader sends "books about supply chains" | nothing is saved; the question stays in the field and MSG-20 shows with «Thử lại» |
 | d0 [No] → d1 [No] | the reader is not signed in | they send "books about supply chains" and decline to sign in | the message is not sent; a prompt to sign in with a library card is shown |
 | d0 [No] → d1 [Yes] | the reader is not signed in | they send the message and sign in with card 0012345 | the session is checked again and the message goes on by itself, without sending it again |
 | d0 [Yes] → d2 [No] | the AI Service does not answer within 10 seconds | the signed-in reader sends "books about supply chains" | the message is saved; a notice says AI search is temporarily unavailable and suggests the format filter |
@@ -173,14 +173,14 @@ Filled in during Lesson 8, from the Screen List.
 | Filter books by access format (UC-03) (c3) | S-F03-06 → S-F03-01 |
 | Open an online book from the reply on the OPAC (r2) | S-F03-06 (book result card, «Xem chi tiết sách») → existing OPAC Book Detail (exit) |
 | Sign in now? (d1) | S-F03-06 (modal M-F00-01 "Sign in to continue?", text FR-03-18) |
-| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-06; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
+| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-06; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`) |
 | See the reply with the matching books (s6) | S-F03-06 (book result cards) |
 | See that no results were found (s7) | S-F03-06 (no-results state) |
 | See that AI search is temporarily unavailable (s4) | S-F03-06 (error state, link «Lọc theo hình thức» to S-F03-01) |
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-08).
+None.
 
 ## 7. Verification log
 
@@ -194,9 +194,17 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-08).
 | Every FR of UC-08 appears in the diagram | Pass (5 of 5 W1 rows whose source trace names UC-08) | Chi | 04/11/2026 |
 | Lane names match the Context Diagram | Pass (AI Service step moved into the system lane) | Chi | 04/11/2026 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
-| v1.3: sign-in returns through merge `mS` after `r1`, so the message continues (D1) | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| v1.3: sign-in returns through merge `mS` after `r1`, so the message continues | Pass (checked by script and by reading) | Chi | 23/11/2026 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
 | v1.4: `r2` and `stop5` added for an online book; the new action cites one FR | Pass (checked by script) | Chi | 23/11/2026 |
-| v1.5 (D74, D92): decision `dN` and action `s8` added; `dN` has guards on both flows; `s8` joins `m2` | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.5: decision `dN` and action `s8` added; `dN` has guards on both flows; `s8` joins `m2` | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass: no finding on the 8 checks; also fixed: the header input list now names FR-04-20, cited by `dN` and `s8` | Chi | 06/12/2026 |
-| v1.6 (D117 scan): `r2`, `s4`, `s6` and the guards of `d4` no longer name components ("result card", "format filter"); node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+| v1.6 (action-text scan): `r2`, `s4`, `s6` and the guards of `d4` no longer name components ("result card", "format filter"); node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | What is "in time" for an AI reply (FR-03-17)? | 10 seconds. | 04/11/2026 | `d2`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
+| DEC-02 | Is the "temporarily unavailable" notice saved in the conversation history? | No; only the reader message is saved. | 04/11/2026 | `s2`, `s4`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
+| DEC-03 | How long are chatbot conversations kept, and can a reader delete them? | Kept for the whole release; no delete function in release 1. | 04/11/2026 | `s2`, `s5`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |

@@ -10,27 +10,27 @@ Numbers restart at 1 on each state image, in reading order, as in the modal stat
 
 | # | Element | Component | Content / data source | FR |
 | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside (D104). | FR-02-08 |
+| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside. | FR-02-08 |
 | 2 | Sheet page | Page status | «Trang 1 / 1»: A4 page of the sheet shown. | FR-02-08 |
 | 3 | Label count | Count text | «3 nhãn»: labels on the sheet, all A4 pages. | FR-02-08 |
-| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line (D13) and «Quét để xem thông tin và đánh giá»; one label per title (D4). A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | FR-02-08 |
-| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept (D12, D18, D96). | FR-02-08 |
-| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry (D12, D32). | FR-02-08, FR-04-12 |
-| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself (D17). | FR-02-08 |
+| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line and «Quét để xem thông tin và đánh giá»; one label per title. A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | FR-02-08 |
+| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept. | FR-02-08 |
+| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry. | FR-02-08, FR-04-12 |
+| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself. | FR-02-08 |
 
 <details>
 <summary>partial — numbers on this state image</summary>
 
 | # | Element | Component | Content / data source | FR |
 | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside (D104). | FR-02-08 |
+| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside. | FR-02-08 |
 | 2 | Sheet page | Page status | «Trang 1 / 1»: A4 page of the sheet shown. | FR-02-08 |
 | 3 | Label count | Count text | «2 nhãn»: labels on the sheet, all A4 pages. | FR-02-08 |
 | 4 | Left out | Banner | Warning: «1 sách chưa có mã QR nên chưa in được.» The title is named by its Row notice on S-F02-03. | FR-02-18 |
-| 5 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line (D13) and «Quét để xem thông tin và đánh giá»; one label per title (D4). A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | FR-02-08 |
-| 6 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept (D12, D18, D96). | FR-02-08 |
-| 7 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry (D12, D32). | FR-02-08, FR-04-12 |
-| 8 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself (D17). | FR-02-08 |
+| 5 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line and «Quét để xem thông tin và đánh giá»; one label per title. A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | FR-02-08 |
+| 6 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept. | FR-02-08 |
+| 7 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry. | FR-02-08, FR-04-12 |
+| 8 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself. | FR-02-08 |
 
 </details>
 
@@ -39,13 +39,13 @@ Numbers restart at 1 on each state image, in reading order, as in the modal stat
 
 | # | Element | Component | Content / data source | FR |
 | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside (D104). | FR-02-08 |
+| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside. | FR-02-08 |
 | 2 | Sheet page | Page status | «Trang 1 / 1»: A4 page of the sheet shown. | FR-02-08 |
 | 3 | Label count | Count text | «1 nhãn»: labels on the sheet, all A4 pages. | FR-02-08 |
-| 4 | A4 preview | Label sheet | Reprint: existing QR code, title and «Quét để xem thông tin và đánh giá»; no shelf location (D40). A4 portrait, 3 × 8 labels of 70 × 37 mm. | FR-02-25 |
-| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept (D12, D18, D96). | FR-02-08 |
-| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry (D12, D32). | FR-02-08, FR-04-12 |
-| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself (D17). | FR-02-08 |
+| 4 | A4 preview | Label sheet | Reprint: existing QR code, title and «Quét để xem thông tin và đánh giá»; no shelf location. A4 portrait, 3 × 8 labels of 70 × 37 mm. | FR-02-25 |
+| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept. | FR-02-08 |
+| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry. | FR-02-08, FR-04-12 |
+| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself. | FR-02-08 |
 
 </details>
 
@@ -54,13 +54,13 @@ Numbers restart at 1 on each state image, in reading order, as in the modal stat
 
 | # | Element | Component | Content / data source | FR |
 | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside (D104). | FR-02-08 |
+| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside. | FR-02-08 |
 | 2 | Sheet page | Page status | «Trang 1 / 2»: A4 page of the sheet shown. | FR-02-08 |
 | 3 | Label count | Count text | «25 nhãn»: labels on the sheet, all A4 pages. | FR-02-08 |
-| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line (D13) and «Quét để xem thông tin và đánh giá»; one label per title (D4). A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | FR-02-08 |
-| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept (D12, D18, D96). | FR-02-08 |
-| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry (D12, D32). | FR-02-08, FR-04-12 |
-| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself (D17). | FR-02-08 |
+| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line and «Quét để xem thông tin và đánh giá»; one label per title. A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | FR-02-08 |
+| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept. | FR-02-08 |
+| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry. | FR-02-08, FR-04-12 |
+| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself. | FR-02-08 |
 
 </details>
 
@@ -69,13 +69,13 @@ Numbers restart at 1 on each state image, in reading order, as in the modal stat
 
 | # | Element | Component | Content / data source | FR |
 | --- | --- | --- | --- | --- |
-| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside (D104). | FR-02-08 |
+| 1 | Title | Modal | «Xem trước trang nhãn mã QR»; staff modal 32px from the top, scrolls inside. | FR-02-08 |
 | 2 | Sheet page | Page status | «Trang 2 / 2»: A4 page of the sheet shown. | FR-02-08 |
 | 3 | Label count | Count text | «25 nhãn»: labels on the sheet, all A4 pages. | FR-02-08 |
-| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line (D13) and «Quét để xem thông tin và đánh giá»; one label per title (D4). A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | FR-02-08 |
-| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept (D12, D18, D96). | FR-02-08 |
-| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry (D12, D32). | FR-02-08, FR-04-12 |
-| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself (D17). | FR-02-08 |
+| 4 | A4 preview | Label sheet | QR code, title (max 2 lines), primary Shelf location line and «Quét để xem thông tin và đánh giá»; one label per title. A4 portrait, 3 × 8 labels of 70 × 37 mm; the room phrase starts on a new line and «Phòng R-101» never breaks. | FR-02-08 |
+| 5 | Close | Secondary button | «Đóng»; Esc does the same. Records nothing; ticks kept. | FR-02-08 |
+| 6 | Printed | Secondary button | «Đã in xong»: records every book on the sheet and writes the audit entry. | FR-02-08, FR-04-12 |
+| 7 | Print | Primary button | «In»: opens the browser print dialog; records nothing by itself. | FR-02-08 |
 
 </details>
 
@@ -85,7 +85,7 @@ Numbers restart at 1 on each state image, in reading order, as in the modal stat
 | --- | --- |
 | modal | Three first-print labels on A4; Page status «Trang 1 / 1» and Count text «3 nhãn» are separate; «Đóng» / «Đã in xong» / «In» actions. |
 | partial | Three titles ticked, one without a QR code: two labels, warning Banner with the count; the omitted title keeps its Row notice on S-F02-03 (FR-02-18). Nothing is recorded yet. |
-| modal-reprint | Existing QR and book title, no shelf location (D40). |
+| modal-reprint | Existing QR and book title, no shelf location. |
 | modal-multipage | 25 labels; two actual A4 sheets with 24 + 1 filled slots; Trang 1 / 2 and 25 nhãn. |
 | modal-multipage-page-2 | Same two-sheet preview scrolled to the second A4 page, containing the 25th label; Trang 2 / 2. |
 | Empty | Not applicable: no sheet is produced without eligible selected books. |
@@ -102,7 +102,7 @@ Numbers restart at 1 on each state image, in reading order, as in the modal stat
 
 ## Actions and where they go
 
-In opens the browser print dialog; it never records success by itself. Đã in xong records the titles on every A4 page and an audit entry; on first print they leave Chưa in nhãn, on reprint they stay in Đã in nhãn. Đóng/Esc records nothing and keeps the previous selection. Preview starts 32px from the top (D104) and scrolls internally; it is wider than the 540px staff modal because it shows an A4 page (ui-conventions §3 Modal, D97). See [ui-conventions.md](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec). First-print labels show floor, then the unbroken room phrase on the next line; reprints omit location.
+In opens the browser print dialog; it never records success by itself. Đã in xong records the titles on every A4 page and an audit entry; on first print they leave Chưa in nhãn, on reprint they stay in Đã in nhãn. Đóng/Esc records nothing and keeps the previous selection. Preview starts 32px from the top and scrolls internally; it is wider than the 540px staff modal because it shows an A4 page (ui-conventions §3 Modal). See [ui-conventions.md](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec). First-print labels show floor, then the unbroken room phrase on the next line; reprints omit location.
 
 These files are design mockups. They call no backend; «In» opens the browser print dialog, «Đóng» and Esc close the preview.
 
@@ -114,4 +114,4 @@ The 25-label fixture reuses 17 physical-book titles from the reader screens and 
 
 ## Open questions
 
-None. Decisions: see [decision-index.md](../../../project/decision-index.md#m-f02-03-01).
+None.

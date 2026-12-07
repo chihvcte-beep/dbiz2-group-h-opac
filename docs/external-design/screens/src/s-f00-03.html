@@ -10,8 +10,8 @@
   Layout: the whole form sits in one Sign-in card, centred horizontally and vertically in the
   1280px frame; the title is inside the card (ui-conventions section 3, Sign-in card). Replaces the
   left-aligned S-F00-03 page of wireframes-f00-f02-f04.drawio.
-  States: #default #loading (busy button «Đang gửi…») #error (rejection, FR-04-18) #error-2 (sending failed, MSG-20, D92).
-  This screen also opens after «Đăng xuất» (FR-04-21) and when a role check finds the staff role withdrawn (FR-04-23, D84).
+  States: #default #loading (busy button «Đang gửi…») #error (rejection, FR-04-18) #error-2 (sending failed, MSG-20).
+  This screen also opens after «Đăng xuất» (FR-04-21) and when a role check finds the staff role withdrawn (FR-04-23).
   Numbers: #1-#8 = specs/screen-spec-s-f00-03.md §3 = notes/s-f00-03-notes.md (one number per element on every state).
   Open from disk: s-f00-03.html#loading, #error, #error-2; add "-numbered" for the circles.
   Colours, sizes and fonts come only from ui-tokens.css.
@@ -51,7 +51,7 @@
       </main>
     </section>
 
-    <!-- ===================== LOADING: busy button «Đang gửi…», no Skeleton (D92, D93) ===================== -->
+    <!-- ===================== LOADING: busy button «Đang gửi…», no Skeleton ===================== -->
     <section data-state="loading">
       <main class="sign-in-page">
         <form class="sign-in-card" onsubmit="return false" aria-busy="true"><span class="has-num" style="align-self:center"><span class="num">1</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span>
@@ -99,7 +99,7 @@
       </main>
     </section>
 
-    <!-- ===================== ERROR 2: sending failed, MSG-20 + «Thử lại»; account and password kept (FR-04-20; D92) ===================== -->
+    <!-- ===================== ERROR 2: sending failed, MSG-20 + «Thử lại»; account and password kept (FR-04-20) ===================== -->
     <section data-state="error-2">
       <main class="sign-in-page">
         <form class="sign-in-card" onsubmit="return false"><span class="has-num" style="align-self:center"><span class="num">1</span><img class="brand-logo" src="../../ui/assets/logo-nlv.png" alt="Thư viện Quốc gia Việt Nam"></span>

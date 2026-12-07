@@ -4,15 +4,15 @@ The Library Core System is a web-based add-on to the National Library of Vietnam
 
 | Field | Value |
 |---|---|
-| Version | v1.7 · 06/12/2026 |
-| Status | Reviewed — aligned with D55–D59 and D60–D76; the CVCA and the six ADR files are synchronised |
+| Version | v1.8 · 07/12/2026 |
+| Status | Reviewed — the CVCA and the ADR files are synchronised |
 | Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
 | Detailed requirements | [Function List](../function-list/w1-function-list.md); [Scope and data functions](../function-list/w0-scope.md) |
-| Design basis | [Sequence diagrams](../use-case/use-case-diagram.md#5-sequence-diagrams); [Decision index](../project/decision-index.md) |
+| Design basis | [Sequence diagrams](../use-case/use-case-diagram.md#5-sequence-diagrams); [ADRs](adr/) |
 
 ## 1. System requirements
 
-The system requirements (SyR) consolidate the in-scope features into system-level capabilities. The **From** column identifies stakeholders and StR IDs in [CVCA §4](../context/cvca.md#4-stakeholder-requirements); **Feature** uses [w0-scope.md Table 2](../function-list/w0-scope.md#table-2-feature-list). StR-22 and StR-23 are retired under [D58](../project/decision-index.md#group-decisions-22112026), and their IDs are not reused.
+The system requirements (SyR) consolidate the in-scope features into system-level capabilities. The **From** column identifies stakeholders and StR IDs in [CVCA §4](../context/cvca.md#4-stakeholder-requirements); **Feature** uses [w0-scope.md Table 2](../function-list/w0-scope.md#table-2-feature-list). StR-22 and StR-23 are retired, and their IDs are not reused.
 
 | ID | System requirement | From | Feature |
 |---|---|---|---|
@@ -29,13 +29,13 @@ The system requirements (SyR) consolidate the in-scope features into system-leve
 | SyR-11 | The system shall retain actor, action and time for successful sign-ins, confirmed label prints, review removals and sync runs. | StR-21 (National Library of Vietnam) | F-04 |
 | SyR-12 | The system shall let users retry failed network or loading requests while retaining displayed information. | StR-24 (Readers, On-site Staff) | F-04 |
 
-The source CVCA maps **StR-25** to the Ministry’s existing proposal/approval process. This is a **project-level constraint**, not a software system requirement: it does not add a Ministry user account, approval workflow, dashboard, or new integration. All non-retired application-facing StR-01–StR-21 and StR-24 have at least one SyR above. StR-22 and StR-23 are retired under D58. FR-04-13 and FR-04-14 remain valid delivery requirements without corresponding stakeholder requirements.
+The source CVCA maps **StR-25** to the Ministry’s existing proposal/approval process. This is a **project-level constraint**, not a software system requirement: it does not add a Ministry user account, approval workflow, dashboard, or new integration. All non-retired application-facing StR-01–StR-21 and StR-24 have at least one SyR above. StR-22 and StR-23 are retired. FR-04-13 and FR-04-14 remain valid delivery requirements without corresponding stakeholder requirements.
 
 The detailed and testable requirements are in [w1-function-list.md](../function-list/w1-function-list.md). The four features are F-01 Book Location & Library Map, F-02 Reviews & QR, F-03 Discovery, Reading History & Recommendation, and F-04 Platform, Access & Operations ([w0-scope.md](../function-list/w0-scope.md#table-2-feature-list)). A SyR does not change the priority or scope of its underlying FRs.
 
 ## 2. Functional design
 
-Each system requirement is divided into subordinate functions. Functions with optional/Could scope remain optional according to the linked FRs. Under [D56](../project/decision-index.md#group-decisions-22112026), **external** denotes a function that must interact with an outside system during execution, rather than ownership of the data it handles.
+Each system requirement is divided into subordinate functions. Functions with optional/Could scope remain optional according to the linked FRs. **External** denotes a function that must interact with an outside system during execution, rather than ownership of the data it handles.
 
 | Function | Serves | Internal / External |
 |---|---|---|
@@ -119,7 +119,7 @@ flowchart TB
   AUTH -.-> EMAIL
 ```
 
-Solid arrows show internal interactions and reader navigation to existing OPAC pages; dotted arrows are reserved for communications with the external Library Internal System and reader email inbox. The existing OPAC pages are **links only**, not an external system: no data is exchanged with OPAC, as shown in the [Context Diagram](../context/context-diagram.md#3-rules-the-boundary-sets) and D59. The Library Internal System is read-only from this product; the OTP email reaches the reader without a separately selected external email-service component ([AD-UC-11 Q2](../project/decision-index.md)). The scheduler invokes the daily import and QR-generation functions without a person initiating them (UC-15 and UC-10).
+Solid arrows show internal interactions and reader navigation to existing OPAC pages; dotted arrows are reserved for communications with the external Library Internal System and reader email inbox. The existing OPAC pages are **links only**, not an external system: no data is exchanged with OPAC, as shown in the [Context Diagram](../context/context-diagram.md#3-rules-the-boundary-sets) and [ADR-010](adr/adr-010-opac-linked-not-integrated.md). The Library Internal System is read-only from this product; the OTP email reaches the reader without a separately selected external email-service component. The scheduler invokes the daily import and QR-generation functions without a person initiating them (UC-15 and UC-10).
 
 ### 3.1 Runtime function allocation
 
@@ -149,16 +149,20 @@ All Lesson 8 screens belong to the Presentation layer. The data groups follow [w
 
 ## 4. Decisions
 
-The six records below link to the actual files in [adr/](adr/) and the [Decision Index](../project/decision-index.md#group-decisions-22112026). Status `Accepted` reflects the group decisions confirmed by Chi on 28/11/2026; the ADR files in this directory carry the same status (the copies uploaded on 29/11 replaced them on 03/12/2026), and the CVCA marks StR-22 and StR-23 as retired (D58).
+The records below link to the actual files in [adr/](adr/). Status `Accepted` reflects the group decisions confirmed by Chi: ADR-001 to ADR-006 on 28/11/2026 (the copies uploaded on 29/11 replaced them on 03/12/2026), ADR-008 to ADR-011 written on 07/12/2026 from decisions taken between 28/11/2026 and 06/12/2026. The ADR files carry the same status, and the CVCA marks StR-22 and StR-23 as retired.
 
 | ADR | Decision | Status |
 |---|---|---|
-| [ADR-001](adr/adr-001-one-web-app.md) | One web app for Readers and On-site Staff (D55) | Accepted |
-| [ADR-002](adr/adr-002-reader-otp-without-external-email-service.md) | Reader OTP without a separate external email service (AD-UC-11 Q2) | Accepted |
-| [ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md) | Staff session ends on explicit sign-out (D7) | Accepted |
-| [ADR-004](adr/adr-004-shared-qr-code-per-book-title.md) | Shared QR code per book title; reprints omit shelf location (D40) | Accepted |
-| [ADR-005](adr/adr-005-reader-and-staff-screen-widths.md) | Reader screens 360px; Staff screens 1280px (D44, D45) | Accepted |
-| [ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md) | Read-only library integration and daily sync (D47, D48) | Accepted |
+| [ADR-001](adr/adr-001-one-web-app.md) | One web app for Readers and On-site Staff | Accepted |
+| [ADR-002](adr/adr-002-reader-otp-without-external-email-service.md) | Reader OTP without a separate external email service | Accepted |
+| [ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md) | Staff session ends on explicit sign-out | Accepted |
+| [ADR-004](adr/adr-004-shared-qr-code-per-book-title.md) | Shared QR code per book title; reprints omit shelf location | Accepted |
+| [ADR-005](adr/adr-005-reader-and-staff-screen-widths.md) | Reader screens 360px; Staff screens 1280px | Accepted |
+| [ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md) | Read-only library integration and daily sync | Accepted |
+| [ADR-008](adr/adr-008-reader-session-ends-when-browser-closes.md) | Reader session ends when the browser closes | Accepted |
+| [ADR-009](adr/adr-009-technology-choices-deferred-to-dbiz3.md) | Technology choices deferred to the start of DBIZ3 | Accepted |
+| [ADR-010](adr/adr-010-opac-linked-not-integrated.md) | Existing OPAC linked, not integrated | Accepted |
+| [ADR-011](adr/adr-011-synced-data-up-to-24-hours-old.md) | Synced data may be up to 24 hours old | Accepted |
 
 
 ## 5. Component responsibilities and major flows
@@ -196,14 +200,14 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 | Reader database — reading | History, status, progress, preferences and conversations | ILF | Reader actions, online-book events, AI conversations and synced loan records |
 | Reader database — loans | Synced loan records | EIF | Read-only daily 02:00 loan sync (FR-04-10) |
 | Reader database — anonymous reads | Book and time only, no reader identity | ILF | Online-book openings (FR-03-13) |
-| Library Internal System — accounts | Library-card holder and staff account/role information | External read-only source; no local account master | On-demand sign-in checks (FR-04-01, FR-04-07); staff role checked again on every staff page opening and staff action (FR-04-23, D84) |
-| Authentication state | Temporary OTP validity, attempt count and authenticated session/role state; logical requirement only; a reader session ends when the browser closes (D66), a staff session on sign-out (D7); storage mechanism not decided (§8) | Transient operational state; not a new W0 data group | Authentication and access control (FR-04-08, FR-04-17, FR-04-21) |
+| Library Internal System — accounts | Library-card holder and staff account/role information | External read-only source; no local account master | On-demand sign-in checks (FR-04-01, FR-04-07); staff role checked again on every staff page opening and staff action (FR-04-23) |
+| Authentication state | Temporary OTP validity, attempt count and authenticated session/role state; logical requirement only; a reader session ends when the browser closes ([ADR-008](adr/adr-008-reader-session-ends-when-browser-closes.md)), a staff session on sign-out ([ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md)); storage mechanism not decided (§8) | Transient operational state; not a new W0 data group | Authentication and access control (FR-04-08, FR-04-17, FR-04-21) |
 | Audit log | Actor, action and time | ILF | Backend and scheduled operations (FR-04-12) |
 
 | Outside system | Interaction / direction | Failure handling |
 |---|---|---|
 | Library Internal System | Read catalogue, location, layout, loans and account/role information; **no write-back** | Daily sync keeps last successful data and retries up to three times (FR-04-11); access errors show the applicable failure state |
-| [Existing OPAC pages (links only)](../context/context-diagram.md#3-rules-the-boundary-sets) | Readers follow entry and exit links to OPAC pages and online books; **no data is exchanged** | Not an external system or data integration under D59; online-book selection events are recorded by this product itself (D42) |
+| [Existing OPAC pages (links only)](../context/context-diagram.md#3-rules-the-boundary-sets) | Readers follow entry and exit links to OPAC pages and online books; **no data is exchanged** | Not an external system or data integration ([ADR-010](adr/adr-010-opac-linked-not-integrated.md)); online-book selection events are recorded by this product itself (FR-03-02, FR-03-13) |
 | Reader email inbox | Receives OTP generated and sent by this product | Code-send failure handled by the reader sign-in flow (FR-04-16) |
 
 ## 7. Security, accessibility and operations
@@ -212,26 +216,26 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 |---|---|---|
 | Access control | Protect reader-only actions and all staff pages by checking the appropriate session and role; the staff role is read again from the internal accounts on every staff request | FR-04-08, FR-04-23 |
 | Reader sign-in | Library-card number + one-time 6-digit emailed code; valid for 5 minutes, one use, revoked after five wrong attempts | FR-04-01, FR-04-04, FR-04-17 |
-| Reader return flow | After successful sign-in return to the initiating screen and continue its pending action | [Decision index](../project/decision-index.md) D1 |
-| Staff sessions | No inactivity timeout; «Đăng xuất» terminates the session; a withdrawn staff role ends it at the next role check | [Decision index](../project/decision-index.md) D7, D84; FR-04-21, FR-04-23 |
-| Privacy | Anonymous online-read events contain book and time, not identity, so no privacy notice is needed; the product deletes no entries and the library applies its own record-keeping policy | FR-03-13; [Decision index](../project/decision-index.md#group-decisions-03122026) D81 |
-| Reader and Staff UI | Reader screens designed and supported at 360px; Staff at 1280px; smaller widths unsupported | D44, D45; [UI conventions](../external-design/ui/ui-conventions.md) |
-| Network errors | Retain already displayed or typed information, show MSG-04 (loading failed) or MSG-20 (sending failed) and allow «Thử lại» | FR-04-20; D92 |
-| Automated tests | Run unit/integration tests for changes | FR-04-14 (Must; D50) |
+| Reader return flow | After successful sign-in return to the initiating screen and continue its pending action | [BR-04](../function-list/w0-scope.md#business-rules) |
+| Staff sessions | No inactivity timeout; «Đăng xuất» terminates the session; a withdrawn staff role ends it at the next role check | [ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md); FR-04-21, FR-04-23 |
+| Privacy | Anonymous online-read events contain book and time, not identity, so no privacy notice is needed; the product deletes no entries and the library applies its own record-keeping policy | FR-03-13; [BR-19](../function-list/w0-scope.md#business-rules) |
+| Reader and Staff UI | Reader screens designed and supported at 360px; Staff at 1280px; smaller widths unsupported | [ADR-005](adr/adr-005-reader-and-staff-screen-widths.md); [UI conventions](../external-design/ui/ui-conventions.md) |
+| Network errors | Retain already displayed or typed information, show MSG-04 (loading failed) or MSG-20 (sending failed) and allow «Thử lại» | FR-04-20 |
+| Automated tests | Run unit/integration tests for changes | FR-04-14 (Must) |
 | Deployment | Build and deploy merges to `main` only after tests pass | FR-04-13 |
-| Monitoring | No automatic tracking/alerts in release 1; library staff monitor issues manually | FR-04-15 Won't; D47 |
+| Monitoring | No automatic tracking/alerts in release 1; library staff monitor issues manually | FR-04-15 Won't; [ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md) |
 
 ### 7.1 Risks and open design questions
 
-- **Staff session (D7):** no inactivity timeout is an agreed rule, not a new recommendation. An unattended authenticated workstation may permit unauthorised actions. No staff-session protection is added beyond D7, D80 and D84; how the session is stored and ended is a DBIZ3 detail (D108). This document does not introduce a timeout. The role check on every staff request (D84) limits the risk of a staff member whose role has been withdrawn.
-- **Daily sync (D48):** data can be stale between imports or after a failed import. The agreed last-good-data fallback preserves usability but does not guarantee current shelf locations. Synced data may be up to 24 hours old and reader screens show no "updated at" time (D107); no real-time sync or new screen requirement is introduced.
+- **Staff session ([ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md)):** no inactivity timeout is an agreed rule, not a new recommendation. An unattended authenticated workstation may permit unauthorised actions. No staff-session protection is added beyond [ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md) (sign-out only, no time-out, account and role checked again before each staff action); how the session is stored and ended is a DBIZ3 detail. This document does not introduce a timeout. The role check on every staff request (FR-04-23) limits the risk of a staff member whose role has been withdrawn.
+- **Daily sync ([ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md)):** data can be stale between imports or after a failed import. The agreed last-good-data fallback preserves usability but does not guarantee current shelf locations. Synced data may be up to 24 hours old and reader screens show no "updated at" time ([ADR-011](adr/adr-011-synced-data-up-to-24-hours-old.md)); no real-time sync or new screen requirement is introduced.
 - **Authentication state:** OTP and session state are logically required by the existing rules. Their storage, protection and lifecycle implementation remain DBIZ3 choices; no new account master or costed data function is asserted.
 
 ## 8. Not decided here
 
-The following implementation choices are **not** established by the current analysis and must not be inferred from this diagram. D106 in the [Decision index](../project/decision-index.md) places them at the start of DBIZ3, where they are recorded as decisions and, where appropriate, ADRs: programming language and framework, database products, hosting and CI/CD tools, AI model and hosting, how the OTP is sent without a separate external email-service component ([ADR-002](adr/adr-002-reader-otp-without-external-email-service.md)), and the technical method for reading Library Internal System data, export, file or interface ([ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md)).
+The following implementation choices are **not** established by the current analysis and must not be inferred from this diagram. [ADR-009](adr/adr-009-technology-choices-deferred-to-dbiz3.md) places them at the start of DBIZ3, where each choice is recorded as a new ADR: programming language and framework, database products, hosting and CI/CD tools, AI model and hosting, which email delivery provider sends the reader OTP, and the technical method for reading Library Internal System data, export, file or interface ([ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md)).
 
-Each active SyR has stakeholder and feature traces, each function has an allocation, and each decision links to its ADR file. This document meets these architecture requirements against the currently available [CVCA](../context/cvca.md), [scope](../function-list/w0-scope.md) and six ADR files. The retired identifiers under D58 are not reused. Delivery FR-04-13 and FR-04-14 remain in section 7 without creating new SyRs for Web developers.
+Each active SyR has stakeholder and feature traces, each function has an allocation, and each decision links to its ADR file. This document meets these architecture requirements against the currently available [CVCA](../context/cvca.md), [scope](../function-list/w0-scope.md) and ADR files. The retired identifiers are not reused. Delivery FR-04-13 and FR-04-14 remain in section 7 without creating new SyRs for Web developers.
 
 ## Change log
 
@@ -241,7 +245,15 @@ Each active SyR has stakeholder and feature traces, each function has an allocat
 | v1.1 | 26/11/2026 | Reorganized into SyR, functional design, three-layer physical design, decisions and change log; retained detailed architecture notes | Align with the teacher's [LabDesk format](https://github.com/chienact-code/dbiz2-labdesk-example/blob/main/docs/architecture/architecture.md) |
 | v1.2 | 26/11/2026 | Traced SyR to CVCA StR IDs; recorded StR-25 as a project-level constraint | Complete stakeholder-to-system requirements trace without adding scope |
 | v1.3 | 26/11/2026 | Refined SyR coverage, separated delivery from runtime, aligned function allocation and clarified authentication state and risks | Architecture review; no change to agreed scope or FR priorities |
-| v1.4 | 28/11/2026 | Added stakeholder/Feature mapping (D57), retired developer SyRs and delivery allocation (D58), marked external functions (D56), clarified links-only OPAC (D59), linked six ADRs including the one-web-app decision (D55) | Group check of 28/11/2026 |
-| v1.5 | 03/12/2026 | Status and §4 updated after the ADR files and the CVCA were synchronised; "TBD" storage now points to §8; session ends written for readers (D66) and staff (D7); accounts are checked live at sign-in (D60) | Full check against the teacher's repository, 03/12/2026 |
-| v1.6 | 03/12/2026 | Staff role checked again on every staff request; a withdrawn role ends the staff session (D84, FR-04-23) | Logic check of 03/12/2026 |
-| v1.7 | 06/12/2026 | Privacy row follows D81 (no privacy notice; the library keeps its own record-keeping policy); §7.1 follows D107 (data up to 24 hours old) and D108 (staff session); §8 points to D106 for technology choices; MSG-20 added to network errors (D92); links to the removed task-assignment files removed | Audit of 06/12/2026 |
+| v1.4 | 28/11/2026 | Added stakeholder/Feature mapping, retired developer SyRs and delivery allocation, marked external functions, clarified links-only OPAC, linked six ADRs including the one-web-app decision | Group check of 28/11/2026 |
+| v1.5 | 03/12/2026 | Status and §4 updated after the ADR files and the CVCA were synchronised; "TBD" storage now points to §8; session ends written for readers and staff; accounts are checked live at sign-in | Full check against the teacher's repository, 03/12/2026 |
+| v1.6 | 03/12/2026 | Staff role checked again on every staff request; a withdrawn role ends the staff session (FR-04-23) | Logic check of 03/12/2026 |
+| v1.7 | 06/12/2026 | Privacy row: no privacy notice, the library keeps its own record-keeping policy; §7.1: data up to 24 hours old, and the staff session; §8 points to the deferred technology choices; MSG-20 added to network errors; links to the removed task-assignment files removed | Audit of 06/12/2026 |
+| v1.8 | 07/12/2026 | Decision citations removed; ADR-008 to ADR-011 added to §4 and cited in §6–§8; §9 Decisions added | Decisions moved into the files that own them (Chi, 07/12/2026) |
+
+## 9. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | "Internal" and "external" in the architecture: mark functions by who runs them, or data by who owns it? | By function at run time, as in the teacher's physical design ("Business, external"): a function that must call a system outside this product while it runs (Library Internal System, the reader's email inbox) is external; every other function is internal. Sign-in, the daily sync and the OTP email are external. Data ownership stays as ILF / EIF in W0 Table 4. Decided by Chi. | 28/11/2026 | §2–§3 of this file; [w0-scope.md Table 4](../function-list/w0-scope.md#table-4-data-functions) |
+| DEC-02 | The SyR table gave only StR IDs; readers could not see the stakeholder or the feature behind each SyR. | The From column names the stakeholder next to each StR (for example "StR-01 (Readers)") and a Feature column (F-01 … F-04) is added. The chain StR → SyR → UC → F → FR is written in the README, as in the teacher's README. Decided by Chi. | 28/11/2026 | §1 of this file; [README.md](../../README.md) section 4 |

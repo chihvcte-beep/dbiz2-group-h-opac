@@ -71,7 +71,7 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- Split from the combined UC-01 + UC-02 image (Inputs check 4).
+- Split from the combined UC-01 + UC-02 image.
 - Added switching floors, selecting a room (FR-01-11) and the map errors of AD-UC-02.
 - FR-01-04 now has its own step, because each message carries one FR.
 - v2.1 (06/12/2026): FR-01-04 (prepare the digital floor plan) is no longer drawn as a step. It is a one-off asset

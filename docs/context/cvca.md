@@ -141,7 +141,7 @@ Features marked **Could** there remain optional; adding a stakeholder trace does
 | StR-24 | Readers and On-site Staff shall be able to retry a failed network or loading request while retaining the information already shown on the screen. | P-14 |
 | StR-25 | The Ministry of Culture, Sport and Tourism shall be able to review the library's proposed service improvement for approval through the existing proposal process, supported by the project's agreed scope and design deliverables. | P-15 |
 
-StR-22 and StR-23 were retired on 28/11/2026 (D58); their IDs are not reused.
+StR-22 and StR-23 were retired on 28/11/2026; their IDs are not reused.
 
 ### Feature coverage and downstream handoff
 
@@ -155,15 +155,15 @@ existing examples for the architecture author, not new or changed FRs.
 | F-03 Discovery, Reading History & Recommendation | StR-10–StR-16 | UC-03, UC-07, UC-08, UC-09, UC-12; [FR-03-01](../function-list/w1-function-list.md#fr-03-01), [FR-03-02](../function-list/w1-function-list.md#fr-03-02), [FR-03-03](../function-list/w1-function-list.md#fr-03-03), [FR-03-04](../function-list/w1-function-list.md#fr-03-04), [FR-03-05](../function-list/w1-function-list.md#fr-03-05), [FR-03-06](../function-list/w1-function-list.md#fr-03-06), [FR-03-07](../function-list/w1-function-list.md#fr-03-07), [FR-03-08](../function-list/w1-function-list.md#fr-03-08), [FR-03-09](../function-list/w1-function-list.md#fr-03-09), [FR-03-10](../function-list/w1-function-list.md#fr-03-10), [FR-03-11](../function-list/w1-function-list.md#fr-03-11), [FR-03-12](../function-list/w1-function-list.md#fr-03-12), [FR-03-19](../function-list/w1-function-list.md#fr-03-19), [FR-03-20](../function-list/w1-function-list.md#fr-03-20). |
 | F-04 Platform, Access & Operations | StR-17–StR-21, StR-24 | UC-11, UC-15 and staff access in UC-10/UC-13; [FR-04-01](../function-list/w1-function-list.md#fr-04-01), [FR-04-04](../function-list/w1-function-list.md#fr-04-04), [FR-04-07](../function-list/w1-function-list.md#fr-04-07), [FR-04-08](../function-list/w1-function-list.md#fr-04-08), [FR-04-09](../function-list/w1-function-list.md#fr-04-09), [FR-04-10](../function-list/w1-function-list.md#fr-04-10), [FR-04-11](../function-list/w1-function-list.md#fr-04-11), [FR-04-12](../function-list/w1-function-list.md#fr-04-12), [FR-04-20](../function-list/w1-function-list.md#fr-04-20), [FR-04-21](../function-list/w1-function-list.md#fr-04-21). |
 
-- FR-04-13 and FR-04-14 stay in F-04 without a stakeholder requirement ([D58](../project/decision-index.md#group-decisions-22112026)).
+- FR-04-13 and FR-04-14 stay in F-04 without a stakeholder requirement.
 - **Project-level requirement:** StR-25 belongs to the existing funding/approval relationship, not an application
   feature. It requires no Ministry account, approval screen, analytics dashboard or new data exchange.
 - **Boundaries preserved:** no loans, keyword-search engine, online-content viewer, Google sign-in, account
   registration, catalogue editing or floor-plan editor is added. Reviews stay in this platform; nothing writes
   them back to the Library Internal System.
 - **Priority and decisions preserved:** the Could pool (chatbot, recommendations, reporting/moderation) remains
-  optional. [D40–D42 and D47–D50](../project/decision-index.md#group-decisions-22112026) remain the basis for
-  reprinting, multi-page label sheets, online-selection events, integration and delivery rules.
+  optional. The agreed rules for reprinting, multi-page label sheets, online-selection events, integration and
+  delivery stay as they are.
 - **Trace check:** P-1 through P-15 each have at least one StR. StR-01 through StR-21 and StR-24 cover F-01 through F-04;
   StR-25 is handed over as a project constraint. Linh can use these IDs in the architecture's From column
   without adding an unsupported system feature.
@@ -179,3 +179,9 @@ existing examples for the architecture author, not new or changed FRs.
 - "Availability" was removed from the flow "book catalogue and availability" (check of 23/11/2026): copy
   availability stays on the existing OPAC. The reader flow "book status and location" is kept as drawn.
 - Payment flows: Readers → National Library, National Library → Web developers.
+
+## 6. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | StR-22 and StR-23 (automated tests, automated deployment) named "Web developers", the project team itself, as the stakeholder. Keep them? | No stakeholder requirement comes from Web developers. StR-22 and StR-23 are retired (IDs not reused); P-14 keeps only the Readers and On-site Staff need to retry a failed request (StR-24). SyR-13, SyR-14 and the delivery part of architecture §3 are removed. Web developers stay in the value chain (they are paid by the library). FR-04-13 and FR-04-14 do not change and stay in architecture §7. Decided by Chi. | 28/11/2026 | [architecture.md](../architecture/architecture.md) §1–§3, §7; [README.md](../../README.md) section 4 |

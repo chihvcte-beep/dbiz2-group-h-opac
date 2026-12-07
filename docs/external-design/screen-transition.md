@@ -102,28 +102,28 @@ Main task "find where a physical book is": OPAC Book Detail → S-F01-01 (floor,
 screens; a screen visited twice counts once), every signed-in reader task takes at most 2 screens
 (screen review 03/12/2026). A signed-out task adds the two sign-in screens: writing, reporting, editing or
 deleting a review is S-F02-01 → S-F00-01 → S-F00-02 → back to S-F02-01: 3 screens. A signed-out author reaches
-«Sửa» and «Xoá đánh giá» through the link «Đăng nhập để sửa hoặc xoá đánh giá của bạn» on S-F02-01 or S-F02-02 (D88).
+«Sửa» and «Xoá đánh giá» through the link «Đăng nhập để sửa hoặc xoá đánh giá của bạn» on S-F02-01 or S-F02-02.
 
-Sign-in return rule (L8-01, D1), drawn once per origin screen: the eight "[OTP accepted]" arrows are one rule.
+Sign-in return rule, drawn once per origin screen: the eight "[OTP accepted]" arrows are one rule.
 The reader returns to the screen where sign-in started (from the OPAC main menu: back to the menu), and
 the action they asked for continues there by itself (Save, review, report, message): the reader
 does not choose or type it again. **Cancel** («Huỷ») on S-F00-01 or S-F00-02 follows the same return
 rule and is not drawn, to keep the diagram readable: the reader is back on the starting screen with
-nothing lost and the action still waiting; repeating it opens the sign-in dialog again (D64). **Not now** in
+nothing lost and the action still waiting; repeating it opens the sign-in dialog again. **Not now** in
 the dialog closes it and the reader stays on the same screen; on S-F03-02, S-F03-03 and S-F03-07, which show
-only the reader's own data, the screen then shows its Sign-in required state with a «Đăng nhập» button (D68). S-F00-01 has no Back; S-F00-02 keeps
+only the reader's own data, the screen then shows its Sign-in required state with a «Đăng nhập» button. S-F00-01 has no Back; S-F00-02 keeps
 its back arrow to S-F00-01. A reader who signs in without a pending action does so from the
-«Đăng nhập» link, which is only on the OPAC main menu (D34).
+«Đăng nhập» link, which is only on the OPAC main menu.
 
 S-F02-02 (QR landing page) has **no Back** and no back arrow: the page opens only by scanning the QR
 label (also when the reader returns after sign-in), and its only way out is "View this book on the
-OPAC" (D5). When the QR code is linked to no book there is no book to open, so that error state offers
-«Về OPAC» to the OPAC main menu instead (D37). "Sở thích" on S-F03-07 is shown in every signed-in state, so S-F03-07 → S-F03-02 is
-possible at any time, not only before there is reading data (D10b). Back on S-F03-01 returns to where
-the filter was opened: the OPAC results, or S-F03-06 when AI search was unavailable (D35).
+OPAC". When the QR code is linked to no book there is no book to open, so that error state offers
+«Về OPAC» to the OPAC main menu instead. "Sở thích" on S-F03-07 is shown in every signed-in state, so S-F03-07 → S-F03-02 is
+possible at any time, not only before there is reading data. Back on S-F03-01 returns to where
+the filter was opened: the OPAC results, or S-F03-06 when AI search was unavailable.
 
 Sign in (AD-UC-11), moves and states: card accepted → S-F00-02 (move). Card rejected (not found,
-expired, locked or without an email) → error state of S-F00-01 with the one message MSG-17 (D82). Wrong OTP with fewer than 5 attempts → "code incorrect" state of S-F00-02,
+expired, locked or without an email) → error state of S-F00-01 with the one message MSG-17. Wrong OTP with fewer than 5 attempts → "code incorrect" state of S-F00-02,
 the reader enters it again. Code expired or already used, 5th wrong attempt, or OTP email not sent →
 rejection state of S-F00-02 with **Request a new OTP**, which stays on S-F00-02 (new code sent). The
 reader who does not ask for a new OTP leaves by Cancel (return rule above).
@@ -165,16 +165,16 @@ AD-UC-13). A wrong account or an account without the staff role is an error stat
 (FR-04-18). "No book selected", "no selected book has a QR code", books left out and "no
 reported reviews waiting" are states of the screen staff are on.
 
-Sign out (FR-04-21; D7): "Đăng xuất" in the header of S-F04-01, S-F02-03 and
+Sign out (FR-04-21): "Đăng xuất" in the header of S-F04-01, S-F02-03 and
 S-F02-04 ends the staff session and opens S-F00-03 (`s14` in AD-UC-10, `s11` in AD-UC-13). The staff
 session has no time-out: it stays valid until staff sign out, so there is no "session expired" arrow. If the
 session was already ended elsewhere (for example «Đăng xuất» in another tab), the next action on a staff
-screen opens S-F00-03 (D36).
+screen opens S-F00-03.
 Moving between pages of the S-F02-03 list (20 books per page, ticks kept) stays on S-F02-03 and is
 part of the "selects books" loop. In the preview dialog, «Đã in xong» records the books and writes the
-audit entry (D32); «Đóng» records nothing. Both return to S-F02-03. The filter «Đã in nhãn» and «In lại
+audit entry; «Đóng» records nothing. Both return to S-F02-03. The filter «Đã in nhãn» and «In lại
 nhãn» stay on S-F02-03: a reprint uses the shared QR code, and its «Đã in xong» writes only the audit
-entry (D40). A sheet of more than 24 labels continues on further A4 pages in the same dialog (D41).
+entry. A sheet of more than 24 labels continues on further A4 pages in the same dialog.
 
 Conventions:
 
@@ -200,7 +200,7 @@ Conventions:
       S-F03-02, S-F03-03; QR scan → S-F02-02; S-F00-01 → S-F00-02; staff page link → S-F00-03 or
       S-F04-01 → S-F02-03, S-F02-04.
 - [x] No dead end: every screen has a way out. S-F02-02 (QR landing page) has "View this book on the
-      OPAC" to the existing OPAC Book Detail (L8-08); it has no Back (D5); its invalid-QR error state has «Về OPAC» to the OPAC main menu (D37). Every staff screen also has "Đăng xuất" to S-F00-03 (D7). Screens whose only way out, apart
+      OPAC" to the existing OPAC Book Detail; it has no Back; its invalid-QR error state has «Về OPAC» to the OPAC main menu. Every staff screen also has "Đăng xuất" to S-F00-03. Screens whose only way out, apart
       from sign-in and same-screen actions, is a back arrow: S-F01-02, S-F02-01, S-F03-02, S-F03-03,
       S-F02-03, S-F02-04 (the task is finished on the screen itself).
 - [x] The main task of each actor reaches its result in three screens or fewer: Reader "find where a
@@ -209,11 +209,11 @@ Conventions:
       labels checked; the entry arrow from the QR scan carries no label). Re-checked 22/11/2026 after
       the three "chooses Đăng xuất" arrows and the new S-F03-07 → S-F03-02 label, and on 23/11/2026
       after the two new Reader arrows and the three "[staff session no longer valid]" arrows. Re-checked
-      03/12/2026 after the v1.4 label changes (D82, D88, D68, D46); no arrow added or removed.
+      03/12/2026 after the v1.4 label changes; no arrow added or removed.
       Re-checked 06/12/2026 (v1.5): the usage-flow table now quotes the S-F03-06 → S-F03-01 arrow as drawn
       («Lọc theo hình thức», as in the S-F03-06 spec); the diagrams are unchanged.
 - [x] Usage-flow paths: all 20 Reader arrows between use cases in [usage-flow.md](usage-flow.md) (3 of them dashed
-      "not signed in") and the 2 staff arrows have a path (table below; flows joined, L8-22).
+      "not signed in") and the 2 staff arrows have a path (table below; flows joined).
       UC-03, UC-08 and UC-09 → UC-01 pass through the existing OPAC Book Detail, and UC-07 → UC-09
       from the personal area passes through the OPAC main menu (the reader leaves the product in
       between).
@@ -231,7 +231,7 @@ Conventions:
 | Reader | UC-01 to UC-02 | S-F01-01 → S-F01-02 ("chooses View on map") |
 | Reader | UC-01 to UC-12 | Same screen: S-F01-01 "chooses Save to my list [signed in]"; "Saved" and "Already saved" are states |
 | Reader | UC-11 to UC-12 | S-F01-01 → S-F00-01 ("Save without a session, chooses Sign in in dialog") → S-F00-02 → S-F01-01 ("[OTP accepted]"), or S-F03-03 → S-F00-01 → S-F00-02 → S-F03-03 |
-| Reader | UC-08 to UC-03 | S-F03-06 → S-F03-01 ("[AI search unavailable] chooses Lọc theo hình thức", the link in the error Banner, D46) |
+| Reader | UC-08 to UC-03 | S-F03-06 → S-F03-01 ("[AI search unavailable] chooses Lọc theo hình thức", the link in the error Banner) |
 | Reader | UC-08 to UC-01 | S-F03-06 → entry point "OPAC Book Detail" ("opens a book card") → S-F01-01 ("requests the shelf location") |
 | Reader | UC-09 to UC-07 | S-F03-07 → S-F03-02 ("chooses Sở thích (any time), or Set your preferences [no reading data yet]") |
 | Reader | UC-07 to UC-09 | S-F03-02 → S-F03-07 ("back, when opened from recommendations"); when opened from the personal area: S-F03-02 → entry point "OPAC personal area" ("back") → OPAC main menu → S-F03-07 ("chooses Recommended for you") |
@@ -241,7 +241,7 @@ Conventions:
 | Reader | UC-06 to UC-04 | Same screen: S-F02-02 "writes, edits or deletes own review"; delete confirms in M-F02-01-01 |
 | Reader | UC-05 to UC-04 | Same screen: S-F02-01 "writes, edits or deletes own review"; delete confirms in M-F02-01-01 |
 | Reader | UC-05 to UC-14 | Same screen: S-F02-01 "chooses Report on a review, confirms in dialog" (M-F02-01-02) |
-| Reader | UC-11 to UC-04 | S-F02-01 or S-F02-02 → S-F00-01 ("writes a review … or chooses Đăng nhập để sửa hoặc xoá đánh giá của bạn; then Sign in in dialog") → S-F00-02 → the same screen ("[OTP accepted]"); edit and delete go through the link (D88) |
+| Reader | UC-11 to UC-04 | S-F02-01 or S-F02-02 → S-F00-01 ("writes a review … or chooses Đăng nhập để sửa hoặc xoá đánh giá của bạn; then Sign in in dialog") → S-F00-02 → the same screen ("[OTP accepted]"); edit and delete go through the link |
 | Reader | UC-11 to UC-14 | S-F02-01 → S-F00-01 ("Report without a session, chooses Sign in in dialog") → S-F00-02 → S-F02-01 ("[OTP accepted]") |
 | Reader | UC-11 to UC-07 | S-F03-02 → S-F00-01 ("opened without a session, chooses Sign in in dialog") → S-F00-02 → S-F03-02 ("[OTP accepted]"), direct return, not through the personal area |
 | Reader | UC-12 to UC-11 | S-F01-01 → S-F00-01 ("Save without a session, chooses Sign in in dialog" M-F00-01), or S-F03-03 → S-F00-01 ("opened without a session, chooses Sign in in dialog") |
@@ -250,3 +250,11 @@ Conventions:
 | On-site Staff | UC-10 to UC-13 | S-F02-03 → S-F04-01 ("back") → S-F02-04 ("chooses Reported reviews") |
 | On-site Staff | UC-13 to UC-10 | S-F02-04 → S-F04-01 ("back") → S-F02-03 ("chooses Print QR labels") |
 
+
+## Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Map unavailable or room not found from S-F01-01: does the reader stay on S-F01-01? | No: S-F01-02 opens and shows the message, with the shelf details kept visible. Confirmed by the group on 22/11/2026. | 08/11/2026 | [screen-spec-s-f01-02.md](screens/specs/screen-spec-s-f01-02.md); [ad-uc-01.md](../activity/ad-uc-01.md) section 5 |
+| DEC-02 | Where is the reader's own «Đăng nhập» link on the OPAC? | Only on the OPAC main menu; every other reader sign-in starts from the modal M-F00-01. | 23/11/2026 | [screen-list.md](screen-list.md) S-F00-01; [screen-spec-s-f00-01.md](screens/specs/screen-spec-s-f00-01.md) |
+| DEC-03 | Where does Back on S-F03-01 go when the page was opened from the chatbot? | To S-F03-06; when S-F03-01 was opened from the OPAC, Back returns to the OPAC results. | 23/11/2026 | [screen-spec-s-f03-01.md](screens/specs/screen-spec-s-f03-01.md) |

@@ -8,7 +8,7 @@
 | Primary actor | Reader |
 | Participants | Reader · Web App · Backend · Library Internal System |
 | Trigger | The reader submits their library card number, directly or from the "Sign in (UC-11)" step of another use case |
-| Preconditions | The reader holds a library card. Whether the card can be used is checked in the flow (FR-04-22, D79). |
+| Preconditions | The reader holds a library card. Whether the card can be used is checked in the flow (FR-04-22). |
 | FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22 |
 | Activity diagram | [AD-UC-11](../activity/ad-uc-11.md) |
 | Version / status | v2.5 · Reviewed |
@@ -44,7 +44,7 @@ sequenceDiagram
         W-->>R: Show MSG-17, the same message as card not found (FR-04-22)
       end
       rect rgba(120, 160, 220, 0.12)
-        Note over R,W: Reader's choice (AD-UC-11 d7): enter another card number (the loop repeats), or «Huỷ», which stops here: no session, and the calling use case takes its [Huỷ] exit (D64, D69)
+        Note over R,W: Reader's choice (AD-UC-11 d7): enter another card number (the loop repeats), or «Huỷ», which stops here: no session, and the calling use case takes its [Huỷ] exit
       end
     end
   end
@@ -59,7 +59,7 @@ sequenceDiagram
     W-->>R: Show the OTP entry with the full email address (FR-04-04)
     R->>W: Enter the OTP code (FR-04-01)
     W->>B: Verify the card number and OTP (FR-04-04)
-    alt OTP expired or already used (checked first, not counted as an incorrect attempt, D116)
+    alt OTP expired or already used (checked first, not counted as an incorrect attempt)
       B-->>W: Reject the sign-in (FR-04-01)
       W-->>R: Show an error message (FR-04-01)
     else OTP still active, code correct
@@ -90,12 +90,12 @@ sequenceDiagram
 
 - The image had no FR labels. Every step now cites one FR.
 - Added a failed OTP email (FR-04-16), the 5-attempt limit (FR-04-17, FR-04-19) and a new OTP (FR-04-04).
-- The full email is shown (D2). The pending action continues after sign-in (D1).
+- The full email is shown. The pending action continues after sign-in.
 - v2.1 (23/11/2026): the incorrect-code message and the attempts left are two steps, as `s9` and `s13` in AD-UC-11 v1.3.
 - v2.2 (23/11/2026): a new OTP can be requested at any time on the code screen (AD-UC-11 v1.4).
-- v2.3 (03/12/2026): a card that is expired, locked or has no declared email is rejected before an OTP is made; every card rejection shows MSG-17 (FR-04-22; D79, D82; AD-UC-11 v1.6).
+- v2.3 (03/12/2026): a card that is expired, locked or has no declared email is rejected before an OTP is made; every card rejection shows MSG-17 (FR-04-22; AD-UC-11 v1.6).
 - v2.4 (06/12/2026): after a card rejection the reader may enter another card number or leave with «Huỷ»; the
-  card-number steps are drawn as a loop, as `d7` and the merge `m0` in AD-UC-11 v1.5 (D69).
+  card-number steps are drawn as a loop, as `d7` and the merge `m0` in AD-UC-11 v1.5.
 - v2.5 (06/12/2026): the Backend checks first whether the OTP is expired or already used, and that attempt is not
   counted as an incorrect one; only an OTP that is still active is compared with the code. The `alt` now starts with
-  that branch, so its conditions no longer overlap (D116; `d3` in AD-UC-11 v1.7).
+  that branch, so its conditions no longer overlap (`d3` in AD-UC-11 v1.7).

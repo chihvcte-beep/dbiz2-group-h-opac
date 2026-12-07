@@ -7,13 +7,13 @@
 | Feature | F-02 Reviews & QR |
 | Primary actor | Reader |
 | Lanes | Reader · Library Core System |
-| Inputs (L3-L5) | Context Diagram (Reader flow "Report reviews") · Use Case Diagram (UC-14, from View book reviews UC-05; includes Sign in UC-11) · Sequence: [SD-UC-14](../use-case/sd-uc-14.md) · W0 Table 1 (login required), Table 4 (Book review, ILF) · W1 rows FR-02-09, FR-02-21, FR-02-24, FR-04-08 (FR-02-10 is not part of UC-14: AD-UC-14 Q3) |
+| Inputs (L3-L5) | Context Diagram (Reader flow "Report reviews") · Use Case Diagram (UC-14, from View book reviews UC-05; includes Sign in UC-11) · Sequence: [SD-UC-14](../use-case/sd-uc-14.md) · W0 Table 1 (login required), Table 4 (Book review, ILF) · W1 rows FR-02-09, FR-02-21, FR-02-24, FR-04-08 (FR-02-10 is not part of UC-14) |
 | Trigger | The reader asks to report a review (usually from UC-05) |
 | Preconditions | The review is on public display. The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | Success end state | A report is saved against the selected review and the reader sees a confirmation. The review waits for staff in UC-13. |
 | Failure end state | The reader wrote this review (FR-02-24), has already reported it (FR-02-21), or chose not to sign in. No report is saved. |
 | FRs covered | FR-02-09, FR-02-21, FR-02-24, FR-04-08; FR-04-01 through the call to UC-11 |
-| Business rules applied | A reader cannot report their own review, also when the report was requested before sign-in (FR-02-24; D39). One report per reader per review, until the author edits it: after an edit the same reader may report it once more (FR-02-21; D86). Reporting needs a signed-in reader (FR-04-08). A reported review stays public until staff remove it (FR-02-10, UC-13). |
+| Business rules applied | A reader cannot report their own review, also when the report was requested before sign-in (FR-02-24). One report per reader per review, until the author edits it: after an edit the same reader may report it once more (FR-02-21). Reporting needs a signed-in reader (FR-04-08). A reported review stays public until staff remove it (FR-02-10, UC-13). |
 | Version / status | v1.6 · Reviewed |
 | Author | Hoa |
 
@@ -74,11 +74,11 @@ swimlane-beta TB
 
 Reading notes:
 
-- `c1` has two exits (D64): after sign-in (**[Signed in]**) the flow re-enters through the merge `m0` and the
+- `c1` has two exits: after sign-in (**[Signed in]**) the flow re-enters through the merge `m0` and the
   session is checked again; **[Huỷ]** ends the flow at `stopC` and nothing is reported.
-- `d3` runs after the session check because a signed-out reader sees Report on every review: the system knows who wrote the review only after sign-in (D39).
+- `d3` runs after the session check because a signed-out reader sees Report on every review: the system knows who wrote the review only after sign-in.
 - `d2` compares the reader's last report on this review with the last edit of the review: a report made
-  before the author edited it (D77) does not block a new one (D86).
+  before the author edited it does not block a new one.
 - What happens to the report afterwards (remove or dismiss) is drawn in AD-UC-13.
 
 ## 2. Node trace
@@ -90,8 +90,8 @@ Reading notes:
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny the request | FR-04-08 |
 | d1 | Decision (Reader) | Sign in now? | FR-04-08 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
-| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F02-01, the action is not done and is not asked again (D64) | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F02-01, the action is not done and is not asked again | FR-04-01 |
 | d3 | Decision | Did the reader write this review? | FR-02-24 |
 | s5 | Action | Display that a reader cannot report their own review | FR-02-24 |
 | r2 | Action (Reader) | Submit the report for the selected review | FR-02-09 |
@@ -104,13 +104,13 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| c1 [Huỷ] → stopC | the reader is not signed in | they choose «Báo cáo» on a review, then «Huỷ» on S-F00-01 | they are back on S-F02-01, nothing is reported and the modal does not show again by itself (D64) |
+| c1 [Huỷ] → stopC | the reader is not signed in | they choose «Báo cáo» on a review, then «Huỷ» on S-F00-01 | they are back on S-F02-01, nothing is reported and the modal does not show again by itself |
 | d0 [No] → d1 [No] | the reader is not signed in | they select Report on review #91 and decline to sign in | the request is denied; no report is saved |
 | d0 [No] → d1 [Yes] | the reader is not signed in | they sign in with card 0012345 | the session is checked again and the report form opens |
 | d0 [No] → d1 [Yes] → d3 [Yes] | the signed-out reader with card 0012345 wrote review #88 | they select Report on #88 and sign in | no report is saved; a message says a reader cannot report their own review |
 | d3 [No] → d2 [Yes] | reader 0012345 reported review #91 yesterday | they submit a report on #91 again | no second report is saved; a message says the review has already been reported |
 | d2 [No] | reader 0012345 has not reported review #91 | they submit a report on #91 | one report is saved against #91 and a confirmation is shown |
-| d2 [No] (edited since) | reader 0012345 reported review #95 yesterday, and its author edited it this morning | they submit a report on #95 | a second report is saved against #95, it joins the open reports of #95 and a confirmation is shown (D86) |
+| d2 [No] (edited since) | reader 0012345 reported review #95 yesterday, and its author edited it this morning | they submit a report on #95 | a second report is saved against #95, it joins the open reports of #95 and a confirmation is shown |
 
 ## 4. Object states used
 
@@ -127,7 +127,7 @@ Filled in during Lesson 8, from the Screen List.
 |---|---|
 | Ask to report a review (r1) | S-F02-01 |
 | Sign in now? (d1) | S-F02-01 (modal M-F00-01 "Sign in to continue?") |
-| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F02-01; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
+| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F02-01; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`) |
 | Submit the report for the selected review (r2) | S-F02-01 (modal M-F02-01-02 "Report this review?") |
 | See the confirmation (s4) | S-F02-01 (success state) |
 | See that the review has already been reported (s2) | S-F02-01 (already-reported state) |
@@ -135,7 +135,7 @@ Filled in during Lesson 8, from the Screen List.
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-14).
+None.
 
 ## 7. Verification log
 
@@ -149,7 +149,14 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-14).
 | Every FR of UC-14 appears in the diagram | Pass (2 of 2 W1 rows whose source trace names UC-14, after the W1 trace correction) | Chi | 04/11/2026 |
 | Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
-| v1.4 (D39): `d3`, `s5` and `stop4` added, each new action cites one FR | Pass (checked by script and by reading) | Chi | 23/11/2026 |
-| v1.5 (D86): `d2` reworded, note and test added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `r1` named a button ("Select Report"). Fixed per D117 in v1.6: reworded with a business verb, with the screen list and SD-UC-14 | Chi | 06/12/2026 |
-| v1.6 (D117): `r1` reworded with a business verb; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+| v1.4: `d3`, `s5` and `stop4` added, each new action cites one FR | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| v1.5: `d2` reworded, note and test added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `r1` named a button ("Select Report"). Fixed in v1.6: reworded with a business verb, with the screen list and SD-UC-14 | Chi | 06/12/2026 |
+| v1.6: `r1` reworded with a business verb; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Must the reader give a reason for the report? | No reason field; FR-02-09 asks for none. | 04/11/2026 | `r2`; [screen-spec-s-f02-01.md](../external-design/screens/specs/screen-spec-s-f02-01.md) (M-F02-01-02); [screen-spec-s-f02-04.md](../external-design/screens/specs/screen-spec-s-f02-04.md) |
+| DEC-02 | W1 traced FR-02-10 (review and remove reported reviews) to UC-14, but it is done by On-site Staff and drawn in AD-UC-13. Is it part of UC-14? | No; UC-14 ends when the report is saved. FR-02-10 is not drawn or counted here; it is cited only as a business rule (a reported review stays public until staff remove it). W1 was corrected on 04/11/2026: its source trace names UC-13 only. | 04/11/2026 | Inputs row and business rules of this file; [w1-function-list.md](../function-list/w1-function-list.md) (FR-02-10); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-15) |

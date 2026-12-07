@@ -5,15 +5,15 @@
 | AD ID | AD-UC-10 |
 | Use case | UC-10 Print QR code labels for physical books (QR codes are generated automatically) |
 | Feature | F-02 Reviews & QR |
-| Primary actor | On-site Staff; the automatic QR generation is started by time (daily sync finished successfully, D70) |
+| Primary actor | On-site Staff; the automatic QR generation is started by time (daily sync finished successfully) |
 | Lanes | On-site Staff · Library Core System |
-| Inputs (L3-L5) | Context Diagram (On-site Staff flows "Print QR request", "QR code labels", "Staff sign-in"; Library Internal System flows "book catalogue", "staff accounts") · Use Case Diagram (UC-10) · Sequence: [SD-UC-10](../use-case/sd-uc-10.md) · W0 Table 1 (staff login), Table 3 (no QR codes for online-only books), Table 4 (Book QR codes, ILF) · W1 rows FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-02-23 (D3), FR-02-25 (D40), FR-04-21 (D7), FR-04-23 (D84); FR-02-07 as changed by D40; FR-02-08 as changed by D3, D12 and D41 |
+| Inputs (L3-L5) | Context Diagram (On-site Staff flows "Print QR request", "QR code labels", "Staff sign-in"; Library Internal System flows "book catalogue", "staff accounts") · Use Case Diagram (UC-10) · Sequence: [SD-UC-10](../use-case/sd-uc-10.md) · W0 Table 1 (staff login), Table 3 (no QR codes for online-only books), Table 4 (Book QR codes, ILF) · W1 rows FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-02-23, FR-02-25, FR-04-21, FR-04-23 |
 | Trigger | (a) On-site Staff open the staff page to print QR labels. (b) Time event: the daily catalogue sync has finished. |
 | Preconditions | Staff have an internal library account (FR-04-07). The catalogue is synced daily (FR-04-09). |
 | Success end state | (a) Staff hold a printed QR label sheet for the selected books that have a QR code; after staff confirm «Đã in xong» those books are recorded as label-printed, an audit entry is written and the books leave the list; staff may then print another sheet or sign out. Staff can also reprint the existing QR code of a labelled book for its other copies. (b) Every new physical book title from the sync has one unique QR code, shared by all its copies. |
 | Failure end state | Staff cannot sign in (wrong account or no staff role) and stop trying; or no book is waiting for a label (the list is empty); or no book is selected (staff are asked to select one); or none of the selected books has a QR code and staff do not select other books (no sheet is produced). |
 | FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
-| Business rules applied | Only physical books get QR codes (W0 Table 3, FR-02-07). A label sheet needs at least one selected book that has a QR code (FR-02-17, FR-02-18). Every label print confirmed with «Đã in xong» and every successful staff sign-in writes an audit entry (FR-04-12; D32, D30). The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The list shows only physical books from the synced catalogue that have never had a QR label printed, 20 per page, ordered by floor, room and shelf; ticks are kept across pages (FR-02-23; D3). One QR code per book title, shared by all its copies: the first print gives one label per title, and labels for other copies are reprinted from the list of labelled books («Đã in nhãn») with the same code and no shelf location (FR-02-07, FR-02-25; D40). The sheet is A4 portrait decal, 3 × 8 = 24 labels of 70×37 mm per page; more than 24 selected books continue on further A4 pages ([ui-conventions.md](../external-design/ui/ui-conventions.md) section 3; D4, D41). The books on the sheet are recorded as label-printed only when staff confirm that the sheet was printed («Đã in xong»); closing the preview («Đóng») or a failed print records nothing and the books stay in the list (FR-02-08; D12). The label and the order of the list use the book's primary shelf location returned by the sync — the same location shown on S-F01-01 — also for a title whose copies sit on several shelves (FR-02-23; D13). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21; D7), or when a role check finds that the staff role has been withdrawn (FR-04-23; D84). A book that comes back to the catalogue after it was withdrawn keeps its QR code, so no new code is generated for it (FR-02-07; D83). |
+| Business rules applied | Only physical books get QR codes (W0 Table 3, FR-02-07). A label sheet needs at least one selected book that has a QR code (FR-02-17, FR-02-18). Every label print confirmed with «Đã in xong» and every successful staff sign-in writes an audit entry (FR-04-12). The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The list shows only physical books from the synced catalogue that have never had a QR label printed, 20 per page, ordered by floor, room and shelf; ticks are kept across pages (FR-02-23). One QR code per book title, shared by all its copies: the first print gives one label per title, and labels for other copies are reprinted from the list of labelled books («Đã in nhãn») with the same code and no shelf location (FR-02-07, FR-02-25). The sheet is A4 portrait decal, 3 × 8 = 24 labels of 70×37 mm per page; more than 24 selected books continue on further A4 pages ([ui-conventions.md](../external-design/ui/ui-conventions.md) section 3). The books on the sheet are recorded as label-printed only when staff confirm that the sheet was printed («Đã in xong»); closing the preview («Đóng») or a failed print records nothing and the books stay in the list (FR-02-08). The label and the order of the list use the book's primary shelf location returned by the sync — the same location shown on S-F01-01 — also for a title whose copies sit on several shelves (FR-02-23). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21), or when a role check finds that the staff role has been withdrawn (FR-04-23). A book that comes back to the catalogue after it was withdrawn keeps its QR code, so no new code is generated for it (FR-02-07). |
 | Version / status | v1.10 · Reviewed |
 | Author | Hà |
 
@@ -151,7 +151,7 @@ swimlane-beta TB
   d8 -->|"[Yes]"| a7 --> s14 --> stop5
   d8 -->|"[No]"| stop3
 
-  t1 -->|"Daily sync finished successfully (D70)"| s6 --> mg --> d5
+  t1 -->|"Daily sync finished successfully"| s6 --> mg --> d5
   d5 -->|"[Yes]"| s7 --> mg
   d5 -->|"[No]"| stop4
 ```
@@ -163,59 +163,59 @@ Reading notes:
   clicks anything. The time expression is written on its outgoing arrow.
 - The loop `d5 [Yes] → s7 → mg` handles one new physical book at a time and comes back through the
   merge `mg`. A book that comes back to the catalogue after it was withdrawn (AD-UC-15 `s8`) already
-  has its code, so `d5` does not pick it and the labels on its copies work again (D83).
+  has its code, so `d5` does not pick it and the labels on its copies work again.
 - Staff sign in with their own action "Sign in with the internal library account" (FR-04-07), not
   with UC-11, because UC-11 is the reader sign-in.
 - The session is checked at the start: the staff page opens only for a signed-in staff member
-  (FR-04-08, L8-02), so staff sign in before they select books. `m0` is the merge staff come back
+  (FR-04-08), so staff sign in before they select books. `m0` is the merge staff come back
   through after a rejected sign-in; `mA` gathers the signed-in paths (already signed in, just signed
   in) before staff choose «In nhãn mã QR» on the staff page (`a10`).
-- `d6 [No]` covers a wrong account and an account without the staff role (FR-04-18, L8-03). The
-  staff session does not end by time (FR-04-21, D7); it ends when staff choose Sign out, or at `s1`
-  when `s0` finds that the staff role has been withdrawn (FR-04-23, D84). `s0` asks the internal
+- `d6 [No]` covers a wrong account and an account without the staff role (FR-04-18). The
+  staff session does not end by time (FR-04-21); it ends when staff choose Sign out, or at `s1`
+  when `s0` finds that the staff role has been withdrawn (FR-04-23). `s0` asks the internal
   library accounts again before every staff action (print, reprint, «Đã in xong»); it is drawn once, at
   the start, to keep the diagram readable. If the internal library accounts do not answer, `s22` keeps the
-  staff session, does not do the action and shows MSG-04 with «Thử lại» (FR-04-23, D84); staff try again from
+  staff session, does not do the action and shows MSG-04 with «Thử lại» (FR-04-23); staff try again from
   the same screen.
-- A successful staff sign-in writes an audit entry (`s15`, FR-04-12, D30), as the reader sign-in
+- A successful staff sign-in writes an audit entry (`s15`, FR-04-12), as the reader sign-in
   does in AD-UC-11 `s8`. A rejected sign-in writes none.
 - `s11` lists the physical books that have never had a QR label printed (new books since the last
   sync appear here and stay until their label is printed), 20 per page, by floor, room and shelf, so
-  the sheet follows the walking order along the shelves (D3, D3c, D3d). Staff move between pages
+  the sheet follows the walking order along the shelves. Staff move between pages
   with `d7` / `a6` / `s12`; ticks are kept across pages and the screen shows how many books are
-  selected (D3b). `mB` gathers the list, another page, the request to select a book (`s2` keeps the
+  selected. `mB` gathers the list, another page, the request to select a book (`s2` keeps the
   list and the ticks) and the return from «Đóng» (`a9`). Books left out by `s3` stay in the list.
   `a1` and `a12` include ticking a whole page at once with «Chọn cả trang»; each row shows the book's
-  primary shelf location (D101).
+  primary shelf location.
   Sign out (`d8`, `a7`, `s14`) is drawn once, after printing; «Đăng xuất» is on every staff screen,
-  so staff can sign out at any time (D7).
-- Producing the sheet (`s4`) records nothing (D12). After printing, staff decide `d9` "Did the
+  so staff can sign out at any time.
+- Producing the sheet (`s4`) records nothing. After printing, staff decide `d9` "Did the
   labels print correctly?". `[Yes]`: they confirm with «Đã in xong» (`a8`) and only then `s13`
   records each book on the sheet as label-printed, so those books leave the list. `[No]` (a failed
   print, or staff simply close the preview): «Đóng» (`a9`) records nothing and returns through `mB`
-  to the list, where the books are still listed with their ticks, so staff can print again (D18).
+  to the list, where the books are still listed with their ticks, so staff can print again.
   The audit entry `s5` is written right after `s13`, when staff confirm «Đã in xong»; producing the
-  sheet, «Đóng» or a failed print writes none (D32). `s11` orders the list by each book's
+  sheet, «Đóng» or a failed print writes none. `s11` orders the list by each book's
   primary shelf location returned by the sync (the location shown on S-F01-01), and the label shows
-  that same location (D13).
-- `d10 [No]`: no book is waiting, so S-F02-03 shows its empty state (`s16`, MSG-11, D15). After
+  that same location.
+- `d10 [No]`: no book is waiting, so S-F02-03 shows its empty state (`s16`, MSG-11). After
   «Đã in xong», `d11 [Yes]` reloads the list through `mC`, so staff can print the next sheet. When
   no selected book has a QR code, `d12` lets staff select other books (back through `mB`) or stop.
   `m4` gathers every way of stopping before `d8`.
-- `d13` is the status filter on S-F02-03 (D40). The screen opens on «Chưa in nhãn», the flow already
+- `d13` is the status filter on S-F02-03. The screen opens on «Chưa in nhãn», the flow already
   described. «Đã in nhãn» (`a11`) lists the labelled books, 20 per page with ticks kept as in the main
   list. Copies of a title share one QR code, so a reprint (`s20`) generates no new code and prints no
   shelf location, because another copy may sit on another shelf. «Đã in xong» (`a15`) writes only an
   audit entry (`s21`): the books stay labelled and stay in this list. «Đóng» (`a16`) records nothing.
 - A sheet holds 24 labels per A4 page. When more than 24 books are selected, `s4` continues on further
-  A4 pages, and «Đã in xong» records every book on all pages (D41).
+  A4 pages, and «Đã in xong» records every book on all pages.
 
 ## 2. Node trace
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | a0 | Action (Staff) | Open the staff page | FR-04-08 |
-| s0 | Action | Check the staff session, and the staff role again in the internal library accounts; repeated before every staff action (D84) | FR-04-23 |
+| s0 | Action | Check the staff session, and the staff role again in the internal library accounts; repeated before every staff action | FR-04-23 |
 | d0 | Decision | Valid staff session and role? | FR-04-08, FR-04-23 |
 | s22 | Action | Keep the staff session, do not do the action and show that the page could not load (MSG-04) | FR-04-23 |
 | s1 | Action | End the staff session if there is one, deny the request and show the staff sign-in | FR-04-08 |
@@ -268,7 +268,7 @@ Reading notes:
 | d8 | Decision (Staff) | Sign out? | FR-04-21 |
 | a7 | Action (Staff) | Ask to end the staff session («Đăng xuất») | FR-04-21 |
 | s14 | Action | End the staff session and show the staff sign-in | FR-04-21 |
-| t1 | Time event | Daily sync finished successfully; not after a failed run (D70) | FR-02-07 |
+| t1 | Time event | Daily sync finished successfully; not after a failed run | FR-02-07 |
 | s6 | Action | Find the books added by the sync | FR-02-07 |
 | d5 | Decision | Is there a new physical book without a QR code? | FR-02-07 |
 | s7 | Action | Generate one unique QR code linked to the book title | FR-02-07 |
@@ -281,8 +281,8 @@ Reading notes:
 | d6 [No] → d1 [Yes] | the staff member is not signed in | they enter a wrong password for "staff.lan", then the right one | the first try is rejected with an error message; the second try opens the staff page |
 | d6 [No] → d1 [No] | internal account "lib.reader" exists but has no staff role | they sign in with it and then give up | the sign-in is rejected with an error message; no audit entry is written; the staff page does not open |
 | d0 [Yes] | the staff member already has a valid staff session | they open the staff page | the page opens without asking to sign in |
-| d0 [No] (role withdrawn) | "staff.lan" is signed in, and the library has since removed the staff role from that account | they choose «In nhãn» | no sheet is produced, nothing is recorded, the staff session ends and the staff sign-in opens (D84) |
-| d0 [Internal system does not answer] | "staff.lan" is signed in and the internal library accounts do not answer | they choose «In nhãn» | no sheet is produced, the staff session is kept and MSG-04 shows with «Thử lại» (D84) |
+| d0 [No] (role withdrawn) | "staff.lan" is signed in, and the library has since removed the staff role from that account | they choose «In nhãn» | no sheet is produced, nothing is recorded, the staff session ends and the staff sign-in opens |
+| d0 [Internal system does not answer] | "staff.lan" is signed in and the internal library accounts do not answer | they choose «In nhãn» | no sheet is produced, the staff session is kept and MSG-04 shows with «Thử lại» |
 | d0 [Yes] → d2 [No] | a signed-in staff member has selected no book | they choose Print labels | no sheet is produced and they are asked to select at least one physical book |
 | s11 | the 02:00 sync added 25 physical books and none has had a label printed | signed-in staff open QR label printing | the 25 books are listed, 20 on page 1 and 5 on page 2, ordered by floor, room and shelf |
 | s11 (primary shelf location) | "Digital Marketing Basics" has copies on Tầng 2 · Phòng R-204 · Kệ S-12 and on Tầng 3 · Phòng R-301 · Kệ S-02; the sync returns Tầng 2 · Phòng R-204 · Kệ S-12 as its primary shelf location | signed-in staff open QR label printing and print its label | the book is sorted among the floor 2 books, and its label shows «Tầng 2 · Phòng R-204 · Kệ S-12», the same location as on S-F01-01 |
@@ -305,14 +305,14 @@ Reading notes:
 | d8 [No] | staff have printed a label sheet | they leave the staff page open | the activity ends; the staff session stays valid with no time-out |
 | d5 [Yes] | the 02:00 sync added 5 physical books and 2 online-only books | the sync finishes | 5 unique QR codes are generated, one per physical book |
 | d5 [No] | the sync added only online-only books | the sync finishes | no QR code is generated |
-| d5 [No] (book back in the catalogue) | "Quản trị học" was withdrawn last week and is in tonight's catalogue again | the sync finishes | no new QR code is generated; the book keeps its old code and its label-printed status (D83) |
+| d5 [No] (book back in the catalogue) | "Quản trị học" was withdrawn last week and is in tonight's catalogue again | the sync finishes | no new QR code is generated; the book keeps its old code and its label-printed status |
 
 ## 4. Object states used
 
 | Object | States in this diagram |
 |---|---|
 | QR code | Generated (written by `s7`, read by `d3`); Label printed (written by `s13`, only after `a8` «Đã in xong»; books in this state are left out of the list of `s11`) |
-| Staff session | Signed-in (written by `s10`), Ended (written by `s14`, or by `s1` when the staff role is gone, D84) |
+| Staff session | Signed-in (written by `s10`), Ended (written by `s14`, or by `s1` when the staff role is gone) |
 | QR label sheet | produced by `s4`; not stored |
 | Audit entry | written by `s5` (label print, after `a8` «Đã in xong»), `s21` (label reprint, after `a15` «Đã in xong») and `s15` (staff sign-in) |
 
@@ -333,8 +333,8 @@ Filled in during Lesson 8, from the Screen List.
 | Select physical books in the list (a1), Select books on another page? (d7), Open another page of the list (a6), Ask to print labels for the selected books (a2) | S-F02-03 (Checkbox, Pagination, «Đã chọn `<n>` sách», «In nhãn») |
 | See the request to select at least one physical book (s2) | S-F02-03 (error state) |
 | See the books left out because they have no QR code (s3) | S-F02-03 (warning state) |
-| Receive the printable QR label sheet (a4), Print the QR code labels (a5) | S-F02-03 (modal M-F02-03-01 "QR label sheet preview"; its «In» Primary button opens the browser print dialog, D17) |
-| Did the labels print correctly? (d9), Confirm that the sheet was printed (a8), Close the label sheet without confirming the print (a9) | M-F02-03-01 («Đã in xong» Secondary button, D17; «Đóng» Secondary button → back to S-F02-03 with the ticks kept, D18) |
+| Receive the printable QR label sheet (a4), Print the QR code labels (a5) | S-F02-03 (modal M-F02-03-01 "QR label sheet preview"; its «In» Primary button opens the browser print dialog) |
+| Did the labels print correctly? (d9), Confirm that the sheet was printed (a8), Close the label sheet without confirming the print (a9) | M-F02-03-01 («Đã in xong» Secondary button; «Đóng» Secondary button → back to S-F02-03 with the ticks kept) |
 | Which books? (d13), Ask to see the books whose label is already printed (a11), Select the books to reprint (a12), Ask to reprint labels for the selected books (a13) | S-F02-03 (Segmented control #4 «Đã in nhãn», Checkbox, Pagination, «In lại nhãn») |
 | See that no book has a printed label yet (s18) | S-F02-03 (Empty state of «Đã in nhãn») |
 | Print the reprinted labels (a14), Did they print correctly? (d16), Confirm (a15), Close (a16) | M-F02-03-01 (reprint variant) |
@@ -342,7 +342,7 @@ Filled in during Lesson 8, from the Screen List.
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-10).
+None.
 
 ## 7. Verification log
 
@@ -355,16 +355,23 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-10).
 | Every action cites one FR | Pass | Chi | 04/11/2026 |
 | Every FR of UC-10 appears in the diagram | Pass (5 of 5 W1 rows whose source trace names UC-10, plus FR-04-18) | Chi | 08/11/2026 |
 | Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
-| v1.3 (D3, D7): guards on `d7` and `d8`, merge `mB` before `a1`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
-| v1.4 (D12, D13): guards on `d9`, `a9` returns through merge `mB`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
+| v1.3: guards on `d7` and `d8`, merge `mB` before `a1`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
+| v1.4: guards on `d9`, `a9` returns through merge `mB`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
-| v1.5 (D30): `s15` added between `s10` and `mA`, the new action cites one FR | Pass (checked by reading) | Chi | 23/11/2026 |
+| v1.5: `s15` added between `s10` and `mA`, the new action cites one FR | Pass (checked by reading) | Chi | 23/11/2026 |
 | Renders after v1.5 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
 | v1.6: `a10`, empty list `d10`/`s16`, loops `d11`/`d12`, merges `mC`/`m4`, audit `s5` moved after `s13` | Pass (checked by script and by reading) | Chi | 23/11/2026 |
 | Renders after v1.6 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
-| v1.7 (D40, D41): filter `d13`, reprint path `a11`–`a16`, `s17`–`s21`, merges `mD` and `m5`, 24 labels per A4 page | Pass (checked by script and by reading) | Chi | 23/11/2026 |
-| v1.8 (D83, D84): `s0`, `s1` reworded, notes and tests added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
-| v1.9 (D84, D101): `d0` third guard [Internal system does not answer] → `s22` → `stop6`; note on «Chọn cả trang» for `a1` / `a12` | Pass (checked by reading) | Chi | 03/12/2026 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a2`, `a7`, `a11`, `a13` named buttons ("Choose Print labels"). Fixed per D117 in v1.10: reworded with business verbs, screen labels only inside «», and the screen list and SD-UC-10 changed with them; also fixed: the header input list now names FR-04-23, cited by `s0` and `s22` | Chi | 06/12/2026 |
-| v1.10 (D117): `a2`, `a7`, `a9`, `a11`, `a13`, `a16` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+| v1.7: filter `d13`, reprint path `a11`–`a16`, `s17`–`s21`, merges `mD` and `m5`, 24 labels per A4 page | Pass (checked by script and by reading) | Chi | 23/11/2026 |
+| v1.8: `s0`, `s1` reworded, notes and tests added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.9: `d0` third guard [Internal system does not answer] → `s22` → `stop6`; note on «Chọn cả trang» for `a1` / `a12` | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding: `a2`, `a7`, `a11`, `a13` named buttons ("Choose Print labels"). Fixed in v1.10: reworded with business verbs, screen labels only inside «», and the screen list and SD-UC-10 changed with them; also fixed: the header input list now names FR-04-23, cited by `s0` and `s22` | Chi | 06/12/2026 |
+| v1.10: `a2`, `a7`, `a9`, `a11`, `a13`, `a16` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
 | §5 element numbers match the S-F02-03 spec: the label-status Segmented control is #4 (was written #15) | Pass (checked against the rendered numbered states) | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | The QR generation is started by time, not by staff. Keep it in UC-10, as its name says, or move it to a sync use case? | QR generation stays in UC-10, as its name says, drawn as the time event `t1`. The daily sync itself became its own use case, UC-15. | 04/11/2026 | `t1`–`s7`; [ad-uc-15.md](ad-uc-15.md); [activity-index.md](activity-index.md) (Inputs check) |
+| DEC-02 | What happens if a QR code cannot be generated for a book? | It is tried again at the next sync; until then the book shows up in the "no QR code" list of `s3`. | 04/11/2026 | `s3`, `s7`; [screen-spec-s-f02-03.md](../external-design/screens/specs/screen-spec-s-f02-03.md) |

@@ -65,6 +65,6 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- Split from the combined UC-05 + UC-04 image (Inputs check 4). Edit and delete are now in SD-UC-04.
-- Added: book not found or no reviews (FR-02-15), removed reviews left out (FR-02-13), 10 reviews per page (D6).
-- v2.1 (23/11/2026): a book with no reviews yet invites the first review, and the page calls UC-04 (AD-UC-05 v1.2, L8-17).
+- Split from the combined UC-05 + UC-04 image. Edit and delete are now in SD-UC-04.
+- Added: book not found or no reviews (FR-02-15), removed reviews left out (FR-02-13), 10 reviews per page.
+- v2.1 (23/11/2026): a book with no reviews yet invites the first review, and the page calls UC-04 (AD-UC-05 v1.2).

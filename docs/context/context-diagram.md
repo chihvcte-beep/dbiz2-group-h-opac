@@ -49,12 +49,12 @@ flowchart LR
   its pages ([screen-list.md](../external-design/screen-list.md)).
 - "Availability" was removed from the flows of the original (check of 23/11/2026): copy availability and borrow
   status stay on the existing OPAC and are not read by this product ([w0-scope.md](../function-list/w0-scope.md#table-3-wont-have)).
-- The daily sync that brings the internal data in is UC-15, started by time at 02:00 (D48, D72): catalogue, shelf
+- The daily sync that brings the internal data in is UC-15, started by time at 02:00: catalogue, shelf
   placement, floors and rooms, and borrow/return records. Reader and staff accounts are not synced: they are
-  checked live at sign-in (D60).
+  checked live at sign-in.
 
 ## 4. Change log
 
 | Version | Date | Change |
 |---|---|---|
-| v1.1 | 03/12/2026 | Section 3 says which data comes through the daily sync and which is checked live at sign-in (D60, D72). |
+| v1.1 | 03/12/2026 | Section 3 says which data comes through the daily sync and which is checked live at sign-in. |

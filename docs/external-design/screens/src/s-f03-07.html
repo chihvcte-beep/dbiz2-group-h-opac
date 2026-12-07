@@ -6,10 +6,10 @@
   Frame: reader (360px, export 3x = 1080px)
   ui-conventions version: v0.16
   Author / date: Triệu · 21/11/2026 · updated 06/12/2026: Hint text class for #4, Primary button width from ui-tokens.css
-  Updated 22/11/2026 - Group decision 22/11/2026 (Chi):
-    D10a  trending titles added to a short list carry the Trend tag «Xu hướng» (.trend-tag, FR-03-20)
-    D10b  «Sở thích» Secondary button in the header in every signed-in state (incl. Cold-start)
-    D11   no recommendation-reason text on book rows
+  Updated 22/11/2026 (Chi):
+    -  trending titles added to a short list carry the Trend tag «Xu hướng» (.trend-tag, FR-03-20)
+    -  «Sở thích» Secondary button in the header in every signed-in state (incl. Cold-start)
+    -  no recommendation-reason text on book rows
   States (URL hash; add "-numbered" to show element numbers):
     #default  #cold-start  #topped-up  #loading  #error  #sign-in-required
   Element numbers follow screen-spec-s-f03-07.md section 3 (#1–#15).
@@ -31,7 +31,7 @@
     }
     .header-left { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
     .title-wrap { display: block; min-width: 0; }
-    /* «Sở thích» Secondary button, compact as drawn (44px); shown in every signed-in state (D10b) */
+    /* «Sở thích» Secondary button, compact as drawn (44px); shown in every signed-in state */
     .preferences-link { display: inline-flex; align-items: center; min-height: var(--size-target-reader); }
     .pref-button { flex: none; min-height: var(--size-target-reader); padding: 0 var(--space-3); }
   </style>
@@ -223,7 +223,7 @@
           </div>
         </a>
 
-        <!-- Supplemented trending books (FR-03-20): same list, each carries the Trend tag «Xu hướng» (Group decision 22/11/2026 (Chi), D10a) -->
+        <!-- Supplemented trending books (FR-03-20): same list, each carries the Trend tag «Xu hướng» (decided by Chi, 22/11/2026) -->
         <a class="book-row has-num" href="#">
           <span class="num">10</span>
           <div class="cover no-cover"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/></svg><span>Chưa có ảnh bìa</span></div>
@@ -252,7 +252,7 @@
     </section>
 
     <!-- ========================================================
-         STATE: SIGN-IN REQUIRED (after «Để sau» in M-F00-01, D68)
+         STATE: SIGN-IN REQUIRED (after «Để sau» in M-F00-01)
          ======================================================== -->
     <section data-state="sign-in-required">
       <header class="screen-header">

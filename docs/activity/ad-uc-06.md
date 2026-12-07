@@ -11,9 +11,9 @@
 | Trigger | The reader scans the QR code on a physical book |
 | Preconditions | The book has a QR code (FR-02-07) and a printed label (UC-10). No sign-in is needed to view the page. |
 | Success end state | The information and review page of the book is open, the scan count of the QR code is one higher, and the reader has either acted on a review (UC-04) or not. |
-| Failure end state | The QR code is linked to no book: the reader sees that the book cannot be found, no scan count changes (FR-02-16), and the link «Về OPAC» leads to the OPAC main menu (D37). |
+| Failure end state | The QR code is linked to no book: the reader sees that the book cannot be found, no scan count changes (FR-02-16), and the link «Về OPAC» leads to the OPAC main menu. |
 | FRs covered | FR-02-05, FR-02-06, FR-02-16, FR-02-22; FR-02-02 (next page of reviews, rule of UC-05); FR-02-01, FR-02-03, FR-02-04 and FR-04-08 through the calls to UC-04 |
-| Business rules applied | Only physical books carry QR codes (W0 Table 3, FR-02-07). A QR code linked to no book never raises a scan count (FR-02-16); a book that is no longer in the synced catalogue counts as no book (D78). Reviews are shown 10 per page, as in UC-05; «Xem thêm đánh giá» is offered while more published reviews remain (FR-02-02; D6). |
+| Business rules applied | Only physical books carry QR codes (W0 Table 3, FR-02-07). A QR code linked to no book never raises a scan count (FR-02-16); a book that is no longer in the synced catalogue counts as no book. Reviews are shown 10 per page, as in UC-05; «Xem thêm đánh giá» is offered while more published reviews remain (FR-02-02). |
 | Version / status | v1.4 · Reviewed |
 | Author | Hoa |
 
@@ -81,18 +81,18 @@ Reading notes:
   order. The reader acts on the page only after both are done.
 - `c1`, `c2` and `c3` call UC-04 at the chosen action. Sign-in, text checks and confirmations are
   drawn once in AD-UC-04, not repeated here.
-- `c4` (D88): a signed-out reader sees no «Sửa» or «Xoá đánh giá» (D65); the Text link «Đăng nhập để sửa hoặc xoá
+- `c4`: a signed-out reader sees no «Sửa» or «Xoá đánh giá»; the Text link «Đăng nhập để sửa hoặc xoá
   đánh giá của bạn» calls UC-04 at `r8`, and after sign-in the reader is back on S-F02-02. `[Edit own review]` and
   `[Delete own review]` are offered only to the signed-in author, so they do not overlap with `[Sign in to edit or
   delete own review]`.
 - The page shows reviews with the same rules as UC-05: one page at a time, removed reviews left out.
-- S-F02-02 has «Xem thêm đánh giá», as S-F02-01 (D6). `s4` opens the page with the first 10
+- S-F02-02 has «Xem thêm đánh giá», as S-F02-01. `s4` opens the page with the first 10
   published reviews; `r2` → `s5` shows the next 10 and comes back through the merge `mS`. The
   guard "[Next page offered and wanted]" holds only while more published reviews remain (FR-02-02).
 - `s6` shows each review under the full name or «Bạn đọc ẩn danh» (FR-02-22). The choice itself is
   made in UC-04.
 - After `s2` there is no book to open, so the error state offers the link «Về OPAC» to the existing
-  OPAC main menu (D37). It only leaves the page, so it is not drawn as a step.
+  OPAC main menu. It only leaves the page, so it is not drawn as a step.
 
 ## 2. Node trace
 
@@ -120,13 +120,13 @@ Reading notes:
 | Branch | Given | When | Then |
 |---|---|---|---|
 | d1 [No] | QR code QR-000777 is linked to no book | the reader scans it | the page says the book cannot be found and offers «Về OPAC»; no scan count changes |
-| d1 [No] (withdrawn) | the label of "Quản trị học" is still on an old copy, but the book is no longer in the catalogue | the reader scans it | the same "book cannot be found" page; no scan count changes (D78) |
+| d1 [No] (withdrawn) | the label of "Quản trị học" is still on an old copy, but the book is no longer in the catalogue | the reader scans it | the same "book cannot be found" page; no scan count changes |
 | d1 [Yes] | QR code QR-000123 is linked to "Principles of Economics" and has scan count 41 | the reader scans it | the book's information and review page opens and the scan count becomes 42 |
 | s6 | a review on the book was posted anonymously | the reader opens the page | that review is shown under «Bạn đọc ẩn danh»; other reviews show the full name |
 | d2 [Write a review] | the page of "Principles of Economics" is open | the reader chooses Write review | the flow continues in UC-04 at Write |
 | d2 [Edit own review] | the reader has review #88 on this book | the reader chooses Edit on #88 | the flow continues in UC-04 at Edit |
 | d2 [Delete own review] | the reader has review #88 on this book | the reader chooses Delete on #88 | the flow continues in UC-04 at Delete |
-| d2 [Sign in to edit or delete own review] | the reader is not signed in and wrote review #88 on this book | they choose «Đăng nhập để sửa hoặc xoá đánh giá của bạn» | the flow continues in UC-04 at `r8`; after sign-in S-F02-02 shows «Sửa» and «Xoá đánh giá» on #88 (D88) |
+| d2 [Sign in to edit or delete own review] | the reader is not signed in and wrote review #88 on this book | they choose «Đăng nhập để sửa hoặc xoá đánh giá của bạn» | the flow continues in UC-04 at `r8`; after sign-in S-F02-02 shows «Sửa» and «Xoá đánh giá» on #88 |
 | d2 [Next page offered and wanted] | "Principles of Economics" has 23 published reviews and the page shows the first 10 | the reader chooses «Xem thêm đánh giá» | reviews 11–20 are shown and «Xem thêm đánh giá» is still offered; after the next choice reviews 21–23 are shown and it is no longer offered |
 | d2 [Finish] | the page is open | the reader only reads and leaves | the activity ends; the scan is still counted |
 
@@ -147,11 +147,11 @@ Filled in during Lesson 8, from the Screen List.
 | What does the reader do next? (d2), Write a review (UC-04) (c1), Edit own review (UC-04) (c2) | S-F02-02 (review panel, as in AD-UC-04) |
 | Ask for the next page of reviews (r2), see the next 10 reviews (s5) | S-F02-02 (Load more button «Xem thêm đánh giá») |
 | Delete own review (UC-04) (c3) | S-F02-02 (modal M-F02-01-01 "Delete your review?") |
-| Sign in to edit or delete own review (UC-04) (c4) | S-F02-02 (Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn», D88); see AD-UC-04 |
+| Sign in to edit or delete own review (UC-04) (c4) | S-F02-02 (Text link «Đăng nhập để sửa hoặc xoá đánh giá của bạn»); see AD-UC-04 |
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-06).
+None.
 
 ## 7. Verification log
 
@@ -164,9 +164,15 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-06).
 | Every action cites one FR | Pass | Chi | 04/11/2026 |
 | Every FR of UC-06 appears in the diagram | Pass (4 of 4 W1 rows whose source trace names UC-06, with FR-02-22 since v1.3) | Chi | 04/11/2026 |
 | Lane names match the Context Diagram | Pass | Chi | 04/11/2026 |
-| v1.2 next-page branch (D6): guards on all `d2` flows, merge `mD` before `d2`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
+| v1.2 next-page branch: guards on all `d2` flows, merge `mD` before `d2`, each new action cites one FR | Pass (checked by reading) | Chi | 22/11/2026 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
 | v1.3: `s6` (FR-02-22) through merge `mS`; invalid-QR way out noted | Pass (checked by script and by reading) | Chi | 23/11/2026 |
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
-| v1.4 (D78): business rule and test for a book no longer in the catalogue; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
-| AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d2` had no path for a signed-out author (D88), call `c4` added; merge `mD` with one incoming flow removed; QR code state is Generated or Label printed | Chi | 06/12/2026 |
+| v1.4: business rule and test for a book no longer in the catalogue; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d2` had no path for a signed-out author, call `c4` added; merge `mD` with one incoming flow removed; QR code state is Generated or Label printed | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | If the same phone scans the same code several times within a minute, is every scan counted? | Yes, every scan counts. | 04/11/2026 | `s3`; FR-02-06 |

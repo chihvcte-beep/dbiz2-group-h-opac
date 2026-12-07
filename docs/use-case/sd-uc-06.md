@@ -39,7 +39,7 @@ sequenceDiagram
   alt QR code linked to no book
     B-->>W: Return book not found (FR-02-16)
     W-->>R: Display that the book cannot be found (FR-02-16)
-    Note over R,W: The error offers the link «Về OPAC» to the OPAC main menu (D37)
+    Note over R,W: The error offers the link «Về OPAC» to the OPAC main menu
   else QR code linked to a book
     par Count the scan
       B->>BDB: Increase the scan count by one (FR-02-06)
@@ -66,7 +66,7 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- Split from the combined UC-06 + UC-04 image (Inputs check 4). Writing a review is now in SD-UC-04.
+- Split from the combined UC-06 + UC-04 image. Writing a review is now in SD-UC-04.
 - The old step with two FRs is now two steps, drawn in parallel as in the fork of AD-UC-06.
-- Added the QR code linked to no book (FR-02-16) and the next page of reviews (D6).
-- v2.1 (23/11/2026): added the reviewer name (FR-02-22) and the way out of the invalid-QR error (D37), as in AD-UC-06 v1.3.
+- Added the QR code linked to no book (FR-02-16) and the next page of reviews.
+- v2.1 (23/11/2026): added the reviewer name (FR-02-22) and the way out of the invalid-QR error, as in AD-UC-06 v1.3.

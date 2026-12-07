@@ -54,7 +54,7 @@ sequenceDiagram
     B-->>W: Return the page (FR-03-12)
     W-->>R: Show that page of the results (FR-03-12)
   end
-  Note over R,B: Choosing another access format repeats the query from page 1 (D14)
+  Note over R,B: Choosing another access format repeats the query from page 1
   rect rgba(120, 160, 220, 0.12)
     Note over R,B: Reader's choice, repeatable: open an online book (AD-UC-03 d2)
     R->>W: Open an online book from the results (FR-03-13)
@@ -72,6 +72,6 @@ sequenceDiagram
 ## 2. Changes from the original diagram
 
 - Added the no-result case (FR-03-23) and opening an online book (FR-03-13, FR-03-02), as in AD-UC-03.
-- The filter opens with no format selected (D19).
-- v2.1 (23/11/2026): added paging, 20 books per page, and the return to page 1 when the format changes (FR-03-12; D9, D14, D33).
-- v2.2 (06/12/2026): the first message uses the business wording of AD-UC-03 v1.5 `r1` (D117).
+- The filter opens with no format selected.
+- v2.1 (23/11/2026): added paging, 20 books per page, and the return to page 1 when the format changes (FR-03-12).
+- v2.2 (06/12/2026): the first message uses the business wording of AD-UC-03 v1.5 `r1`.

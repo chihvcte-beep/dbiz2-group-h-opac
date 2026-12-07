@@ -4,7 +4,7 @@
 |---|---|
 | Product | Group H Library Core System |
 | Version | v1.3 |
-| Date | 06/12/2026 (v1.2 03/12/2026, v1.1 23/11/2026, v1.0 08/11/2026); v1.3 removes the stale note that UC-15 still had to be added to the use case diagram (done on 23/11/2026); v1.2 adds the D88 sign-in link to the UC-11 → UC-04 path, diagrams unchanged |
+| Date | 06/12/2026 (v1.2 03/12/2026, v1.1 23/11/2026, v1.0 08/11/2026); v1.3 removes the stale note that UC-15 still had to be added to the use case diagram (done on 23/11/2026); v1.2 adds the sign-in link for an own review to the UC-11 → UC-04 path, diagrams unchanged |
 | Sources | W0 Table 1 (use case inventory); Use Case Diagram; Context Diagram; [activity-index.md](../activity/activity-index.md) and [ad-uc-01.md](../activity/ad-uc-01.md) to [ad-uc-14.md](../activity/ad-uc-14.md) |
 
 The product is an add-on to the library's existing OPAC. Existing OPAC pages (catalogue and search
@@ -13,11 +13,11 @@ goes back to; they are situations or exits in the flows below, never boxes.
 
 ## Note
 
-- [x] Every row of the Inputs check table in [decision-index.md](../project/decision-index.md#activity-index) is "Done" or is
+- [x] Every finding of the Inputs check of [activity-index.md](../activity/activity-index.md) is "Done" or is
       a task in its source document. Rows 1, 2, 4, 5, 6, 7 and 8 are Done (rows 4, 5 and 7 in
       [use-case/](../use-case/), 23/11/2026). Row 3 is Done: the daily sync is
-      UC-15 with [ad-uc-15.md](../activity/ad-uc-15.md) (D48); it has no flow because no person starts it. UC-15 has been in the
-      use case diagram since 23/11/2026 ([use-case-diagram.md](../use-case/use-case-diagram.md), D48).
+      UC-15 with [ad-uc-15.md](../activity/ad-uc-15.md); it has no flow because no person starts it. UC-15 has been in the
+      use case diagram since 23/11/2026 ([use-case-diagram.md](../use-case/use-case-diagram.md)).
 
 Sign-in convention used in every flow: UC-11 is drawn as a box reached by a dashed arrow
 `"not signed in"`, then the flow goes on to the use case that needed it. A reader who is already
@@ -56,7 +56,7 @@ from the access-format results, where a physical book leads back to its Book Det
 "Saved books" in the existing OPAC personal area (UC-12), or from "Library map" in the OPAC main menu
 when they look for a room, not a book (AD-UC-02 trigger "from the menu").
 
-This flow joins three earlier flows that had only one use case on each path (L8-22): "find a book
+This flow joins three earlier flows that had only one use case on each path: "find a book
 on the shelf", "find a reading room in the library" and the saved-books half of "keep my reading
 history and reading list".
 
@@ -64,7 +64,7 @@ Sign-in is asked by UC-12, both for Save on S-F01-01 and for opening S-F03-03 (A
 UC-01, UC-02 and UC-03 need no sign-in. No arrow from UC-12 to UC-01: the saved books list already
 shows the shelf location of each book (AD-UC-12, FR-03-07). Showing the book's room on the map is
 drawn in AD-UC-01; the arrow UC-01 to UC-02 stands for browsing the map further (other floor, other
-room) (L8-18).
+room).
 
 ## Reader: choose what to read
 
@@ -100,10 +100,10 @@ flowchart LR
 
 The reader opens the chatbot and the suggestions from the OPAC main menu, and the reading history
 and preferences from the OPAC personal area. UC-07 joined this flow from the earlier flow "keep my
-reading history and reading list" (L8-22): the history and preferences are
+reading history and reading list": the history and preferences are
 what the suggestions are built on (FR-03-19), so the reader either updates them first and then sees
 suggestions, or stops when the history is up to date. UC-07 is also reached from UC-09 at any time
-through «Sở thích» (D10b), and by the prompt to set preferences when there is no reading data yet (FR-03-19).
+through «Sở thích», and by the prompt to set preferences when there is no reading data yet (FR-03-19).
 
 The chatbot checks sign-in after the reader sends the first message (AD-UC-08); the flow shows only
 that sign-in comes before the search can be used. UC-03 is reached when AI search is temporarily
@@ -134,13 +134,13 @@ flowchart LR
 |---|---|---|---|
 | 1 | UC-05 View book reviews | [ad-uc-05.md](../activity/ad-uc-05.md) | S-F02-01 |
 | 1 (alt) | UC-06 Access book information and reviews via QR code (physical books; reviews via UC-04) | [ad-uc-06.md](../activity/ad-uc-06.md) | S-F02-02 |
-| (if not signed in) | UC-11 Register and sign in (library card with email OTP) | [ad-uc-11.md](../activity/ad-uc-11.md) | S-F00-01, S-F00-02 (from modal "Sign in to continue?" on S-F02-01 or S-F02-02; for edit or delete, opened by the link «Đăng nhập để sửa hoặc xoá đánh giá của bạn», D88) |
+| (if not signed in) | UC-11 Register and sign in (library card with email OTP) | [ad-uc-11.md](../activity/ad-uc-11.md) | S-F00-01, S-F00-02 (from modal "Sign in to continue?" on S-F02-01 or S-F02-02; for edit or delete, opened by the link «Đăng nhập để sửa hoặc xoá đánh giá của bạn») |
 | 2 | UC-04 Write, edit and delete own book reviews | [ad-uc-04.md](../activity/ad-uc-04.md) | S-F02-01, S-F02-02 (modal "Delete your review?") |
 | 2 (alt) | UC-14 Report a review that violates rules | [ad-uc-14.md](../activity/ad-uc-14.md) | S-F02-01 (modal "Report this review?") |
 
 The reader opens the reviews from the existing OPAC Book Detail page (UC-05) or by scanning the QR
 label on the book with a phone camera (UC-06). Report is only offered from UC-05: AD-UC-06 has no
-Report call. The arrow UC-05 to UC-04 is drawn in AD-UC-05 as the calls `c2`, `c3`, `c4` (L8-17).
+Report call. The arrow UC-05 to UC-04 is drawn in AD-UC-05 as the calls `c2`, `c3`, `c4`.
 
 
 UC-11 has no flow of its own: the reader signs in only when a use case needs it (flows above).
@@ -164,7 +164,7 @@ flowchart LR
 | 1 or 2 | UC-13 Remove reviews that violate rules | [ad-uc-13.md](../activity/ad-uc-13.md) | S-F00-03, S-F04-01, S-F02-04 (modal "Remove this review?") |
 
 This flow joins the earlier flows "label new physical books" and "moderate reported reviews", which
-had one use case each (L8-22). Both
+had one use case each. Both
 jobs start from the same staff page S-F04-01 and are often done in the same visit. On-site Staff
 start only these two use cases, so two boxes is the most this flow can have.
 
@@ -179,8 +179,8 @@ that readers send in UC-14 (flow "Reader: read and review a book"; AD-UC-13 prec
 |---|---|---|
 | UC-10 (part) Automatic QR code generation for new physical books (FR-02-07) | Time (daily catalogue sync finished) | [ad-uc-10.md](../activity/ad-uc-10.md) time event `t1`; no screen |
 | UC-07 (part) Reading-history entries from borrowed books (FR-03-03) | Time (daily loan records sync finished, FR-04-10) | [ad-uc-07.md](../activity/ad-uc-07.md) time event `t1`; no screen |
-| UC-07 (part) Reading-history entry when a signed-in reader opens an online book (FR-03-02) | Accept event from UC-03 (online book opened) | [ad-uc-07.md](../activity/ad-uc-07.md) accept event `e1`; [ad-uc-03.md](../activity/ad-uc-03.md) `s5` (L8-19) |
-| UC-15 Sync data from the library internal system (FR-04-09, FR-04-10, FR-04-11, FR-01-05) | Time (daily, 02:00) / Library Internal System | [ad-uc-15.md](../activity/ad-uc-15.md) time event `t1`; no screen (D48) |
+| UC-07 (part) Reading-history entry when a signed-in reader opens an online book (FR-03-02) | Accept event from UC-03 (online book opened) | [ad-uc-07.md](../activity/ad-uc-07.md) accept event `e1`; [ad-uc-03.md](../activity/ad-uc-03.md) `s5` |
+| UC-15 Sync data from the library internal system (FR-04-09, FR-04-10, FR-04-11, FR-01-05) | Time (daily, 02:00) / Library Internal System | [ad-uc-15.md](../activity/ad-uc-15.md) time event `t1`; no screen |
 
 ## Checks before you save
 
@@ -189,7 +189,7 @@ that readers send in UC-14 (flow "Reader: read and review a book"; AD-UC-13 prec
 - [x] An actor with clearly different goals has one flow per goal; no flow has more than about
       9 boxes. Boxes per flow: find my way 5, choose what to read 6, read and review 5, staff 2.
       Largest flow: 6 boxes. No flow is a single use case: the flows that had one use case on each
-      path were joined (L8-22).
+      path were joined.
 - [x] Every actor name matches the Use Case Diagram and the Context Diagram. "Reader" and "On-site
       Staff", as on the Context Diagram (READER, ON-SITE STAFF) and in the "Primary actor" row of
       every activity diagram.
@@ -210,3 +210,13 @@ that readers send in UC-14 (flow "Reader: read and review a book"; AD-UC-13 prec
       UC-13), S-F01-01 (UC-01, UC-12), S-F01-02 (UC-01, UC-02), S-F02-01 (UC-05, UC-04, UC-14),
       S-F02-02 (UC-06, UC-04), S-F02-03 (UC-10), S-F02-04 (UC-13), S-F03-01 (UC-03), S-F03-02
       (UC-07), S-F03-03 (UC-12), S-F03-06 (UC-08), S-F03-07 (UC-09), S-F04-01 (UC-10, UC-13).
+
+## Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Which use case names are used in the usage flows? | The names of the use case inventory (W0 Table 1), also for UC-06 and UC-12, in boxes and tables. Confirmed by the group on 22/11/2026. | 08/11/2026 | [use-case-diagram.md](../use-case/use-case-diagram.md) section 3 |
+| DEC-02 | Keep the arrow UC-05 → UC-04? | Yes: S-F02-01 hosts both use cases; AD-UC-05 calls UC-04 (`c2`, `c3`, `c4`). Confirmed by the group on 22/11/2026. | 08/11/2026 | [ad-uc-05.md](../activity/ad-uc-05.md) |
+| DEC-03 | Which use case owns FR-01-03 (the book's room highlighted on the map)? | UC-01, as drawn in AD-UC-01; the arrow UC-01 → UC-02 stands for browsing the map further. Confirmed by the group on 22/11/2026. | 08/11/2026 | [ad-uc-01.md](../activity/ad-uc-01.md) `s8`; [ad-uc-02.md](../activity/ad-uc-02.md) `s3` |
+| DEC-04 | Which diagram owns the history entry when a signed-in reader opens an online book (FR-03-02)? | UC-07 (accept event `e1`), with AD-UC-03 `s5` as the step that triggers it; it is listed once under "Use cases without a flow". Confirmed by the group on 22/11/2026. | 08/11/2026 | [ad-uc-07.md](../activity/ad-uc-07.md) `e1`; [ad-uc-03.md](../activity/ad-uc-03.md) `s5` |
+| DEC-05 | Keep usage flows that have only one use case on each path? | No, they are joined. Reader: 3 flows ("find my way in the library", "choose what to read", "read and review a book"); On-site Staff: 1 flow ("keep physical books and reviews in order", UC-10 and UC-13 from the same staff page). The arrow UC-01 → UC-11 became UC-12 → UC-11, because UC-12 is the use case that asks for sign-in. Confirmed by the group on 22/11/2026. | 08/11/2026 | [screen-transition.md](screen-transition.md) |

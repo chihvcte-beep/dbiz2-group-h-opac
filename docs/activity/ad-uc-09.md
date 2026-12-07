@@ -13,7 +13,7 @@
 | Success end state | The reader sees a list of recommended books: personalised, topped up with trending books when short, or popular books when there is no reader data. |
 | Failure end state | The reader is not signed in and chooses not to sign in: no recommendations are shown. |
 | FRs covered | FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08; FR-04-01, FR-01-01 and FR-03-05 through the calls to UC-11, UC-01 and UC-07 |
-| Business rules applied | Personalised recommendations need a library card account (FR-03-21). With no reading history, preferences or chatbot conversations, popular books by QR scan count are shown and the reader is asked to set preferences (FR-03-19). Fewer than three matching titles are topped up with trending books of the same subjects (FR-03-20). Every list holds only books that are still in the catalogue (FR-03-11, FR-03-19, FR-03-20; D87). |
+| Business rules applied | Personalised recommendations need a library card account (FR-03-21). With no reading history, preferences or chatbot conversations, popular books by QR scan count are shown and the reader is asked to set preferences (FR-03-19). Fewer than three matching titles are topped up with trending books of the same subjects (FR-03-20). Every list holds only books that are still in the catalogue (FR-03-11, FR-03-19, FR-03-20). |
 | Version / status | v1.4 · Reviewed |
 | Author | Triệu |
 
@@ -96,8 +96,8 @@ Reading notes:
   the new preferences. They back the usage-flow arrows UC-09 to UC-01, UC-09 to UC-07 and UC-07 to
   UC-09.
 - v1.3 adds `r3`: a recommended online book opens on the existing OPAC Book Detail, where the reader
-  opens or downloads it. The platform does not see that step (D42).
-- v1.4 (D87): `a1`, `s3` and `s4` take only books still in the catalogue; a withdrawn book (D78) is never
+  opens or downloads it. The platform does not see that step.
+- v1.4: `a1`, `s3` and `s4` take only books still in the catalogue; a withdrawn book is never
   recommended, even when it still has many QR scans or loans.
 
 ## 2. Node trace
@@ -109,8 +109,8 @@ Reading notes:
 | d0 | Decision | Valid signed-in session? | FR-03-21, FR-04-08 |
 | s1 | Action | Display a sign-in prompt: personalised recommendations require a library card account | FR-03-21 |
 | d1 | Decision (Reader) | Sign in now? | FR-03-21 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] (D64) | FR-04-01 |
-| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-07, the action is not done and is not asked again (D64) | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-07, the action is not done and is not asked again | FR-04-01 |
 | s2 | Action | Retrieve the reader's Reading history & preferences and chatbot conversations | FR-03-11 |
 | d2 | Decision | Any reading history, preferences or chatbot conversations? | FR-03-19 |
 | s3 | Action | Select popular books still in the catalogue by QR scan count and prompt the reader to set reading preferences | FR-03-19 |
@@ -128,7 +128,7 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| c1 [Huỷ] → stopC | the reader is not signed in | they open Gợi ý cho bạn, choose «Đăng nhập», then «Huỷ» on S-F00-01 | they are back on S-F03-07 in the sign-in-required state (D68); the modal does not show again by itself (D64) |
+| c1 [Huỷ] → stopC | the reader is not signed in | they open Gợi ý cho bạn, choose «Đăng nhập», then «Huỷ» on S-F00-01 | they are back on S-F03-07 in the sign-in-required state; the modal does not show again by itself |
 | d0 [No] → d1 [No] | the visitor is not signed in | they open recommendations and decline to sign in | a prompt says personalised recommendations need a library card account; no list is shown |
 | d0 [No] → d1 [Yes] | the visitor is not signed in | they sign in with card 0012345 | the session is checked again and the flow goes on |
 | d0 [Yes] → d2 [No] | a new signed-in reader has no history, no preferences and no chatbot messages | they open recommendations | the books with the highest QR scan counts are shown with a prompt to set reading preferences |
@@ -155,7 +155,7 @@ Filled in during Lesson 8, from the Screen List.
 |---|---|
 | Open the recommendations section (r1) | S-F03-07 (from a link on the existing OPAC main menu) |
 | Sign in now? (d1) | S-F03-07 (modal M-F00-01 "Sign in to continue?", text FR-03-21) |
-| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-07; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`, D64) |
+| Sign in (UC-11) (c1) | S-F00-01 → S-F00-02, then back to S-F03-07; «Huỷ» on S-F00-01 / S-F00-02 also goes back (`stopC`) |
 | View the recommended books (r2), What does the reader do next? (d4) | S-F03-07 |
 | View book shelf location (UC-01) (c2) | S-F03-07 → existing OPAC Book Detail → S-F01-01 |
 | Update reading preferences (UC-07) (c3) | S-F03-07 → S-F03-02, then back to S-F03-07 |
@@ -164,7 +164,7 @@ Filled in during Lesson 8, from the Screen List.
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-09).
+None.
 
 ## 7. Verification log
 
@@ -179,5 +179,12 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-09).
 | Lane names match the Context Diagram | Pass (AI Service step moved into the system lane) | Chi | 04/11/2026 |
 | Renders (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 22/11/2026 |
 | v1.3: `r3` and `stop4` added for an online book; the new action cites one FR | Pass (checked by script) | Chi | 23/11/2026 |
-| v1.4 (D87): `s3`, `s4` reworded, note added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
+| v1.4: `s3`, `s4` reworded, note added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: QR code state is Generated or Label printed | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | What counts as "trending" in FR-03-20? | The most borrowed books of the same subject in the last 30 days. | 04/11/2026 | `s4`; [screen-spec-s-f03-07.md](../external-design/screens/specs/screen-spec-s-f03-07.md); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-20) |
+| DEC-02 | How many books does the list show? | 10. | 04/11/2026 | `s5`; [screen-spec-s-f03-07.md](../external-design/screens/specs/screen-spec-s-f03-07.md); [w0-scope.md](../function-list/w0-scope.md#business-rules) (BR-20) |

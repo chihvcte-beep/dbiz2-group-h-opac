@@ -44,7 +44,7 @@ sequenceDiagram
   opt No valid session
     B-->>W: Deny the request (FR-04-08)
     W-->>R: Ask "Sign in to continue?" (FR-04-08)
-    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the action already chosen continues, the reader does not choose or type again (D1).
+    Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). "Not now" stops here. After sign-in the action already chosen continues, the reader does not choose or type again.
   end
   alt Requested action: write
     B->>B: Check: not empty, max 2,000 characters, plain text (FR-02-01)
@@ -110,10 +110,10 @@ sequenceDiagram
 
 ## 2. Changes from the original diagram
 
-- Joins the write steps of Book Review API Interaction and the edit and delete steps of User Review Interaction Flow (Inputs check 4).
-- Write, edit and delete are reader's choices, so they are marked sections instead of `opt` (Inputs check 5).
+- Joins the write steps of Book Review API Interaction and the edit and delete steps of User Review Interaction Flow.
+- Write, edit and delete are reader's choices, so they are marked sections instead of `opt`.
 - Added the session check, the rejections (FR-02-11), the confirmation (FR-02-12) and the anonymous option (FR-02-22).
-- v2.1 (23/11/2026): the reader chooses the action before the session check, so it continues by itself after sign-in (D1, AD-UC-04 v1.3).
+- v2.1 (23/11/2026): the reader chooses the action before the session check, so it continues by itself after sign-in (AD-UC-04 v1.3).
 - v2.1 (23/11/2026): the system then follows the requested action (`alt`, AD-UC-04 `d8`) and sets the name shown on the review (FR-02-22).
-- v2.2 (03/12/2026): editing a reported review keeps its reports open and marks it as edited; a removed review cannot be edited; deleting closes the open reports (D73, D77; AD-UC-04 v1.4).
-- v2.3 (03/12/2026): an edit or delete of the reader's own review that staff removed gets its own answer, MSG-19 (D90). The sign-in link for a signed-out author (D88) needs no message here: it is the "Sign in to continue?" prompt and SD-UC-11.
+- v2.2 (03/12/2026): editing a reported review keeps its reports open and marks it as edited; a removed review cannot be edited; deleting closes the open reports (AD-UC-04 v1.4).
+- v2.3 (03/12/2026): an edit or delete of the reader's own review that staff removed gets its own answer, MSG-19. The sign-in link for a signed-out author needs no message here: it is the "Sign in to continue?" prompt and SD-UC-11.

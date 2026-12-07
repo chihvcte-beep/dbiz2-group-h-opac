@@ -13,7 +13,7 @@
 | Success end state | The reader sees the books in the chosen access format, each with its access-format label. Every online book the reader opened from the results is recorded in the anonymous read log and, for a signed-in reader, in their reading history. |
 | Failure end state | No book matches: the reader is told no books were found and may choose another format. |
 | FRs covered | FR-03-12, FR-03-23, FR-03-13, FR-03-02; FR-01-01 through the call to UC-01 |
-| Business rules applied | Three choices only: Online, Physical or Both (FR-03-12). An empty result invites another choice instead of ending the search (FR-03-23). Every online-book read is logged without any reader identity (FR-03-13). Only a signed-in library card reader gets a history entry (FR-03-02). The book itself opens on the current OPAC; this platform builds no viewer or download (W0 Table 3). Results are shown 20 per page; choosing another access format returns to page 1 (FR-03-12; D9, D14, D33). |
+| Business rules applied | Three choices only: Online, Physical or Both (FR-03-12). An empty result invites another choice instead of ending the search (FR-03-23). Every online-book read is logged without any reader identity (FR-03-13). Only a signed-in library card reader gets a history entry (FR-03-02). The book itself opens on the current OPAC; this platform builds no viewer or download (W0 Table 3). Results are shown 20 per page; choosing another access format returns to page 1 (FR-03-12). |
 | Version / status | v1.5 · Reviewed |
 | Author | Nhi |
 
@@ -78,8 +78,7 @@ Reading notes:
   several online books one after another.
 - `r3` hands the reader over to the online book on the current OPAC (W0 Table 3). The platform only
   records that the book was opened: `s4` for everyone, without identity (FR-03-13), and `s5` for a
-  signed-in reader's history (FR-03-02). The current OPAC opens and downloads online books
-  (AD-UC-03 Q1).
+  signed-in reader's history (FR-03-02). The current OPAC opens and downloads online books.
 - `s5` is the same step as `s13` in AD-UC-07, where it is drawn from the reading history side as an
   accept event. It runs once per opening; it is not a second entry.
 - v1.1 adds `r3`, `s4`, `d3` and `s5`, so the diagram now covers all four FRs whose W1 source trace
@@ -87,8 +86,7 @@ Reading notes:
 - v1.3 adds the call `c1`: from a physical book in the results the reader opens the book on the
   existing OPAC Book Detail and asks for its shelf location, which is UC-01 (drawn once in AD-UC-01,
   not copied here). It backs the usage-flow arrow UC-03 to UC-01.
-- v1.4 adds paging: `r4` → `s6` shows another page of 20 books and comes back through `m2` (D9,
-  D33). Choosing another format goes back through `m1` and starts at page 1 (D14).
+- v1.4 adds paging: `r4` → `s6` shows another page of 20 books and comes back through `m2`. Choosing another format goes back through `m1` and starts at page 1.
 
 ## 2. Node trace
 
@@ -129,7 +127,7 @@ Reading notes:
 |---|---|---|
 | Book catalogue (EIF) | none written | Access formats are read only (W0 Table 4) |
 | Online book read log entry | Recorded (written by `s4`) | Holds book and time only, no reader identity |
-| Reading history entry | Reading (written by `s5`) | Starts at 0 percent (AD-UC-07 Q1) |
+| Reading history entry | Reading (written by `s5`) | Starts at 0 percent |
 
 ## 5. Screens touched
 
@@ -146,7 +144,7 @@ Filled in during Lesson 8, from the Screen List.
 
 ## 6. Open questions
 
-None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-03).
+None.
 
 ## 7. Verification log
 
@@ -163,4 +161,11 @@ None. Decisions: see [decision-index.md](../project/decision-index.md#ad-uc-03).
 | v1.4: paging `r4`, `s6` through merge `m2`, each new action cites one FR | Pass (checked by script and by reading) | Chi | 23/11/2026 |
 | Renders after v1.4 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: §4 state of the reading history entry now uses the state word Reading | Chi | 06/12/2026 |
-| v1.5 (D117 scan): `r1` no longer names the filter component; node ID and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+| v1.5 (action-text scan): `r1` no longer names the filter component; node ID and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
+
+## 8. Decisions
+
+| ID | Question | Decision | Date | Applies to |
+|---|---|---|---|---|
+| DEC-01 | Does "Both" mean books that have both formats, or every book in either format? | Books that have both a physical copy and an online version. | 04/11/2026 | `s1`; [screen-spec-s-f03-01.md](../external-design/screens/specs/screen-spec-s-f03-01.md); FR-03-12 |
+| DEC-02 | Does the filter apply to the whole catalogue or to the current OPAC search result? | The whole synced catalogue. | 04/11/2026 | `s1`; [screen-spec-s-f03-01.md](../external-design/screens/specs/screen-spec-s-f03-01.md) |
