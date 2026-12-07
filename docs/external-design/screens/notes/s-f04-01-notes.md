@@ -1,6 +1,6 @@
 # Wireframe notes: S-F04-01 Staff page
 
-Actor: On-site Staff · Frame: 1280px (exported at 1x) · UI conventions: v1.1 (numbers match the [screen spec](../specs/screen-spec-s-f04-01.md), 06/12/2026) · Author: Hà
+Actor: On-site Staff · Frame: 1280px (exported at 1x) · UI conventions: v1.2 (numbers match the [screen spec](../specs/screen-spec-s-f04-01.md), 06/12/2026) · Author: Hà
 
 ## Elements
 
@@ -14,7 +14,7 @@ Loading; #7–#8 only in Error.
 | 2 | Title | Screen header | «Trang nhân viên» | FR-04-07 |
 | 3 | Sign out | Secondary button | «Đăng xuất», right side of the Screen header → S-F00-03. | FR-04-21 |
 | 4 | Print QR labels | Menu tile | «In nhãn mã QR» — «Chọn sách bản giấy để in nhãn.» | FR-02-08 |
-| 5 | Reported reviews | Menu tile | «Đánh giá bị báo cáo» — «Xem và xử lý các đánh giá bị báo cáo.» Could: the tile appears only when UC-13 is built; without it the page shows #4 alone. | FR-02-14 |
+| 5 | Reported reviews | Menu tile | «Đánh giá bị báo cáo» — «Xem và xử lý các đánh giá bị báo cáo.» Always shown (UC-13 is in release 1). | FR-02-14 |
 | 6 | Staff page loading | Skeleton | MSG-05: tile-shaped blocks, no text. | FR-04-08 |
 | 7 | Load error | Banner | Error, MSG-04: «Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.» | FR-04-20, FR-04-23 |
 | 8 | Try again | Secondary button | «Thử lại» inside #7. | FR-04-20 |

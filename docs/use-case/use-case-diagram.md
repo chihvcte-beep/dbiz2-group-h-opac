@@ -4,7 +4,7 @@ Who uses the system for what, and the full list of use cases with links to their
 
 | Field | Value |
 |---|---|
-| Version | v1.5 · 07/12/2026 |
+| Version | v1.8 · 07/12/2026 |
 | Status | Reviewed |
 | Changes from the original diagram | Applied the changes agreed on 23/11/2026 (check of 23/11/2026): UC-15 added, started by time; On-site Staff no longer linked to UC-11 (staff sign in with their internal account, FR-04-07); relation UC-14 → UC-06 removed; UC-04 and UC-14 now extend UC-05. UC-14 is named as in W0 Table 1. |
 
@@ -94,14 +94,14 @@ Priority is the effective priority of the use case's main FR in [w1-function-lis
 | UC-04 | Write, edit and delete own book reviews | Reader | F-02 | Yes | Must | [ad-uc-04.md](../activity/ad-uc-04.md) | [sd-uc-04.md](sd-uc-04.md) |
 | UC-05 | View book reviews | Reader | F-02 | No | Must | [ad-uc-05.md](../activity/ad-uc-05.md) | [sd-uc-05.md](sd-uc-05.md) |
 | UC-06 | Access book information and reviews via QR code (physical books; reviews via UC-04) | Reader | F-02 | No | Must | [ad-uc-06.md](../activity/ad-uc-06.md) | [sd-uc-06.md](sd-uc-06.md) |
-| UC-07 | Update and view personal reading history and preferences | Reader | F-03 | Yes | Should | [ad-uc-07.md](../activity/ad-uc-07.md) | [sd-uc-07.md](sd-uc-07.md) |
+| UC-07 | Update and view personal reading history and preferences | Reader | F-03 | Yes | Could | [ad-uc-07.md](../activity/ad-uc-07.md) | [sd-uc-07.md](sd-uc-07.md) |
 | UC-08 | AI-based conversational book search | Reader | F-03 | Yes | Could | [ad-uc-08.md](../activity/ad-uc-08.md) | [sd-uc-08.md](sd-uc-08.md) |
 | UC-09 | Automatic personalised book recommendations | Reader | F-03 | Yes | Could | [ad-uc-09.md](../activity/ad-uc-09.md) | [sd-uc-09.md](sd-uc-09.md) |
 | UC-10 | Print QR code labels for physical books (QR codes are generated automatically) | On-site Staff | F-02 | Staff login | Must | [ad-uc-10.md](../activity/ad-uc-10.md) | [sd-uc-10.md](sd-uc-10.md) |
 | UC-11 | Register and sign in (library card with email OTP) | Reader | F-04 | No | Must | [ad-uc-11.md](../activity/ad-uc-11.md) | [sd-uc-11.md](sd-uc-11.md) |
 | UC-12 | Save physical books to a personal list for finding them later in the library, and remove them from the list | Reader | F-03 | Yes | Should | [ad-uc-12.md](../activity/ad-uc-12.md) | [sd-uc-12.md](sd-uc-12.md) |
-| UC-13 | Remove reviews that violate rules | On-site Staff | F-02 | Staff login | Could | [ad-uc-13.md](../activity/ad-uc-13.md) | [sd-uc-13.md](sd-uc-13.md) |
-| UC-14 | Report a review that violates rules | Reader | F-02 | Yes | Could | [ad-uc-14.md](../activity/ad-uc-14.md) | [sd-uc-14.md](sd-uc-14.md) |
+| UC-13 | Remove reviews that violate rules | On-site Staff | F-02 | Staff login | Should | [ad-uc-13.md](../activity/ad-uc-13.md) | [sd-uc-13.md](sd-uc-13.md) |
+| UC-14 | Report a review that violates rules | Reader | F-02 | Yes | Should | [ad-uc-14.md](../activity/ad-uc-14.md) | [sd-uc-14.md](sd-uc-14.md) |
 | UC-15 | Sync data from the library internal system | Time (daily sync); data from the Library Internal System | F-04 | No (no person) | Must | [ad-uc-15.md](../activity/ad-uc-15.md) | [sd-uc-15.md](sd-uc-15.md) |
 
 Indexes: [activity-index.md](../activity/activity-index.md) · [use-case-diagram.md#5-sequence-diagrams](use-case-diagram.md#5-sequence-diagrams).
@@ -123,7 +123,7 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 
 | Field | Value |
 |---|---|
-| Version | v2.6 · 07/12/2026 |
+| Version | v2.9 · 07/12/2026 |
 | Sources | The 10 original diagrams of 12/10/2026 · [GROUP-H_UC_FR_COST.xlsx @ cd61897](https://github.com/chihvcte-beep/dbiz2-group-h/blob/cd61897/%5BDBIZ%202%5D%20GROUP%20H/GROUP-H_UC_FR_COST.xlsx) W0, W1 · AD-UC-01 … AD-UC-15 |
 | Status | Reviewed |
 
@@ -141,11 +141,16 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 | [SD-UC-08](sd-uc-08.md) | UC-08 | AI-based conversational book search | 19 | 7 |
 | [SD-UC-09](sd-uc-09.md) | UC-09 | Automatic personalised book recommendations | 20 | 5 |
 | [SD-UC-10](sd-uc-10.md) | UC-10 | Print QR code labels for physical books (QR codes are generated automatically) | 85 | 12 |
-| [SD-UC-11](sd-uc-11.md) | UC-11 | Register and sign in (library card with email OTP) | 40 | 7 |
+| [SD-UC-11](sd-uc-11.md) | UC-11 | Register and sign in (library card with email OTP) | 44 | 9 |
 | [SD-UC-12](sd-uc-12.md) | UC-12 | Save physical books to a personal list for finding them later in the library, and remove them from the list | 28 | 8 |
 | [SD-UC-13](sd-uc-13.md) | UC-13 | Remove reviews that violate rules | 46 | 10 |
 | [SD-UC-14](sd-uc-14.md) | UC-14 | Report a review that violates rules | 21 | 4 |
 | [SD-UC-15](sd-uc-15.md) | UC-15 | Sync data from the library internal system | 11 | 5 |
+
+[FR-04-13](../function-list/w1-function-list.md#fr-04-13) and [FR-04-14](../function-list/w1-function-list.md#fr-04-14)
+have no sequence diagram on purpose: they belong to no use case and are the project team's own deployment and
+automated tests, with no actor and no message between participants. They are traced to
+[architecture.md](../architecture/architecture.md) section 7, as in the [activity index](../activity/activity-index.md#use-cases).
 
 ### 5.2 Drawing rules
 
@@ -182,6 +187,8 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 | Group review | Done | 07/12/2026 |
 | v2.5: SD-UC-11 has the participant Email Service and matches AD-UC-11 v1.8 (send result of the first and of a new OTP, «Huỷ» on the code screen); its messages and FRs counted by script (40 messages, 7 FRs), every message carries one FR at the end of its label; renders (Mermaid 11.17.2, headless Chrome) | Pass | 07/12/2026 |
 | v2.6: SD-UC-07, 09, 12, 13 match AD-UC-07, AD-UC-09, AD-UC-12, AD-UC-13 (loop around the two choices of SD-UC-07; return to the session check in SD-UC-09; the list read again with its empty branch after a removal in SD-UC-12 and before each next review in SD-UC-13); SD-UC-10 and SD-UC-14 notes match AD-UC-10 v1.11 and AD-UC-14 v1.7; the sign-in note of SD-UC-04, 07, 08, 09, 12, 14 names «Để sau» and «Huỷ» in UC-11; messages and FRs of the changed files counted by script (SD-UC-12 now 28 messages, the others unchanged), every message carries one FR at the end of its label; all changed diagrams render (Mermaid 11.17.2, headless Chrome) | Pass | 07/12/2026 |
+| v2.7: SD-UC-11 matches AD-UC-11 v1.9 (OTP limit `d9`, `s15`, FR-04-25, before the first and every new OTP; masked email); 44 messages and 8 FRs counted by script, every message carries one FR at the end of its label | Pass | 07/12/2026 |
+| v2.8: SD-UC-11 cites FR-04-24 for the return to the starting screen after sign-in and after «Huỷ», as AD-UC-11 does; 44 messages and 9 FRs counted by script; renders (Mermaid 11, headless Chrome) | Pass | 07/12/2026 |
 
 ## 6. Change log
 
@@ -192,6 +199,9 @@ number: `sd-uc-xx.md` and `ad-uc-xx.md`.
 | v1.3 | 07/12/2026 | Secondary actor Email Service added and linked to UC-11, with its row in the actor table ([ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md)); section 5 v2.5: Email Service added to the participant names, SD-UC-11 now has 40 messages. |
 | v1.4 | 07/12/2026 | Section 5 v2.6: SD-UC-04, 07, 08, 09, 10, 12, 13 and 14 caught up with their activity diagrams (see the verification log); SD-UC-12 now has 28 messages. |
 | v1.5 | 07/12/2026 | The separator row of the use case table has eight cells, so the table renders; the decision rows name who decided. |
+| v1.6 | 07/12/2026 | Inventory priorities follow [W4](../function-list/w4-priorities.md#decisions) of 07/12/2026: UC-07 Could, UC-13 and UC-14 Should. Section 5 v2.7: SD-UC-11 has the OTP limit (FR-04-25), now 44 messages and 8 FRs. |
+| v1.7 | 07/12/2026 | Section 5 v2.8: SD-UC-11 cites FR-04-24, now 44 messages and 9 FRs. |
+| v1.8 | 07/12/2026 | Section 5 v2.9: states that FR-04-13 and FR-04-14 have no sequence diagram on purpose (no use case, no actor). |
 
 ## 7. Decisions
 

@@ -12,9 +12,9 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session and prompts sign-in with a library card (FR-03-18). |
 | Success end state | Each message got a reply: book result cards, or a no-results message with other search terms. The reader message and the chatbot reply are saved in that reader's conversation history (FR-03-10). |
 | Failure end state | The AI Service did not answer in time or returned an error: the reader is told AI search is temporarily unavailable and advised to use the format filter (FR-03-17). Or the reader chose not to sign in. |
-| FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20; FR-04-01, FR-01-01 and FR-03-12 through the calls to UC-11, UC-01 and UC-03 |
+| FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20; FR-04-01, FR-01-01 and FR-03-12 through the calls to UC-11, UC-01 and UC-03; FR-04-24 (return to the starting screen and continue) after the call |
 | Business rules applied | The chatbot is only for signed-in library card readers (FR-03-18). Every reader message and chatbot reply is saved per reader (FR-03-10). If the AI fails, the reader is pointed to the format filter (FR-03-17). A message sent before sign-in is kept and goes on by itself after sign-in. |
-| Version / status | v1.7 · Reviewed |
+| Version / status | v1.8 · Reviewed |
 | Author | Triệu |
 
 ## 1. Diagram
@@ -129,7 +129,7 @@ Reading notes:
 | d0 | Decision | Valid signed-in session? | FR-03-18, FR-04-08 |
 | s1 | Action | Deny the request and prompt the reader to sign in with a library card | FR-03-18 |
 | d1 | Decision (Reader) | Sign in now? | FR-03-18 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01, FR-04-24 |
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-06, the action is not done and is not asked again | FR-04-01 |
 | s2 | Action | Save the reader message to the conversation history | FR-03-10 |
 | s3 | Action | Forward the message and reader context to the AI Service | FR-03-09 |
@@ -211,6 +211,7 @@ None.
 | v1.6 (action-text scan): `r2`, `s4`, `s6` and the guards of `d4` no longer name components ("result card", "format filter"); node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
 | v1.7: new branch `d4 [Try again after a failed send]` with action `r3` (one FR, FR-04-20) into the merge `mS`; every flow out of `d4` has a guard; no other node ID changed | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 | Renders after v1.7 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
+| v1.8: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

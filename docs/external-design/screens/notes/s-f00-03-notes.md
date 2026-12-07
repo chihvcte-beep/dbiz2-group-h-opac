@@ -1,6 +1,6 @@
 # Wireframe notes: S-F00-03 Staff sign in
 
-Actor: On-site Staff · Frame: 1280px (exported at 1x) · UI conventions: v1.1 (numbers match the [screen spec](../specs/screen-spec-s-f00-03.md), 06/12/2026) · Author: Hà · Source: [s-f00-03.html](../src/s-f00-03.html) (centred Sign-in card)
+Actor: On-site Staff · Frame: 1280px (exported at 1x) · UI conventions: v1.2 (numbers match the [screen spec](../specs/screen-spec-s-f00-03.md), 06/12/2026) · Author: Hà · Source: [s-f00-03.html](../src/s-f00-03.html) (centred Sign-in card)
 
 ## Elements
 

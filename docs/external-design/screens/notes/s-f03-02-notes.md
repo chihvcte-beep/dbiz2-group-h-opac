@@ -1,6 +1,6 @@
 # Wireframe notes: S-F03-02 Reading History and Preferences
 
-Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.1 (numbers, names and component types match the screen spec and the HTML, 06/12/2026) · Author: Triệu
+Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.2 (numbers, names and component types match the screen spec and the HTML, 06/12/2026) · Author: Triệu
 
 ## Elements
 
@@ -65,7 +65,7 @@ Actor: Reader · Frame: 360px (export 3x = 1080px) · UI conventions: v1.1 (numb
 - Sort history by most recent date first. Show 20 rows per batch. «Xem thêm» appends the next batch and keeps the scroll position.
 - Show «Vừa cập nhật» for one minute after saving progress, then show the date.
 - A failed save shows MSG-20 and keeps the draft. «Thử lại» repeats the same save.
-- FR-03-02 (history entry when an online book is opened) and FR-03-04 (reading status and progress, #5–#11, #16) are Could. The screen keeps them; they are built only if hours remain.
+- The whole screen is Could since 07/12/2026 (UC-07: FR-03-01 to FR-03-05, FR-03-22); it is built only if hours remain, first in the order of the Could functions.
 
 ## Open questions
 

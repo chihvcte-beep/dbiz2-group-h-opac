@@ -6,7 +6,7 @@ One page. It keeps screens consistent with each other when different members, or
 tools, draw them. In DBIZ3 the coding agent reads this file before it builds any screen.
 -->
 
-Version v1.1 · 07/12/2026 (v1.0 07/12/2026) · Owner: Linh · Reviewer: Chi · Applies to the 15 screens and 5 modals in [screen-list.md](../screen-list.md).
+Version v1.2 · 07/12/2026 (v1.1 07/12/2026, v1.0 07/12/2026) · Owner: Linh · Reviewer: Chi · Applies to the 15 screens and 5 modals in [screen-list.md](../screen-list.md).
 Version rule: this file reaches v1.0 when every PNG has been re-exported from its HTML and checked against
 [W1](../../function-list/w1-function-list.md); until then it stays v0.x.
 A picture of every component: [ui-components.png](ui-components.png) (from [ui-components.html](ui-components.html)).
@@ -256,7 +256,7 @@ Shared wording — use exactly as written:
 | MSG-07 | S-F01-02, opened from a book | Banner warning | "Bản đồ tạm thời không hiển thị được. Thông tin vị trí kệ vẫn ở phía trên." | FR-01-10 |
 | MSG-08 | S-F01-02 | Banner warning | "Không tìm thấy phòng này trên bản đồ. Thông tin vị trí kệ vẫn ở phía trên." | FR-01-09 |
 | MSG-09 | S-F00-02 | Hint text | "Mã có hiệu lực trong 5 phút." | FR-04-04 |
-| MSG-10 | S-F00-02, line above the code field | Hint text | "Mã đã được gửi tới `<email>`." — the email in full, as registered, not masked; not shown when the code could not be sent (S-F00-02 Error-4) | FR-04-04 |
+| MSG-10 | S-F00-02, line above the code field | Hint text | "Mã đã được gửi tới `<email>`." — the registered email masked: the first and the last character before «@», «•••» between them, the domain in full (bandoc@example.com → «b•••c@example.com»; a part of one or two characters before «@» shows its first character, then «•••»); not shown when the code could not be sent (S-F00-02 Error-4) | FR-04-04 |
 | MSG-11 | S-F02-03, Empty state | Empty state | "Tất cả sách bản giấy đã được in nhãn. Sách mới sẽ hiện ở đây sau lần đồng bộ danh mục tiếp theo." | FR-02-23 |
 | MSG-12 | S-F01-02, opened from the OPAC menu | Banner error | "Bản đồ tạm thời không hiển thị được. Bạn thử lại sau nhé." | FR-01-10 |
 | MSG-13 | S-F03-02, Empty state (reading history) | Empty state | "Chưa có lịch sử đọc nào. Sách bạn mượn hoặc đọc trực tuyến sẽ tự động xuất hiện tại đây." | FR-03-01 |
@@ -267,6 +267,7 @@ Shared wording — use exactly as written:
 | MSG-18 | S-F03-03, saved book no longer in the catalogue (in place of the shelf location) | Row notice, info | "Sách này không còn trong danh mục của thư viện." | FR-03-26 |
 | MSG-19 | S-F02-01, S-F02-02, the author edits or deletes an own review that staff removed | Banner error | "Đánh giá này đã bị thư viện gỡ nên bạn không sửa hoặc xoá được nữa." | FR-02-11 |
 | MSG-20 | any screen, sending a form or an action failed | Banner error | "Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ." + Secondary button "Thử lại", which repeats the same send | FR-04-20 |
+| MSG-21 | S-F00-02, a sixth OTP requested for the same card within 60 minutes | Banner error | "Bạn đã yêu cầu quá nhiều mã. Hãy dùng mã gần nhất đã gửi tới email của bạn, hoặc thử lại sau 1 giờ." | FR-04-25 |
 
 Where messages go:
 
@@ -457,6 +458,7 @@ stacks under these rules.
 | v0.17 | 06/12/2026 | A modal taller than the viewport sits 32px below the top edge on Reader and Staff widths (was "16px / 32px"). Count text also on S-F02-03 (label preview M-F02-03-01). «Thử lại» belongs to MSG-04 and MSG-20. Brand header on S-F00-03 sits at the top of the Sign-in card. Icons: Status badge, Format label and Trend tag icons 20px (was 16px for the last two), never smaller; «Đang đọc» with the clock icon. Staff modal width stays 540px. Version rule stated under the version line; no workbook check is pending. The 4-line cut applies to S-F02-01 and S-F02-02; S-F02-04 queue cards show a one-line snippet |
 | v1.0 | 07/12/2026 | Every PNG checked against its HTML: every state of every screen and modal, plain and numbered, and ui-components.html rendered with `?mockup=1` and compared pixel by pixel with the committed PNG; 252 of 263 match up to anti-aliasing, the 11 that differed (centred short modals, M-F02-03-01 page 2, S-F03-06 Success, ui-components captions) and 14 new state images exported. The HTML files show grey frames for the logo and the book covers ([mockup-assets.js](mockup-assets.js), section 8). States boards of S-F01-01, S-F02-01 to S-F02-04, S-F03-03, S-F03-06 and their modals redrawn at half scale |
 | v1.1 | 07/12/2026 | Number markers: one number per element, the same on every state image, one element table per screen. S-F00-01, S-F00-02, S-F02-03 and M-F02-03-01 renumbered and their numbered images re-exported; the circle of the loading Skeleton on S-F02-03, S-F03-02 and S-F03-07 moved inside the frame |
+| v1.2 | 07/12/2026 | MSG-10 shows the registered email masked (BR-01); MSG-21 for the OTP request limit (FR-04-25); S-F00-02 gets the state `error-7` and its images are exported again |
 
 ## 8. Images
 
@@ -516,3 +518,4 @@ Rules for the PNG files in [screens/img/](../screens/img/). Every image is expor
 | DEC-34 | Does a Primary button under a modal overlay count for the one-Primary rule? | No. The rule counts only what the user can press; a Primary button under the overlay does not count and is not hidden. Proposed by Claude, chosen by Chi. | 03/12/2026 | M-F00-01 ([screen-spec-s-f00-01.md](../screens/specs/screen-spec-s-f00-01.md)), M-F02-03-01 ([screen-spec-s-f02-03.md](../screens/specs/screen-spec-s-f02-03.md)) |
 | DEC-35 | Where does a modal taller than the frame sit? | 32px below the top edge of the viewport, on Reader and Staff widths; the modal scrolls inside. Decided by Chi. | 06/12/2026 | M-F02-03-01 ([screen-spec-s-f02-03.md](../screens/specs/screen-spec-s-f02-03.md), [m-f02-03-01-notes.md](../screens/notes/m-f02-03-01-notes.md)) |
 | DEC-36 | Some screens (S-F00-01, S-F00-02, S-F02-03, M-F02-03-01) restarted their numbers at 1 on each state image, with one element table per state; the rule says one number per element. Keep that or renumber? | Renumber. Every screen and modal has one element table, and an element keeps one number on every state image, so a developer reads one list per screen. An element shown only in some states keeps its number and may sit above a lower one; a repeated element is numbered on its first occurrence only. Proposed by Claude, chosen by Chi. | 07/12/2026 | Section 8 Number markers; [screen-spec-s-f00-01.md](../screens/specs/screen-spec-s-f00-01.md), [screen-spec-s-f00-02.md](../screens/specs/screen-spec-s-f00-02.md), [screen-spec-s-f02-03.md](../screens/specs/screen-spec-s-f02-03.md) section 3 and their notes |
+| DEC-37 | The OTP screen showed the registered email in full, so anyone who typed a valid card number learnt its owner's email; and a sixth OTP request needs a message. | MSG-10 shows the email masked (first and last character before «@», «•••» between them, domain in full); the wording of DEC-11 is kept. New shared message MSG-21 for the OTP request limit, shown on S-F00-02. Proposed by Claude, chosen by Chi. | 07/12/2026 | Section 4 MSG-10, MSG-21; [screen-spec-s-f00-02.md](../screens/specs/screen-spec-s-f00-02.md); [w0-scope.md](../../function-list/w0-scope.md) BR-01, BR-02 |

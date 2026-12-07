@@ -12,9 +12,9 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session (FR-04-08) and calls Sign in (UC-11). |
 | Success end state | The book is added to the saved list and the save Toast is shown on S-F01-01; or the saved list is shown on S-F03-03 with the shelf location of each book, after any removals, and the reader leaves the list. |
 | Failure end state | The book is already saved (FR-03-24), or the list is empty (FR-03-25), or the reader chose not to sign in. |
-| FRs covered | FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-03-26, FR-01-07, FR-04-08; FR-04-01 through the call to UC-11 |
+| FRs covered | FR-03-06, FR-03-07, FR-03-08, FR-03-24, FR-03-25, FR-03-26, FR-01-07, FR-04-08; FR-04-01 through the call to UC-11; FR-04-24 (return to the starting screen and continue) after the call |
 | Business rules applied | Only physical books can be saved (UC-12 name, FR-03-06). A book appears in the list only once (FR-03-24). A missing or inconsistent shelf location is shown as unavailable, with the same rule as UC-01 (FR-01-07). A saved book that is no longer in the catalogue stays in the list with its title, MSG-18 and only «Bỏ khỏi danh sách» (FR-03-26). A save or an open-list request made before sign-in is kept and continues by itself after sign-in. |
-| Version / status | v1.6 · Reviewed |
+| Version / status | v1.7 · Reviewed |
 | Author | Nhi |
 
 ## 1. Diagram
@@ -128,7 +128,7 @@ Reading notes:
 | d0 | Decision | Valid session? | FR-04-08 |
 | s1 | Action | Deny access | FR-04-08 |
 | d1 | Decision (Reader) | Sign in now? | FR-04-08 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01, FR-04-24 |
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F01-01 / S-F03-03, the action is not done and is not asked again | FR-04-01 |
 | d2 | Decision (Reader) | Which action? | FR-03-06, FR-03-07 |
 | d7 | Decision | Which action was requested? | FR-03-06, FR-03-07 |
@@ -213,6 +213,7 @@ None.
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d5` now looks only at books still in the catalogue (FR-03-26); `s9` no longer names the Toast component; `r2` / `r4` ("Select Save / Remove") named buttons: fixed in v1.6, reworded with business verbs, with the screen list and SD-UC-12 | Chi | 06/12/2026 |
 | v1.6: `r2`, `r4` reworded with business verbs; node IDs and flows unchanged | Pass (checked by reading) | Chi | 06/12/2026 |
 | Every guard has a §3 row with the same guard text (`d6 [No: leave the list]`) | Pass (checked by script) | Chi | 06/12/2026 |
+| v1.7: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

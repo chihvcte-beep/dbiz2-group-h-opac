@@ -43,15 +43,21 @@ states it.
 | UC-04 | Write, edit and delete own book reviews | F-02 | Must (FR-02-01) | [ad-uc-04.md](ad-uc-04.md) | Reviewed | |
 | UC-05 | View book reviews | F-02 | Must (FR-02-02) | [ad-uc-05.md](ad-uc-05.md) | Reviewed | |
 | UC-06 | Access book information and reviews via QR code | F-02 | Must (FR-02-05) | [ad-uc-06.md](ad-uc-06.md) | Reviewed | |
-| UC-07 | Update and view personal reading history and preferences | F-03 | Should (FR-03-01) | [ad-uc-07.md](ad-uc-07.md) | Reviewed | |
+| UC-07 | Update and view personal reading history and preferences | F-03 | Could (FR-03-01) | [ad-uc-07.md](ad-uc-07.md) | Reviewed | |
 | UC-08 | AI-based conversational book search | F-03 | Could (FR-03-09) | [ad-uc-08.md](ad-uc-08.md) | Reviewed | |
 | UC-09 | Automatic personalised book recommendations | F-03 | Could (FR-03-11) | [ad-uc-09.md](ad-uc-09.md) | Reviewed | |
 | UC-10 | Print QR code labels for physical books (QR codes are generated automatically) | F-02 | Must (FR-02-08) | [ad-uc-10.md](ad-uc-10.md) | Reviewed | |
 | UC-11 | Register and sign in (library card with email OTP) | F-04 | Must (FR-04-01) | [ad-uc-11.md](ad-uc-11.md) | Reviewed | |
 | UC-12 | Save physical books to a personal list, and remove them | F-03 | Should (FR-03-06) | [ad-uc-12.md](ad-uc-12.md) | Reviewed | |
-| UC-13 | Remove reviews that violate rules | F-02 | Could (FR-02-10) | [ad-uc-13.md](ad-uc-13.md) | Reviewed | |
-| UC-14 | Report a review that violates rules | F-02 | Could (FR-02-09) | [ad-uc-14.md](ad-uc-14.md) | Reviewed | |
+| UC-13 | Remove reviews that violate rules | F-02 | Should (FR-02-10) | [ad-uc-13.md](ad-uc-13.md) | Reviewed | |
+| UC-14 | Report a review that violates rules | F-02 | Should (FR-02-09) | [ad-uc-14.md](ad-uc-14.md) | Reviewed | |
 | UC-15 | Sync data from the library internal system (started by time) | F-04 | Must (FR-04-09) | [ad-uc-15.md](ad-uc-15.md) | Reviewed | |
+
+Two Must functions belong to no use case and have no activity diagram on purpose: [FR-04-13](../function-list/w1-function-list.md#fr-04-13)
+(deploy automatically) and [FR-04-14](../function-list/w1-function-list.md#fr-04-14) (run automated tests on every
+change). They are work of the project team inside its own delivery pipeline: no reader, staff member or outside
+system takes part, so there is no flow to draw. They are traced to the architecture instead
+([architecture.md](../architecture/architecture.md) section 7).
 
 Each activity diagram that settled open questions records the answers in its last section, Decisions.
 
@@ -102,9 +108,9 @@ Rules for the text of every activity diagram:
      that guard would block a fair report of the new text. FR-02-21 now rejects a second report only while the
      review is unchanged since that reader's last report, and `d2` reads "since it was last edited".
 3. One open question you will take to your client.
-   - Answer: the project has no open question left, so this is the last one the team took to the client,
-     with its answer: **"When the library withdraws a book, what happens to saved lists, reading history,
-     reviews and its QR code?"** (raised while drawing AD-UC-15, AD-UC-12 and AD-UC-06). Answer: the daily sync marks the
+   - Answer: **"When the library withdraws a book, what happens to saved lists, reading history,
+     reviews and its QR code?"** (raised while drawing AD-UC-15, AD-UC-12 and AD-UC-06). The team set the
+     answer below for the design (BR-21) and takes it to the library to confirm: the daily sync marks the
      book "no longer in the catalogue" and keeps its history, reviews and saved entries; the saved list shows
      MSG-18 instead of a shelf location and offers only «Bỏ khỏi danh sách» (FR-03-26); its QR code opens the
      "book cannot be found" page (FR-02-16); it leaves the QR label list (FR-02-23).

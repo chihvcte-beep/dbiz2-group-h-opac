@@ -4,7 +4,7 @@ Who pays whom, who gives what information to whom, and where our system sits amo
 
 | Field | Value |
 |---|---|
-| Version | v1.2 · 07/12/2026 |
+| Version | v1.4 · 07/12/2026 |
 | Status | Reviewed |
 | Next | [Context Diagram](context-diagram.md) |
 
@@ -54,10 +54,10 @@ flowchart LR
   READER["Readers"]
   EMAIL["Email Service<br/>(outside service)"]
 
-  MIN -->|"fund, approval"| DIR
+  MIN --->|"fund, approval"| DIR
   DIR -->|proposal| MIN
 
-  NLV -->|"shelf placement, floors and rooms<br/>book catalogue<br/>borrow/return records of library-card accounts<br/>reader accounts · staff accounts"| SYS
+  SYS <---|"shelf placement, floors and rooms<br/>book catalogue<br/>borrow/return records of library-card accounts<br/>reader accounts · staff accounts"| NLV
 
   NLV ==>|$| DEV
   DEV -->|"build, deploy, floor plan"| SYS
@@ -165,7 +165,7 @@ existing examples for the architecture author, not new or changed FRs.
 - **Boundaries preserved:** no loans, keyword-search engine, online-content viewer, Google sign-in, account
   registration, catalogue editing or floor-plan editor is added. Reviews stay in this platform; nothing writes
   them back to the Library Internal System.
-- **Priority and decisions preserved:** the Could pool (chatbot, recommendations, reporting/moderation) remains
+- **Priority and decisions preserved:** the Could pool (chatbot, recommendations, reading history) remains
   optional. The agreed rules for reprinting, multi-page label sheets, online-selection events, integration and
   delivery stay as they are.
 - **Trace check:** P-1 through P-15 each have at least one StR. StR-01 through StR-21 and StR-24 cover F-01 through F-04;
@@ -185,7 +185,15 @@ existing examples for the architecture author, not new or changed FRs.
 - Payment flows: Readers → National Library, National Library → Web developers.
 - The Email Service is not in the original chain. It is drawn between our system and Readers because every OTP email goes through it ([ADR-007](../architecture/adr/adr-007-email-service-sends-reader-otp.md)), as in the [Context Diagram](context-diagram.md).
 
-## 6. Decisions
+## 6. Change log
+
+Versions up to v1.3 are in the Git history of this file.
+
+| Version | Date | Change |
+|---|---|---|
+| v1.4 | 07/12/2026 | Layout only: the arrow "fund, approval" is longer and the National Library → Library Core System flow is drawn from the other side, so that flow labels no longer overlap; no actor, flow or label changed. |
+
+## 7. Decisions
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|

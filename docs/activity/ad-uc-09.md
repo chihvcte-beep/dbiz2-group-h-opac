@@ -12,9 +12,9 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session and shows a sign-in prompt (FR-03-21). |
 | Success end state | The reader sees a list of recommended books: personalised, topped up with trending books when short, or popular books when there is no reader data. |
 | Failure end state | The reader is not signed in and chooses not to sign in: no recommendations are shown. |
-| FRs covered | FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08; FR-04-01, FR-01-01 and FR-03-05 through the calls to UC-11, UC-01 and UC-07 |
+| FRs covered | FR-03-11, FR-03-19, FR-03-20, FR-03-21, FR-04-08; FR-04-01, FR-01-01 and FR-03-05 through the calls to UC-11, UC-01 and UC-07; FR-04-24 (return to the starting screen and continue) after the call |
 | Business rules applied | Personalised recommendations need a library card account (FR-03-21). With no reading history, preferences or chatbot conversations, popular books by QR scan count are shown and the reader is asked to set preferences (FR-03-19). Fewer than three matching titles are topped up with trending books of the same subjects (FR-03-20). Every list holds only books that are still in the catalogue (FR-03-11, FR-03-19, FR-03-20). |
-| Version / status | v1.4 · Reviewed |
+| Version / status | v1.5 · Reviewed |
 | Author | Triệu |
 
 ## 1. Diagram
@@ -109,7 +109,7 @@ Reading notes:
 | d0 | Decision | Valid signed-in session? | FR-03-21, FR-04-08 |
 | s1 | Action | Display a sign-in prompt: personalised recommendations require a library card account | FR-03-21 |
 | d1 | Decision (Reader) | Sign in now? | FR-03-21 |
-| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01 |
+| c1 | Call (Reader) | Sign in (UC-11); exits [Signed in] and [Huỷ] | FR-04-01, FR-04-24 |
 | stopC | Flow final (Reader) | Sign-in cancelled: the reader stays on S-F03-07, the action is not done and is not asked again | FR-04-01 |
 | s2 | Action | Retrieve the reader's Reading history & preferences and chatbot conversations | FR-03-11 |
 | d2 | Decision | Any reading history, preferences or chatbot conversations? | FR-03-19 |
@@ -181,6 +181,7 @@ None.
 | v1.3: `r3` and `stop4` added for an online book; the new action cites one FR | Pass (checked by script) | Chi | 23/11/2026 |
 | v1.4: `s3`, `s4` reworded, note added; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: QR code state is Generated or Label printed | Chi | 06/12/2026 |
+| v1.5: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

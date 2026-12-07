@@ -31,10 +31,8 @@ loads this file.
    from the design tokens in [ui-conventions.md](docs/external-design/ui/ui-conventions.md) section 6, copied in
    [ui-tokens.css](docs/external-design/ui/ui-tokens.css). The Element names in section 3 of a Screen Spec
    are the component names; the numbers on `*-numbered.png` match its `#` column and the notes.
-8. **Do not edit history.** An architecture decision is written as a new ADR; an accepted ADR is never rewritten, a
-   new ADR supersedes it. Any other decision is changed by a new `DEC-nn` row in the Decisions section of the file
-   that owns the fact, and the old row is marked "Superseded by DEC-nn". Decisions sections, change log rows,
-   verification log rows and [ai-log.md](docs/project/ai-log.md) rows are only appended to.
+8. **Do not edit history.** Accepted ADRs are not rewritten: a new ADR supersedes an old one. Change log rows,
+   verification log rows and [ai-log.md](docs/project/ai-log.md) rows are only appended.
 9. **Do not edit images by hand.** Every PNG in [screens/img/](docs/external-design/screens/img/) is exported from the
    screen's HTML file in [screens/src/](docs/external-design/screens/src/). To change an image, change the HTML and
    say which images must be exported again.
@@ -46,9 +44,9 @@ loads this file.
   changed FRs. Effective priorities: [W4](docs/function-list/w4-priorities.md).
 - **Decisions.** The decision about a fact lives in the `## Decisions` section, the last section of the file that
   owns the fact ([README.md](README.md) section 3), as a row `| ID | Question | Decision | Date | Applies to |`. `DEC-nn`
-  is local to that file and is never reused or renumbered; the Decision text says who decided. A changed decision
-  needs a new row; the old row is marked "Superseded by DEC-nn". Architecture decisions are written as ADRs in
-  [adr/](docs/architecture/adr/). Never change a requirement in a document without its decision row.
+  is local to that file and is never reused or renumbered; the Decision text says who decided. A changed decision may
+  be edited in place or its old row removed; the earlier wording stays in Git history. Architecture decisions are
+  written as ADRs in [adr/](docs/architecture/adr/). Never change a requirement in a document without its decision row.
 - **After you change an FR or a priority,** tell the user that [W2](docs/function-list/w2-cost.md),
   [W5](docs/function-list/w5-handover.md) and [W6](docs/function-list/w6-cash-flow.md) must be recomputed by the cost
   owner. Do not update them yourself unless the user asks for that work in so many words.
@@ -88,3 +86,4 @@ This rule is the group's own; the teacher's example has none.
 | DEC-02 | File and folder names used underscores (`fr_list.md`); the teacher's example uses hyphens (`function-list/`, `usage-flow.md`). Follow it? | Yes. Every file and folder name in `docs/` is lower case with words joined by hyphens (`ad-uc-01.md`, `screen-spec-s-f00-01.md`, `external-design/`, `use-case/`, `function-list/`). Names stay lower case; IDs inside documents (AD-UC-01, S-F00-01) do not change. Every link was rewritten. Decided by Chi. | 24/11/2026 | [README.md](README.md) sections 2 and 4; the Names rule above |
 | DEC-03 | The repository did not follow the teacher's map: other names for W0–W6, a separate sequence-diagram index, `system-architecture.md`, no `ai-log.md`, and a README of its own design. Follow the map? | Yes, with kept differences. Files follow the teacher's map: W0–W6 in [function-list/](docs/function-list/), [use-case-diagram.md](docs/use-case/use-case-diagram.md) with the sequence-diagram index as its section 5, [architecture.md](docs/architecture/architecture.md), [ai-log.md](docs/project/ai-log.md); the README has the teacher's eight sections. Kept: file names stay lower case (`ad-uc-01.md`, not `AD-UC-01.md`); the screens folder keeps `specs/`, `notes/`, `src/` and `img/<screen-id>/`. Decided by Chi. | 06/12/2026 | [README.md](README.md) sections 2 and 7 |
 | DEC-04 | What replaces `scope.md`, `fr-list.md` and `cost.md`, and what may AI agents read? An agent that builds needs the effective priorities. | W0–W6 replace them: [w0-scope.md](docs/function-list/w0-scope.md), [w1-function-list.md](docs/function-list/w1-function-list.md) (source of truth for FRs), [w2-cost.md](docs/function-list/w2-cost.md), [w4-priorities.md](docs/function-list/w4-priorities.md) (source of truth for priorities), [w5-handover.md](docs/function-list/w5-handover.md), [w6-cash-flow.md](docs/function-list/w6-cash-flow.md); there is no W3, as in the teacher's set. AI agents never read `docs/archive/` and do not read W2, W5 and W6 when they build or analyse; W4 may be read. The only exception is a user who asks for cost, effort, capacity or cash-flow work in so many words. The local archive copy of the workbook was deleted; the workbook stays only in Git history at commit `cd61897`. Decided by Chi. | 06/12/2026 | [function-list/](docs/function-list/); [README.md](README.md); [.claude/settings.json](.claude/settings.json); the section "What you may read" above |
+| DEC-05 | Rule 8 and the Decisions rule made Decisions sections append-only with "Superseded by" rows; the teacher's rule 8 covers only ADRs, change log, verification log and ai-log rows. Keep the stricter rule? | No. Rule 8 follows the teacher's wording. A decision row may be edited or removed; Git history keeps the earlier text. ADRs, change log, verification log and ai-log rows stay append-only. Decided by Chi. | 07/12/2026 | Rule 8 and the Decisions rule above |

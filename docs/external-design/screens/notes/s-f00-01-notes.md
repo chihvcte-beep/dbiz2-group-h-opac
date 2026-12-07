@@ -1,6 +1,6 @@
 # Wireframe notes: S-F00-01 Sign in: library card number
 
-Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.1 (numbers match the [screen spec](../specs/screen-spec-s-f00-01.md), 06/12/2026) · Author: Hà
+Actor: Reader · Frame: 360px (exported at 3x / 1080px) · UI conventions: v1.2 (numbers match the [screen spec](../specs/screen-spec-s-f00-01.md), 06/12/2026) · Author: Hà
 
 ## Elements
 

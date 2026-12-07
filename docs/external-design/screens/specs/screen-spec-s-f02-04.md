@@ -5,7 +5,7 @@
 | Screen ID | `S-F02-04` |
 | Screen name | Reported reviews |
 | Actor | On-site Staff |
-| Priority | Could |
+| Priority | Should |
 | Feature | `F-02 Reviews & QR` |
 | Activity diagrams | `AD-UC-13` |
 | Mockup image | [s-f02-04.png](../img/s-f02-04/s-f02-04.png) |
@@ -17,7 +17,7 @@
 
 ## 1. Purpose
 
-**Shown when:** Signed-in On-site Staff select the “Đánh giá bị báo cáo” task tile on `S-F04-01` (`AD-UC-13` a1). The tile, and so this screen, exists only when `UC-13` is built (Could).
+**Shown when:** Signed-in On-site Staff select the “Đánh giá bị báo cáo” task tile on `S-F04-01` (`AD-UC-13` a1). `UC-13` is Should and in release 1.
 
 **The user leaves this screen when:** Staff click the Back icon button (“Quay lại”) in the screen header to return to `S-F04-01`, or click «Đăng xuất» (`#2`) at the right of the header to end the staff session and go to `S-F00-03` (`FR-04-21`).
 

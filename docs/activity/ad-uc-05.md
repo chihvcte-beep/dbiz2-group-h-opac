@@ -67,8 +67,8 @@ swimlane-beta TB
   end
 
   start --> r1 --> s1 --> d1
-  d1 -->|"[No]"| s4 --> stop1
   d1 -->|"[Yes]"| s2 --> s3 --> d2
+  d1 -->|"[No]"| s4 --> stop1
   d2 -->|"[No]"| s8 --> m3
   d2 -->|"[Yes]"| m1 --> s5 --> s6 --> d3
   d3 -->|"[Yes]"| s7 --> m3
@@ -177,6 +177,7 @@ None.
 | v1.2: calls `c2`, `c3`, `c4` to UC-04, `s8`, merge `m4`, guards on all `d4` flows | Pass (checked by script and by reading) | Chi | 23/11/2026 |
 | Renders after v1.2 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 1 finding fixed: `d4` had no path for a signed-out author; call `c5` added | Chi | 06/12/2026 |
+| Rendered diagram checked for overlapping text: the guard `[No]` of `d1` sat on the lane title; the two `d1` flows are written in the other order, no node, flow or label changed | Pass (mermaid@11, Chrome; no text overlaps) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 
