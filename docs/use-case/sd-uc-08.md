@@ -11,7 +11,7 @@
 | Preconditions | The reader may not be signed in yet: the flow checks the session and prompts sign-in with a library card (FR-03-18). |
 | FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20 |
 | Activity diagram | [AD-UC-08](../activity/ad-uc-08.md) |
-| Version / status | v2.7 · Reviewed |
+| Version / status | v2.9 · Reviewed |
 
 ## 1. Diagram
 
@@ -48,8 +48,8 @@ sequenceDiagram
         W-->>R: Prompt the reader to sign in with a library card (FR-03-18)
         Note over R,B: ref Sign in (UC-11), see SD-UC-11 (FR-04-01). «Để sau» or «Huỷ» in UC-11 stops here (AD-UC-08 d1 [No], c1 [Huỷ]). After sign-in the message already sent goes on by itself, the reader does not send it again.
       end
-      B->>RDB: Look up the send ID in the conversation history (FR-03-10)
-      RDB-->>B: Return whether the message is saved, being answered or has its reply saved (FR-03-10)
+      B->>RDB: Look up the send ID and, if no request is answering it and no reply is saved, mark it as being answered for 30 seconds at most, in one atomic step (FR-03-10)
+      RDB-->>B: Return whether the message is saved, already being answered by an earlier request, has its reply saved, or was marked for this request (FR-03-10)
       alt Message and reply already saved («Thử lại» after an answer lost on the way back, AD-UC-08 d6)
         B-->>W: Return the saved reply (FR-03-10)
         W-->>R: Display the saved reply again, without a second copy (FR-03-09)
@@ -62,11 +62,10 @@ sequenceDiagram
           B-->>W: Return that AI search is unavailable (FR-03-17)
           W-->>R: Display AI search unavailable and advise filtering books by access format (FR-03-17)
         end
-      else No reply saved and not being answered
+      else No reply saved, and this request marked the message as being answered
         opt The message is not saved yet
           B->>RDB: Save the reader message in the conversation history (FR-03-10)
         end
-        B->>RDB: Mark the message as being answered (FR-03-10)
         B->>AI: Forward the message and reader context (FR-03-09)
         alt AI Service replies in time without error
           AI->>BDB: Search the catalogue for matching books (FR-03-09)
@@ -84,7 +83,7 @@ sequenceDiagram
           AI--xB: No reply, or an error (FR-03-17)
           B-->>W: Return that AI search is unavailable (FR-03-17)
           W-->>R: Display AI search unavailable and advise filtering books by access format (FR-03-17)
-          Note over B,RDB: The reader message stays saved. No reply is saved. The mark "being answered" ends here or when the reply is saved.
+          Note over B,RDB: The reader message stays saved. No reply is saved. The mark "being answered" ends here, when the reply is saved, or after 30 seconds. A reply that arrives after the mark has expired is not saved.
         end
       end
       Note over R,B: If the connection drops after message 3 reached the Backend, the Web App gets no answer and shows MSG-20 as in message 4. «Thử lại» sends the same send ID, so the send-ID lookup (messages 8 and 9) keeps one saved copy of the message and of its reply, and a resend that finds the message being answered waits instead of asking the AI Service again.
@@ -113,3 +112,8 @@ sequenceDiagram
   ask it again: the Backend marks a message as being answered before it asks the AI Service, and a resend that finds
   the mark waits up to 10 seconds, then shows the saved reply or that AI search is unavailable (`s11`, `s12`, `d7`
   in AD-UC-08 v1.10).
+- v2.8 (07/12/2026): the send-ID lookup and the mark "being answered" are one atomic step (message 8), so two
+  requests with the same send ID that arrive at the same moment cannot both ask the AI Service: only one gets the
+  mark, the other takes the branch "being answered" (AD-UC-08 v1.11, DEC-06). The separate mark message is removed.
+- v2.9 (07/12/2026): the mark "being answered" lasts 30 seconds at most, so a request that stops half way cannot
+  block a send ID; a reply that arrives after its mark has expired is not saved (AD-UC-08 v1.12, DEC-07).

@@ -13,8 +13,8 @@
 | Success end state | Each message got a reply: book result cards, or a no-results message with other search terms. The reader message and the chatbot reply are saved in that reader's conversation history (FR-03-10). |
 | Failure end state | The AI Service did not answer in time or returned an error: the reader is told AI search is temporarily unavailable and advised to use the format filter (FR-03-17). Or the reader chose not to sign in. |
 | FRs covered | FR-03-09, FR-03-10, FR-03-16, FR-03-17, FR-03-18, FR-04-08, FR-04-20; FR-04-01, FR-01-01 and FR-03-12 through the calls to UC-11, UC-01 and UC-03; FR-04-24 (return to the starting screen and continue) after the call |
-| Business rules applied | The chatbot is only for signed-in library card readers (FR-03-18). Every reader message and chatbot reply is saved per reader (FR-03-10). If the AI fails, the reader is pointed to the format filter (FR-03-17). A message sent before sign-in is kept and goes on by itself after sign-in. A blank question is stopped on the screen before anything is sent. Each new message carries a send ID and «Thử lại» resends the same ID, so a message and its reply are saved only once. While a message is being answered, a resend of it waits for that answer and never asks the AI Service a second time. |
-| Version / status | v1.10 · Reviewed |
+| Business rules applied | The chatbot is only for signed-in library card readers (FR-03-18). Every reader message and chatbot reply is saved per reader (FR-03-10). If the AI fails, the reader is pointed to the format filter (FR-03-17). A message sent before sign-in is kept and goes on by itself after sign-in. A blank question is stopped on the screen before anything is sent. Each new message carries a send ID and «Thử lại» resends the same ID, so a message and its reply are saved only once. While a message is being answered, a resend of it waits for that answer and never asks the AI Service a second time. The check of the send ID and the mark "being answered" are one atomic step, so only one request can take the mark. The mark lasts 30 seconds at most, so a request that stopped half way cannot block a send ID for longer. |
+| Version / status | v1.12 · Reviewed |
 | Author | Triệu |
 
 ## 1. Diagram
@@ -68,7 +68,7 @@ swimlane-beta TB
     d7{"Did that request end with a saved reply?"}
     m5{" "}
     m6{" "}
-    s11("Mark the message as being answered (FR-03-10)")
+    s11("Mark the message as being answered,<br/>for 30 seconds at most (FR-03-10)")
     m3{" "}
     m4{" "}
     s3("Forward the message and reader context<br/>to the AI Service (FR-03-09)")
@@ -109,8 +109,8 @@ swimlane-beta TB
   m2 --> d4
   d4 -->|"[Send another message]"| m0
   d4 -->|"[Try again after a failed send]"| r3 --> mS
-  d4 -->|"[Open a physical book from the reply]"| c2 --> stop3
   d4 -->|"[Filter by access format]"| c3 --> stop4
+  d4 -->|"[Open a physical book from the reply]"| c2 --> stop3
   d4 -->|"[Open an online book from the reply]"| r2 --> stop5
   d4 -->|"[Close the chat]"| stop2
 ```
@@ -155,6 +155,17 @@ Reading notes:
   `d2`, then shows the saved reply (`d7 [Yes]` → `m5` → `s10`) or the AI-unavailable message (`d7 [No]` → `m6` → `s4`).
   Only a message whose earlier request ended without a reply asks the AI Service again. So one send ID has at most
   one request to the AI Service running and at most one saved reply. `m5` and `m6` are the merges these paths need.
+- v1.11 (07/12/2026): the check `d6` and the mark `s11` are one atomic step: the system looks up the send ID and,
+  when no request is answering it and no reply is saved, marks it in the same step. Two requests with the same send
+  ID that arrive at the same moment therefore cannot both reach `s3`: one takes the mark, the other finds it and
+  goes to `d6 [Yes, being answered]`. The drawing does not change; a test row covers the case.
+- v1.12 (07/12/2026): the mark set by `s11` lasts 30 seconds at most. A request that stops half way after `s11`
+  (the Backend stops, or the request is dropped) no longer blocks the send ID: a «Thử lại» that arrives while the
+  mark holds waits as before (`s12`, `d7 [No]` after 10 seconds); one that arrives after the mark has expired
+  finds no reply and no mark and goes to `d6 [Yes, no reply saved, not being answered]`. 30 seconds is longer than
+  the 10 seconds of `d2`, so a request that is still running always ends before its mark expires. A reply that
+  reaches the system after the mark of its request has expired is not saved, so a send ID keeps at most one saved
+  reply. Only the label of `s11` changes; no node or flow is added.
 
 ## 2. Node trace
 
@@ -176,7 +187,7 @@ Reading notes:
 | s10 | Action | Take the reply already saved for this message instead of asking the AI Service again | FR-03-10 |
 | s12 | Action | Wait up to 10 seconds for the reply of the request already answering this message | FR-03-10 |
 | d7 | Decision | Did that request end with a saved reply? | FR-03-10 |
-| s11 | Action | Mark the message as being answered | FR-03-10 |
+| s11 | Action | Mark the message as being answered, for 30 seconds at most | FR-03-10 |
 | s3 | Action | Forward the message and reader context to the AI Service | FR-03-09 |
 | a1 | Action (AI Service, in the system) | Find matching catalogue books and compose the reply | FR-03-09 |
 | d2 | Decision | Did the AI Service reply in time without error? | FR-03-17 |
@@ -207,6 +218,8 @@ Reading notes:
 | d6 [Yes, with its reply] | the message and its reply with 4 book cards were saved, but the answer was lost on the way back; the screen shows MSG-20 | the reader chooses «Thử lại» | the saved reply with its 4 book cards is shown; nothing is saved again and the AI Service is not asked again |
 | d6 [Yes, being answered] → d7 [Yes] | "books about supply chains" was saved and the AI Service has been composing its reply for 4 seconds; the screen got no answer and shows MSG-20 | the reader chooses «Thử lại» | the second request does not ask the AI Service; it waits, and when the first request saves its reply 2 seconds later that one reply is shown; the conversation holds one message and one reply |
 | d6 [Yes, being answered] → d7 [No] | as above, but the AI Service does not answer within its 10 seconds | the reader chooses «Thử lại» | the second request does not ask the AI Service; after the first request fails, the notice says AI search is temporarily unavailable and suggests the format filter; no reply is saved |
+| d6 [Yes, being answered] (two requests at the same moment) | "books about supply chains" was sent and the same send ID arrives twice at the same moment (the request was duplicated on the way); nothing is saved or marked for it yet | both requests reach `d6` | only one request marks the message and asks the AI Service; the other finds the mark and waits (`s12`); the AI Service is asked once and the conversation holds one message and one reply |
+| d6 [Yes, no reply saved, not being answered] (mark expired) | "books about supply chains" was saved and marked as being answered, then the Backend stopped before the AI Service was asked; the screen shows MSG-20 | the reader chooses «Thử lại» 40 seconds later | the mark has expired, so the request marks the message again and asks the AI Service; the reply is saved and shown once and the conversation holds one message and one reply |
 | d4 [Send another message] | a reply is shown | the reader sends another message | the flow starts again from `r1` |
 | d4 [Try again after a failed send] → r3 | "books about supply chains" could not be sent and MSG-20 shows; the connection is back | the reader chooses «Thử lại» | the same question is sent without typing it again; the session is checked, the message is saved and the reply shows |
 | d4 [Open a physical book from the reply] | the reply shows 4 book cards | the reader opens the card of a physical book | the book opens on the existing OPAC Book Detail and UC-01 starts (shelf location) |
@@ -218,7 +231,7 @@ Reading notes:
 
 | Object | States in this diagram |
 |---|---|
-| Chatbot message | Saved (reader message by `s2`, chatbot reply by `s5`); Being answered (reader message, from `s11` until `s5` saves the reply or `d2 [No]`) |
+| Chatbot message | Saved (reader message by `s2`, chatbot reply by `s5`); Being answered (reader message, from `s11` until `s5` saves the reply, `d2 [No]`, or 30 seconds pass) |
 
 ## 5. Screens touched
 
@@ -266,7 +279,10 @@ None.
 | Renders after v1.7 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
 | v1.8: `c1` also traces FR-04-24 (return to the starting screen and continue the pending action, BR-04); no node or flow changed | Pass (checked by reading) | Chi | 07/12/2026 |
 | v1.9: decisions `d5`, `d6` (guards on every flow), actions `s9`, `s10` (one FR each) and merges `m3`, `m4` added; `s3` and `d3` each have one incoming flow, from a merge | Pass (checked by script and by reading) | Chi | 07/12/2026 |
-| v1.10: decision `d7` (guards on both flows), actions `s11`, `s12` (one FR each) and merges `m5`, `m6` added; `d6` has four guarded flows that do not overlap; `s10`, `s3` and `s4` each have one incoming flow | Pass (checked by script and by reading) | Claude | 07/12/2026 |
+| v1.10: decision `d7` (guards on both flows), actions `s11`, `s12` (one FR each) and merges `m5`, `m6` added; `d6` has four guarded flows that do not overlap; `s10`, `s3` and `s4` each have one incoming flow | Pass (checked by script and by reading) | Chi | 07/12/2026 |
+| v1.11: `d6` and `s11` stated as one atomic step (header, reading note, DEC-06); test row for two requests with the same send ID at the same moment; no node or flow changed; SD-UC-08 v2.8 matches | Pass (checked by reading) | Chi | 07/12/2026 |
+| v1.12: label of `s11` and its trace row say the mark lasts 30 seconds at most; object state, reading note, test row for an expired mark and DEC-07 added; no node or flow added; SD-UC-08 v2.9 matches | Pass (checked by reading) | Chi | 07/12/2026 |
+| Renders after v1.12 (Mermaid 11.17.2, swimlane-beta, headless Chromium): the guards «[Open a physical book from the reply]» and «[Filter by access format]» of `d4` overlapped; the two flows are now written in the other order, so the labels no longer overlap; no node, flow or guard changed | Pass (checked by script) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 
@@ -277,4 +293,5 @@ None.
 | DEC-03 | How long are chatbot conversations kept, and can a reader delete them? | Kept for the whole release; no delete function in release 1. Decided by Chi. | 04/11/2026 | `s2`, `s5`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
 | DEC-04 | «Thử lại» resends a question that may already be saved, when the connection dropped after the system received it. Is it saved again? | No. The screen gives each new message a send ID and «Thử lại» resends the same ID. The system saves a message only once per send ID: a message already saved goes on to the AI Service without a second copy, and a reply already saved is shown again without asking the AI Service. Decided by Chi. | 07/12/2026 | `d6`, `s10`, `r3`; [sd-uc-08.md](../use-case/sd-uc-08.md); [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
 | DEC-05 | The screen stops a blank question, but no FR covers that check. Does it need an FR of its own? | No. It is a check on the screen before the message is sent; nothing reaches the system. It is drawn as `d5`, `s9` and traced to FR-03-09. Decided by Chi. | 07/12/2026 | `d5`, `s9`; [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
-| DEC-06 | «Thử lại» can reach the system while the first request with the same send ID is still being answered; both would find no saved reply and ask the AI Service twice. What happens? | When the system saves a message it marks the send ID as being answered, before it asks the AI Service. A request whose send ID is being answered does not ask the AI Service: it waits for that answer, within the 10 seconds of DEC-01, then shows the saved reply, or the AI-unavailable message (FR-03-17) if the first request failed. Only a send ID whose earlier request ended without a reply may ask the AI Service again. One send ID therefore has at most one request to the AI Service running and at most one saved reply. Decided by Chi. | 07/12/2026 | `s11`, `s12`, `d7`, `d6`; [sd-uc-08.md](../use-case/sd-uc-08.md); [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
+| DEC-06 | «Thử lại» can reach the system while the first request with the same send ID is still being answered; both would find no saved reply and ask the AI Service twice. What happens? | When the system saves a message it marks the send ID as being answered, before it asks the AI Service. Looking up the send ID and setting the mark are one atomic step, so of two requests with the same send ID that arrive at the same moment only one takes the mark. A request whose send ID is being answered does not ask the AI Service: it waits for that answer, within the 10 seconds of DEC-01, then shows the saved reply, or the AI-unavailable message (FR-03-17) if the first request failed. Only a send ID whose earlier request ended without a reply may ask the AI Service again. One send ID therefore has at most one request to the AI Service running and at most one saved reply. Decided by Chi. | 07/12/2026 | `s11`, `s12`, `d7`, `d6`; [sd-uc-08.md](../use-case/sd-uc-08.md); [screen-spec-s-f03-06.md](../external-design/screens/specs/screen-spec-s-f03-06.md) |
+| DEC-07 | The mark "being answered" ends only when the reply is saved or the AI Service fails. If the request stops half way, the send ID stays marked and every «Thử lại» waits and gets the AI-unavailable message. How does the mark end? | The mark lasts 30 seconds at most. After that the send ID counts as not being answered, and a «Thử lại» that finds no saved reply marks it again and asks the AI Service. A request still waiting for the mark keeps the 10 seconds of DEC-01. A reply that reaches the system after the mark of its request has expired is not saved, so a send ID keeps at most one saved reply. Decided by Chi. | 07/12/2026 | `s11`, `d6`, `s5`; [sd-uc-08.md](../use-case/sd-uc-08.md) |
