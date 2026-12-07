@@ -200,4 +200,4 @@ None.
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
-| DEC-01 | When the shelf location is unavailable (MSG-06), may the reader still save the book to their list? | Yes, saving stays available: the book is still a physical book, and the saved list shows MSG-06 on its row (FR-01-07). The flow continues from `s3` to the reader's choice `d6`; the map is not offered on that branch. Proposed by Claude, chosen by Chi. | 03/12/2026 | [screen-spec-s-f01-01.md](../external-design/screens/specs/screen-spec-s-f01-01.md); [sd-uc-01.md](../use-case/sd-uc-01.md); FR-01-07, FR-03-06 |
+| DEC-01 | When the shelf location is unavailable (MSG-06), may the reader still save the book to their list? | Yes, saving stays available: the book is still a physical book, and the saved list shows MSG-06 on its row (FR-01-07). The flow continues from `s3` to the reader's choice `d6`; the map is not offered on that branch. Decided by Chi. | 03/12/2026 | [screen-spec-s-f01-01.md](../external-design/screens/specs/screen-spec-s-f01-01.md); [sd-uc-01.md](../use-case/sd-uc-01.md); FR-01-07, FR-03-06 |

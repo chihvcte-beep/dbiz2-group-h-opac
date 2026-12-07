@@ -1,6 +1,6 @@
 # Wireframe notes: M-F02-04-01 Remove this review?
 
-Actor: On-site Staff · Frame: 1280px · UI conventions: v1.2 · Author: Hoa
+Actor: On-site Staff · Frame: 1280px · UI conventions: v1.4 · Author: Hoa
 
 HTML source: state `modal` of [s-f02-04.html](../src/s-f02-04.html). Spec: [screen-spec-s-f02-04.md](../specs/screen-spec-s-f02-04.md) §3.1.
 

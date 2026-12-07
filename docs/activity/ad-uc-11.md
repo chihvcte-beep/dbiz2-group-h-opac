@@ -14,7 +14,7 @@
 | Failure end state | No session: the reader chooses «Huỷ» on S-F00-01 or S-F00-02; or the card number is not found, or the card is expired, locked or has no declared email, and the reader does not try another; or the OTP is expired or already used; or 5 incorrect attempts were made; or the OTP email could not be sent; and the reader does not ask for a new OTP. |
 | FRs covered | FR-04-01, FR-04-04, FR-04-12, FR-04-16, FR-04-17, FR-04-19, FR-04-22, FR-04-25 |
 | Business rules applied | An OTP expires after 5 minutes and works only once (FR-04-04). A new OTP cancels the previous one (FR-04-04). At most 5 OTPs are generated for one card within 60 minutes; a sixth request makes none and the last OTP stays valid (FR-04-25). An OTP that is expired or already used is rejected before the code is compared, and that attempt is not counted as an incorrect one. After an incorrect code the reader sees how many attempts are left (FR-04-19). After 5 incorrect attempts the OTP is cancelled (FR-04-17). Every card rejection shows the same message MSG-17, which never says whether the card exists (FR-04-22). Every sign-in writes an audit entry (FR-04-01, FR-04-12). Reader accounts are read, never written (W0 Table 4). |
-| Version / status | v1.9 · Reviewed |
+| Version / status | v1.10 · Reviewed |
 | Author | Hà |
 
 ## 1. Diagram
@@ -72,7 +72,7 @@ swimlane-beta TB
     s10("Invalidate the OTP and reject the sign-in (FR-04-17)")
     s11("Reject the sign-in and display an error message (FR-04-01)")
     m3{" "}
-    s12("Invalidate the previous OTP (FR-04-04)")
+    s12("Invalidate the previous OTP, if any (FR-04-04)")
     stop1@{ shape: fr-circ }
     stop2@{ shape: fr-circ }
   end
@@ -93,7 +93,7 @@ swimlane-beta TB
   d7 -->|"[Yes]"| m0
   d7 -->|"[No: Huỷ]"| stop1
   m1 --> d9
-  d9 -->|"[Yes]"| s3
+  d9 -->|"[Yes]"| s12 --> s3
   d9 -->|"[No]"| s15 --> m2
   s3 --> s4 --> e1 --> d2
   d2 -->|"[No]"| s5 --> m3
@@ -108,7 +108,7 @@ swimlane-beta TB
   d4 -->|"[No]"| s10 --> m3
   m3 --> d5
   d5 -->|"[Yes]"| m4
-  m4 --> r3 --> s12 --> m1
+  m4 --> r3 --> m1
   d5 -->|"[No]"| stop3
 ```
 
@@ -133,12 +133,15 @@ Reading notes:
   no longer overlap.
 - v1.8: the OTP email passes through the Email Service lane. `s4` asks it to send the OTP, `e1` returns
   the send result, and `d2` reads that result: [No] leads to `s5` (FR-04-16), [Yes] to `e2`, which delivers
-  the email to the reader's inbox. A new OTP (`r3` → `s12` → `m1`) goes through `s3`, `s4`, `e1` and `d2`
+  the email to the reader's inbox. A new OTP (`r3` → `m1`, then `s12` after `d9`) goes through `s3`, `s4`, `e1` and `d2`
   again, so a failed re-send also takes `d2 [No]` and the reader may ask for another OTP at `d5`. Every
   other branch is unchanged.
 - v1.9: every OTP request, the first and every new one, passes `d9` after the merge `m1`. When 5 OTPs
   were already generated for the card within 60 minutes, `s15` generates none, keeps the last OTP and shows MSG-21;
   the reader is back at the code entry (`m2`) and may still enter the last code, ask again or leave with «Huỷ».
+- v1.10: the previous OTP is invalidated (`s12`) only on `d9 [Yes]`, just before the new OTP is generated, so
+  a refused sixth request leaves the last OTP valid (FR-04-25). The first request has no previous OTP, so
+  `s12` does nothing then. `r3` now leads straight to the merge `m1`.
 - "Register" stays in the use case name, but no registration step is left: online accounts
   (FR-04-02, FR-04-03) are Won't, and library card accounts already exist in the Library Internal
   System.
@@ -176,7 +179,7 @@ Reading notes:
 | s11 | Action | Reject the sign-in and display an error message | FR-04-01 |
 | d5 | Decision (Reader) | Request a new OTP? | FR-04-04, FR-04-16 |
 | r3 | Action (Reader) | Request a new OTP | FR-04-04 |
-| s12 | Action | Invalidate the previous OTP | FR-04-04 |
+| s12 | Action | Invalidate the previous OTP, if any (runs only on `d9 [Yes]`) | FR-04-04 |
 
 ## 3. Branches and acceptance tests
 
@@ -248,6 +251,8 @@ None.
 | v1.8: Email Service lane added (ADR-007) with `e1` and `e2`; `s4` reworded, node IDs kept; `d2` reads the send result of `e1`; guards on all new flows; every action cites one FR; lane names match the Context Diagram v1.2; test row for a failed new OTP added | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 | Renders after v1.8 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
 | v1.9: decision `d9` and action `s15` (FR-04-25) added after `m1`; `d9` has guards on both flows; `m2` gathers `s15` with `e2` and `s13`; every action cites one FR | Pass (checked by reading) | Chi | 07/12/2026 |
+| v1.10: `s12` moved from `r3` → `m1` to `d9 [Yes]` → `s12` → `s3`, so a refused request no longer invalidates the last OTP; `r3` → `m1`; no node ID added, changed or reused; every action still cites one FR | Pass (checked by script and by reading) | Chi | 07/12/2026 |
+| Renders after v1.10 (Mermaid 11 from jsdelivr, swimlane-beta, headless Chromium) | Pass | Chi | 07/12/2026 |
 
 ## 8. Decisions
 
@@ -255,5 +260,5 @@ None.
 |---|---|---|---|---|
 | DEC-01 | Is there a limit on how many new OTPs a reader may request? | No limit in release 1; the 5-attempt rule applies to each OTP. Decided by Chi. Superseded by DEC-04. | 04/11/2026 | `d5`, `r3`; [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md) |
 | DEC-02 | The diagram ended on a rejected card number with no exit, while S-F00-01 lets the reader type again and has «Huỷ». | A rejected card number loops back to the card entry; «Huỷ» on S-F00-01 or S-F00-02 ends the sign-in without a session, and the calling use case takes its [Huỷ] exit. Decided by Chi. | 03/12/2026 | `m0`, `d7`, `stop4`; [screen-spec-s-f00-01.md](../external-design/screens/specs/screen-spec-s-f00-01.md), [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md); [sd-uc-11.md](../use-case/sd-uc-11.md) |
-| DEC-03 | A wrong code typed on an expired OTP satisfied both guards [Incorrect] and [Expired or already used] of `d3`. Which check comes first? | The system checks "expired or already used" first, and that attempt is not counted as a wrong attempt. The guard [Incorrect] becomes [Incorrect, OTP still active]. Proposed by Claude, chosen by Chi. | 06/12/2026 | `d3`; [sd-uc-11.md](../use-case/sd-uc-11.md); [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md); [w1-function-list.md](../function-list/w1-function-list.md) (FR-04-17, FR-04-19) |
-| DEC-04 | Without a limit, anyone who knows a card number can fill its owner's inbox, and every new OTP gives 5 more attempts. Limit new OTPs? | Yes: at most 5 OTPs per card within 60 minutes (FR-04-25, Must). A sixth request generates none, keeps the last OTP and shows MSG-21 (`d9`, `s15`). Proposed by Claude, chosen by Chi. | 07/12/2026 | `d9`, `s15`; [sd-uc-11.md](../use-case/sd-uc-11.md); [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md); [w1-function-list.md](../function-list/w1-function-list.md) FR-04-25 |
+| DEC-03 | A wrong code typed on an expired OTP satisfied both guards [Incorrect] and [Expired or already used] of `d3`. Which check comes first? | The system checks "expired or already used" first, and that attempt is not counted as a wrong attempt. The guard [Incorrect] becomes [Incorrect, OTP still active]. Decided by Chi. | 06/12/2026 | `d3`; [sd-uc-11.md](../use-case/sd-uc-11.md); [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md); [w1-function-list.md](../function-list/w1-function-list.md) (FR-04-17, FR-04-19) |
+| DEC-04 | Without a limit, anyone who knows a card number can fill its owner's inbox, and every new OTP gives 5 more attempts. Limit new OTPs? | Yes: at most 5 OTPs per card within 60 minutes (FR-04-25, Must). A sixth request generates none, keeps the last OTP and shows MSG-21 (`d9`, `s15`). Decided by Chi. | 07/12/2026 | `d9`, `s15`; [sd-uc-11.md](../use-case/sd-uc-11.md); [screen-spec-s-f00-02.md](../external-design/screens/specs/screen-spec-s-f00-02.md); [w1-function-list.md](../function-list/w1-function-list.md) FR-04-25 |

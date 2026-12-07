@@ -4,7 +4,7 @@ The Library Core System is a web-based add-on to the National Library of Vietnam
 
 | Field | Value |
 |---|---|
-| Version | v1.11 · 07/12/2026 |
+| Version | v1.13 · 07/12/2026 |
 | Status | Reviewed — the CVCA and the ADR files are synchronised |
 | Inputs | [CVCA](../context/cvca.md), [Context Diagram](../context/context-diagram.md), [Use Case Diagram](../use-case/use-case-diagram.md) |
 | Detailed requirements | [Function List](../function-list/w1-function-list.md); [Scope and data functions](../function-list/w0-scope.md) |
@@ -151,7 +151,7 @@ All Lesson 8 screens belong to the Presentation layer. The data groups follow [w
 
 ## 4. Decisions
 
-The records below link to the actual files in [adr/](adr/). Status `Accepted` reflects the group decisions confirmed by Chi: ADR-001 to ADR-006 on 28/11/2026 (the copies uploaded on 29/11/2026 replaced them on 03/12/2026), ADR-008 to ADR-011 written on 07/12/2026 from decisions taken between 28/11/2026 and 06/12/2026, and ADR-007 decided on 07/12/2026, which supersedes ADR-002. The ADR files carry the same status, and the CVCA marks StR-22 and StR-23 as retired.
+The records below link to the actual files in [adr/](adr/). Status `Accepted` reflects the group decisions confirmed by Chi: ADR-001 to ADR-006 on 28/11/2026 (the copies uploaded on 29/11/2026 replaced them on 03/12/2026), ADR-008 to ADR-011 written on 07/12/2026 from decisions taken between 28/11/2026 and 06/12/2026, ADR-007 decided on 07/12/2026, which supersedes ADR-002, and ADR-012 decided on 07/12/2026, which supersedes ADR-011. The ADR files carry the same status, and the CVCA marks StR-22 and StR-23 as retired.
 
 | ADR | Decision | Status |
 |---|---|---|
@@ -165,7 +165,8 @@ The records below link to the actual files in [adr/](adr/). Status `Accepted` re
 | [ADR-008](adr/adr-008-reader-session-ends-when-browser-closes.md) | Reader session ends when the browser closes | Accepted |
 | [ADR-009](adr/adr-009-technology-choices-deferred-to-dbiz3.md) | Technology choices deferred to the start of DBIZ3 | Accepted |
 | [ADR-010](adr/adr-010-opac-linked-not-integrated.md) | Existing OPAC linked, not integrated | Accepted |
-| [ADR-011](adr/adr-011-synced-data-up-to-24-hours-old.md) | Synced data may be up to 24 hours old | Accepted |
+| [ADR-011](adr/adr-011-synced-data-up-to-24-hours-old.md) | Synced data may be up to 24 hours old | Superseded by [ADR-012](adr/adr-012-synced-data-age-after-failed-sync.md) |
+| [ADR-012](adr/adr-012-synced-data-age-after-failed-sync.md) | Synced data up to 24 hours old while the sync succeeds, older after a failed sync | Accepted |
 
 
 ## 5. Component responsibilities and major flows
@@ -175,7 +176,7 @@ The records below link to the actual files in [adr/](adr/). Status `Accepted` re
 | Reader screens | UI for location, map, reviews, QR, filter, saved list, history, AI discovery and OTP | F-01 to F-04; reader [screen list](../external-design/screen-list.md) |
 | Staff screens | Minimal staff page, sign-in, QR label print/reprint, moderation and sign-out | FR-04-07, FR-04-21, FR-02-08, FR-02-25; UC-10, UC-13 |
 | Backend API | Enforce sessions and business rules, handle data access, OTP and audits | FR-04-01, FR-04-08, FR-04-12, FR-04-20; all interactive UCs |
-| Scheduled job | Daily read-only data import at 02:00, QR generation and missing room-code checks; retry on failure | FR-04-09, FR-04-10, FR-04-11, FR-02-07, FR-01-05; UC-15 |
+| Scheduled job | Daily read-only data import at 02:00, QR generation and missing room-code checks; retry on failure. Release 1 imports the catalogue, shelf locations and layout; the loan import (FR-04-10, Could) is added with UC-07 if the Could part is built | FR-04-09, FR-04-10 (Could), FR-04-11, FR-02-07, FR-01-05; UC-15 |
 | AI service | Conversational catalogue search and personalized book recommendations | FR-03-09 to FR-03-11; UC-08, UC-09 |
 | Digital floor plan | Fixed floor/room display asset with room codes matched to the internal system | FR-01-04; UC-01, UC-02 |
 | Audit log | Operational events: sign-in, label print, review removal and sync | FR-04-12 |
@@ -201,7 +202,7 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 | Reader database — reviews | Review texts, report status and moderation outcomes | ILF | Reader review/report actions and staff moderation |
 | Reader database — saved list | Saved physical books | ILF | Reader save/remove actions |
 | Reader database — reading | History, status, progress, preferences and conversations | ILF | Reader actions, online-book events, AI conversations and synced loan records |
-| Reader database — loans | Synced loan records | EIF | Read-only daily 02:00 loan sync (FR-04-10) |
+| Reader database — loans | Synced loan records | EIF | Read-only daily 02:00 loan sync (FR-04-10, Could: only when UC-07 is built) |
 | Reader database — anonymous reads | Book and time only, no reader identity | ILF | Online-book openings (FR-03-13) |
 | Library Internal System — accounts | Library-card holder and staff account/role information | External read-only source; no local account master | On-demand sign-in checks (FR-04-01, FR-04-07); staff role checked again on every staff page opening and staff action (FR-04-23) |
 | Authentication state | Temporary OTP validity, attempt count and authenticated session/role state; logical requirement only; a reader session ends when the browser closes ([ADR-008](adr/adr-008-reader-session-ends-when-browser-closes.md)), a staff session on sign-out ([ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md)); storage mechanism not decided (§8) | Transient operational state; not a new W0 data group | Authentication and access control (FR-04-08, FR-04-17, FR-04-21) |
@@ -209,7 +210,7 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 
 | Outside system | Interaction / direction | Failure handling |
 |---|---|---|
-| Library Internal System | Read catalogue, location, layout, loans and account/role information; **no write-back** | Daily sync keeps last successful data and retries up to three times (FR-04-11); access errors show the applicable failure state |
+| Library Internal System | Read catalogue, location, layout and account/role information, and loans only when UC-07 (Could) is built; **no write-back** | Daily sync keeps last successful data and retries up to three times (FR-04-11); access errors show the applicable failure state |
 | [Existing OPAC pages (links only)](../context/context-diagram.md#3-rules-the-boundary-sets) | Readers follow entry and exit links to OPAC pages and online books; **no data is exchanged** | Not an external system or data integration ([ADR-010](adr/adr-010-opac-linked-not-integrated.md)); online-book selection events are recorded by this product itself (FR-03-02, FR-03-13) |
 | Email Service | Receives each OTP email from this product (the reader's email address and the code, for the first OTP and every new one), delivers it to the reader's inbox and returns the send result, accepted or failed; the product sends no other email ([ADR-007](adr/adr-007-email-service-sends-reader-otp.md)); provider chosen in DBIZ3 ([ADR-009](adr/adr-009-technology-choices-deferred-to-dbiz3.md)) | A failed send shows that the code could not be sent and lets the reader request a new OTP (FR-04-16) |
 
@@ -231,7 +232,7 @@ ILF means data kept and updated by this product. EIF means data owned by the Lib
 ### 7.1 Risks and open design questions
 
 - **Staff session ([ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md)):** no inactivity timeout is an agreed rule, not a new recommendation. An unattended authenticated workstation may permit unauthorised actions. No staff-session protection is added beyond [ADR-003](adr/adr-003-staff-session-ends-on-sign-out.md) (sign-out only, no time-out, account and role checked again before each staff action); how the session is stored and ended is a DBIZ3 detail. This document does not introduce a timeout. The role check on every staff request (FR-04-23) limits the risk of a staff member whose role has been withdrawn.
-- **Daily sync ([ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md)):** data can be stale between imports or after a failed import. The agreed last-good-data fallback preserves usability but does not guarantee current shelf locations. Synced data may be up to 24 hours old and reader screens show no "updated at" time ([ADR-011](adr/adr-011-synced-data-up-to-24-hours-old.md)); no real-time sync or new screen requirement is introduced.
+- **Daily sync ([ADR-006](adr/adr-006-read-only-library-integration-and-daily-sync.md)):** data can be stale between imports or after a failed import. The agreed last-good-data fallback preserves usability but does not guarantee current shelf locations. Synced data is up to 24 hours old while the daily sync succeeds; after a failed run it stays at the last successful data until the next successful run, so it can be older, and reader screens show no "updated at" time ([ADR-012](adr/adr-012-synced-data-age-after-failed-sync.md)); no real-time sync or new screen requirement is introduced.
 - **Authentication state:** OTP and session state are logically required by the existing rules. Their storage, protection and lifecycle implementation remain DBIZ3 choices; no new account master or costed data function is asserted.
 
 ## 8. Not decided here
@@ -255,7 +256,9 @@ Each active SyR has stakeholder and feature traces, each function has an allocat
 | v1.8 | 07/12/2026 | Decision citations removed; ADR-008 to ADR-011 added to §4 and cited in §6–§8; §9 Decisions added | Decisions moved into the files that own them (Chi, 07/12/2026) |
 | v1.9 | 07/12/2026 | The outside Email Service replaces the reader email inbox in §3 (diagram and text) and in the outside-system table of §6; the reader sign-in flow in §5 passes through it; ADR-007 added to §4 and ADR-002 marked superseded; DEC-03 supersedes DEC-01 | [ADR-007](adr/adr-007-email-service-sends-reader-otp.md), decided by Chi on 07/12/2026 |
 | v1.10 | 07/12/2026 | SyR-03 and SyR-06 mark their Could parts; the monitoring row says the team checks the system by hand, as W0 Table 3 does; a date in §4 gets its year | Final check of 07/12/2026, decided by Chi |
-| v1.11 | 07/12/2026 | SyR-06, SyR-09 and SyR-10 and the moderation function follow the priorities of 07/12/2026 (reporting and removal in release 1; reading history and loan sync Could); the reader sign-in row adds the OTP limit (FR-04-25) and the masked email, the return-flow row cites FR-04-24 | [W4 Decisions](../function-list/w4-priorities.md#decisions), proposed by Claude, chosen by Chi |
+| v1.11 | 07/12/2026 | SyR-06, SyR-09 and SyR-10 and the moderation function follow the priorities of 07/12/2026 (reporting and removal in release 1; reading history and loan sync Could); the reader sign-in row adds the OTP limit (FR-04-25) and the masked email, the return-flow row cites FR-04-24 | [W4 Decisions](../function-list/w4-priorities.md#decisions), decided by Chi |
+| v1.12 | 07/12/2026 | ADR-012 added to §4 and ADR-011 marked superseded; §7.1: the 24 hours hold while the sync succeeds, a failed sync leaves older data until the next successful run | [ADR-012](adr/adr-012-synced-data-age-after-failed-sync.md), decided by Chi |
+| v1.13 | 07/12/2026 | The scheduled-job row of §5, the loans and Library Internal System rows of §6 say that release 1 syncs the catalogue, shelf locations and layout, and that the loan sync (FR-04-10, Could) comes with UC-07; the v1.12 row moved below v1.11 | Review of 07/12/2026; [W4](../function-list/w4-priorities.md#decisions), fixed on Chi's request |
 
 ## 9. Decisions
 

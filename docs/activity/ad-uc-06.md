@@ -10,11 +10,11 @@
 | Inputs (L3-L5) | Context Diagram (Reader flows "QR scan", "book info", "Reviews from other readers") · Use Case Diagram (UC-06, with UC-04 for reviews) · Sequence: [SD-UC-06](../use-case/sd-uc-06.md) · W0 Table 3 (no QR codes for online-only books), Table 4 (Book QR codes, ILF) · W1 rows FR-02-05, FR-02-06, FR-02-16, FR-02-22 |
 | Trigger | The reader scans the QR code on a physical book |
 | Preconditions | The book has a QR code (FR-02-07) and a printed label (UC-10). No sign-in is needed to view the page. |
-| Success end state | The information and review page of the book is open, the scan count of the QR code is one higher, and the reader has either acted on a review (UC-04) or not. |
+| Success end state | The information and review page of the book is open, the scan count of the QR code is one higher once FR-02-06 is built, and the reader has either acted on a review (UC-04) or not. |
 | Failure end state | The QR code is linked to no book: the reader sees that the book cannot be found, no scan count changes (FR-02-16), and the link «Về OPAC» leads to the OPAC main menu. |
 | FRs covered | FR-02-05, FR-02-06, FR-02-16, FR-02-22; FR-02-02 (next page of reviews, rule of UC-05); FR-02-01, FR-02-03, FR-02-04 and FR-04-08 through the calls to UC-04 |
-| Business rules applied | Only physical books carry QR codes (W0 Table 3, FR-02-07). A QR code linked to no book never raises a scan count (FR-02-16); a book that is no longer in the synced catalogue counts as no book. Reviews are shown 10 per page, as in UC-05; «Xem thêm đánh giá» is offered while more published reviews remain (FR-02-02). |
-| Version / status | v1.4 · Reviewed |
+| Business rules applied | Only physical books carry QR codes (W0 Table 3, FR-02-07). A QR code linked to no book never raises a scan count (FR-02-16); a book that is no longer in the synced catalogue counts as no book. Reviews are shown 10 per page, as in UC-05; «Xem thêm đánh giá» is offered while more published reviews remain (FR-02-02). The page never waits for the scan count: counting runs in the background, and the page opens the same way when the count is not built (FR-02-06 is Could in [W4](../function-list/w4-priorities.md)) or cannot be saved. |
+| Version / status | v1.5 · Reviewed |
 | Author | Hoa |
 
 ## 1. Diagram
@@ -53,7 +53,7 @@ swimlane-beta TB
     f1@{ shape: fork }
     s3("Increase the scan count of the QR code by one (FR-02-06)")
     s4("Open the information and review page of the book (FR-02-05)")
-    j1@{ shape: join }
+    stopF@{ shape: cross-circ }
     s5("Show the next 10 published reviews (FR-02-02)")
     mS{" "}
     s6("Show each reviewer as the full name<br/>or «Bạn đọc ẩn danh» (FR-02-22)")
@@ -63,9 +63,9 @@ swimlane-beta TB
   start --> r1 --> s1 --> d1
   d1 -->|"[No]"| s2 --> stop1
   d1 -->|"[Yes]"| f1
-  f1 --> s3 --> j1
-  f1 --> s4 --> j1
-  j1 --> mS --> s6 --> d2
+  f1 --> s3 --> stopF
+  f1 --> s4 --> mS
+  mS --> s6 --> d2
   d2 -->|"[Next page offered and wanted]"| r2 --> s5 --> mS
   d2 -->|"[Write a review]"| c1 --> m1
   d2 -->|"[Edit own review]"| c2 --> m1
@@ -77,8 +77,10 @@ swimlane-beta TB
 
 Reading notes:
 
-- The fork `f1` and join `j1` say that counting the scan and opening the page have no required
-  order. The reader acts on the page only after both are done.
+- The fork `f1` starts counting the scan and opening the page at the same time. The counting flow ends at
+  the flow final `stopF`, which ends only that flow: the page does not wait for it, and there is no join.
+  Until FR-02-06 (Could) is built, `s3` does not run and the page opens the same way; a count that
+  cannot be saved changes nothing on the page. Since v1.5 the join `j1` is not used.
 - `c1`, `c2` and `c3` call UC-04 at the chosen action. Sign-in, text checks and confirmations are
   drawn once in AD-UC-04, not repeated here.
 - `c4`: a signed-out reader sees no «Sửa» or «Xoá đánh giá»; the Text link «Đăng nhập để sửa hoặc xoá
@@ -105,7 +107,8 @@ Reading notes:
 | f1 | Fork | (two parallel flows) | FR-02-05, FR-02-06 |
 | s3 | Action | Increase the scan count of the QR code by one | FR-02-06 |
 | s4 | Action | Open the information and review page of the book | FR-02-05 |
-| j1 | Join | (both flows done) | FR-02-05, FR-02-06 |
+| j1 | Join | Not used since v1.5: the page no longer waits for the scan count | — |
+| stopF | Flow final | Ends the counting flow only; the page flow goes on | FR-02-06 |
 | d2 | Decision (Reader) | What does the reader do next? | FR-02-02, FR-02-01, FR-02-03, FR-02-04, FR-04-08 |
 | r2 | Action (Reader) | Ask for the next page of reviews | FR-02-02 |
 | s5 | Action | Show the next 10 published reviews | FR-02-02 |
@@ -122,6 +125,7 @@ Reading notes:
 | d1 [No] | QR code QR-000777 is linked to no book | the reader scans it | the page says the book cannot be found and offers «Về OPAC»; no scan count changes |
 | d1 [No] (withdrawn) | the label of "Quản trị học" is still on an old copy, but the book is no longer in the catalogue | the reader scans it | the same "book cannot be found" page; no scan count changes |
 | d1 [Yes] | QR code QR-000123 is linked to "Principles of Economics" and has scan count 41 | the reader scans it | the book's information and review page opens and the scan count becomes 42 |
+| d1 [Yes] (no count) | FR-02-06 is not built yet, or the scan count of QR-000123 cannot be saved | the reader scans QR-000123 | the book's information and review page opens as usual; the scan count is unchanged |
 | s6 | a review on the book was posted anonymously | the reader opens the page | that review is shown under «Bạn đọc ẩn danh»; other reviews show the full name |
 | d2 [Write a review] | the page of "Principles of Economics" is open | the reader chooses Write review | the flow continues in UC-04 at Write |
 | d2 [Edit own review] | the reader has review #88 on this book | the reader chooses Edit on #88 | the flow continues in UC-04 at Edit |
@@ -170,9 +174,11 @@ None.
 | Renders after v1.3 (Mermaid 12.3.0, swimlane-beta, Chrome) | Pass | Chi | 23/11/2026 |
 | v1.4: business rule and test for a book no longer in the catalogue; flows unchanged | Pass (checked by reading) | Chi | 03/12/2026 |
 | AI critic prompt run (8 checks), findings resolved or logged | Pass with 3 findings fixed: `d2` had no path for a signed-out author, call `c4` added; merge `mD` with one incoming flow removed; QR code state is Generated or Label printed | Chi | 06/12/2026 |
+| v1.5: join `j1` removed (not used); the counting flow `f1` → `s3` ends at the flow final `stopF`, `s4` goes to the merge `mS`; every fork flow ends at a join or a flow final; test row added | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
 | DEC-01 | If the same phone scans the same code several times within a minute, is every scan counted? | Yes, every scan counts. Decided by Chi. | 04/11/2026 | `s3`; FR-02-06 |
+| DEC-02 | The page waited for the scan count (join `j1`), but FR-02-06 is Could. Does the page open without it? | Yes. The scan count runs in the background and ends on its own; the page opens the same way when the count is not built or cannot be saved. Decided by Chi. | 07/12/2026 | `f1`, `s3`, `stopF`; [sd-uc-06.md](../use-case/sd-uc-06.md); [screen-spec-s-f02-02.md](../external-design/screens/specs/screen-spec-s-f02-02.md) |

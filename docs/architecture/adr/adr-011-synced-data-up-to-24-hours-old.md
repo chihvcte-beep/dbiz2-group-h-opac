@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Superseded by [ADR-012](adr-012-synced-data-age-after-failed-sync.md) |
 | Date | 06/12/2026 |
 
 ## Context

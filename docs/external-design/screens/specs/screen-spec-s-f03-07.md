@@ -15,7 +15,7 @@
 | Mockup image | [s-f03-07.png](../img/s-f03-07/s-f03-07.png) |
 | Author | Triệu |
 | Status | Reviewed |
-| UI conventions | v1.2 |
+| UI conventions | v1.4 |
 
 ---
 
@@ -177,4 +177,4 @@ None.
 | DEC-01 | Do books added from trending titles carry a tag? | Yes: books added from trending titles (FR-03-20) carry the Trend tag «Xu hướng». Decided by the group. | 22/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 3 Trend tag |
 | DEC-02 | When is «Sở thích» shown? | Always, as a Secondary button in the header in every signed-in state, so S-F03-07 → S-F03-02 is possible at any time. Decided by the group. | 22/11/2026 | [screen-transition.md](../../screen-transition.md) |
 | DEC-03 | Does each recommendation show a reason text? | No, not in release 1; no new FR. Decided by the group. | 22/11/2026 | Recommendation cards of this screen |
-| DEC-04 | The list cannot always reach 3 books, and can be empty (no trending book, no popular book with a QR scan). What does the screen show? | The books found, even 1 or 2, with no extra message; a list with no book shows the Empty state (#16) «Chưa có sách nào để gợi ý cho bạn lúc này. Bạn chọn chủ đề quan tâm ở nút Sở thích hoặc quay lại sau nhé.», with the «Sở thích» button in the header as the next step. The screen is no longer "never empty". Proposed by Claude, chosen by Chi. | 07/12/2026 | Sections 3, 4, 6, 7; [s-f03-07.html](../src/s-f03-07.html) `#empty`; [s-f03-07-notes.md](../notes/s-f03-07-notes.md) #16; [ad-uc-09.md](../../../activity/ad-uc-09.md) `d5`, `s6` |
+| DEC-04 | The list cannot always reach 3 books, and can be empty (no trending book, no popular book with a QR scan). What does the screen show? | The books found, even 1 or 2, with no extra message; a list with no book shows the Empty state (#16) «Chưa có sách nào để gợi ý cho bạn lúc này. Bạn chọn chủ đề quan tâm ở nút Sở thích hoặc quay lại sau nhé.», with the «Sở thích» button in the header as the next step. The screen is no longer "never empty". Decided by Chi. | 07/12/2026 | Sections 3, 4, 6, 7; [s-f03-07.html](../src/s-f03-07.html) `#empty`; [s-f03-07-notes.md](../notes/s-f03-07-notes.md) #16; [ad-uc-09.md](../../../activity/ad-uc-09.md) `d5`, `s6` |

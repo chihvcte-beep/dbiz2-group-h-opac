@@ -1,6 +1,6 @@
 # Wireframe notes: S-F04-01 Staff page
 
-Actor: On-site Staff · Frame: 1280px (exported at 1x) · UI conventions: v1.2 (numbers match the [screen spec](../specs/screen-spec-s-f04-01.md), 06/12/2026) · Author: Hà
+Actor: On-site Staff · Frame: 1280px (exported at 1x) · UI conventions: v1.4 (numbers match the [screen spec](../specs/screen-spec-s-f04-01.md), 06/12/2026) · Author: Hà
 
 ## Elements
 
@@ -23,7 +23,7 @@ Loading; #7–#8 only in Error.
 
 | State | Image | What the user sees | FR |
 | --- | --- | --- | --- |
-| Default | [s-f04-01.png](../img/s-f04-01/s-f04-01.png), [s-f04-01-numbered.png](../img/s-f04-01/s-f04-01-numbered.png) | Staff task tiles: «In nhãn mã QR», and «Đánh giá bị báo cáo» when UC-13 is built. The mockup shows both. | FR-04-07, FR-02-08, FR-02-14 |
+| Default | [s-f04-01.png](../img/s-f04-01/s-f04-01.png), [s-f04-01-numbered.png](../img/s-f04-01/s-f04-01-numbered.png) | Staff task tiles: «In nhãn mã QR» and «Đánh giá bị báo cáo», both always shown. | FR-04-07, FR-02-08, FR-02-14 |
 | Empty | Not applicable: the menu has fixed options. | — | — |
 | Loading | [s-f04-01-loading.png](../img/s-f04-01/s-f04-01-loading.png), [s-f04-01-loading-numbered.png](../img/s-f04-01/s-f04-01-loading-numbered.png) | Skeleton while the staff page opens and the staff role is checked. | FR-04-08 |
 | Error | [s-f04-01-error.png](../img/s-f04-01/s-f04-01-error.png), [s-f04-01-error-numbered.png](../img/s-f04-01/s-f04-01-error-numbered.png) | MSG-04 with «Thử lại» when the page cannot load or the Library Internal System does not answer the staff-role check; the session is kept. | FR-04-20, FR-04-23 |
@@ -36,8 +36,8 @@ Loading; #7–#8 only in Error.
 | --- | --- | --- |
 | Staff page address | Open with a valid staff session and staff role, or route to staff sign-in. | S-F04-01 / S-F00-03 |
 | Print QR labels | Open QR label printing; the staff role is checked again first (FR-04-23). | S-F02-03 |
-| Reported reviews | Open the reported reviews list (tile shown only when UC-13 is built); the staff role is checked again first. | S-F02-04 |
-| Try again | Retry loading the page and the staff-role check after MSG-04. | stays / S-F00-03 if the role has been withdrawn |
+| Reported reviews | Open the reported reviews list (tile always shown); the staff role is checked again first. | S-F02-04 |
+| Try again | After MSG-04, repeat what failed: load the page and check the staff role again, or, when the check before a staff task got no answer, check again and open that task. | stays / S-F02-03 or S-F02-04 for the task chosen / S-F00-03 if the role has been withdrawn |
 | Sign out | End the staff session (FR-04-21). | S-F00-03 |
 
 ## Open questions

@@ -15,7 +15,7 @@
 | Mockup image | [s-f03-02.png](../img/s-f03-02/s-f03-02.png) |
 | Author | Triệu |
 | Status | Reviewed |
-| UI conventions | v1.2 |
+| UI conventions | v1.4 |
 
 ---
 
@@ -192,4 +192,4 @@ None.
 | ID | Question | Decision | Date | Applies to |
 |---|---|---|---|---|
 | DEC-01 | Which component lets the reader choose several subject preferences? | Multi-select chips, not Checkbox (ui-conventions section 3). Decided by Chi. | 22/11/2026 | [ui-conventions.md](../../ui/ui-conventions.md) section 3; [s-f03-02-notes.md](../notes/s-f03-02-notes.md) #13 |
-| DEC-02 | FR-03-22 also rejects preferences, but the screen showed only the progress error. What does the reader see when saved preferences are rejected? | A separate state with its own Inline error under the subject chips (#24): «Có chủ đề không còn trong danh mục nên sở thích chưa được lưu. Bạn chọn lại rồi bấm Lưu thay đổi. Sở thích đã lưu trước đó được giữ nguyên.» The subject list is read again, so the subject that left the catalogue disappears and the other chosen chips stay selected. Proposed by Claude, accepted by Chi with the fix of the review of 07/12/2026. | 07/12/2026 | Sections 3, 4, 5, 7; [s-f03-02.html](../src/s-f03-02.html) `#error-4`; [s-f03-02-notes.md](../notes/s-f03-02-notes.md) #24 |
+| DEC-02 | FR-03-22 also rejects preferences, but the screen showed only the progress error. What does the reader see when saved preferences are rejected? | A separate state with its own Inline error under the subject chips (#24): «Có chủ đề không còn trong danh mục nên sở thích chưa được lưu. Bạn chọn lại rồi bấm Lưu thay đổi. Sở thích đã lưu trước đó được giữ nguyên.» The subject list is read again, so the subject that left the catalogue disappears and the other chosen chips stay selected. Decided by Chi with the fix of the review of 07/12/2026. | 07/12/2026 | Sections 3, 4, 5, 7; [s-f03-02.html](../src/s-f03-02.html) `#error-4`; [s-f03-02-notes.md](../notes/s-f03-02-notes.md) #24 |

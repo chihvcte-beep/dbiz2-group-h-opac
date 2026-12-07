@@ -14,7 +14,7 @@
 | Failure end state | Staff cannot sign in (wrong account or no staff role) and stop trying; or no book is waiting for a label (the list is empty); or no book is selected (staff are asked to select one); or none of the selected books has a QR code and staff do not select other books (no sheet is produced). |
 | FRs covered | FR-02-07, FR-02-08, FR-02-17, FR-02-18, FR-02-23, FR-02-25, FR-04-07, FR-04-08, FR-04-12, FR-04-18, FR-04-21, FR-04-23 |
 | Business rules applied | Only physical books get QR codes (W0 Table 3, FR-02-07). A label sheet needs at least one selected book that has a QR code (FR-02-17, FR-02-18). Every label print confirmed with «Đã in xong» and every successful staff sign-in writes an audit entry (FR-04-12). The staff page opens only with a staff session and role: staff sign in before the page opens (FR-04-08, FR-04-07). A wrong account or an account without the staff role is rejected with an error message, and staff may try again (FR-04-18). The list shows only physical books from the synced catalogue that have never had a QR label printed, 20 per page, ordered by floor, room and shelf; ticks are kept across pages (FR-02-23), and switching between «Chưa in nhãn» and «Đã in nhãn» clears all ticks. One QR code per book title, shared by all its copies: the first print gives one label per title, and labels for other copies are reprinted from the list of labelled books («Đã in nhãn») with the same code and no shelf location (FR-02-07, FR-02-25). The sheet is A4 portrait decal, 3 × 8 = 24 labels of 70×37 mm per page; more than 24 selected books continue on further A4 pages ([ui-conventions.md](../external-design/ui/ui-conventions.md) section 3). The books on the sheet are recorded as label-printed only when staff confirm that the sheet was printed («Đã in xong»); closing the preview («Đóng») or a failed print records nothing and the books stay in the list (FR-02-08). The label and the order of the list use the book's primary shelf location returned by the sync — the same location shown on S-F01-01 — also for a title whose copies sit on several shelves (FR-02-23). The staff session does not end by time: it ends when staff choose Sign out (FR-04-21), or when a role check finds that the staff role has been withdrawn (FR-04-23). A book that comes back to the catalogue after it was withdrawn keeps its QR code, so no new code is generated for it (FR-02-07). |
-| Version / status | v1.12 · Reviewed |
+| Version / status | v1.13 · Reviewed |
 | Author | Hà |
 
 ## 1. Diagram
@@ -186,8 +186,9 @@ Reading notes:
   when `s0` finds that the staff role has been withdrawn (FR-04-23). `s0` asks the internal
   library accounts again before every staff action (print, reprint, «Đã in xong»); it is drawn once, at
   the start, to keep the diagram readable. If the internal library accounts do not answer, `s22` keeps the
-  staff session, does not do the action and shows MSG-04 with «Thử lại» (FR-04-23); staff try again from
-  the same screen.
+  staff session, does not do the action and shows MSG-04 with «Thử lại» (FR-04-23). «Thử lại» repeats the same
+  request from `s0`: the role is checked again and the same print, reprint or «Đã in xong» is done, with
+  the ticks and the sheet kept.
 - A successful staff sign-in writes an audit entry (`s15`, FR-04-12), as the reader sign-in
   does in AD-UC-11 `s8`. A rejected sign-in writes none.
 - `s11` lists the physical books that have never had a QR label printed (new books since the last
@@ -412,6 +413,7 @@ None.
 | v1.12: `s11` and `s17` state that the list starts with no book ticked (a filter switch clears all ticks); new decision `d18` after `s18` with guards on both flows, `[Yes]` reusing the merge `mC`, `[No]` the merge `m4`; no node ID changed or reused; no action added, so every action still cites one FR; test rows added | Pass (checked by script and by reading) | Chi | 07/12/2026 |
 | Renders after v1.12 (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass | Chi | 07/12/2026 |
 | v1.12 (switch back from a «Đã in nhãn» list with books): new decision `d19` after the merge `mD`, guards on both flows, `[Books awaiting a label]` reusing `mC`; no node ID changed or reused; no action added, so every action still cites one FR; test rows added; renders (Mermaid 11.17.2, swimlane-beta, headless Chrome) | Pass (checked by script and by reading) | Chi | 07/12/2026 |
+| v1.13: note on `s22` says what «Thử lại» repeats; node IDs and flows unchanged | Pass (checked by reading) | Chi | 07/12/2026 |
 
 ## 8. Decisions
 

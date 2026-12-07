@@ -11,7 +11,7 @@
 | Preconditions | The book has a QR code (FR-02-07) and a printed label (UC-10). No sign-in is needed to view the page. |
 | FRs covered | FR-02-02, FR-02-05, FR-02-06, FR-02-16, FR-02-22 |
 | Activity diagram | [AD-UC-06](../activity/ad-uc-06.md) |
-| Version / status | v2.1 · Reviewed |
+| Version / status | v2.2 · Reviewed |
 
 ## 1. Diagram
 
@@ -41,15 +41,15 @@ sequenceDiagram
     W-->>R: Display that the book cannot be found (FR-02-16)
     Note over R,W: The error offers the link «Về OPAC» to the OPAC main menu
   else QR code linked to a book
-    par Count the scan
-      B->>BDB: Increase the scan count by one (FR-02-06)
-    and Load the page
-      B->>RDB: Read the first 10 published reviews (FR-02-02)
-      RDB-->>B: Return the reviews (FR-02-02)
-    end
+    B->>RDB: Read the first 10 published reviews (FR-02-02)
+    RDB-->>B: Return the reviews (FR-02-02)
     B->>B: Set each reviewer shown: full name or «Bạn đọc ẩn danh» (FR-02-22)
     B-->>W: Return book information and reviews (FR-02-05)
     W-->>R: Show the information and review page (FR-02-05)
+    opt Scan counter built (FR-02-06, Could)
+      B-)BDB: Increase the scan count by one, in the background (FR-02-06)
+      Note over B,BDB: Page not held. A failed count changes nothing (AD-UC-06 stopF).
+    end
     rect rgba(120, 160, 220, 0.12)
       Note over R,B: Reader's choice while more reviews remain, repeatable (AD-UC-06 d2)
       R->>W: Ask for the next page of reviews (FR-02-02)
@@ -70,3 +70,4 @@ sequenceDiagram
 - The old step with two FRs is now two steps, drawn in parallel as in the fork of AD-UC-06.
 - Added the QR code linked to no book (FR-02-16) and the next page of reviews.
 - v2.1 (23/11/2026): added the reviewer name (FR-02-22) and the way out of the invalid-QR error, as in AD-UC-06 v1.3.
+- v2.2 (07/12/2026): the scan count is no longer in parallel with loading the page: it runs after the page is shown, in the background, inside `opt` because FR-02-06 is Could; the page opens the same way without it (AD-UC-06 v1.5).

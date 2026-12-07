@@ -14,7 +14,7 @@
 | Wireframe source | [s-f02-03.html](../src/s-f02-03.html) · modal M-F02-03-01: states `#modal`, `#partial`, `#modal-reprint`, `#modal-multipage`, `#modal-multipage-page-2`, `#modal-sending`, `#modal-error`, `#modal-error-2` of the same file |
 | Wireframe notes | [s-f02-03-notes.md](../notes/s-f02-03-notes.md), [m-f02-03-01-notes.md](../notes/m-f02-03-01-notes.md) (same element numbers as section 3) |
 | Author | Hà |
-| UI conventions | v1.2, 07/12/2026 |
+| UI conventions | v1.4, 07/12/2026 |
 | Sequence diagram | [SD-UC-10](../../../use-case/sd-uc-10.md) |
 | Use case | UC-10, [use-case inventory](../../../use-case/use-case-diagram.md) |
 
@@ -114,7 +114,7 @@ One number per element, the same on every modal state image and in [m-f02-03-01-
 | 8 | Message | Banner | Inside the preview, above the sheet. `partial`: warning «1 sách chưa có mã QR nên chưa in được.»; the title is named by its Row notice on S-F02-03. `modal-error`: error MSG-20 «Chưa gửi được. Bạn kiểm tra kết nối mạng rồi bấm Thử lại. Nội dung bạn nhập vẫn được giữ.»; nothing is recorded. `modal-error-2`: error MSG-04 «Không tải được trang. Bạn kiểm tra kết nối mạng rồi thử lại.»; the Library Internal System did not answer the staff-role check at «Đã in xong», the session is kept and nothing is recorded. | No | none |
 | 9 | Try again | Secondary button | «Thử lại» inside #8, in `modal-error` and `modal-error-2` only; checks the staff role again and repeats «Đã in xong». | No | none |
 
-Staff preview is 32px from the top, with internal scrolling and visible actions; it is wider than the 540px staff modal because it shows an A4 page ([UI conventions v1.2 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
+Staff preview is 32px from the top, with internal scrolling and visible actions; it is wider than the 540px staff modal because it shows an A4 page ([UI conventions v1.4 §3 Modal](../../ui/ui-conventions.md#3-components-use-these-names-in-every-screen-spec)). QR images in this design are non-scannable sample placeholders.
 
 ## 4. States
 
@@ -194,7 +194,7 @@ Staff preview is 32px from the top, with internal scrolling and visible actions;
 | SR-015 | A title removed from and later returned to the synced catalogue retains its QR code and label-printed status. It enters Chưa in nhãn only if it has never been printed. | ADR-004; BR-21 |
 | SR-016 | Chọn cả trang affects only the page shown (up to 20 rows). Preserve all other-page selections. A filter change clears ticks and returns to page 1. | §10 Decisions |
 | SR-017 | A no-QR Row notice replaces that title’s shelf-location line, using a warning triangle and no box/background. The warning Banner contains only the omitted count. If no eligible title remains, do not build a sheet. | FR-02-18 |
-| SR-018 | Preparing/confirming a sheet is a submitted action: use a disabled busy Đang gửi… control and MSG-20 on send failure. MSG-04 is only a page/list-load failure. Preserve the selection/sheet for retry. Drawn as `sending` and `error-3` («In nhãn») and `modal-sending` and `modal-error` («Đã in xong»). | FR-04-20 |
+| SR-018 | Preparing/confirming a sheet is a submitted action: use a disabled busy Đang gửi… control and MSG-20 on send failure. MSG-04 is used for a page/list-load failure and, as in SR-011, when the Library Internal System does not answer the staff-role check; its «Thử lại» then repeats the same action ([ui-conventions.md](../../ui/ui-conventions.md) DEC-39). Preserve the selection/sheet for retry. Drawn as `sending` and `error-3` («In nhãn») and `modal-sending` and `modal-error` («Đã in xong»). | FR-04-20 |
 | SR-019 | Start the room phrase on the next line in a first-print QR label; keep Phòng and its room code together. Keep title and scan hint readable, and use token line heights. | UI conventions §3 Label sheet; requested layout refinement |
 | SR-020 | partial is an unconfirmed preview. success is the list after Đã in xong: remove printed titles, clear their ticks, update total and show a success Toast. A reprint confirmation keeps titles in Đã in nhãn and clears ticks. | FR-02-08, FR-02-25 |
 
@@ -213,7 +213,7 @@ Staff preview is 32px from the top, with internal scrolling and visible actions;
 | FR-04-12 | Print audit entry, written when staff choose «Đã in xong». |
 | FR-04-20 | MSG-04 when the list cannot load (`load-error`) and MSG-20 when «In nhãn» or «Đã in xong» could not be sent (`error-3`, `modal-error`), each with «Thử lại»; the ticks, the list and the sheet are kept. |
 
-Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.2](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
+Trace: [UC-10](../../../use-case/use-case-diagram.md) → [AD-UC-10](../../../activity/ad-uc-10.md) → [SD-UC-10](../../../use-case/sd-uc-10.md). Navigation follows [screen-transition](../../screen-transition.md) and [usage-flow](../../usage-flow.md). Component types and messages follow [UI conventions v1.4](../../ui/ui-conventions.md); FR definitions remain in [fr-list](../../../function-list/w1-function-list.md).
 
 ## 8. Responsive and accessibility notes
 
@@ -232,5 +232,5 @@ None.
 |---|---|---|---|---|
 | DEC-01 | Which books does S-F02-03 list, in what order, and how are ticks kept? | The physical books in the synced catalogue that have never had a QR label printed; books new since the last sync appear and stay until printed. 20 rows per page, sorted floor → room → shelf (the walking order along the shelves). Ticks are kept across pages, and «Đã chọn <n> sách» next to «In nhãn» counts the ticks on all pages. Decided by the group. | 22/11/2026 | FR-02-23; [ad-uc-10.md](../../../activity/ad-uc-10.md); [s-f02-03-notes.md](../notes/s-f02-03-notes.md) |
 | DEC-02 | Are the ticks kept after «Đóng» in M-F02-03-01? | Yes, so staff can print again straight away. Decided by the group. | 22/11/2026 | [m-f02-03-01-notes.md](../notes/m-f02-03-01-notes.md) |
-| DEC-03 | Printing a full page needs one tick per book, and the list is sorted by shelf location without showing it. | The Checkbox «Chọn cả trang» above the list ticks or unticks the 20 rows of the page shown (ticks on other pages are kept), and each row shows the book's primary Shelf location line. Proposed by Claude, chosen by Chi. | 03/12/2026 | FR-02-23, FR-02-08; [ad-uc-10.md](../../../activity/ad-uc-10.md) `a1`, `a12` |
+| DEC-03 | Printing a full page needs one tick per book, and the list is sorted by shelf location without showing it. | The Checkbox «Chọn cả trang» above the list ticks or unticks the 20 rows of the page shown (ticks on other pages are kept), and each row shows the book's primary Shelf location line. Decided by Chi. | 03/12/2026 | FR-02-23, FR-02-08; [ad-uc-10.md](../../../activity/ad-uc-10.md) `a1`, `a12` |
 | DEC-04 | When staff switch the label filter between «Chưa in nhãn» and «Đã in nhãn», are the ticks kept? | No. Switching either way clears all ticks and returns to page 1: the two lists hold different books, and a kept tick risks printing the wrong label. Ticks are still kept across pages of the same list. Decided by Chi. | 07/12/2026 | [ad-uc-10.md](../../../activity/ad-uc-10.md) (`s11`, `s17`, `d13`, `d17`, `d18`, `d19`); [sd-uc-10.md](../../../use-case/sd-uc-10.md) |
